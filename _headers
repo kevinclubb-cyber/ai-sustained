@@ -1,3 +1,7 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
 /case-studies/index.json
        Access-Control-Allow-Origin: *
        Cache-Control: public, max-age=300
