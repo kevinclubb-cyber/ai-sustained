@@ -12,8 +12,12 @@ It is safe to run repeatedly. It writes:
   - sitemap.xml                adds <lastmod>, keeps order and priorities
   - llms.txt                   appends any page not yet listed
 and, inside every article and case study, between marker comments:
-  - a "Keep reading" block of three related pieces (before the footer)
+  - a "Read next" link straight after the takeaway (ais-next)
+  - a "Keep reading" block of three related pieces, before the footer, with
+    the click tracking for all onward links (ais-more)
   - breadcrumb structured data, the feed link and any missing social tags
+It also adds the analytics hostname guard (ais-ga-guard) to any page it
+touches that loads GA4 without one.
 """
 import datetime
 import html
@@ -110,19 +114,101 @@ for p in items:
     p["kind"] = "Case study" if p["url"].startswith("/case-studies/") else "Article"
 
 
-def related(p, n=3):
+def ranked(p, skip=()):
     def score(q):
         shared = len(p["words"] & q["words"])
         return (shared / (len(p["words"] | q["words"]) or 1), q["date"])
 
-    ranked = sorted((q for q in items if q is not p), key=score, reverse=True)
-    picks = ranked[:n]
+    return sorted((q for q in items if q is not p and q["url"] not in skip), key=score, reverse=True)
+
+
+def related(p, n=3, skip=()):
+    order = ranked(p, skip)
+    picks = order[:n]
     # Always offer one piece of the other kind, so articles feed case studies.
     if all(q["kind"] == p["kind"] for q in picks):
-        other = next((q for q in ranked if q["kind"] != p["kind"]), None)
+        other = next((q for q in order if q["kind"] != p["kind"]), None)
         if other:
             picks[-1] = other
     return picks
+
+
+def read_next(p, skip=()):
+    """The one piece offered straight after the takeaway.
+
+    A `next` URL in the page's search-index.json entry wins. Otherwise the
+    best-matching piece of the same kind that the page does not already link
+    to in its subscribe slab."""
+    chosen = by_url.get(p.get("next", ""))
+    if chosen and chosen is not p:
+        return chosen
+    order = ranked(p, skip)
+    return next((q for q in order if q["kind"] == p["kind"]), order[0] if order else None)
+
+
+def content_id(q):
+    """issue028, issue017a, case007: the ids the home page catalogue sends."""
+    m = re.match(r"(Issue|Case study)\s+(\w+)", q["ref"])
+    return ("issue" if m.group(1) == "Issue" else "case") + m.group(2).lower() if m else q["url"].strip("/")
+
+
+def content_type(q):
+    return "case_study" if q["kind"] == "Case study" else "article"
+
+
+# Read time per piece, from the home page cards (articles only).
+MINS = {u: int(m) for m, u in re.findall(r'<a class="card"[^>]*\bdata-mins="(\d+)"[^>]*\bhref="([^"]+)"', home)}
+
+
+def slab_links(text):
+    """Catalogue pages a page already links to from its hand-written subscribe slab."""
+    found = []
+    for slab in re.findall(r'<section\b[^>]*class="cta-slab"[\s\S]*?</section>', text):
+        found += [u for u in re.findall(r'href="(/(?:articles|case-studies)/[^"#?]+/)"', slab) if u in by_url]
+    return list(dict.fromkeys(found))
+
+
+def takeaway_end(text):
+    """Index just after the element carrying class="takeaway", or None."""
+    m = re.search(r'<(\w+)\b[^>]*\bclass="(?:[^"]*\s)?takeaway(?:\s[^"]*)?"', text)
+    if not m:
+        return None
+    depth = 0
+    for t in re.finditer(r"<(/?)" + m.group(1) + r"\b[^>]*>", text[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return m.start() + t.end()
+    return None
+
+
+# Analytics only ever runs on the live site. Google's own opt-out switch for
+# this measurement ID, set before Tag Manager or gtag.js load, so previews on
+# pages.dev and local servers never reach the live GA4 property.
+GA_ID = "G-L3WZNV09BB"
+GA_GUARD = (
+    "<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->\n"
+    "<script>if(!/^(www\\.)?ai-sustained\\.com$/.test(location.hostname))window['ga-disable-" + GA_ID + "']=true;</script>\n"
+)
+
+
+def ensure_ga_guard(text):
+    if GA_ID not in text or "ais-ga-guard" in text:
+        return text
+    loaders = [
+        i
+        for i in (text.find("<script>(function(w,d,s,l,i)"), text.find('<script async src="https://www.googletagmanager.com/gtag/js'))
+        if i >= 0
+    ]
+    if not loaders:
+        return text
+    at = min(loaders)
+    comment = text.rfind("<!-- Google Tag Manager -->", 0, at)
+    if comment >= 0 and not text[comment + len("<!-- Google Tag Manager -->"):at].strip():
+        at = comment
+    consent = text.find("window.AISConsent")
+    if 0 <= at < consent:
+        raise SystemExit("GA guard would land inside the consent block")
+    return text[:at] + GA_GUARD + text[at:]
 
 
 # ------------------------------------------------- per-page blocks and tags
@@ -145,23 +231,92 @@ MORE_CSS = (
     ".ais-more-all{margin:22px 0 0;font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em}"
     ".ais-more-all a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid transparent;margin-right:22px}"
     ".ais-more-all a:hover,.ais-more-all a:focus-visible{border-bottom-color:#E8FF3A}"
-    "@media(max-width:820px){.ais-more-g{grid-template-columns:1fr}.ais-more{padding:36px 18px 32px}}"
+    "@media(max-width:820px){.ais-more-g{grid-template-columns:1fr}.ais-more{padding:36px 18px 32px}"
+    ".ais-more-s{display:none}.ais-more-g a{gap:8px;padding:16px 18px}.ais-more-t{font-size:18px}}"
+    "@media(prefers-reduced-motion:reduce){.ais-more-g a{transition:none}.ais-more-g a:hover{transform:none}}"
+)
+
+# "Read next": one piece, straight after the takeaway. Literal colours, not
+# custom properties, because two older pages define none.
+NEXT_CSS = (
+    ".ais-next{box-sizing:border-box;clear:both;margin:36px 0 30px;text-align:left}"
+    ".ais-next *{box-sizing:border-box}"
+    ".ais-next a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center;"
+    "padding:22px 24px;border-radius:8px;background:#143326;border:1px solid rgba(242,236,217,.18);"
+    "border-left:4px solid #E8FF3A;color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}"
+    ".ais-next a:hover,.ais-next a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}"
+    ".ais-next a:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}"
+    ".ais-next-k{grid-column:1;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E8FF3A}"
+    ".ais-next-t{grid-column:1;font:600 22px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}"
+    ".ais-next-s{grid-column:1;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}"
+    ".ais-next-go{grid-column:2;grid-row:1/span 3;font:600 28px/1 'Space Grotesk',system-ui,sans-serif;color:#E8FF3A;"
+    "transition:transform .15s}"
+    ".ais-next a:hover .ais-next-go,.ais-next a:focus-visible .ais-next-go{transform:translateX(4px)}"
+    "@media(max-width:640px){.ais-next{margin:28px 0 24px}.ais-next a{padding:18px 18px 18px 16px;column-gap:12px}"
+    ".ais-next-t{font-size:19px}.ais-next-go{font-size:22px}}"
+    "@media(prefers-reduced-motion:reduce){.ais-next a,.ais-next-go{transition:none}"
+    ".ais-next a:hover,.ais-next a:focus-visible,.ais-next a:hover .ais-next-go{transform:none}}"
 )
 
 
-def more_block(p):
+def track_attrs(q, source, position):
+    return (
+        f' data-ais-src="{source}" data-ais-id="{content_id(q)}" data-ais-type="{content_type(q)}"'
+        f' data-ais-pos="{position}"'
+    )
+
+
+def next_block(q):
+    meta = [esc(q["ref"])]
+    if q["url"] in MINS:
+        meta.append(f'{MINS[q["url"]]} min read')
+    return (
+        f'<aside class="ais-next" aria-label="Read next">\n<style>{NEXT_CSS}</style>\n'
+        f'  <a href="{q["url"]}"{track_attrs(q, "next_key", 1)}>'
+        f'<span class="ais-next-k">Read next &middot; {" &middot; ".join(meta)}</span>'
+        f'<span class="ais-next-t">{esc(q["title"])}</span>'
+        f'<span class="ais-next-s">{esc(q["summary"])}</span>'
+        f'<span class="ais-next-go" aria-hidden="true">&rarr;</span></a>\n</aside>'
+    )
+
+
+# One delegated click listener per page, written inside the Keep reading
+# block. It reports onward clicks as the home page's select_content event:
+# the generated links carry data-ais-*; the hand-written subscribe-slab links
+# and the "All articles" back link are matched by selector. Never holds up a
+# click, and does nothing if gtag is missing.
+TRACK_JS = (
+    "(function(){var M=__MAP__;"
+    "document.addEventListener('click',function(e){"
+    "if(typeof gtag!=='function'||!e.target||!e.target.closest)return;"
+    "var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;"
+    "var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),"
+    "h=a.getAttribute('href');"
+    "if(!s){if(/\\bbacknav\\b/.test(a.className)){s='backnav';id='articles';ty='index';}"
+    "else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}"
+    "try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,"
+    "position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}"
+    "});})();"
+)
+
+
+def more_block(p, picks, slab):
     cards = "\n".join(
-        f'    <a href="{q["url"]}"><span class="ais-more-r">{esc(q["ref"])} &middot; {nice_date(q["date"])}</span>'
+        f'    <a href="{q["url"]}"{track_attrs(q, "keep_reading", i)}>'
+        f'<span class="ais-more-r">{esc(q["ref"])} &middot; {nice_date(q["date"])}</span>'
         f'<span class="ais-more-t">{esc(q["title"])}</span>'
         f'<span class="ais-more-s">{esc(q["summary"])}</span></a>'
-        for q in related(p)
+        for i, q in enumerate(picks, 1)
     )
+    slab_map = {u: [content_id(by_url[u]), content_type(by_url[u])] for u in slab}
+    script = TRACK_JS.replace("__MAP__", json.dumps(slab_map, separators=(",", ":")))
     return (
         f'<aside class="ais-more" aria-label="Keep reading">\n<style>{MORE_CSS}</style>\n'
         f'  <div class="ais-more-in">\n    <p class="ais-more-k">Keep reading</p>\n'
         f'    <div class="ais-more-g">\n{cards}\n    </div>\n'
         f'    <p class="ais-more-all"><a href="/articles/">All articles &rarr;</a>'
-        f'<a href="/case-studies/">All case studies &rarr;</a></p>\n  </div>\n</aside>'
+        f'<a href="/case-studies/">All case studies &rarr;</a></p>\n  </div>\n'
+        f"<script>{script}</script>\n</aside>"
     )
 
 
@@ -205,13 +360,14 @@ def head_block(text, url, title, desc, image, kind, crumbs, article=None):
 
 
 def strip_markers(text):
+    text = re.sub(r"\n<!-- ais-next:start -->[\s\S]*?<!-- ais-next:end -->", "", text)
     return re.sub(r"<!-- ais-(head|more):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
 
 
 changed = []
 for p in items:
     path = page_file(p["url"])
-    text = strip_markers(read(path))
+    text = ensure_ga_guard(strip_markers(read(path)))
     # The page's published date also stands as its modified date until edited.
     if '"dateModified"' not in text:
         text = re.sub(
@@ -245,14 +401,23 @@ for p in items:
         text, p["url"], title, desc, image, "article", [("Home", "/"), section, (p["title"], p["url"])], article
     )
     text = between(text, "ais-head", head, r"</head>")
-    text = between(text, "ais-more", more_block(p), r"<footer\b", last=True)
+    # Onward links. Read next goes straight after the takeaway (pages without
+    # one get none); Keep reading leaves out Read next and anything the
+    # hand-written subscribe slab already links to.
+    slab = slab_links(text)
+    after = takeaway_end(text)
+    nxt = read_next(p, slab) if after is not None else None
+    if nxt:
+        text = text[:after] + f"\n<!-- ais-next:start -->\n{next_block(nxt)}\n<!-- ais-next:end -->" + text[after:]
+    picks = related(p, skip=set(slab) | ({nxt["url"]} if nxt else set()))
+    text = between(text, "ais-more", more_block(p, picks, slab), r"<footer\b", last=True)
     if write(path, text):
         changed.append(path)
 
 # Other indexable pages: feed link and any missing social tags.
 for url in ("/", "/case-studies/", "/learn/", "/learn/score/", "/learn/programme/", "/learn/terms/", "/ledger/", "/advertise/", "/privacy/"):
     path = page_file(url)
-    text = strip_markers(read(path))
+    text = ensure_ga_guard(strip_markers(read(path)))
     title = meta_of(text, r"<title>(.*?)</title>")
     desc = meta_of(text, r'name="description"\s+content="([^"]*)"')
     image = meta_of(text, r'property="og:image"\s+content="([^"]*)"') or HOST + "/og-card.png"
@@ -360,7 +525,7 @@ page = f"""<!DOCTYPE html>
 {cards}
 </section>
 {tail}"""
-if write("articles/index.html", page):
+if write("articles/index.html", ensure_ga_guard(page)):
     changed.append("articles/index.html")
 
 # ---------------------------------------------------------------------- feed
