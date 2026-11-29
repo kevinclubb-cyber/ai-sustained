@@ -611,7 +611,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .stat-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; font-family: 'Inter', sans-serif; }
 
   /* ============ BODY CONTENT ============ */
-  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: 680px; margin: 48px 0; }
+  /* Text runs the full page width so paragraphs share a right edge with the callouts and cards (Kevin, 29 Nov 2026). */
+  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: none; margin: 48px 0; }
   .content p { margin-bottom: 20px; }
   .content p strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
   .content p em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
@@ -958,10 +959,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
        .duel      two numbers that turned out to be the same number
        .slam-num  one number too big to leave in a sentence
        .voice     a spoken quote with a named speaker
-     On wide screens they break out of the 680px text column to the full page. */
-  @media (min-width: 900px) {
-    .content > .slam, .content > .doc, .content > .duel, .content > .slam-num, .content > .voice { width: calc(100% + 124px); }
-  }
+     The text column is the full page width, so they need no breakout. */
 
   .content .slam {
     font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(34px, 5.4vw, 56px);
@@ -1182,7 +1180,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   html[data-fx="gl"] .fx__fields { display: none; }
   /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
   .fx__veil { opacity: 0.5; will-change: opacity;
-    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 300px), rgba(27,67,50,0) calc(50% + 470px)); }
+    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 424px), rgba(27,67,50,0) calc(50% + 580px)); }
   @media (max-width: 1000px) { .fx__veil { background: rgba(27,67,50,0.80); } }
   @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
   @media print { .fx { display: none !important; } }
