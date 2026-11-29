@@ -5,3 +5,9 @@
 /case-studies/index.json
        Access-Control-Allow-Origin: *
        Cache-Control: public, max-age=300
+
+/data/ai-news.json
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=3600

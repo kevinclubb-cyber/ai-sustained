@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>BBC fixture</title>
+<link>https://example.com/</link>
+<description>Fixture feed for the ticker tests</description>
+<item><title>Minister said the trains will run on time</title><link>https://www.bbc.co.uk/news/articles/trains</link><description>Transport story, nothing about computing</description><pubDate>Mon, 30 Nov 2026 05:05:00 +0000</pubDate></item>
+<item><title>Thailand floods displace thousands</title><link>https://www.bbc.co.uk/news/articles/thailand</link><description>Weather story</description><pubDate>Mon, 30 Nov 2026 04:05:00 +0000</pubDate></item>
+<item><title>UK AI Security Institute publishes model test results</title><link>https://www.bbc.co.uk/news/articles/aisi-results</link><description>Safety</description><pubDate>Mon, 30 Nov 2026 03:05:00 +0000</pubDate></item>
+<item><title>Hospital trial uses machine learning to read scans</title><link>https://www.bbc.co.uk/news/articles/scans</link><description>Health</description><pubDate>Sun, 29 Nov 2026 19:05:00 +0000</pubDate></item>
+</channel></rss>

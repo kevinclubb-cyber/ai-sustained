@@ -1187,6 +1187,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://ai-sustained.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "The Renaissance of the Delivery Squad.", "item": "https://ai-sustained.com/articles/future-delivery-squad/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Renaissance of the Delivery Squad.", "description": "Issue 008 of AI Sustained. The Renaissance of the Delivery Squad — how digital product teams shift from syntax-writers to orchestrators by 2030.", "image": "https://ai-sustained.com/og-card.png", "datePublished": "2026-06-02", "dateModified": "2026-06-02", "mainEntityOfPage": "https://ai-sustained.com/articles/future-delivery-squad/", "author": {"@type": "Person", "name": "Kevin Clubb", "url": "https://ai-sustained.com/"}, "publisher": {"@type": "Organization", "name": "AI Sustained", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png"}}}</script>
 <!-- ais-head:end -->
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css">
+<script src="/assets/js/news-ticker.js" defer></script>
+<!-- ais-ticker-head:end -->
 </head>
 <body class="antialiased">
 <!-- Background: aurora. Decorative; the page reads the same without it. -->
@@ -1222,6 +1226,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </div>
     </nav>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Today's top AI news" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">AI today</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pause the news ticker" title="Pause the news ticker" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
 

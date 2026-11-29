@@ -25,6 +25,13 @@ import json
 import os
 import re
 import subprocess
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location(
+    "add_ticker", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ticker", "add_ticker.py")
+)
+ticker = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ticker)  # ensure_ticker(): the AI news bar on every article and case study
 
 HOST = "https://ai-sustained.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -411,6 +418,7 @@ for p in items:
         text = text[:after] + f"\n<!-- ais-next:start -->\n{next_block(nxt)}\n<!-- ais-next:end -->" + text[after:]
     picks = related(p, skip=set(slab) | ({nxt["url"]} if nxt else set()))
     text = between(text, "ais-more", more_block(p, picks, slab), r"<footer\b", last=True)
+    text = ticker.ensure_ticker(text)
     if write(path, text):
         changed.append(path)
 
@@ -422,6 +430,8 @@ for url in ("/", "/case-studies/", "/learn/", "/learn/score/", "/learn/programme
     desc = meta_of(text, r'name="description"\s+content="([^"]*)"')
     image = meta_of(text, r'property="og:image"\s+content="([^"]*)"') or HOST + "/og-card.png"
     text = between(text, "ais-head", head_block(text, url, title, desc, image, "website", None), r"</head>")
+    if not url.startswith("/learn/"):
+        text = ticker.ensure_ticker(text)
     if write(path, text):
         changed.append(path)
 
@@ -525,7 +535,7 @@ page = f"""<!DOCTYPE html>
 {cards}
 </section>
 {tail}"""
-if write("articles/index.html", ensure_ga_guard(page)):
+if write("articles/index.html", ticker.ensure_ticker(ensure_ga_guard(page))):
     changed.append("articles/index.html")
 
 # ---------------------------------------------------------------------- feed

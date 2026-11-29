@@ -1,0 +1,153 @@
+# AI news ticker: sources and tuning.
+#
+# This is the single source list for AI news on ai-sustained.com. Edit here to add,
+# drop or reweight an outlet; build_ticker.py reads everything below and holds no
+# constants of its own. Every feed was fetched live on 29 Nov 2026 before going in.
+#
+# weight: 1 to 3, how much a story from this outlet counts.
+# uk:     true for UK outlets (a small ranking bonus).
+# ai_only: true when the feed is already AI-only; false means each item must match
+#          the keyword list below to count.
+#
+# Left out after live testing on 29 Nov 2026:
+#   The Register AI/ML section feed (newest item 12 days old, not AI; the main feed is used instead)
+#   VentureBeat AI (refuses automated fetches, HTTP 429)
+#   AI News, The Independent tech (no items returned)
+#   FT, The Times, The Telegraph (paywalled: readers would hit a wall)
+
+feeds:
+  - name: The Guardian
+    url: https://www.theguardian.com/technology/artificialintelligenceai/rss
+    weight: 3
+    uk: true
+    ai_only: true
+  - name: BBC News
+    url: https://feeds.bbci.co.uk/news/technology/rss.xml
+    weight: 3
+    uk: true
+    ai_only: false
+  - name: The Register
+    url: https://www.theregister.com/headlines.atom
+    weight: 2
+    uk: true
+    ai_only: false
+  - name: TechCrunch
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    weight: 2
+    uk: false
+    ai_only: true
+  - name: The Verge
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    weight: 2
+    uk: false
+    ai_only: true
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    weight: 2
+    uk: false
+    ai_only: true
+  - name: Wired
+    url: https://www.wired.com/feed/tag/ai/latest/rss
+    weight: 2
+    uk: false
+    ai_only: true
+  - name: The Decoder
+    url: https://the-decoder.com/feed/
+    weight: 2
+    uk: false
+    ai_only: true
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    weight: 1
+    uk: false
+    ai_only: false
+  - name: Engadget
+    url: https://www.engadget.com/rss.xml
+    weight: 1
+    uk: false
+    ai_only: false
+
+# Hacker News is a signal only: a matching story with enough points lifts a cluster.
+# It is never listed in the ticker itself.
+hacker_news:
+  url: https://hn.algolia.com/api/v1/search_by_date
+  query: AI
+  min_points: 100
+
+# Items from feeds with ai_only: false must match one of these (case-insensitive,
+# whole words). "AI" itself is matched separately, case-sensitive and as a whole
+# word, so "said" and "Thailand" never pass.
+keywords:
+  - artificial intelligence
+  - LLM
+  - LLMs
+  - large language model
+  - ChatGPT
+  - OpenAI
+  - Claude
+  - Anthropic
+  - Gemini
+  - DeepMind
+  - Copilot
+  - machine learning
+  - chatbot
+  - chatbots
+  - generative
+  - GPT
+  - Mistral
+  - Llama
+  - DeepSeek
+  - Nvidia
+
+# Titles matching any of these (regex, case-insensitive) are dropped as deals,
+# listicles and promos.
+junk_patterns:
+  - '% off'
+  - '\$\d+ off'
+  - '\bdeals?\b'
+  - '\bbest\b.*\bto buy\b'
+  - '\bsponsored\b'
+  - '\bwebinar\b'
+  - '\bevent\b'
+  - '\bpodcast\b'
+  - '\bcyber monday\b'
+  - '\bblack friday\b'
+  - '\bgift guide\b'
+  - '\breview:'
+
+# Query parameters stripped from every link.
+strip_params:
+  - '^utm_'
+  - '^ref$'
+  - '^ref_src$'
+  - '^fbclid$'
+  - '^gclid$'
+  - '^mc_cid$'
+  - '^mc_eid$'
+
+# Hosts whose links are redirects: these are followed to the publisher URL.
+redirect_hosts:
+  - feedproxy.google.com
+  - feeds.feedburner.com
+  - news.google.com
+
+selection:
+  target: 10            # items in the ticker
+  minimum: 6            # fewer than this at the widest window: keep yesterday's file
+  windows_hours: [24, 36, 48]
+  max_per_outlet: 2
+  relax_max_per_outlet_to: 3   # used only when the widest window is still short of the target
+  cluster_jaccard: 0.5  # title token overlap that makes two items the same story
+  cluster_overlap: 0.6  # or: shared words cover this share of the shorter headline...
+  cluster_min_shared: 3 # ...and there are at least this many shared words
+  title_max_chars: 160
+  fetch_timeout_seconds: 10
+
+# score = outlets_factor x outlets + weight_max + uk_bonus x uk + hn_bonus x hn - age_penalty x hours_old
+scoring:
+  outlets_factor: 3
+  uk_bonus: 1
+  hn_bonus: 1
+  age_penalty_per_hour: 0.15
+
+stopwords: ["ai", "a", "an", "the", "of", "to", "in", "on", "for", "and", "or", "is", "are", "as", "at", "by", "with", "from", "its", "it", "this", "that", "be", "has", "have", "new", "says", "after", "over", "into", "will", "about", "how", "why", "what", "who", "now", "more", "than", "out", "up", "not", "can"]
