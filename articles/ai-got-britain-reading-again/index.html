@@ -690,7 +690,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-left { flex: 1; min-width: 280px; }
   .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
   .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
-  .sources { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 300px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid); font-size: 14px; line-height: 1; transition: transform .25s ease; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .sources-n { color: var(--muted); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
   /* Sources block carries links; without this they fall through to
      browser-default blue. */
   .sources a { color: var(--sage, #74C69D); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
@@ -1016,9 +1030,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/">ai-sustained.com</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#" data-ais-reopen>Cookie choices</a>
       </div>
     </div>
-    <div class="sources">
-      Sources &middot; <a href="https://reader.ku.edu/sites/reader/files/2024-01/How%20many%20words%20do%20we%20read%20per%20minute%20(1).pdf" target="_blank" rel="noopener">Brysbaert, Journal of Memory and Language 2019</a> &middot; <a href="https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/passive-social-media-use-ai-companionship-and-online-side-hustles-uk-adults-media-and-online-lives-revealed" target="_blank" rel="noopener">Ofcom, Adults' Media Use and Attitudes 2026</a> &middot; <a href="https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026" target="_blank" rel="noopener">DSIT Public Engagement Survey 2025/26</a> &middot; <a href="https://worldbooknight.org/news/nation-of-interrupted-readers" target="_blank" rel="noopener">The Reading Agency, State of the Nation 2025</a> &middot; <a href="https://doi.org/10.1016/j.edurev.2018.09.003" target="_blank" rel="noopener">Delgado et al, Educational Research Review 2018</a> &middot; <a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">Nielsen Norman Group, How Little Do Users Read 2008</a> &middot; <a href="https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf" target="_blank" rel="noopener">Lee et al, CHI 2025</a> &middot; <a href="https://www.nhps.net/cms/lib/CT50000447/Centricity/Domain/29/what%20reading%20does.pdf" target="_blank" rel="noopener">Cunningham &amp; Stanovich, American Educator 1998</a> &middot; <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">Kosmyna et al, MIT Media Lab 2025</a> &middot; <a href="https://addyosmani.com/blog/comprehension-debt/" target="_blank" rel="noopener">Osmani, Comprehension Debt 2026</a> &middot; <a href="https://arxiv.org/abs/2601.00624" target="_blank" rel="noopener">YapBench, arXiv 2026</a> &middot; <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban et al, arXiv 2025</a> &middot; ResumeTemplates survey, Feb 2026 &middot; <a href="https://www.hse.gov.uk/msd/dse/" target="_blank" rel="noopener">HSE DSE Regulations 1992</a> &middot; Reading-time and word-count figures are estimates, rounded. AI Sustained Issue 017, Issue 023.
-    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Sources</span><span class="sources-n">13 linked</span><span class="sources-hint"><span class="s-show">Show</span><span class="s-hide">Hide</span></span></summary>
+      <div class="sources-body">
+      <a href="https://reader.ku.edu/sites/reader/files/2024-01/How%20many%20words%20do%20we%20read%20per%20minute%20(1).pdf" target="_blank" rel="noopener">Brysbaert, Journal of Memory and Language 2019</a> &middot; <a href="https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/passive-social-media-use-ai-companionship-and-online-side-hustles-uk-adults-media-and-online-lives-revealed" target="_blank" rel="noopener">Ofcom, Adults' Media Use and Attitudes 2026</a> &middot; <a href="https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026" target="_blank" rel="noopener">DSIT Public Engagement Survey 2025/26</a> &middot; <a href="https://worldbooknight.org/news/nation-of-interrupted-readers" target="_blank" rel="noopener">The Reading Agency, State of the Nation 2025</a> &middot; <a href="https://doi.org/10.1016/j.edurev.2018.09.003" target="_blank" rel="noopener">Delgado et al, Educational Research Review 2018</a> &middot; <a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">Nielsen Norman Group, How Little Do Users Read 2008</a> &middot; <a href="https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf" target="_blank" rel="noopener">Lee et al, CHI 2025</a> &middot; <a href="https://www.nhps.net/cms/lib/CT50000447/Centricity/Domain/29/what%20reading%20does.pdf" target="_blank" rel="noopener">Cunningham &amp; Stanovich, American Educator 1998</a> &middot; <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">Kosmyna et al, MIT Media Lab 2025</a> &middot; <a href="https://addyosmani.com/blog/comprehension-debt/" target="_blank" rel="noopener">Osmani, Comprehension Debt 2026</a> &middot; <a href="https://arxiv.org/abs/2601.00624" target="_blank" rel="noopener">YapBench, arXiv 2026</a> &middot; <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban et al, arXiv 2025</a> &middot; ResumeTemplates survey, Feb 2026 &middot; <a href="https://www.hse.gov.uk/msd/dse/" target="_blank" rel="noopener">HSE DSE Regulations 1992</a> &middot; Reading-time and word-count figures are estimates, rounded. AI Sustained Issue 017, Issue 023.
+      </div>
+    </details>
   </footer>
 
   <div class="hashtags">
@@ -1252,5 +1269,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 })();
 </script>
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
 </body>
 </html>

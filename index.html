@@ -1029,135 +1029,99 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: gap 0.15s; display: inline-flex; gap: 8px; align-items: center;
   }
   .case-aside .browse::after { content: '→'; }
-  /* ============ ABOUT BLOCK ============ */
+  /* ============ ABOUT BLOCK (v2, 29 Nov 2026) ============
+     A flavour of AI Sustained (forest ground, acid accents, Fraunces) leaning into kevinclubb.com:
+     the cut-out portrait sits centred in a pastel glow with orbit rings and floating glass tags,
+     and the numbers are gradient cards. Motion is transform-only and stops for reduced motion. */
   .about {
-    background: var(--paper-06);
-    color: var(--paper);
-    padding: 80px 0;
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--paper-30);
-    border-bottom: 1px solid var(--paper-30);
+    position: relative; overflow: hidden; color: var(--paper); padding: 96px 0;
+    border-top: 1px solid var(--paper-30); border-bottom: 1px solid var(--paper-30);
+    background:
+      radial-gradient(60% 70% at 22% 50%, rgba(143,125,255,0.16), rgba(143,125,255,0) 70%),
+      radial-gradient(45% 55% at 85% 10%, rgba(232,255,58,0.07), rgba(232,255,58,0) 70%),
+      radial-gradient(rgba(242,236,217,0.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
+      linear-gradient(180deg, #16382A 0%, #10291F 100%);
   }
-  .about::before {
-    content: '';
-    position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 280px;
-    height: 280px;
-    border: 44px solid var(--paper);
-    border-radius: 50%;
-    opacity: 0.08;
-  }
-  .about-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 32px;
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    column-gap: 80px;
-    row-gap: 48px;
-    align-items: end;
-  }
-  .about-head { grid-column: 1 / -1; }
-  .about-photo-col {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    height: 100%;
-  }
-  @media (max-width: 880px) {
-    .about-inner { grid-template-columns: 1fr; row-gap: 40px; align-items: start; }
-    .about-photo-col { justify-content: center; }
-    .about-photo { margin: 0 auto; }
-  }
-  .about-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--acid);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .about-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--paper-30);
-  }
-  .about h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-style: normal;
-    font-weight: 700;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.15;
-    color: var(--paper);
-    margin-bottom: 24px;
-    letter-spacing: -0.015em;
-  }
-  .about h2 em {
-    font-family: 'Fraunces', serif;
-    color: var(--acid);
-    font-style: italic;
-    font-weight: 500;
-  }
-  .about-photo {
-    display: block;
-    width: min(340px, 80%);
-    -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-  }
-  .about-body {
-    font-family: 'Inter', sans-serif;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.65;
-    color: var(--mint);
-  }
-  .about-body p { margin-bottom: 16px; }
+  .about-inner { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+  @media (max-width: 960px) { .about { padding: 72px 0; } .about-inner { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* --- Portrait stage --- */
+  .about-stage { position: relative; width: min(100%, 500px); aspect-ratio: 1; justify-self: center; }
+  .about-aura { position: absolute; inset: 6%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(207,198,255,0.55), rgba(116,198,157,0.30) 48%, rgba(232,255,58,0.10) 66%, rgba(232,255,58,0) 78%);
+    filter: blur(10px); animation: aboutAura 9s ease-in-out infinite alternate; }
+  @keyframes aboutAura { to { transform: scale(1.07) translate(2%, -2%); } }
+  .about-ring { position: absolute; border-radius: 50%; pointer-events: none; }
+  .about-ring--a { inset: 0; border: 1.5px dashed rgba(207,198,255,0.40); animation: aboutSpin 48s linear infinite; }
+  .about-ring--b { inset: 13%; border: 1.5px solid rgba(232,255,58,0.22); animation: aboutSpin 32s linear infinite reverse; }
+  .about-ring--b::after { content: ''; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px rgba(232,255,58,0.9); }
+  @keyframes aboutSpin { to { transform: rotate(1turn); } }
+  .about-figure { position: absolute; left: 50%; bottom: 6%; width: 64%; transform: translateX(-50%); animation: aboutFloat 7s ease-in-out infinite; }
+  @keyframes aboutFloat { 50% { transform: translate(-50%, -10px); } }
+  .about-photo { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.14) brightness(1.04);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 96%); mask-image: linear-gradient(to bottom, #000 60%, transparent 96%); }
+  /* Floating glass tags (the same six as kevinclubb.com) */
+  .about-tags { list-style: none; margin: 0; padding: 0; }
+  .about-tag { position: absolute; left: var(--x); top: var(--y); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 6px 13px 6px 6px; border-radius: 999px; font: 600 13px/1 'Space Grotesk', sans-serif; color: var(--paper);
+    background: rgba(10,15,12,0.62); border: 1px solid rgba(242,236,217,0.16);
+    box-shadow: 0 14px 30px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    translate: -50% -50%;
+    animation: aboutTag 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.1s); }
+  @keyframes aboutTag { 50% { transform: translateY(-6px); } }
+  .about-tag svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; flex: none; background: linear-gradient(140deg, var(--t1), var(--t2));
+    stroke: #171a2a; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .about-tag--gov   { --t1: #ece7ff; --t2: #b3a4ff; }
+  .about-tag--navy  { --t1: #e6f1fe; --t2: #93c0f5; }
+  .about-tag--prob  { --t1: #fff8dc; --t2: #f3d36b; }
+  .about-tag--trans { --t1: #fff0e7; --t2: #ffab86; }
+  .about-tag--ai    { --t1: #F4FF7A; --t2: #CFE62E; }
+  .about-tag--team  { --t1: #e2f8ee; --t2: #86d9b6; }
+
+  /* --- Copy --- */
+  .about-chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; margin: 0 0 22px;
+    font: 500 12px/1 'Inter', sans-serif; color: var(--paper); background: rgba(242,236,217,0.07); border: 1px solid rgba(242,236,217,0.16); }
+  .about-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #34c38f; box-shadow: 0 0 0 4px rgba(52,195,143,0.18); }
+  .about-chip-sep { width: 1px; height: 12px; background: rgba(242,236,217,0.3); }
+  .about-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acid); margin: 0 0 10px; }
+  .about h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(46px, 6vw, 76px); line-height: 0.95; letter-spacing: -0.04em; color: var(--paper); margin: 0 0 18px; }
+  .about-mantra { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; margin: 0 0 10px; color: var(--paper); }
+  .about-mantra .hl { color: var(--ink); background: linear-gradient(100deg, #cfc6ff, #bdebd7); padding: 0 8px 2px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .about-pos { font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; line-height: 1.4; color: var(--acid); margin: 0 0 18px; }
+  .about-body { font-family: 'Inter', sans-serif; font-size: 16.5px; line-height: 1.65; color: var(--mint); }
+  .about-body p { margin: 0 0 14px; }
   .about-body strong { color: var(--paper); font-weight: 600; }
-  .about-links {
-    display: flex;
-    gap: 16px;
-    margin-top: 28px;
-    flex-wrap: wrap;
-    justify-content: center;
+  /* Gradient stat cards (after kevinclubb.com) */
+  .about-stats { list-style: none; margin: 24px 0 26px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .about-stats li { position: relative; overflow: hidden; isolation: isolate; border-radius: 20px; padding: 16px 14px 14px; color: #171a2a;
+    background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 24px 40px -26px var(--glow), inset 0 1px 0 rgba(255,255,255,0.7); }
+  .about-stats li::before { content: ''; position: absolute; z-index: -1; width: 110px; height: 110px; right: -38px; top: -44px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--c2) 60%, transparent 70%); opacity: 0.7; }
+  .about-stat--mint  { --c1: #e2f8ee; --c2: #86d9b6; --glow: rgba(50,180,130,0.7); }
+  .about-stat--lav   { --c1: #ece7ff; --c2: #b3a4ff; --glow: rgba(124,104,255,0.7); }
+  .about-stat--peach { --c1: #fff0e7; --c2: #ffab86; --glow: rgba(255,130,90,0.7); }
+  .about-stat--sky   { --c1: #e6f1fe; --c2: #93c0f5; --glow: rgba(80,150,240,0.7); }
+  .about-stat-n { display: block; font: 800 clamp(34px, 3.4vw, 44px)/0.9 'Space Grotesk', sans-serif; letter-spacing: -0.05em; }
+  .about-stat-l { display: block; margin-top: 8px; font: 500 12.5px/1.35 'Inter', sans-serif; color: #2c3044; }
+  @media (max-width: 1100px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .about-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 22px; }
+  .about-cta .btn-key { width: 210px; }
+  @media (max-width: 640px) { .about-cta .btn-key { width: 100%; } }
+  .about-pill { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; text-decoration: none;
+    font: 600 14px/1 'Space Grotesk', sans-serif; color: var(--paper); background: rgba(242,236,217,0.07); border: 1px solid rgba(242,236,217,0.2);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+  .about-pill:hover { background: rgba(242,236,217,0.14); border-color: rgba(242,236,217,0.4); transform: translateY(-1px); }
+  .about-ais { font-size: 14.5px !important; color: rgba(216,243,220,0.8) !important; border-top: 1px solid rgba(242,236,217,0.14); padding-top: 16px; margin-top: 4px !important; }
+  .about-ais a { color: var(--acid); }
+  @media (max-width: 640px) {
+    .about-inner { padding: 0 20px; }
+    .about-stage { width: min(100%, 360px); }
+    .about-tag { font-size: 11px; padding: 4px 10px 4px 4px; gap: 6px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,15,12,0.82); }
+    .about-tag svg { width: 18px; height: 18px; padding: 3px; }
+    .about-pill { height: 44px; }
   }
-  .about-link.back {
-    color: var(--mint);
-    border-bottom-color: transparent;
-  }
-  .about-link.back:hover { color: var(--acid); border-bottom-color: var(--acid); }
-  .about-link {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--acid);
-    border-bottom: 1px solid var(--acid);
-    padding-bottom: 2px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .about-link:hover { color: var(--paper); border-color: var(--paper); }
-  /* Profile excerpt (from kevinclubb.com, 29 Nov 2026) */
-  .about-from { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
-  .about-from a { color: var(--acid); border-bottom: 1px solid rgba(232,255,58,0.4); }
-  .about-from a:hover { border-bottom-color: var(--acid); }
-  .about-stats { list-style: none; margin: 26px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .about-stats li { border-top: 2px solid var(--acid); padding-top: 10px; }
-  .about-stat-n { display: block; font-family: 'Fraunces', serif; font-weight: 600; font-size: 36px; line-height: 1; color: var(--paper); }
-  .about-stat-l { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.4; color: var(--mint); }
-  @media (max-width: 1100px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
-  .about-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 24px 0 26px; }
-  .about-cta-note { margin: 0 !important; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--mint); }
+  @media (pointer: coarse) { .about-tag { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,15,12,0.82); } }
+  @media (prefers-reduced-motion: reduce) { .about-aura, .about-ring, .about-figure, .about-tag { animation: none !important; } }
   /* ============ FOOTER ============ */
   .footer {
     max-width: 1280px;
@@ -2479,35 +2443,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       })();
     </script>
   </section>
-  <section class="about" id="about">
+  <section class="about" id="about" aria-labelledby="about-name">
     <div class="about-inner">
-      <div class="about-head">
-        <div class="about-label">About the author</div>
-        <h2>I make data and AI safe to use, <em>then make them useful</em>.</h2>
-      </div>
-      <div class="about-photo-col">
-        <img class="about-photo" src="/author-kevin.webp" alt="Kevin Clubb, Head of AI and Automation and author of AI Sustained." loading="lazy" />
-      </div>
-      <div class="about-body">
-        <p class="about-from">From my profile at <a href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="excerpt">kevinclubb.com</a></p>
-        <p>I have led business analysis and delivery on three technology transformations. Each one taught me the same thing: <strong>the technology is the easy part.</strong> The hard part is agreeing the rules. Who owns the data, what good looks like, who can use it, and for what.</p>
-        <p>I start with the problem, not the solution. Before anyone chooses a tool or a platform, I want to know what is actually going wrong for the business, who it affects and what it costs. Get that right and the answer is usually clear. <strong>Skip it and you build the wrong thing well.</strong></p>
-        <ul class="about-stats" aria-label="Career in numbers">
-          <li><span class="about-stat-n">20+</span><span class="about-stat-l">years in delivery across retail, hospitality and finance</span></li>
-          <li><span class="about-stat-n">3</span><span class="about-stat-l">technology transformations</span></li>
-          <li><span class="about-stat-n">15</span><span class="about-stat-l">months to take a data platform from start to live</span></li>
-          <li><span class="about-stat-n">5</span><span class="about-stat-l">years in the Royal Navy</span></li>
-        </ul>
-        <div class="about-cta">
-          <a class="btn-key w264" href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="key"><span class="base"></span><span class="face">kevinclubb.com &#8599;</span></a>
-          <p class="about-cta-note">Full profile: career, principles and CV.</p>
+      <div class="about-stage">
+        <div class="about-aura" aria-hidden="true"></div>
+        <div class="about-ring about-ring--a" aria-hidden="true"></div>
+        <div class="about-ring about-ring--b" aria-hidden="true"></div>
+        <div class="about-figure">
+          <img class="about-photo" src="/author-kevin.webp" width="560" height="630" alt="Kevin Clubb, head and shoulders, smiling, wearing black-framed glasses." loading="lazy" decoding="async" />
         </div>
-        <p><strong>AI Sustained</strong> is the curated write-up. I set the brief, make the calls and check the facts; the model does the typing. The <strong>editorial</strong> is the thinking. The <strong>case studies</strong> are the receipts.</p>
-        <div class="about-links">
-          <a class="about-link" href="#subscribe">Subscribe</a>
-          <a class="about-link" href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="about-link" href="mailto:kevin@ai-sustained.com">Email</a>
-          <a class="about-link back" href="#editorial">&#8592; Back to editorial</a>
+        <ul class="about-tags" aria-label="In short">
+          <li class="about-tag about-tag--gov" style="--x:20%; --y:19%; --i:0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6 2.3v4.6c0 3.9-2.6 6.4-6 7.9-3.4-1.5-6-4-6-7.9V4.8zM7.3 10l1.9 1.9 3.6-3.8"/></svg>Governance first</li>
+          <li class="about-tag about-tag--navy" style="--x:79%; --y:12%; --i:1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.2a1.8 1.8 0 1 0 0-.01M10 7.8v9.2M6.6 10.4h6.8M3.9 12.1c.6 2.9 3.1 4.9 6.1 4.9s5.5-2 6.1-4.9M3.9 12.1l-1.3 1.5M16.1 12.1l1.3 1.5"/></svg>Royal Navy veteran</li>
+          <li class="about-tag about-tag--team" style="--x:13%; --y:55%; --i:2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 8.6a2.6 2.6 0 1 0 0-.01M2.8 16.2c.5-2.6 2.2-4.1 4.2-4.1s3.7 1.5 4.2 4.1M13.7 8.3a2.2 2.2 0 1 0 0-.01M13.1 11.9c1.9 0 3.5 1.3 4 3.7"/></svg>Team builder</li>
+          <li class="about-tag about-tag--prob" style="--x:87%; --y:44%; --i:3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 14.6h4.8M8.3 17.2h3.4M10 2.8a5 5 0 0 0-2.9 9.1c.3.3.5.6.5 1v1.7h4.8v-1.7c0-.4.2-.7.5-1A5 5 0 0 0 10 2.8z"/></svg>Problem solver</li>
+          <li class="about-tag about-tag--trans" style="--x:84%; --y:76%; --i:4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 8.1A6 6 0 0 0 4.9 6.1M4.6 2.9v3.4H8M4.4 11.9a6 6 0 0 0 10.7 2M15.4 17.1v-3.4H12"/></svg>Transformations</li>
+          <li class="about-tag about-tag--ai" style="--x:24%; --y:88%; --i:5"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9.5 2.8l1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4-4.4-1.7 4.4-1.7zM15.4 13.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg>AI super adopter</li>
+        </ul>
+      </div>
+      <div class="about-copy">
+        <p class="about-chip"><span class="about-chip-dot" aria-hidden="true"></span>Head of AI and Automation<span class="about-chip-sep" aria-hidden="true"></span>London, UK</p>
+        <p class="about-label">About the author</p>
+        <h2 id="about-name">Kevin Clubb</h2>
+        <p class="about-mantra"><span class="hl">Governance first.</span> Build second.</p>
+        <p class="about-pos">I make data and AI safe to use, then make them useful.</p>
+        <div class="about-body">
+          <p>I have led business analysis and delivery on three technology transformations. Each one taught me the same thing: <strong>the technology is the easy part.</strong> The hard part is agreeing the rules. Who owns the data, what good looks like, who can use it, and for what.</p>
+          <ul class="about-stats" aria-label="Career in numbers">
+            <li class="about-stat--mint"><span class="about-stat-n">20+</span><span class="about-stat-l">years in delivery across retail, hospitality and finance</span></li>
+            <li class="about-stat--lav"><span class="about-stat-n">3</span><span class="about-stat-l">technology transformations</span></li>
+            <li class="about-stat--peach"><span class="about-stat-n">15</span><span class="about-stat-l">months to take a data platform from start to live</span></li>
+            <li class="about-stat--sky"><span class="about-stat-n">5</span><span class="about-stat-l">years in the Royal Navy</span></li>
+          </ul>
+          <div class="about-cta">
+            <a class="btn-key w264" href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="key"><span class="base"></span><span class="face">Full profile &#8599;</span></a>
+            <a class="about-pill" href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a class="about-pill" href="mailto:kevin@ai-sustained.com">Email</a>
+          </div>
+          <p class="about-ais"><strong>AI Sustained</strong> is the curated write-up. I set the brief, make the calls and check the facts; the model does the typing. The <strong>editorial</strong> is the thinking, the <strong>case studies</strong> are the receipts. Full profile, career and CV at <a href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="excerpt">kevinclubb.com</a>.</p>
         </div>
       </div>
     </div>

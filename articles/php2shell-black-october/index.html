@@ -829,7 +829,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-left { flex: 1; min-width: 280px; }
   .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
   .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
-  .sources { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 300px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid); font-size: 14px; line-height: 1; transition: transform .25s ease; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .sources-n { color: var(--muted); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
   /* Sources block carries links; without this they fall through to
      browser-default blue. */
   .sources a { color: var(--sage, #74C69D); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
@@ -1223,8 +1237,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/">ai-sustained.com</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#" data-ais-reopen>Cookie choices</a>
       </div>
     </div>
-    <div class="sources">
-      Sources ·
+    <details class="sources">
+      <summary><span class="sources-k">Sources</span><span class="sources-n">25 linked</span><span class="sources-hint"><span class="s-show">Show</span><span class="s-hide">Hide</span></span></summary>
+      <div class="sources-body">
       <a href="https://calif.io/php2shell/" target="_blank" rel="noopener">Calif: php2shell write-up and timeline</a> ·
       <a href="https://www.wiz.io/blog/php2shell-php-rce" target="_blank" rel="noopener">Wiz: PHP2Shell</a> ·
       <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/" target="_blank" rel="noopener">OpenAI: Patch the Planet disclosure</a> ·
@@ -1251,7 +1266,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="https://thehackernews.com/2020/11/over-2800-e-shops-running-outdated.html" target="_blank" rel="noopener">The Hacker News (Cardbleed, 2,806 skimmed shops)</a> ·
       <a href="https://www.cpomagazine.com/cyber-security/magecart-attackers-compromised-500-e-commerce-sites-through-vulnerable-plugin-and-planted-credit-card-skimmer-and-backdoors/" target="_blank" rel="noopener">CPO Magazine (500 stores, 19 backdoors)</a> ·
       Currency conversion approximate at time of writing. Exploitation status as of 24 Oct 2026; it will move.
-    </div>
+      </div>
+    </details>
   </footer>
 
   <!-- SLOT: hashtags -->
@@ -1543,5 +1559,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 })();
 </script>
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
 </body>
 </html>

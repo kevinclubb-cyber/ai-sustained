@@ -799,7 +799,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-left { flex: 1; min-width: 280px; }
   .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
   .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
-  .sources { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 300px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid); font-size: 14px; line-height: 1; transition: transform .25s ease; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .sources-n { color: var(--muted); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
   .sources a { color: var(--sage); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
   .sources a:hover { color: var(--acid); border-bottom-color: var(--acid); }
 
@@ -2174,8 +2188,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/">ai-sustained.com</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#" data-ais-reopen>Cookie choices</a>
       </div>
     </div>
-    <div class="sources">
-      Sources ·
+    <details class="sources">
+      <summary><span class="sources-k">Sources</span><span class="sources-n">116 linked</span><span class="sources-hint"><span class="s-show">Show</span><span class="s-hide">Hide</span></span></summary>
+      <div class="sources-body">
       <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident" target="_blank" rel="noopener">OpenAI, 21 Jul 2026</a> ·
       <a href="https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/security-incident-involving-openais-ai-agents-targeting-hugging-face" target="_blank" rel="noopener">INCIBE-CERT, Jul 2026</a> ·
       <a href="https://bleepingcomputer.com/news/security/openai-says-its-ai-models-hacked-hugging-face-during-testing" target="_blank" rel="noopener">BleepingComputer, 22 Jul 2026</a> ·
@@ -2293,7 +2308,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="https://fortune.com/2026/04/08/meta-unveils-muse-spark-mark-zuckerberg-ai-push/" target="_blank" rel="noopener">Fortune, 8 Apr 2026</a> ·
       <a href="https://engadget.com/2175740/the-jury-in-the-openai-case-has-ruled-against-elon-musk" target="_blank" rel="noopener">Engadget, 18 May 2026</a>.
       The ranking is the author’s opinion. Conversions are approximate, at about $1.33 to the pound.
-    </div>
+      </div>
+    </details>
   </footer>
 
   <!-- SLOT: hashtags -->
@@ -2959,5 +2975,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   paint();
 })();
 </script>
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
 </body>
 </html>
