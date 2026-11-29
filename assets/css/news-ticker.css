@@ -11,6 +11,7 @@
   text-align: left; box-sizing: border-box;
 }
 .ai-ticker *, .ai-ticker *::before, .ai-ticker *::after { box-sizing: border-box; }
+.ai-ticker a, .ai-ticker button { -webkit-tap-highlight-color: transparent; }   /* own pressed states instead */
 /* In a reading column (articles, case studies): a rounded bar under the masthead. */
 .ai-ticker--page { margin: 18px 0 0; border-radius: 6px; }
 /* Under a full-width top bar (home and the other site pages). */
@@ -40,7 +41,6 @@
   animation: ai-ticker-scroll var(--tk-dur, 60s) linear infinite;
 }
 @keyframes ai-ticker-scroll { to { transform: translateX(calc(-1 * var(--tk-dist, 50%))); } }
-.ai-ticker__track--b { display: none; }   /* the second row is for phones only */
 .ai-ticker:hover .ai-ticker__track,
 .ai-ticker:focus-within .ai-ticker__track,
 .ai-ticker.is-paused .ai-ticker__track { animation-play-state: paused; }
@@ -78,30 +78,79 @@
 .ai-ticker.is-paused .ai-ticker__pause .i-play { display: block; }
 .ai-ticker.is-paused .ai-ticker__pause .i-pause { display: none; }
 
-/* Phones: two rows that snake. The second row carries the same stream one window-width ahead, so
-   reading runs along the top row and straight on into the bottom row. Slower on phones (see the script). */
+/* Phones: a still story card instead of the scrolling row. One headline at a time, in full, that
+   moves on after a reading pause; previous / pause / next, swipe, and the full list on demand. */
+.ai-ticker__m { display: none; }
 @media (max-width: 640px) {
-  .ai-ticker { --tk-h: auto; height: auto; min-height: 64px; font-size: calc(12.5px + 4pt); }
-  .ai-ticker__time { display: none; }
-  .ai-ticker__label { padding: 0 8px; }
-  .ai-ticker__chip { width: min-content; white-space: normal; text-align: center; line-height: 1.25; padding: 6px 7px; }
-  .ai-ticker--page { margin-top: 14px; }
-  .ai-ticker__viewport {
-    flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 0;
-    -webkit-mask-image: none; mask-image: none;   /* edge fades would hide the hand-off between rows */
+  .ai-ticker {
+    display: block; height: auto; padding: 12px 12px 4px; border-radius: 8px;
+    font-size: calc(12.5px + 4pt);
   }
-  .ai-ticker__track--b { display: flex; }
-  .ai-ticker__link { padding: 2px 2px; }
-  .ai-ticker__src { font-size: calc(11.5px + 4pt); }
-  .ai-ticker__item::after { margin: 0 14px; }
-  .ai-ticker__pause { height: auto; align-self: stretch; }   /* full bar height, 44 px wide */
+  .ai-ticker--bleed { border-radius: 0; }
+  .ai-ticker--page { margin-top: 14px; }
+  .ai-ticker__viewport, .ai-ticker__pause { display: none !important; }
+  .ai-ticker__label { border: 0; padding: 0 64px 0 0; gap: 10px; }
+  .ai-ticker__time { display: inline; }
+
+  .ai-ticker__m { display: block; }
+  .ai-ticker__m-count {
+    position: absolute; top: 14px; right: 14px;
+    font: 600 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; color: var(--muted, #8FA398);
+  }
+  .ai-ticker__m-story { margin: 10px 0 0; min-height: calc(3 * 1.3em + 1.4em); }
+  .ai-ticker__m-story .ai-ticker__link { display: block; padding: 0; white-space: normal; }
+  .ai-ticker__m-story .ai-ticker__headline {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    font-weight: 500; line-height: 1.3; color: var(--paper, #F2ECD9);
+  }
+  .ai-ticker__m-story.is-long .ai-ticker__headline { font-size: calc(10.5px + 4pt); }
+  .ai-ticker__m-story.is-tight .ai-ticker__headline { font-size: calc(9px + 4pt); }
+  .ai-ticker__m-story .ai-ticker__src {
+    display: block; margin-top: 6px; font: 600 11px/1.2 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--acid, #E8FF3A);
+  }
+  .ai-ticker__m-story .ai-ticker__link:active .ai-ticker__headline,
+  .ai-ticker__m-story .ai-ticker__link:hover .ai-ticker__headline { text-decoration: underline; text-underline-offset: 3px; }
+  .ai-ticker__m-story.is-in { animation: ai-ticker-in .35s ease-out both; }
+  @keyframes ai-ticker-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .ai-ticker__m-progress { height: 2px; margin: 10px 0 2px; background: rgba(242, 236, 217, 0.12); border-radius: 2px; overflow: hidden; }
+  .ai-ticker__m-progress i { display: block; height: 100%; background: var(--acid, #E8FF3A); transform: scaleX(0); transform-origin: 0 50%; }
+  .ai-ticker__m-progress.is-running i { animation: ai-ticker-fill linear forwards; }
+  @keyframes ai-ticker-fill { to { transform: scaleX(1); } }
+
+  .ai-ticker__m-controls { display: flex; align-items: center; gap: 4px; margin: 0 -6px; }
+  .ai-ticker__m-btn, .ai-ticker__m-all {
+    min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 22px; background: transparent;
+    color: var(--paper, #F2ECD9); display: inline-grid; place-items: center; cursor: pointer;
+  }
+  .ai-ticker__m-btn svg { width: 20px; height: 20px; }
+  .ai-ticker__m-btn:active, .ai-ticker__m-all:active { background: rgba(242, 236, 217, 0.1); }
+  .ai-ticker__m-btn:focus-visible, .ai-ticker__m-all:focus-visible { outline: 2px solid var(--acid, #E8FF3A); outline-offset: -2px; }
+  .ai-ticker__m-all {
+    margin-left: auto; padding: 0 14px; font: 600 11px/1 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--acid, #E8FF3A);
+  }
+
+  .ai-ticker__m-list { list-style: none; margin: 4px 0 8px; padding: 0; border-top: 1px solid rgba(242, 236, 217, 0.14); }
+  .ai-ticker__m-list li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(242, 236, 217, 0.1); }
+  .ai-ticker__m-list li:last-child { border-bottom: 0; }
+  .ai-ticker__m-rank { flex: none; width: 1.4em; font: 600 13px/1.6 'JetBrains Mono', ui-monospace, monospace; color: var(--acid, #E8FF3A); }
+  .ai-ticker__m-list .ai-ticker__link { display: block; padding: 0; white-space: normal; }
+  .ai-ticker__m-list .ai-ticker__headline { font-size: calc(11.5px + 4pt); line-height: 1.35; }
+  .ai-ticker__m-list .ai-ticker__src {
+    display: block; margin-top: 4px; font: 600 10.5px/1.2 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted, #8FA398);
+  }
 }
 
 /* Reduced motion: nothing moves; the stories become a row you scroll by hand. */
 @media (prefers-reduced-motion: reduce) {
   .ai-ticker__track { animation: none; }
   .ai-ticker__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
-  .ai-ticker__dup, .ai-ticker__pause, .ai-ticker__track--b { display: none !important; }
+  .ai-ticker__dup, .ai-ticker__pause { display: none !important; }
+  .ai-ticker__m-story.is-in { animation: none; }
+  .ai-ticker__m-progress, .ai-ticker__m-btn.is-play { display: none; }   /* phones: no auto-advance, so nothing to pause */
 }
 
 @media print { .ai-ticker { display: none !important; } }
