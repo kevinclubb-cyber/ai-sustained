@@ -366,7 +366,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "alternateName": "AI that survives Monday morning",
   "url": "https://ai-sustained.com",
   "logo": "https://ai-sustained.com/ai_sustained_logo_mark.png",
-  "author": { "@type": "Person", "name": "Kevin Clubb", "jobTitle": "Head of AI and Automation", "url": "https://ai-sustained.com/", "sameAs": ["https://www.linkedin.com/in/kevin-clubb"] },
+  "author": { "@type": "Person", "name": "Kevin Clubb", "jobTitle": "Head of AI and Automation", "url": "https://kevinclubb.com/", "sameAs": ["https://kevinclubb.com/", "https://www.linkedin.com/in/kevin-clubb"] },
   "description": "Practical, evidence-led writing on AI adoption, capability, agentic workflows and sustainability, plus real-world AI and data case studies.",
   "publisher": {
     "@type": "Organization",
@@ -1147,6 +1147,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: color 0.15s, border-color 0.15s;
   }
   .about-link:hover { color: var(--paper); border-color: var(--paper); }
+  /* Profile excerpt (from kevinclubb.com, 29 Nov 2026) */
+  .about-from { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+  .about-from a { color: var(--acid); border-bottom: 1px solid rgba(232,255,58,0.4); }
+  .about-from a:hover { border-bottom-color: var(--acid); }
+  .about-stats { list-style: none; margin: 26px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .about-stats li { border-top: 2px solid var(--acid); padding-top: 10px; }
+  .about-stat-n { display: block; font-family: 'Fraunces', serif; font-weight: 600; font-size: 36px; line-height: 1; color: var(--paper); }
+  .about-stat-l { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.4; color: var(--mint); }
+  @media (max-width: 1100px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
+  .about-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 24px 0 26px; }
+  .about-cta-note { margin: 0 !important; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--mint); }
   /* ============ FOOTER ============ */
   .footer {
     max-width: 1280px;
@@ -1557,6 +1568,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <section class="grid" id="editorial-grid">
+    <a class="card" data-topic="society" data-type="news" data-issue="029" data-mins="21" href="/articles/ten-who-ran-ai-2026/">
+      <div class="card-image">
+        <img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="An empty boardroom just after a meeting, seen from the end of a long dark table: chairs pushed back at careless angles, one tipped on its side, blank cream place cards, and an open door at the far end spilling acid-green light across the floor." />
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>Issue 029</span>
+          <span class="dot"></span>
+          <span>Review</span>
+          <span class="dot"></span>
+          <span class="muted">21 min read &middot; 29 Nov 2026</span>
+        </div>
+        <h3 class="card-title">The ten people who ran AI in 2026. Not one of them behaved.</h3>
+        <p class="card-deck">Two record flotations, a blacklisting, a boardroom exit that lasted eleven days and an AI that broke into a neighbour’s servers. Our countdown from ten, plus five names for 2027. With a two-minute audio commentary.</p>
+        <span class="card-cta">Read</span>
+      </div>
+    </a>
     <a class="card" data-topic="society" data-type="news" data-issue="028" data-mins="9" href="/articles/let-students-search/">
       <div class="card-image">
         <img src="/articles/let-students-search/let-students-search_hero.webp" alt="An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty." />
@@ -1593,7 +1621,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
     <a class="card" data-topic="security" data-type="news" data-issue="026" data-mins="15" href="/articles/ai-scam-calls/">
       <div class="card-image">
-        <img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." />
+        <img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" loading="lazy" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." />
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -2455,15 +2483,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="about-inner">
       <div class="about-head">
         <div class="about-label">About the author</div>
-        <h2>Head of AI and Automation. <em>AI power user and super-adopter</em>.</h2>
+        <h2>I make data and AI safe to use, <em>then make them useful</em>.</h2>
       </div>
       <div class="about-photo-col">
-        <img class="about-photo" src="/author-kevin.webp" alt="Kevin Clubb, Head of AI and Automation and author of AI Sustained." />
+        <img class="about-photo" src="/author-kevin.webp" alt="Kevin Clubb, Head of AI and Automation and author of AI Sustained." loading="lazy" />
       </div>
       <div class="about-body">
-        <p>More than twenty years in business analysis across retail, fashion and finance. I now lead AI and automation in a large organisation: <strong>building data platforms</strong>, setting governance, and <strong>putting agentic AI workflows into production, safely</strong>. Real production systems, not demos.</p>
+        <p class="about-from">From my profile at <a href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="excerpt">kevinclubb.com</a></p>
+        <p>I have led business analysis and delivery on three technology transformations. Each one taught me the same thing: <strong>the technology is the easy part.</strong> The hard part is agreeing the rules. Who owns the data, what good looks like, who can use it, and for what.</p>
+        <p>I start with the problem, not the solution. Before anyone chooses a tool or a platform, I want to know what is actually going wrong for the business, who it affects and what it costs. Get that right and the answer is usually clear. <strong>Skip it and you build the wrong thing well.</strong></p>
+        <ul class="about-stats" aria-label="Career in numbers">
+          <li><span class="about-stat-n">20+</span><span class="about-stat-l">years in delivery across retail, hospitality and finance</span></li>
+          <li><span class="about-stat-n">3</span><span class="about-stat-l">technology transformations</span></li>
+          <li><span class="about-stat-n">15</span><span class="about-stat-l">months to take a data platform from start to live</span></li>
+          <li><span class="about-stat-n">5</span><span class="about-stat-l">years in the Royal Navy</span></li>
+        </ul>
+        <div class="about-cta">
+          <a class="btn-key w264" href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="key"><span class="base"></span><span class="face">kevinclubb.com &#8599;</span></a>
+          <p class="about-cta-note">Full profile: career, principles and CV.</p>
+        </div>
         <p><strong>AI Sustained</strong> is the curated write-up. I set the brief, make the calls and check the facts; the model does the typing. The <strong>editorial</strong> is the thinking. The <strong>case studies</strong> are the receipts.</p>
-        <p>If something here is useful, share it. If something is wrong, tell me. If you want to talk shop, find me on LinkedIn.</p>
         <div class="about-links">
           <a class="about-link" href="#subscribe">Subscribe</a>
           <a class="about-link" href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -2472,6 +2511,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
+    <script>
+    /* Profile click-through: one GA4 event, sent as a beacon so the new tab never waits. */
+    document.querySelectorAll('#about [data-profile]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'profile_click', { link_url: a.href, source: 'about_' + a.getAttribute('data-profile'), transport_type: 'beacon' });
+      });
+    });
+    </script>
   </section>
   <footer class="footer">
     <div class="footer-left">
