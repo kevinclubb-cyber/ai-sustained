@@ -477,6 +477,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .topbar-nav { gap: 14px; font-size: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .topbar-nav a.ext { display: none; }
   }
+  /* Phones and small tablets: the header stays on screen while the page scrolls (29 Nov 2026).
+     Near-solid ground rather than a backdrop blur, which can tear over the animated background on iPhone. */
+  @media (max-width: 860px) {
+    .topbar { position: sticky; top: 0; z-index: 50; max-width: none; background: rgba(19, 48, 36, 0.97); box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.55); }
+    html { scroll-padding-top: var(--topbar-h, 72px); }   /* in-page jumps stop below the header */
+  }
+  @media (max-width: 640px) {
+    .topbar { padding: 10px 20px; }
+    .topbar-nav { flex-wrap: nowrap; gap: 12px; letter-spacing: 0.1em; }   /* one line, so the pinned header stays slim */
+  }
   /* ============ HERO ============ */
   .hero {
     max-width: 1280px;
@@ -1406,6 +1416,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#about">About</a>
     </nav>
   </header>
+  <script>/* In-page jumps stop below the sticky header (phones): its real height, re-measured only when it changes. */
+  (function(){var h=document.querySelector('.topbar');if(!h||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+8)+'px');}).observe(h);})();</script>
 <!-- ais-ticker:start -->
 <section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Today's top AI news" data-state="loading">
   <div class="ai-ticker__label"><span class="ai-ticker__chip">AI today</span><span class="ai-ticker__time"></span></div>
@@ -1527,6 +1539,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .cat-count { margin: 0; min-height: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; line-height: 20px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); }
   .cat-empty { margin: -8px 0 40px; }
 
+  /* Browse and filter: one bar that opens to the quick jumps and topic chips */
+  .cat-tools { margin-top: 26px; border: 1px solid var(--paper-30); border-radius: 10px; background: rgba(10,15,12,0.32); }
+  .cat-tools-sum {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--paper); -webkit-tap-highlight-color: transparent;
+  }
+  .cat-tools-sum::-webkit-details-marker { display: none; }
+  .cat-tools-k { color: var(--acid); }
+  .cat-tools-state { color: var(--paper-60); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .cat-tools-chev { margin-left: auto; flex: none; width: 20px; height: 20px; fill: none; stroke: var(--acid); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+  .cat-tools[open] .cat-tools-chev { transform: rotate(180deg); }
+  .cat-tools-sum:hover .cat-tools-k { text-decoration: underline; text-underline-offset: 4px; }
+  .cat-tools-sum:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 10px; }
+  .cat-tools-body { padding: 0 16px 18px; }
+  .cat-tools-body .cat-keys { margin-top: 4px; }
+  .cat-tools-body .cat-filter { margin-top: 18px; }
+  .cat-tools + .cat-sub { margin-top: 14px; }
+  @media (max-width: 720px) { .cat-tools-body { padding: 0 12px 14px; } .cat-tools-sum { padding: 0 14px; gap: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .cat-tools-chev { transition: none; } }
+
+  /* Single-column carousel (phones and tablets): centre the Read key under the text */
+  @media (max-width: 1023px) { .spot .spot-read { align-self: center; } }
+
   @media (prefers-reduced-motion: reduce) {
     .spot-slide, .spot-slide.is-active, .spot-dot::before, .cat-chip { transition: none; }
     .spot-slide.is-active .spot-media img { animation: none; }
@@ -1547,24 +1583,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <nav class="cat-keys" aria-label="Quick jumps">
-      <a class="btn-key" data-jump="latest" href="#editorial-grid"><span class="base"></span><span class="face">Latest</span></a>
-      <a class="btn-key" data-jump="start" href="#editorial-grid"><span class="base"></span><span class="face">Start here</span></a>
-      <a class="btn-key" data-jump="shortest" href="#editorial-grid"><span class="base"></span><span class="face">Shortest read</span></a>
-      <a class="btn-key" data-jump="surprise" href="#editorial-grid"><span class="base"></span><span class="face">Surprise me</span></a>
-    </nav>
+    <!-- Quick jumps and topic chips fold into one bar so they do not push the issues down (29 Nov 2026). -->
+    <details class="cat-tools" id="cat-tools">
+      <summary class="cat-tools-sum">
+        <span class="cat-tools-k">Browse and filter</span>
+        <span class="cat-tools-state" id="cat-tools-state">All topics</span>
+        <svg class="cat-tools-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="cat-tools-body">
+      <nav class="cat-keys" aria-label="Quick jumps">
+        <a class="btn-key" data-jump="latest" href="#editorial-grid"><span class="base"></span><span class="face">Latest</span></a>
+        <a class="btn-key" data-jump="start" href="#editorial-grid"><span class="base"></span><span class="face">Start here</span></a>
+        <a class="btn-key" data-jump="shortest" href="#editorial-grid"><span class="base"></span><span class="face">Shortest read</span></a>
+        <a class="btn-key" data-jump="surprise" href="#editorial-grid"><span class="base"></span><span class="face">Surprise me</span></a>
+      </nav>
 
-    <div class="cat-filter" role="group" aria-label="Filter issues by topic">
-      <button type="button" class="cat-chip" data-topic="all" aria-pressed="true">All <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="practical" aria-pressed="false">Plain English <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="models" aria-pressed="false">New models <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="security" aria-pressed="false">Security and scams <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="work" aria-pressed="false">Work and jobs <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="rules" aria-pressed="false">Rules and safety <span class="n"></span></button>
-      <button type="button" class="cat-chip" data-topic="society" aria-pressed="false">Big picture <span class="n"></span></button>
-    </div>
+      <div class="cat-filter" role="group" aria-label="Filter issues by topic">
+        <button type="button" class="cat-chip" data-topic="all" aria-pressed="true">All <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="practical" aria-pressed="false">Plain English <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="models" aria-pressed="false">New models <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="security" aria-pressed="false">Security and scams <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="work" aria-pressed="false">Work and jobs <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="rules" aria-pressed="false">Rules and safety <span class="n"></span></button>
+        <button type="button" class="cat-chip" data-topic="society" aria-pressed="false">Big picture <span class="n"></span></button>
+        <button type="button" class="cat-chip cat-quick" id="cat-quick" aria-pressed="false">Quick reads <span class="n"></span></button>
+      </div>
+      </div>
+    </details>
     <div class="cat-sub">
-      <button type="button" class="cat-chip cat-quick" id="cat-quick" aria-pressed="false">Quick reads <span class="n"></span></button>
       <p class="cat-count" id="cat-count" role="status" aria-live="polite"></p>
     </div>
     <div class="cat-empty" id="cat-empty" hidden>
@@ -3133,6 +3179,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-topic') === state.topic)); });
       quickBtn.setAttribute('aria-pressed', String(state.quick));
       countEl.textContent = summary(k);
+      var stateEl = document.getElementById('cat-tools-state');
+      if (stateEl) stateEl.textContent = (state.topic === 'all' ? 'All topics' : TOPICS[state.topic]) + (state.quick ? ' \u00b7 Quick reads' : '');
       emptyEl.hidden = k > 0;
       if (animate) flip(before);
       if (byReader) {
