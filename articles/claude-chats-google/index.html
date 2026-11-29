@@ -827,6 +827,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .ais-fl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.02em;color:var(--muted,#8FA398)}
 .ais-fl a{color:var(--acid,#E8FF3A);text-decoration:none;border-bottom:1px solid transparent}
 .ais-fl a:hover,.ais-fl a:focus-visible{border-bottom-color:var(--acid,#E8FF3A)}
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity;
+    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 424px), rgba(27,67,50,0) calc(50% + 580px)); }
+  @media (max-width: 1000px) { .fx__veil { background: rgba(27,67,50,0.80); } }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
 </style>
 <!-- ais-head:start -->
 <link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
@@ -835,6 +864,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ais-head:end -->
 </head>
 <body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1230,6 +1266,156 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
 </body>
 
 </html>
