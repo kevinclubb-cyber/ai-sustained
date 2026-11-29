@@ -641,7 +641,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .footer-left { flex: 1; min-width: 280px; }
   .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
   .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
-  .sources { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 300px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule, rgba(242,236,217,0.14)); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted, #8FA398); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper, #F2ECD9); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid, #E8FF3A); font-size: 14px; line-height: 1; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid, #E8FF3A); }
+  .sources-n { color: var(--muted, #8FA398); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted, #8FA398); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid, #E8FF3A); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
 
   .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
   .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
@@ -1298,9 +1312,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/">ai-sustained.com</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#" data-ais-reopen>Cookie choices</a>
       </div>
     </div>
-    <div class="sources">
-      Sources &middot; <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">SpaceXAI, Introducing Grok 4.7, 21 Sep 2026</a> &middot; <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">SpaceXAI docs, Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">Artificial Analysis, Benchmarking Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">Artificial Analysis, Benchmarking GPT-6 Astra</a> &middot; <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">Artificial Analysis, Claude Opus 5.5</a> &middot; <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">Hacker News, Grok 4.7 launch thread, comments observed 23 Sep</a> &middot; <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Changelog</a> &middot; <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">Reuters via Yahoo Finance, SpaceX acquires xAI</a> &middot; <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">VentureBeat, Claude Opus 5.5, GPT-6 Sol and Luna</a> &middot; <a href="https://daily.dev/posts/grok-4-7-lands-at-6-output-while-matching-opus-class-performance-1kukjbdbw" target="_blank" rel="noopener">daily.dev, Grok 4.7 reactions</a> &middot; <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Energy Saving Trust, Boiler Upgrade Scheme</a> &middot; <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">Techloy, regulatory context</a> &middot; <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">SpaceXAI DPA</a>. EEBench and the legal agent score are SpaceXAI&rsquo;s own figures. The Heat Pump Checker is a described build, not a case study. AI Sustained Issue 004, Issue 013.
-    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Sources</span><span class="sources-n">13 linked</span><span class="sources-hint"><span class="s-show">Show</span><span class="s-hide">Hide</span></span></summary>
+      <div class="sources-body">
+      <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">SpaceXAI, Introducing Grok 4.7, 21 Sep 2026</a> &middot; <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">SpaceXAI docs, Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">Artificial Analysis, Benchmarking Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">Artificial Analysis, Benchmarking GPT-6 Astra</a> &middot; <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">Artificial Analysis, Claude Opus 5.5</a> &middot; <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">Hacker News, Grok 4.7 launch thread, comments observed 23 Sep</a> &middot; <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Changelog</a> &middot; <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">Reuters via Yahoo Finance, SpaceX acquires xAI</a> &middot; <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">VentureBeat, Claude Opus 5.5, GPT-6 Sol and Luna</a> &middot; <a href="https://daily.dev/posts/grok-4-7-lands-at-6-output-while-matching-opus-class-performance-1kukjbdbw" target="_blank" rel="noopener">daily.dev, Grok 4.7 reactions</a> &middot; <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Energy Saving Trust, Boiler Upgrade Scheme</a> &middot; <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">Techloy, regulatory context</a> &middot; <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">SpaceXAI DPA</a>. EEBench and the legal agent score are SpaceXAI&rsquo;s own figures. The Heat Pump Checker is a described build, not a case study. AI Sustained Issue 004, Issue 013.
+      </div>
+    </details>
   </footer>
 
   <div class="hashtags">
@@ -1579,5 +1596,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
 </body>
 </html>
