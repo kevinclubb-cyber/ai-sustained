@@ -83,14 +83,45 @@
     viewport.appendChild(track);
     if (timeEl) timeEl.textContent = updatedLabel(clean.made);
 
+    var second = track.lastChild;
+    var phone = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+
+    // Phones: wrap each story onto two lines in a box about half its one-line length,
+    // so twice as much of each headline is in view. Both copies get the same widths.
+    function fitTwoLines() {
+      var a = first.querySelectorAll('.ai-ticker__link');
+      var b = second.querySelectorAll('.ai-ticker__link');
+      var on = phone && phone.matches;
+      var cap = 560;   // half a long headline; a box may be wider than the window and scroll through it
+      for (var i = 0; i < a.length; i++) {
+        if (!on) { a[i].style.removeProperty('--tk-w'); if (b[i]) b[i].style.removeProperty('--tk-w'); continue; }
+        a[i].style.display = 'inline-block'; a[i].style.whiteSpace = 'nowrap'; a[i].style.width = 'auto';
+        var one = a[i].getBoundingClientRect().width;
+        a[i].style.display = ''; a[i].style.whiteSpace = ''; a[i].style.width = '';
+        var w = Math.min(cap, Math.max(120, one / 2 * 1.06 + 12));
+        a[i].style.setProperty('--tk-w', Math.round(w) + 'px');
+        // Awkward word breaks can push a third line; widen a little until two lines hold it all.
+        for (var n = 0; n < 8 && a[i].scrollHeight > a[i].clientHeight + 1 && w < cap; n++) {
+          w = Math.min(cap, w * 1.08);
+          a[i].style.setProperty('--tk-w', Math.round(w) + 'px');
+        }
+        if (b[i]) b[i].style.setProperty('--tk-w', Math.round(w) + 'px');
+      }
+    }
+
     function size() {
       var dist = first.getBoundingClientRect().width;
       if (!dist) return;
       track.style.setProperty('--tk-dist', dist + 'px');
       track.style.setProperty('--tk-dur', Math.max(20, dist / SPEED_PX_PER_S).toFixed(1) + 's');
     }
-    size();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    function refit() { fitTwoLines(); size(); }
+    refit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    if (phone) {
+      if (phone.addEventListener) phone.addEventListener('change', refit);
+      else if (phone.addListener) phone.addListener(refit);
+    }
     if (window.ResizeObserver) new ResizeObserver(size).observe(first);
 
     if (pauseBtn) {
