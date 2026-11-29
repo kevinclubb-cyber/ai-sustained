@@ -8,6 +8,7 @@
 
   var MAX_AGE_MS = 48 * 3600 * 1000;
   var SPEED_PX_PER_S = 50;
+  var SPEED_PHONE_PX_PER_S = 34;   // slower on phones, where the text is read across two rows
   var TRUNCATE_AT = 110;
   var viewport = root.querySelector('.ai-ticker__viewport');
   var timeEl = root.querySelector('.ai-ticker__time');
@@ -62,10 +63,8 @@
       a.appendChild(el('span', 'ai-ticker__headline', shown));
       a.appendChild(el('span', 'ai-ticker__src', '· ' + it.source));
       if (!copy) a.appendChild(el('span', 'ai-ticker__sr', ' (opens in new tab)'));
-      a.addEventListener('click', function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'ticker_click', ticker_rank: i + 1, ticker_outlet: it.source });
-      });
+      a.setAttribute('data-rank', String(i + 1));
+      a.setAttribute('data-outlet', it.source);
       li.appendChild(a);
       ul.appendChild(li);
     });
@@ -79,50 +78,55 @@
     var first = buildList(clean.items, false);
     track.appendChild(first);
     track.appendChild(buildList(clean.items, true));   // second copy makes the loop seamless
+
+    // Phones show a second row that "snakes": it carries the same stream, one window-width
+    // ahead, so the bottom row continues exactly where the top row's right edge leaves off.
+    // It is a visual repeat only: hidden from screen readers and out of the tab order.
+    var trackB = track.cloneNode(true);
+    trackB.className = 'ai-ticker__track ai-ticker__track--b';
+    trackB.setAttribute('aria-hidden', 'true');
+    Array.prototype.forEach.call(trackB.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+    Array.prototype.forEach.call(trackB.querySelectorAll('.ai-ticker__sr'), function (n) { n.remove(); });
+
     viewport.textContent = '';
     viewport.appendChild(track);
+    viewport.appendChild(trackB);
     if (timeEl) timeEl.textContent = updatedLabel(clean.made);
 
-    var second = track.lastChild;
     var phone = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
-
-    // Phones: wrap each story onto two lines in a box about half its one-line length,
-    // so twice as much of each headline is in view. Both copies get the same widths.
-    function fitTwoLines() {
-      var a = first.querySelectorAll('.ai-ticker__link');
-      var b = second.querySelectorAll('.ai-ticker__link');
-      var on = phone && phone.matches;
-      var cap = 560;   // half a long headline; a box may be wider than the window and scroll through it
-      for (var i = 0; i < a.length; i++) {
-        if (!on) { a[i].style.removeProperty('--tk-w'); if (b[i]) b[i].style.removeProperty('--tk-w'); continue; }
-        a[i].style.display = 'inline-block'; a[i].style.whiteSpace = 'nowrap'; a[i].style.width = 'auto';
-        var one = a[i].getBoundingClientRect().width;
-        a[i].style.display = ''; a[i].style.whiteSpace = ''; a[i].style.width = '';
-        var w = Math.min(cap, Math.max(120, one / 2 * 1.06 + 12));
-        a[i].style.setProperty('--tk-w', Math.round(w) + 'px');
-        // Awkward word breaks can push a third line; widen a little until two lines hold it all.
-        for (var n = 0; n < 8 && a[i].scrollHeight > a[i].clientHeight + 1 && w < cap; n++) {
-          w = Math.min(cap, w * 1.08);
-          a[i].style.setProperty('--tk-w', Math.round(w) + 'px');
-        }
-        if (b[i]) b[i].style.setProperty('--tk-w', Math.round(w) + 'px');
-      }
-    }
 
     function size() {
       var dist = first.getBoundingClientRect().width;
       if (!dist) return;
-      track.style.setProperty('--tk-dist', dist + 'px');
-      track.style.setProperty('--tk-dur', Math.max(20, dist / SPEED_PX_PER_S).toFixed(1) + 's');
+      var speed = phone && phone.matches ? SPEED_PHONE_PX_PER_S : SPEED_PX_PER_S;
+      var dur = Math.max(20, dist / speed);
+      [track, trackB].forEach(function (t) {
+        t.style.setProperty('--tk-dist', dist + 'px');
+        t.style.setProperty('--tk-dur', dur.toFixed(2) + 's');
+      });
+      // Row two runs one window-width ahead of row one: a negative delay of width / speed seconds.
+      var w = viewport.getBoundingClientRect().width;
+      trackB.style.animationDelay = (-(w / speed)).toFixed(3) + 's';
     }
-    function refit() { fitTwoLines(); size(); }
-    refit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+    size();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
     if (phone) {
-      if (phone.addEventListener) phone.addEventListener('change', refit);
-      else if (phone.addListener) phone.addListener(refit);
+      if (phone.addEventListener) phone.addEventListener('change', size);
+      else if (phone.addListener) phone.addListener(size);
     }
-    if (window.ResizeObserver) new ResizeObserver(size).observe(first);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(size);
+      ro.observe(first);
+      ro.observe(viewport);
+    }
+
+    // One listener for every story link, in either row.
+    root.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a.ai-ticker__link');
+      if (!a) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'ticker_click', ticker_rank: Number(a.getAttribute('data-rank')), ticker_outlet: a.getAttribute('data-outlet') });
+    });
 
     if (pauseBtn) {
       pauseBtn.hidden = false;

@@ -40,6 +40,7 @@
   animation: ai-ticker-scroll var(--tk-dur, 60s) linear infinite;
 }
 @keyframes ai-ticker-scroll { to { transform: translateX(calc(-1 * var(--tk-dist, 50%))); } }
+.ai-ticker__track--b { display: none; }   /* the second row is for phones only */
 .ai-ticker:hover .ai-ticker__track,
 .ai-ticker:focus-within .ai-ticker__track,
 .ai-ticker.is-paused .ai-ticker__track { animation-play-state: paused; }
@@ -77,29 +78,30 @@
 .ai-ticker.is-paused .ai-ticker__pause .i-play { display: block; }
 .ai-ticker.is-paused .ai-ticker__pause .i-pause { display: none; }
 
-/* Phones: each story wraps onto two lines in a box about half its one-line length (the script sets
-   each width), so twice as much of every headline is in view at once. */
+/* Phones: two rows that snake. The second row carries the same stream one window-width ahead, so
+   reading runs along the top row and straight on into the bottom row. Slower on phones (see the script). */
 @media (max-width: 640px) {
   .ai-ticker { --tk-h: auto; height: auto; min-height: 64px; font-size: calc(12.5px + 4pt); }
   .ai-ticker__time { display: none; }
   .ai-ticker__label { padding: 0 8px; }
   .ai-ticker__chip { width: min-content; white-space: normal; text-align: center; line-height: 1.25; padding: 6px 7px; }
   .ai-ticker--page { margin-top: 14px; }
-  .ai-ticker__item { white-space: normal; }
-  .ai-ticker__link {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
-    width: var(--tk-w, 200px); padding: 8px 2px; line-height: 1.22;
+  .ai-ticker__viewport {
+    flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 0;
+    -webkit-mask-image: none; mask-image: none;   /* edge fades would hide the hand-off between rows */
   }
+  .ai-ticker__track--b { display: flex; }
+  .ai-ticker__link { padding: 2px 2px; }
   .ai-ticker__src { font-size: calc(11.5px + 4pt); }
   .ai-ticker__item::after { margin: 0 14px; }
-  .ai-ticker__pause { height: auto; align-self: stretch; }   /* full bar height: 64 px tall, 44 px wide */
+  .ai-ticker__pause { height: auto; align-self: stretch; }   /* full bar height, 44 px wide */
 }
 
 /* Reduced motion: nothing moves; the stories become a row you scroll by hand. */
 @media (prefers-reduced-motion: reduce) {
   .ai-ticker__track { animation: none; }
   .ai-ticker__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
-  .ai-ticker__dup, .ai-ticker__pause { display: none; }
+  .ai-ticker__dup, .ai-ticker__pause, .ai-ticker__track--b { display: none !important; }
 }
 
 @media print { .ai-ticker { display: none !important; } }

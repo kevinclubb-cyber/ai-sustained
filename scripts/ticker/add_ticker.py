@@ -28,7 +28,7 @@ EXCLUDE = re.compile(
 )
 
 # Bump ASSET_VERSION whenever news-ticker.css or .js changes: the zone caches /assets/* for 4 hours.
-ASSET_VERSION = "2"
+ASSET_VERSION = "3"
 
 HEAD = """<!-- ais-ticker-head:start -->
 <link rel="stylesheet" href="/assets/css/news-ticker.css?v=""" + ASSET_VERSION + """">
