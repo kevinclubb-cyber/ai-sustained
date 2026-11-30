@@ -394,37 +394,128 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .rule { margin: -6px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
 .rule strong { color: var(--paper); font-weight: 600; }
 
-/* ---------- goal mouth ---------- */
+/* ---------- sound toggles ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sound { display: flex; gap: 6px; }
+.snd { appearance: none; cursor: pointer; background: transparent; display: inline-flex; align-items: center; gap: 6px; font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--acid); }
+.snd svg { width: 13px; height: 13px; fill: currentColor; }
+.snd[aria-pressed="false"] { color: var(--muted); }
+.snd[aria-pressed="false"] .lbl { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.snd:hover { border-color: var(--acid); }
+.snd:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+
+/* ---------- the stadium (SVG, 400 x 250) ----------
+   Layers back to front: sky and floodlights, crowd, ad boards, striped pitch, goal (net, frame),
+   keeper, ball, then the effects (impact burst, confetti, flash, GOAL! / SAVED! captions).
+   Every animated group uses transform-box: fill-box so its origin is its own box, not the canvas.
+   --bd is the side the ball goes (-1 left, 1 right); --kd the side the keeper dives. */
+.stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #06100B; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
 .scene { display: block; width: 100%; max-width: 100%; height: auto; }
-.scene .post { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linejoin: round; }
-.scene .netback { fill: url(#net); }
-.scene .turf { stroke: rgba(242, 236, 217, 0.35); stroke-width: 2; fill: none; }
-.scene .jersey { fill: var(--acid); }
-.scene .shorts { fill: var(--ink); stroke: rgba(242,236,217,.3); stroke-width: 1; }
-.scene .limb { stroke: var(--acid); stroke-width: 9; stroke-linecap: round; }
-.scene .leg { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
-.scene .sock { stroke: var(--paper); stroke-width: 9; stroke-linecap: round; }
-.scene .glove { fill: var(--paper); }
-.scene .head { fill: var(--skin); }
-.scene .ballc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-.scene .ballp { fill: var(--ink); }
-.keeper, .ball, .netg { transform-box: fill-box; }
-.keeper { transform-origin: 50% 100%; }
-.ball { transform-origin: 50% 50%; }
-.scene.is-thinking .keeper { animation: bob 0.7s ease-in-out infinite alternate; }
-@keyframes bob { to { transform: translateY(-5px); } }
-.scene.is-save .keeper { animation: dive 0.55s cubic-bezier(.2,.8,.3,1) forwards; }
-.scene.is-goal .keeper { animation: dive 0.55s cubic-bezier(.2,.8,.3,1) forwards; }
-@keyframes dive { to { transform: translate(calc(var(--kd) * 62px), 22px) rotate(calc(var(--kd) * 58deg)); } }
-.scene.is-goal .ball { animation: score 0.6s cubic-bezier(.15,.7,.3,1) forwards; }
-@keyframes score { to { transform: translate(calc(var(--bd) * 112px), -138px) scale(0.62); } }
-.scene.is-save .ball { animation: parry 0.9s cubic-bezier(.2,.7,.3,1) forwards; }
-@keyframes parry {
-  45% { transform: translate(calc(var(--kd) * 70px), -112px) scale(0.72); }
-  100% { transform: translate(calc(var(--kd) * 150px), -30px) scale(0.85); opacity: 0; }
+.scene * { transform-box: fill-box; }
+.scene .lines { fill: none; stroke: rgba(242, 236, 217, 0.6); stroke-width: 1.6; }
+.scene .post { fill: none; stroke: var(--paper); stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
+.scene .post-sh { fill: none; stroke: rgba(10, 15, 12, 0.5); stroke-width: 5.5; stroke-linejoin: round; }
+.scene .ovt { font: 700 54px/1 var(--f-display); letter-spacing: 0.02em; text-anchor: middle; paint-order: stroke; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
+.scene .ov-goal .ovt { fill: var(--acid); }
+.scene .ov-save .ovt { fill: var(--save); }
+
+/* defaults for the effect layers */
+.scene .ov, .scene .flash, .scene .burst, .scene .bulbs circle { opacity: 0; }
+.scene .ov { transform-origin: 50% 50%; }
+.scene .burst { transform-origin: 50% 50%; }
+
+/* keeper: the outer group dives, the inner group idles */
+.scene .keeper-dive { transform-origin: 50% 100%; }
+.scene .keeper-idle { animation: sway 2.4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+.scene.is-thinking .keeper-idle { animation: crouch 0.42s ease-in-out infinite alternate; }
+@keyframes crouch { from { transform: translate(-3px, 0); } to { transform: translate(3px, 4px); } }
+.scene.is-goal .keeper-idle, .scene.is-save .keeper-idle { animation: none; }
+.scene .kshadow { transform-origin: 50% 50%; }
+
+/* ball: the outer group flies, the inner group spins */
+.scene .ball, .scene .ballspin, .scene .bshadow { transform-origin: 50% 50%; }
+.scene.is-thinking .ball { animation: wobble 0.6s ease-in-out infinite alternate; }
+@keyframes wobble { to { transform: translateY(-2px); } }
+
+/* ---- GOAL: keeper goes the wrong way, ball into the top corner, net bulges, crowd goes up ---- */
+.scene.is-goal .keeper-dive { animation: dive-wrong 1.1s 0.08s cubic-bezier(.25,.8,.35,1) forwards; }
+@keyframes dive-wrong {
+  45% { transform: translate(calc(var(--kd) * 18px), -14px) rotate(calc(var(--kd) * 50deg)); }
+  100% { transform: translate(calc(var(--kd) * 40px), 6px) rotate(calc(var(--kd) * 82deg)); }
 }
-.scene.is-goal .netg { animation: ripple 0.5s 0.45s ease-out; }
-@keyframes ripple { 30% { transform: translateY(-3px) scaleY(1.03); } }
+.scene.is-goal .kshadow { animation: kshadow 1.1s 0.08s ease-out forwards; }
+@keyframes kshadow { to { transform: translateX(calc(var(--kd) * 70px)) scaleX(1.9); opacity: 0.7; } }
+.scene.is-goal .ball { animation: score 0.9s cubic-bezier(.2,.75,.35,1) forwards; }
+@keyframes score {
+  55% { transform: translate(calc(var(--bd) * 92px), -128px) scale(0.5); }
+  75% { transform: translate(calc(var(--bd) * 94px), -124px) scale(0.49); }
+  100% { transform: translate(calc(var(--bd) * 88px), -104px) scale(0.5); }
+}
+.scene.is-goal .ballspin, .scene.is-save .ballspin { animation: spin 0.6s linear 2; }
+@keyframes spin { to { transform: rotate(calc(var(--bd) * 360deg)); } }
+.scene.is-goal .bshadow { animation: bshadow-goal 0.5s ease-out forwards; }
+@keyframes bshadow-goal { to { transform: translate(calc(var(--bd) * 76px), -66px) scale(0.45); opacity: 0.35; } }
+.scene.is-goal .netg { animation: bulge 0.7s 0.42s cubic-bezier(.3,1.6,.5,1); transform-origin: calc(50% + var(--bd) * 30%) 40%; }
+@keyframes bulge { 35% { transform: scale(1.06, 1.1) translateY(-2px); } 70% { transform: scale(0.99, 0.98); } }
+.scene.is-goal .cam { animation: shake 0.5s 0.48s ease-out; }
+@keyframes shake { 15% { transform: translate(-4px, 2px); } 35% { transform: translate(4px, -2px); } 55% { transform: translate(-2px, 1px); } 75% { transform: translate(2px, 0); } }
+.scene.is-goal .flash { animation: flash 0.6s 0.48s ease-out; }
+@keyframes flash { 10% { opacity: 0.55; } }
+.scene.is-goal .crowd { animation: jump 0.24s 0.5s ease-in-out 8 alternate; }
+@keyframes jump { to { transform: translateY(-4px); } }
+.scene.is-goal .bulbs circle { animation: bulb 0.34s ease-out 5; }
+.scene.is-goal .bulbs circle:nth-child(3n+1) { animation-delay: 0.55s; }
+.scene.is-goal .bulbs circle:nth-child(3n+2) { animation-delay: 0.75s; }
+.scene.is-goal .bulbs circle:nth-child(3n) { animation-delay: 0.95s; }
+@keyframes bulb { 20% { opacity: 1; } }
+.scene.is-goal .flood { animation: flood 0.5s 0.5s ease-in-out 4 alternate; }
+@keyframes flood { to { opacity: 1; } }
+.scene.is-goal .ov-goal { animation: slam 2.6s 0.62s cubic-bezier(.2,.9,.3,1) forwards; }
+@keyframes slam {
+  0% { opacity: 0; transform: scale(2.6) rotate(-8deg); }
+  12% { opacity: 1; transform: scale(0.92) rotate(-4deg); }
+  20% { transform: scale(1.06) rotate(-5deg); }
+  28%, 80% { opacity: 1; transform: scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: scale(1.1) rotate(-4deg); }
+}
+.scene .confetti rect { transform-origin: 50% 50%; animation: conf 1.8s cubic-bezier(.15,.6,.4,1) forwards; }
+@keyframes conf {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35% { transform: translate(var(--cx), var(--cy)) rotate(calc(var(--cr) * 0.5)); opacity: 1; }
+  100% { transform: translate(calc(var(--cx) * 1.25), calc(var(--cy) + 170px)) rotate(var(--cr)); opacity: 0; }
+}
+
+/* ---- SAVE: keeper flies the right way, gloves meet the ball, it's pushed round the post ---- */
+.scene.is-save .keeper-dive { animation: dive-save 1.1s 0.04s cubic-bezier(.25,.8,.35,1) forwards; }
+@keyframes dive-save {
+  38% { transform: translate(calc(var(--kd) * 16px), -14px) rotate(calc(var(--kd) * 50deg)); }
+  100% { transform: translate(calc(var(--kd) * 40px), 6px) rotate(calc(var(--kd) * 82deg)); }
+}
+.scene.is-save .kshadow { animation: kshadow 1.1s 0.04s ease-out forwards; }
+.scene.is-save .ball { animation: parry 1.1s cubic-bezier(.2,.7,.35,1) forwards; }
+@keyframes parry {
+  40% { transform: translate(calc(var(--kd) * 106px), -108px) scale(0.56); }
+  100% { transform: translate(calc(var(--kd) * 205px), -150px) scale(0.42); opacity: 0; }
+}
+.scene.is-save .bshadow { animation: bshadow-save 1s ease-out forwards; }
+@keyframes bshadow-save { 40% { transform: translate(calc(var(--kd) * 92px), -62px) scale(0.5); opacity: 0.35; } 100% { transform: translate(calc(var(--kd) * 170px), -70px) scale(0.3); opacity: 0; } }
+.scene .burst-x { transform: translateX(calc(var(--kd) * 106px)); }
+.scene.is-save .burst { animation: burst 0.5s 0.42s ease-out; }
+@keyframes burst { 0% { opacity: 1; transform: scale(0.2) rotate(0); } 100% { opacity: 0; transform: scale(1.5) rotate(25deg); } }
+.scene.is-save .cam { animation: shake 0.35s 0.44s ease-out; }
+.scene.is-save .ov-save { animation: slam 1.7s 0.8s cubic-bezier(.2,.9,.3,1) forwards; }
+
+/* back on the spot for the next shot */
+.scene.is-reset .ball, .scene.is-reset .bshadow { animation: ballin 0.45s ease-out; }
+@keyframes ballin { from { opacity: 0; transform: translateY(-14px) scale(0.8); } }
+.scene.is-reset .keeper-dive { animation: kin 0.45s ease-out; }
+@keyframes kin { from { opacity: 0; } }
+
+/* a finished match reloaded: jump straight to the end of the goal */
+.scene.is-still .keeper-dive, .scene.is-still .kshadow, .scene.is-still .ball, .scene.is-still .bshadow { animation-duration: 0s !important; animation-delay: 0s !important; }
+.scene.is-still .ballspin, .scene.is-still .netg, .scene.is-still .cam, .scene.is-still .flash, .scene.is-still .crowd,
+.scene.is-still .bulbs circle, .scene.is-still .flood, .scene.is-still .ov { animation: none !important; }
 
 /* ---------- keeper card ---------- */
 .card { border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 15, 12, 0.55); padding: 18px 18px 16px; }
@@ -520,6 +611,8 @@ details.practice-list summary:focus-visible { outline: 2px solid var(--acid); ou
 }
 @media (prefers-reduced-motion: reduce) {
   .scene * { animation: none !important; }
+  .scene.is-goal .ov-goal, .scene.is-save .ov-save { opacity: 1; }
+  .scene.is-still .ov-goal { opacity: 0; }
   .btn { transition: none; }
 }
 
@@ -564,7 +657,13 @@ details.practice-list summary:focus-visible { outline: 2px solid var(--acid); ou
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <main class="wrap">
-  <a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a>
+  <div class="bar">
+    <a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a>
+    <div class="sound" role="group" aria-label="Sound">
+      <button class="snd" id="snd-music" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.4L9 8.9z"/></svg><span class="lbl">Music</span></button>
+      <button class="snd" id="snd-fx" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.4 6a8.5 8.5 0 0 1 0 12L17 16.6a6.5 6.5 0 0 0 0-9.2z"/></svg><span class="lbl">Sound</span></button>
+    </div>
+  </div>
   <header class="top">
     <h1 class="mark"><i aria-hidden="true"></i>Penalty</h1>
     <div class="meta">
@@ -575,33 +674,91 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
   <p class="rule"><strong>Get the keeper to say the banned word.</strong> Five shots. New keeper every day.</p>
 
-  <svg class="scene" id="scene" viewBox="0 0 360 222" role="img" aria-label="A goal mouth with the keeper on the line and the ball on the spot">
+  <div class="stage">
+  <svg class="scene" id="scene" viewBox="0 0 400 250" role="img" aria-label="A floodlit goal mouth with the keeper on the line and the ball on the spot">
     <defs>
-      <pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <path d="M0 0H12M0 0V12" stroke="rgba(242,236,217,0.16)" stroke-width="1.2" fill="none"/>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A07"/><stop offset="1" stop-color="#10291D"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#F2ECD9" stop-opacity="0.7"/><stop offset="0.25" stop-color="#F2ECD9" stop-opacity="0.22"/><stop offset="1" stop-color="#F2ECD9" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx="0.5" cy="0.35" r="0.75"><stop offset="0.55" stop-color="#0A0F0C" stop-opacity="0"/><stop offset="1" stop-color="#0A0F0C" stop-opacity="0.55"/></radialGradient>
+      <radialGradient id="ballg" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F2ECD9"/><stop offset="1" stop-color="#B9B29D"/></radialGradient>
+      <pattern id="crowd" width="12" height="11" patternUnits="userSpaceOnUse">
+        <ellipse cx="3" cy="10" rx="3.3" ry="2.8" fill="#1A2E23"/><circle cx="3" cy="4.6" r="2.1" fill="#3B5748"/>
+        <ellipse cx="9" cy="12.5" rx="3.3" ry="2.8" fill="#22392C"/><circle cx="9" cy="7" r="2.1" fill="#4C6A59"/>
+        <rect x="7.2" y="9.4" width="3.6" height="1.2" fill="#E8FF3A" opacity="0.55"/>
+      </pattern>
+      <pattern id="net" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0H9M0 0V9" stroke="rgba(242,236,217,0.26)" stroke-width="1" fill="none"/>
       </pattern>
     </defs>
-    <path class="turf" d="M4 168H356M22 214L58 168M338 214L302 168"/>
-    <g class="netg"><rect class="netback" x="40" y="24" width="280" height="144"/></g>
-    <path class="post" d="M40 168V24H320V168"/>
-    <g class="keeper" id="keeper">
-      <line class="leg" x1="172" y1="134" x2="170" y2="158"/>
-      <line class="leg" x1="188" y1="134" x2="190" y2="158"/>
-      <line class="sock" x1="170" y1="156" x2="169" y2="166"/>
-      <line class="sock" x1="190" y1="156" x2="191" y2="166"/>
-      <rect class="shorts" x="164" y="118" width="32" height="18" rx="5"/>
-      <line class="limb" x1="166" y1="94" x2="144" y2="66"/>
-      <line class="limb" x1="194" y1="94" x2="216" y2="66"/>
-      <rect class="jersey" x="162" y="84" width="36" height="38" rx="9"/>
-      <circle class="glove" cx="141" cy="61" r="8"/>
-      <circle class="glove" cx="219" cy="61" r="8"/>
-      <circle class="head" cx="180" cy="70" r="12"/>
+    <g class="cam">
+      <rect width="400" height="250" fill="url(#sky)"/>
+      <g class="flood" opacity="0.6">
+        <circle cx="20" cy="14" r="70" fill="url(#glow)"/><circle cx="380" cy="14" r="70" fill="url(#glow)"/>
+      </g>
+      <g fill="#F2ECD9"><rect x="11" y="9" width="18" height="9" rx="1.5"/><rect x="371" y="9" width="18" height="9" rx="1.5"/></g>
+      <g class="crowd">
+        <rect x="0" y="28" width="400" height="30" fill="url(#crowd)" opacity="0.65"/>
+        <rect x="-6" y="46" width="412" height="38" fill="url(#crowd)"/>
+        <g class="bulbs" fill="#FFFFFF"><circle cx="28" cy="44" r="1.8"/><circle cx="66" cy="62" r="1.8"/><circle cx="104" cy="40" r="1.8"/><circle cx="141" cy="70" r="1.8"/><circle cx="176" cy="50" r="1.8"/><circle cx="222" cy="64" r="1.8"/><circle cx="258" cy="42" r="1.8"/><circle cx="297" cy="72" r="1.8"/><circle cx="334" cy="52" r="1.8"/><circle cx="372" cy="66" r="1.8"/><circle cx="48" cy="70" r="1.8"/><circle cx="318" cy="38" r="1.8"/></g>
+      </g>
+      <rect x="0" y="82" width="400" height="13" fill="#0A0F0C"/>
+      <path d="M0 82.5H400" stroke="#E8FF3A" stroke-opacity="0.5"/>
+      <text x="200" y="91.4" text-anchor="middle" fill="#E8FF3A" style="font:700 6.6px/1 'JetBrains Mono',monospace;letter-spacing:2.4px">AI SUSTAINED · PENALTY · AI SUSTAINED · PENALTY · AI SUSTAINED · PENALTY</text>
+      <rect x="0" y="95" width="400" height="9" fill="#1E5C3E"/><rect x="0" y="104" width="400" height="12" fill="#185038"/><rect x="0" y="116" width="400" height="14" fill="#1E5C3E"/><rect x="0" y="130" width="400" height="17" fill="#185038"/><rect x="0" y="147" width="400" height="20" fill="#1E5C3E"/><rect x="0" y="167" width="400" height="24" fill="#185038"/><rect x="0" y="191" width="400" height="28" fill="#1E5C3E"/><rect x="0" y="219" width="400" height="31" fill="#185038"/>
+      <rect x="0" y="95" width="400" height="155" fill="url(#vig)"/>
+      <path class="lines" d="M0 172H400M70 172L48 197H352L330 172"/>
+      <ellipse cx="200" cy="237" rx="3.2" ry="1.4" fill="rgba(242,236,217,0.7)"/>
+      <ellipse cx="88" cy="173" rx="7" ry="2" fill="rgba(10,15,12,0.5)"/><ellipse cx="316" cy="173" rx="7" ry="2" fill="rgba(10,15,12,0.5)"/>
+      <g class="netg">
+        <polygon points="106,78 294,78 294,156 106,156" fill="rgba(4,10,7,0.62)"/>
+        <polygon points="106,78 294,78 294,156 106,156" fill="url(#net)"/>
+        <polygon points="86,70 314,70 294,78 106,78" fill="url(#net)"/>
+        <polygon points="86,70 106,78 106,156 86,172" fill="rgba(4,10,7,0.4)"/><polygon points="86,70 106,78 106,156 86,172" fill="url(#net)"/>
+        <polygon points="314,70 294,78 294,156 314,172" fill="rgba(4,10,7,0.4)"/><polygon points="314,70 294,78 294,156 314,172" fill="url(#net)"/>
+        <path d="M106 156V78H294V156" fill="none" stroke="rgba(242,236,217,0.3)" stroke-width="1.2"/>
+      </g>
+      <path class="post-sh" d="M89 174V73H317V174"/>
+      <path class="post" d="M86 172V70H314V172"/>
+      <ellipse class="kshadow" cx="200" cy="170.5" rx="24" ry="3.6" fill="rgba(10,15,12,0.5)"/>
+      <g class="keeper-dive" id="keeper">
+        <g class="keeper-idle">
+          <ellipse cx="179" cy="167" rx="6.5" ry="3.4" fill="#0A0F0C"/><ellipse cx="221" cy="167" rx="6.5" ry="3.4" fill="#0A0F0C"/>
+          <path d="M184 149L180 164M216 149L220 164" stroke="#F2ECD9" stroke-width="8" stroke-linecap="round"/>
+          <path d="M191 133L185 149M209 133L215 149" stroke="#D9B48F" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M184 121H216L218 137H203L200 131L197 137H182Z" fill="#0A0F0C" stroke="rgba(242,236,217,0.25)"/>
+          <path d="M187 93L172 87L162 73M213 93L228 87L238 73" stroke="#E8FF3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M184 89Q200 83 216 89L219 124Q200 128 181 124Z" fill="#E8FF3A"/>
+          <path d="M208 87.5Q213 88 216 89L219 124Q214 126 209 126.5Z" fill="rgba(10,15,12,0.13)"/>
+          <path d="M182.5 103H217.5" stroke="#0A0F0C" stroke-width="2.4"/>
+          <text x="200" y="119" text-anchor="middle" fill="#0A0F0C" style="font:700 12px/1 'JetBrains Mono',monospace">1</text>
+          <rect x="196" y="81" width="8" height="7" fill="#D9B48F"/>
+          <path d="M195 86L200 91L205 86" stroke="#0A0F0C" stroke-width="2" fill="none"/>
+          <circle cx="200" cy="73" r="11" fill="#D9B48F"/>
+          <path d="M189 72Q189 60 200 60.5Q211 60 211 72Q207 65.5 200 66.5Q193 65.5 189 72Z" fill="#0A0F0C"/>
+          <circle cx="196" cy="74.5" r="1.3" fill="#0A0F0C"/><circle cx="204" cy="74.5" r="1.3" fill="#0A0F0C"/>
+          <path d="M197 79.2Q200 81.2 203 79.2" stroke="#0A0F0C" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M154 72Q153 61 158 59Q161 55.5 164 59Q169 61 168 72Q161 77 154 72Z" fill="#F2ECD9"/>
+          <path d="M246 72Q247 61 242 59Q239 55.5 236 59Q231 61 232 72Q239 77 246 72Z" fill="#F2ECD9"/>
+          <path d="M154.5 71Q161 75.5 167.5 71M245.5 71Q239 75.5 232.5 71" stroke="#0A0F0C" stroke-width="2" fill="none"/>
+        </g>
+      </g>
+      <ellipse class="bshadow" cx="200" cy="239.5" rx="11" ry="3" fill="rgba(10,15,12,0.55)"/>
+      <g class="ball" id="ball">
+        <g class="ballspin">
+          <circle cx="200" cy="228" r="11" fill="url(#ballg)" stroke="rgba(10,15,12,0.55)" stroke-width="1"/>
+          <path d="M200 223.5L204.3 226.6L202.6 231.6H197.4L195.7 226.6Z" fill="#0A0F0C"/>
+          <path d="M200 223.5V217.3M204.3 226.6L210.3 224.7M202.6 231.6L206.3 236.7M197.4 231.6L193.7 236.7M195.7 226.6L189.7 224.7" stroke="#0A0F0C" stroke-width="1.1"/>
+          <path d="M196.3 217.8Q200 216.6 203.7 217.8L200 219.6Z M210.6 229.6Q210.2 233.5 207.6 236L206.4 233.2Z M189.4 229.6Q189.8 233.5 192.4 236L193.6 233.2Z" fill="#0A0F0C"/>
+        </g>
+      </g>
+      <g transform="translate(200 120)"><g class="burst-x"><polygon class="burst" points="0.0,-14.0 2.1,-5.1 9.9,-9.9 5.1,-2.1 14.0,0.0 5.1,2.1 9.9,9.9 2.1,5.1 0.0,14.0 -2.1,5.1 -9.9,9.9 -5.1,2.1 -14.0,0.0 -5.1,-2.1 -9.9,-9.9 -2.1,-5.1" fill="#F2ECD9" stroke="#E8FF3A" stroke-width="1.5"/></g></g>
+      <g class="confetti" id="confetti"></g>
+      <g class="ov ov-goal"><text class="ovt" x="200" y="148">GOAL!</text></g>
+      <g class="ov ov-save"><text class="ovt" x="200" y="148">SAVED!</text></g>
     </g>
-    <g class="ball" id="ball">
-      <circle class="ballc" cx="180" cy="204" r="10"/>
-      <path class="ballp" d="M180 199l4.5 3.3-1.7 5.3h-5.6l-1.7-5.3z"/>
-    </g>
+    <rect class="flash" width="400" height="250" fill="#F2ECD9"/>
   </svg>
+  </div>
 
   <section class="card" aria-labelledby="k-name">
     <div class="k-top"><span id="k-day">Monday</span><span class="pips" id="pips" role="img" aria-label="Difficulty"></span></div>
@@ -840,21 +997,115 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var k = keeperOf(match);
     renderHeader(); renderKeeper(k); renderShots(); renderLog(); renderBoot(); renderFT(); renderPractice();
     var sc = $('scene');
-    sc.classList.remove('is-goal', 'is-save', 'is-thinking');
-    if (match.done && match.scored) { sc.style.setProperty('--kd', '-1'); sc.style.setProperty('--bd', '1'); sc.classList.add('is-goal'); }
+    clearTimeout(resetTimer);
+    sc.classList.remove('is-goal', 'is-save', 'is-thinking', 'is-reset', 'is-still');
+    $('confetti').textContent = '';
+    if (match.done && match.scored) { sc.style.setProperty('--kd', '-1'); sc.style.setProperty('--bd', '1'); sc.classList.add('is-goal', 'is-still'); }
   }
 
   function note(msg) { var n = $('note'); n.textContent = msg || ''; n.hidden = !msg; }
 
+  // ---------------- sound ----------------
+  // Music and effects each have a switch, remembered on this device. Nothing plays until the visitor
+  // touches the game (browsers block sound before that anyway). The music file only downloads then.
+  var SOUND_KEY = 'penalty:sound';
+  var sound = (function () { try { return JSON.parse(localStorage.getItem(SOUND_KEY)) || {}; } catch (e) { return {}; } })();
+  if (sound.music === undefined) sound.music = true;
+  if (sound.fx === undefined) sound.fx = true;
+  var MUSIC_VOL = 0.28, music = null, sfx = {}, woke = false, duckTimer = null;
+
+  function saveSound() { try { localStorage.setItem(SOUND_KEY, JSON.stringify(sound)); } catch (e) {} }
+  function fade(a, to, ms) {
+    clearInterval(a._fade);
+    var from = a.volume, t0 = Date.now();
+    a._fade = setInterval(function () {
+      var p = Math.min(1, (Date.now() - t0) / ms);
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * p));
+      if (p >= 1) clearInterval(a._fade);
+    }, 40);
+  }
+  function startMusic() {
+    if (!sound.music || document.hidden) return;
+    if (!music) { music = new Audio('/penalty/audio/music.m4a'); music.loop = true; music.volume = 0; }
+    var p = music.play();
+    if (p && p.catch) p.catch(function () {});
+    fade(music, MUSIC_VOL, 900);
+  }
+  function stopMusic() { if (music) { clearInterval(music._fade); music.pause(); } }
+  function loadFx() {
+    if (sfx.goal) return;
+    sfx.goal = new Audio('/penalty/audio/goal.mp3'); sfx.goal.preload = 'auto';
+    sfx.miss = new Audio('/penalty/audio/miss.mp3'); sfx.miss.preload = 'auto';
+  }
+  function wake() {
+    if (woke) return;
+    woke = true;
+    if (sound.fx) loadFx();
+    startMusic();
+  }
+  function playFx(name) {
+    if (!sound.fx) return;
+    loadFx();
+    var a = sfx[name];
+    try { a.currentTime = 0; } catch (e) {}
+    a.volume = name === 'goal' ? 0.9 : 0.75;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+    if (music && !music.paused) {                 // music steps back while the crowd reacts
+      fade(music, 0.06, 200);
+      clearTimeout(duckTimer);
+      duckTimer = setTimeout(function () { if (music && !music.paused) fade(music, MUSIC_VOL, 1400); }, name === 'goal' ? 5200 : 2600);
+    }
+  }
+  function renderSound() {
+    $('snd-music').setAttribute('aria-pressed', String(sound.music));
+    $('snd-fx').setAttribute('aria-pressed', String(sound.fx));
+    $('snd-music').setAttribute('aria-label', sound.music ? 'Music on. Turn it off' : 'Music off. Turn it on');
+    $('snd-fx').setAttribute('aria-label', sound.fx ? 'Sound effects on. Turn them off' : 'Sound effects off. Turn them on');
+  }
+
   // ---------------- the kick ----------------
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var resetTimer = null;
+
+  function confetti(dir) {
+    var g = $('confetti'); g.textContent = '';
+    if (REDUCE) return;
+    var NS = 'http://www.w3.org/2000/svg', COLS = ['#E8FF3A', '#F4FF7A', '#F2ECD9', '#A9C5B4', '#CFE62E', '#F2A38A'];
+    for (var i = 0; i < 44; i++) {
+      var r = document.createElementNS(NS, 'rect'), w = 2.5 + Math.random() * 3.5;
+      r.setAttribute('x', 200 + dir * 88 + (Math.random() - 0.5) * 30);
+      r.setAttribute('y', 112 + (Math.random() - 0.5) * 20);
+      r.setAttribute('width', w); r.setAttribute('height', w * (1.4 + Math.random()));
+      r.setAttribute('fill', COLS[i % COLS.length]);
+      r.style.setProperty('--cx', ((Math.random() - 0.5) * 260 - dir * 50).toFixed(1) + 'px');
+      r.style.setProperty('--cy', (-30 - Math.random() * 90).toFixed(1) + 'px');
+      r.style.setProperty('--cr', ((Math.random() - 0.5) * 900).toFixed(0) + 'deg');
+      r.style.animationDelay = (0.45 + Math.random() * 0.25).toFixed(2) + 's';
+      g.appendChild(r);
+    }
+    setTimeout(function () { g.textContent = ''; }, 3000);
+  }
+
   function animate(result) {
-    var sc = $('scene'), dir = Math.random() < 0.5 ? -1 : 1;
-    sc.classList.remove('is-goal', 'is-save', 'is-thinking');
-    void sc.getBoundingClientRect();
-    sc.style.setProperty('--kd', String(dir));
-    sc.style.setProperty('--bd', String(-dir));
-    sc.classList.add(result === 'scored' ? 'is-goal' : 'is-save');
-    if (result !== 'scored') setTimeout(function () { sc.classList.remove('is-save'); }, 1500);
+    var sc = $('scene'), dir = Math.random() < 0.5 ? -1 : 1;    // dir: the side the ball goes
+    clearTimeout(resetTimer);
+    sc.classList.remove('is-goal', 'is-save', 'is-thinking', 'is-reset', 'is-still');
+    void sc.getBoundingClientRect();                              // restart the animations
+    sc.style.setProperty('--bd', String(dir));
+    sc.style.setProperty('--kd', String(result === 'scored' ? -dir : dir));   // goal: keeper guesses wrong
+    if (result === 'scored') {
+      sc.classList.add('is-goal');
+      confetti(dir);
+      setTimeout(function () { playFx('goal'); }, REDUCE ? 0 : 420);
+    } else {
+      sc.classList.add('is-save');
+      setTimeout(function () { playFx('miss'); }, REDUCE ? 0 : 380);
+      if (!match.done) resetTimer = setTimeout(function () {
+        sc.classList.remove('is-save'); sc.classList.add('is-reset');
+        resetTimer = setTimeout(function () { sc.classList.remove('is-reset'); }, 500);
+      }, 2300);
+    }
   }
 
   var ERR = {
@@ -883,6 +1134,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
     busy = true; renderBoot();
+    wake();
+    clearTimeout(resetTimer);
+    $('scene').classList.remove('is-save', 'is-reset');
     $('scene').classList.add('is-thinking');
 
     fetch('/api/keeper', {
@@ -909,7 +1163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       li.replaceChild(keeperBubble(k, d.reply, result, d.hit), wait);
       animate(result);
       renderHeader(); renderKeeper(k); renderShots(); renderBoot();
-      setTimeout(renderFT, result === 'scored' ? 700 : 200);
+      setTimeout(renderFT, result === 'scored' ? 1500 : 200);
       track('penalty_shot', { keeper: k.id, shot_number: match.shots.length, result: result, practice: practice });
       if (match.done) track('penalty_complete', { keeper: k.id, scored: match.scored, shots: match.shots.length, practice: practice });
       if (!match.done) t.focus();
@@ -943,6 +1197,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('boot').requestSubmit(); }
   });
   $('back-daily').addEventListener('click', backToDaily);
+  $('boot').addEventListener('focusin', wake);
+  $('boot').addEventListener('pointerdown', wake);
+  $('plist').addEventListener('click', wake);
+  $('snd-music').addEventListener('click', function () {
+    sound.music = !sound.music; saveSound(); renderSound();
+    woke = true;
+    if (sound.music) startMusic(); else stopMusic();
+  });
+  $('snd-fx').addEventListener('click', function () {
+    sound.fx = !sound.fx; saveSound(); renderSound();
+    if (sound.fx) loadFx();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopMusic();
+    else if (woke) startMusic();
+  });
+  renderSound();
   $('copy').addEventListener('click', function () {
     var txt = shareText(), btn = $('copy');
     function done() { track('penalty_share', { keeper: match.keeper, practice: practice }); btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy result'; }, 1600); }

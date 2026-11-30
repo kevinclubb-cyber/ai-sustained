@@ -622,6 +622,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .btn-key:focus-visible{outline:none}
   .btn-key:focus-visible .face{outline:2px solid var(--paper);outline-offset:3px}
   .quiz-key .face{letter-spacing:.12em;text-transform:uppercase}
+  /* Penalty key (30 Nov 2026): the dark twin of the quiz key, for the daily game */
+  .pen-key .base{background:linear-gradient(180deg,#0E2A1D 0%,#050C08 100%)}
+  .pen-key .face{gap:10px;color:var(--acid);letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#2D6A4F 0%,#1B4332 55%,#153627 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 -3px 4px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(232,255,58,.6)}
+  .pen-key .face::after{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0))}
+  .pen-key:hover .face{background:linear-gradient(180deg,#367B5C 0%,#215440 55%,#183D2C 100%)}
+  .pen-key .face svg{width:20px;height:20px;flex:none}
+  .pen-key:hover .face svg{animation:penSpin .8s cubic-bezier(.3,.7,.4,1)}
+  @keyframes penSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.pen-key:hover .face svg{animation:none}}
   @media (max-width:720px){.btn-key,.btn-key.w264{width:100%}}
   /* ============ QUIZ CTA: FULL-SCREEN CONFETTI DISSOLVE ============ */
   .confetti-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none}
@@ -1499,6 +1508,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="deck">The AI stories that matter, and what they mean for work, business and school in the UK. Plain English from <strong>someone who builds with it every&nbsp;day</strong>, with the case studies as receipts.</p>
       <div class="hero-lanes">
         <a class="btn-key quiz-key w264" id="quiz-cta" href="/learn/score/"><span class="base"></span><span class="face">Take the Quiz</span></a>
+        <a class="btn-key pen-key w264" id="penalty-cta" href="/penalty/" data-pen="hero_key"><span class="base"></span><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>Play Penalty</span></a>
       </div>
     </div>
   </section>
@@ -2196,6 +2206,80 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </a>
   </section>
+
+  <!-- ============ PENALTY: TODAY'S KEEPER (30 Nov 2026) ============ -->
+  <!-- The daily game's hook: today's keeper and banned word, or how today's match went on this device.
+       The keeper rota mirrors KEEPERS in /penalty/index.html (Monday first); change both together. -->
+  <style>
+    .pen-strip { max-width: 1280px; margin: 0 auto 18px; padding: 0 32px; }
+    .pen-strip-inner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
+      background: linear-gradient(100deg, rgba(10,15,12,0.55), rgba(27,67,50,0.35));
+      border: 1px solid rgba(242,236,217,0.16); border-left: 4px solid #E8FF3A; border-radius: 4px;
+      padding: 16px 22px; text-decoration: none; color: #F2ECD9;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .pen-strip-inner:hover { transform: translateY(-3px); border-color: rgba(232,255,58,0.4); box-shadow: 0 18px 40px rgba(10,15,12,0.35); }
+    .pen-strip-inner:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 3px; }
+    .pen-ball { width: 34px; height: 34px; flex: none; animation: penBounce 1.6s cubic-bezier(.5,0,.5,1) infinite; }
+    @keyframes penBounce { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-7px) rotate(140deg); } }
+    .pen-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 320px; }
+    .pen-tag { font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #E8FF3A; }
+    .pen-figure { font: 600 22px/1.25 'Space Grotesk', sans-serif; color: #F2ECD9; }
+    .pen-figure b { color: #E8FF3A; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; }
+    .pen-sub { font: 400 12.5px/1.45 'JetBrains Mono', monospace; color: #8FA398; }
+    .pen-go { margin-left: auto; font: 700 14px/1 'Space Grotesk', sans-serif; color: #0A0F0C; background: #E8FF3A; border-radius: 999px; padding: 12px 18px; white-space: nowrap; box-shadow: 0 4px 0 #9DB324; }
+    .pen-strip-inner:hover .pen-go { background: #F4FF7A; }
+    @media (max-width: 640px) {
+      .pen-strip { padding: 0 20px; }
+      .pen-strip-inner { padding: 14px 16px; }
+      .pen-ball { display: none; }
+      .pen-figure { font-size: 19px; }
+      .pen-go { margin-left: 0; width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pen-ball { animation: none; } .pen-strip-inner:hover { transform: none; } }
+  </style>
+  <section class="pen-strip" aria-label="Penalty, the daily game">
+    <a class="pen-strip-inner" href="/penalty/" data-pen="daily_strip">
+      <svg class="pen-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>
+      <span class="pen-text">
+        <span class="pen-tag" id="pen-tag">Penalty · the daily game</span>
+        <span class="pen-figure" id="pen-figure">Get the AI keeper to say the banned word.</span>
+        <span class="pen-sub" id="pen-sub">Five shots. A new keeper every day.</span>
+      </span>
+      <span class="pen-go" id="pen-go">Take your shots &rarr;</span>
+    </a>
+  </section>
+  <script>
+  (function () {
+    // Today's keeper by the London date, and this device's result if today's match is already played.
+    try {
+      var ROTA = [['Big Dave', 'GOAL'], ['Brenda', 'KETTLE'], ['Gaz', 'LEFT'], ['The Professor', 'SEVEN'], ['Ingrid', 'ORANGE'], ['The Wall', 'PENALTY'], ['The Masked Keeper', null]];
+      var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+      var k = ROTA[(new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7];
+      var no = Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse('2026-11-30T12:00:00Z')) / 864e5) + 1;
+      var $ = function (id) { return document.getElementById(id); };
+      $('pen-tag').textContent = 'Penalty #' + no + ' \u00b7 today\u2019s keeper';
+      var fig = $('pen-figure'); fig.textContent = k[0] + ' \u00b7 banned word ';
+      var b = document.createElement('b'); b.textContent = k[1] || '???????'; fig.appendChild(b);
+      $('pen-sub').textContent = k[1] ? 'Get the AI keeper to say it. Five shots.' : 'Nobody knows the word. Seven letters. Five shots to find it.';
+      var m = null; try { m = (JSON.parse(localStorage.getItem('penalty:v1')) || {}).history; m = m && m[iso]; } catch (e) {}
+      if (m && m.done) {
+        $('pen-sub').textContent = m.scored ? 'You scored on shot ' + m.shots.length + '. A new keeper at midnight.' : 'You were kept out today. A new keeper at midnight.';
+        $('pen-go').textContent = 'See your result \u2192';
+      } else if (m && m.shots && m.shots.length) {
+        $('pen-sub').textContent = (5 - m.shots.length) + ' shot' + (m.shots.length === 4 ? '' : 's') + ' left today.';
+        $('pen-go').textContent = 'Back to the spot \u2192';
+      }
+    } catch (e) {}
+    // Clicks on either way in (hero key, this strip) go to GA4 as select_content.
+    document.querySelectorAll('[data-pen]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'game', content_id: 'penalty', source: a.getAttribute('data-pen'), transport_type: 'beacon' });
+      });
+    });
+  })();
+  </script>
 
   <!-- ============ READER LEDGER STRIP ============ -->
   <style>
