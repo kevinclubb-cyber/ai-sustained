@@ -894,6 +894,72 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .card.coming-soon:hover { transform: none; border-color: var(--paper-18); background: var(--paper-06); }
   .card.coming-soon:hover::before { opacity: 0; }
   .card.coming-soon .card-cta::after { content: ''; }
+  /* ============ CATALOGUE v2 (30 Nov 2026) ============
+     Frameless cards: the cover is the frame (16:9, as drawn, soft corners), text sits on the
+     field. With the catalogue script on, the newest six stay as cards and the rest become compact
+     archive rows; the script sets .is-row on every visible card after the sixth. */
+  .card { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .card::before { display: none; }
+  .card:hover { transform: none; background: none; border-color: transparent; box-shadow: none; }
+  .card:active { transform: scale(0.99); }
+  .card:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; border-radius: 12px; }
+  .card-image {
+    aspect-ratio: 16/9; border-radius: 12px; background: rgba(10,15,12,0.5);
+    box-shadow: 0 22px 44px -26px rgba(0,0,0,0.75), 0 0 0 1px rgba(242,236,217,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover .card-image {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 54px -26px rgba(0,0,0,0.8), 0 0 0 1px rgba(232,255,58,0.35), 0 0 36px -8px rgba(232,255,58,0.18);
+  }
+  .card:hover .card-image img { transform: scale(1.04); }
+  .card-body { padding: 18px 4px 0; }
+  .card-meta { font-size: 11px; letter-spacing: 0.14em; gap: 5px 10px; margin-bottom: 10px; }
+  .card-meta .dot ~ .dot { display: none; }          /* no dot left hanging at the end of a line */
+  .card-meta .muted { flex-basis: 100%; letter-spacing: 0.1em; }
+  .card-title { font-size: 25px; text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color 0.2s; }
+  .card:hover .card-title, .card:focus-visible .card-title { text-decoration-color: var(--acid); }
+  .card-deck { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .card-cta { display: none; }                         /* the whole card is the link */
+  .card.coming-soon:hover { background: none; }
+  @media (prefers-reduced-motion: reduce) { .card:hover .card-image { transform: none; } }
+
+  html.cat-js #editorial-grid { row-gap: 0; column-gap: 32px; }
+  html.cat-js #editorial-grid > .card { margin-bottom: 44px; }
+  @media (min-width: 720px) {
+    html.cat-js #editorial-grid { grid-template-columns: repeat(4, 1fr); }
+    html.cat-js #editorial-grid > .card { grid-column: span 2; }
+    html.cat-js #editorial-grid > .card.is-row { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1080px) {
+    html.cat-js #editorial-grid { grid-template-columns: repeat(6, 1fr); }
+    html.cat-js #editorial-grid > .card { grid-column: span 2; }
+    html.cat-js #editorial-grid > .card.is-row { grid-column: span 3; }
+  }
+  .cat-archive-head {
+    grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; margin: 8px 0 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.2;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid);
+  }
+  .cat-archive-head .n { color: var(--paper-60); letter-spacing: 0.14em; }
+  .cat-archive-head[hidden] { display: none; }
+  html.cat-js #editorial-grid > .card.is-row {
+    flex-direction: row; align-items: center; gap: 18px; margin: 0; padding: 16px 0;
+    border-top: 1px solid rgba(242,236,217,0.12);
+  }
+  .card.is-row .card-image { flex: none; width: 168px; border-radius: 8px; }
+  .card.is-row:hover .card-image { transform: none; }
+  .card.is-row .card-body { padding: 0; min-width: 0; }
+  .card.is-row .card-meta { font-size: 10px; margin-bottom: 6px; }
+  .card.is-row .card-title { font-size: 19px; line-height: 1.22; margin: 0; }
+  .card.is-row .card-deck { display: none; }
+  @media (max-width: 719px) {
+    .card-title { font-size: 23px; }
+    html.cat-js #editorial-grid > .card.is-row { gap: 14px; padding: 14px 0; align-items: flex-start; }
+    .card.is-row .card-image { width: 112px; border-radius: 6px; }
+    .card.is-row .card-meta { font-size: 9.5px; letter-spacing: 0.12em; gap: 3px 8px; }
+    .card.is-row .card-title { font-size: 16.5px; }
+  }
   /* ============ CASE STUDIES BAND ============ */
   .casework {
     background: rgba(10,15,12,0.72);  /* translucent so the Aurora field shows through */
@@ -2302,12 +2368,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   @media (max-width: 640px) { .casework .cw-rail { grid-auto-columns: 86vw; } }
 </style>
   <div class="cw-inner">
-    <div class="cw-kicker">Case studies · From the build</div>
+    <div class="cw-kicker">Case&nbsp;studies&nbsp;· Built&nbsp;and&nbsp;shipped&nbsp;in&nbsp;the&nbsp;UK</div>
     <div class="cw-head">
       <h2>Proof, not <em>promises</em>.</h2>
       <a class="cw-all" href="/case-studies/">View all case studies &#8594;</a>
     </div>
-    <p class="cw-lead">The editorial is the thinking. This is the doing. Real platform, BI, CRM and AI-skills work, written up plainly: the problem, the approach, what shipped, and what it actually changed.</p>
+    <p class="cw-lead">The receipts for everything in the editorial. Real platform, BI, CRM and AI-skills work, setting out what was broken, what got built, what shipped and what changed afterwards.</p>
 
     <div class="cw-rail-wrap">
       <div class="cw-rail" aria-label="Case studies carousel">
@@ -2866,7 +2932,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var TOPICS = { practical: 'Plain English', models: 'New models', security: 'Security and scams',
                    work: 'Work and jobs', rules: 'Rules and safety', society: 'Big picture' };
     var QUICK_MAX = 7;
+    var FEATURED = 6;   // newest visible issues shown as full cards; the rest are archive rows
     var state = { topic: 'all', quick: false };
+    var archiveHead = document.createElement('h3');
+    archiveHead.className = 'cat-archive-head';
+    archiveHead.appendChild(document.createTextNode('The archive'));
+    var archiveN = document.createElement('span');
+    archiveN.className = 'n';
+    archiveHead.appendChild(archiveN);
+    archiveHead.hidden = true;
+    grid.appendChild(archiveHead);
 
     var items = cards.map(function(card){
       var meta = card.querySelectorAll('.card-meta > span:not(.dot)');
@@ -3173,7 +3248,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       if (byReader) grid.classList.remove('reveal-init'); // a card shown by a chip is never left invisible
       var k = 0;
-      items.forEach(function(it){ var on = matches(it); it.card.hidden = !on; if (on) k++; });
+      var firstRow = null;
+      items.forEach(function(it){
+        var on = matches(it), row = on && k >= FEATURED;
+        it.card.hidden = !on;
+        it.card.classList.toggle('is-row', row);
+        if (row && !firstRow) firstRow = it.card;
+        if (on) k++;
+      });
+      archiveHead.hidden = !firstRow;
+      if (firstRow) {
+        archiveN.textContent = '\u00b7 ' + (k - FEATURED) + ' more';
+        grid.insertBefore(archiveHead, firstRow);
+      }
       var filtered = state.topic !== 'all' || state.quick;
       grid.classList.toggle('is-filtered', filtered);
       chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-topic') === state.topic)); });

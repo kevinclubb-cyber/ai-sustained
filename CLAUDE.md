@@ -100,6 +100,8 @@ Filters live in the address (`?topic=security&quick=1`, other parameters such as
 
 **Browse and filter (29 Nov 2026):** the four quick-jump keys, the topic chips and Quick reads sit inside one `<details class="cat-tools">` bar, closed by default, so they no longer push the issues down. The closed bar shows the active filter (`#cat-tools-state`, set in `apply()`); `#cat-count` stays outside it. On phones and small tablets (860 px and below) the home page `.topbar` is sticky, and a one-line script sets `--topbar-h` so in-page jumps land below it. The carousel's Read key is centred in single-column layouts.
 
+**Catalogue v2 (30 Nov 2026):** home cards are frameless: 16:9 cover with 12 px corners, text on the field, deck clamped to 3 lines, `.card-cta` hidden (the whole card is the link). Card markup is unchanged, so new issue cards are written exactly as before. With the catalogue script on, `apply()` keeps the first six visible cards as cards and adds `.is-row` to the rest (compact archive rows), and moves the `.cat-archive-head` ("The archive · N more") before the first row. Grid: 1 column on phones, 4 columns from 720 px (cards span 2, rows full width), 6 from 1080 px (cards span 2, rows span 3).
+
 The **Reader Ledger strip** sits **below the editorial grid**, before the case studies (moved there 26 Nov 2026 so the catalogue starts higher on phones; the first article link went from 1.55 to 1.37 screens down at 390 x 844). Its block is self-contained (style, markup, script fetching `/ledger/receipts.json`); the byline above the editorial keeps its own 60px bottom padding.
 
 **GA4 events** (all behind `if (typeof gtag === 'function')`, none holds up a click):
