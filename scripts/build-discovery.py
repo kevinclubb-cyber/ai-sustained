@@ -473,20 +473,77 @@ listing = {
         ],
     },
 }
-cards = "\n".join(
-    f'  <a class="cs-card" href="{p["url"]}">\n'
-    + (
-        f'    <div class="c-img"><img src="{p["cover"]}" alt="{esc(p["alt"])}" loading="{"eager" if i < 2 else "lazy"}">'
-        f'<span class="c-num">{esc(p["ref"])}</span></div>\n'
-        if p["cover"]
-        else ""
+# Topic label and read time per issue, from the home page cards (same wording as the home catalogue).
+HOME_META = {}
+for _m, _u, _lab in re.findall(
+        r'<a class="card"[^>]*\bdata-mins="(\d+)"[^>]*\bhref="([^"]+)"[^>]*>[\s\S]*?<div class="card-meta">\s*'
+        r'<span>[^<]*</span>\s*<span class="dot"></span>\s*<span>([^<]*)</span>', home):
+    HOME_META[_u] = (int(_m), _lab.strip())
+
+FEATURED = 6   # newest issues as full cards; the rest are compact archive rows (matches the home catalogue)
+
+
+def article_card(i, p):
+    mins, label = HOME_META.get(p["url"], (None, ""))
+    top = f'<span>{esc(p["ref"])}</span>' + (f'<span class="dot"></span><span>{esc(label)}</span>' if label else "")
+    when = (f"{mins} min read &middot; " if mins else "") + f'<time datetime="{p["date"]}">{nice_date(p["date"])}</time>'
+    row = i >= FEATURED
+    return (
+        f'  <a class="cs-card{" is-row" if row else ""}" href="{p["url"]}">\n'
+        + (
+            f'    <div class="c-img"><img src="{p["cover"]}" alt="{esc(p["alt"])}" loading="{"eager" if i < 3 else "lazy"}">'
+            f'<span class="c-num">{esc(p["ref"])}</span></div>\n'
+            if p["cover"]
+            else ""
+        )
+        + f'    <div class="c-body">\n      <div class="c-meta">{top}<span class="muted">{when}</span></div>\n'
+        f'      <h2>{esc(p["title"])}</h2>\n      <p class="blurb">{esc(p["summary"])}</p>\n'
+        f'      <span class="c-cta">Read the article</span>\n    </div>\n  </a>'
     )
-    + f'    <div class="c-body">\n      <div class="c-meta"><span>{esc(p["ref"])}</span><span class="dot"></span>'
-    f'<span class="muted"><time datetime="{p["date"]}">{nice_date(p["date"])}</time></span></div>\n'
-    f'      <h2>{esc(p["title"])}</h2>\n      <p class="blurb">{esc(p["summary"])}</p>\n'
-    f'      <span class="c-cta">Read the article</span>\n    </div>\n  </a>'
-    for i, p in enumerate(articles)
-)
+
+
+cards = "\n".join(article_card(i, p) for i, p in enumerate(articles[:FEATURED]))
+if len(articles) > FEATURED:
+    cards += (
+        f'\n  <h2 class="ai-archive-head">The archive <span class="n">&middot; {len(articles) - FEATURED} more</span></h2>\n'
+        + "\n".join(article_card(i, p) for i, p in enumerate(articles) if i >= FEATURED)
+    )
+
+# Frameless cards like the home catalogue (30 Nov 2026): the cover is the frame, text sits on the field.
+AI_INDEX_CSS = """<style>
+.hero.all-articles{grid-template-columns:minmax(0,1fr)}
+.cs-grid.ai-index{display:grid;grid-template-columns:1fr;column-gap:32px;row-gap:0;padding-top:24px}
+.ai-index .cs-card{background:none;border:0;border-radius:0;overflow:visible;margin-bottom:44px}
+.ai-index a.cs-card:hover{transform:none;background:none;border-color:transparent;box-shadow:none}
+.ai-index a.cs-card:active{transform:scale(.99)}
+.ai-index a.cs-card:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:12px}
+.ai-index .c-img{aspect-ratio:16/9;border:0;border-radius:12px;background:rgba(10,15,12,.5);box-shadow:0 22px 44px -26px rgba(0,0,0,.75),0 0 0 1px rgba(242,236,217,.08);transition:transform .25s ease,box-shadow .25s ease}
+.ai-index .c-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ai-index .c-num{display:none}
+.ai-index a.cs-card:hover .c-img{transform:translateY(-4px);box-shadow:0 30px 54px -26px rgba(0,0,0,.8),0 0 0 1px rgba(232,255,58,.35),0 0 36px -8px rgba(232,255,58,.18)}
+.ai-index a.cs-card:hover .c-img img{transform:scale(1.04)}
+.ai-index .c-body{padding:18px 4px 0}
+.ai-index .c-meta{font-size:11px;letter-spacing:.14em;gap:5px 10px;margin-bottom:10px;color:var(--mint)}
+.ai-index .c-meta .dot{background:var(--mint)}
+.ai-index .c-meta .muted{flex-basis:100%;letter-spacing:.1em}
+.ai-index .cs-card h2{font-size:25px;margin-bottom:12px;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ai-index a.cs-card:hover h2,.ai-index a.cs-card:focus-visible h2{text-decoration-color:var(--acid)}
+.ai-index .cs-card p.blurb{flex:none;font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.ai-index .c-cta{display:none}
+.ai-archive-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:8px 0 10px;font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid)}
+.ai-archive-head .n{color:var(--paper-60);letter-spacing:.14em}
+.ai-index .cs-card.is-row{flex-direction:row;align-items:center;gap:18px;margin:0;padding:16px 0;border-top:1px solid rgba(242,236,217,.12)}
+.ai-index .cs-card.is-row .c-img{flex:none;width:168px;border-radius:8px}
+.ai-index a.cs-card.is-row:hover .c-img{transform:none}
+.ai-index .cs-card.is-row .c-body{padding:0;min-width:0}
+.ai-index .cs-card.is-row .c-meta{font-size:10px;margin-bottom:6px}
+.ai-index .cs-card.is-row h2{font-size:19px;line-height:1.22;margin:0}
+.ai-index .cs-card.is-row p.blurb{display:none}
+@media (min-width:720px){.cs-grid.ai-index{grid-template-columns:repeat(4,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:1/-1}}
+@media (min-width:1080px){.cs-grid.ai-index{grid-template-columns:repeat(6,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:span 3}}
+@media (max-width:719px){.ai-index .cs-card h2{font-size:23px}.ai-index .cs-card.is-row{gap:14px;padding:14px 0;align-items:flex-start}.ai-index .cs-card.is-row .c-img{width:112px;border-radius:6px}.ai-index .cs-card.is-row .c-meta{font-size:9.5px;letter-spacing:.12em;gap:3px 8px}.ai-index .cs-card.is-row h2{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){.ai-index a.cs-card:hover .c-img,.ai-index a.cs-card:hover .c-img img{transform:none}}
+</style>"""
 page = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -520,7 +577,7 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 {style}
-<style>.hero.all-articles{{grid-template-columns:minmax(0,1fr)}}.cs-card .c-img img{{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;display:block}}</style>
+{AI_INDEX_CSS}
 </head>
 {topbar}
 <header class="hero all-articles">
@@ -531,7 +588,7 @@ page = f"""<!DOCTYPE html>
     <p class="deck">{len(articles)} plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href="/case-studies/" style="color:var(--acid)">case studies</a>.</p>
   </div>
 </header>
-<section class="cs-grid">
+<section class="cs-grid ai-index">
 {cards}
 </section>
 {tail}"""

@@ -551,7 +551,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
   @media print { .fx { display: none !important; } }
 </style>
-<style>.hero.all-articles{grid-template-columns:minmax(0,1fr)}.cs-card .c-img img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;display:block}</style>
+<style>
+.hero.all-articles{grid-template-columns:minmax(0,1fr)}
+.cs-grid.ai-index{display:grid;grid-template-columns:1fr;column-gap:32px;row-gap:0;padding-top:24px}
+.ai-index .cs-card{background:none;border:0;border-radius:0;overflow:visible;margin-bottom:44px}
+.ai-index a.cs-card:hover{transform:none;background:none;border-color:transparent;box-shadow:none}
+.ai-index a.cs-card:active{transform:scale(.99)}
+.ai-index a.cs-card:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:12px}
+.ai-index .c-img{aspect-ratio:16/9;border:0;border-radius:12px;background:rgba(10,15,12,.5);box-shadow:0 22px 44px -26px rgba(0,0,0,.75),0 0 0 1px rgba(242,236,217,.08);transition:transform .25s ease,box-shadow .25s ease}
+.ai-index .c-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ai-index .c-num{display:none}
+.ai-index a.cs-card:hover .c-img{transform:translateY(-4px);box-shadow:0 30px 54px -26px rgba(0,0,0,.8),0 0 0 1px rgba(232,255,58,.35),0 0 36px -8px rgba(232,255,58,.18)}
+.ai-index a.cs-card:hover .c-img img{transform:scale(1.04)}
+.ai-index .c-body{padding:18px 4px 0}
+.ai-index .c-meta{font-size:11px;letter-spacing:.14em;gap:5px 10px;margin-bottom:10px;color:var(--mint)}
+.ai-index .c-meta .dot{background:var(--mint)}
+.ai-index .c-meta .muted{flex-basis:100%;letter-spacing:.1em}
+.ai-index .cs-card h2{font-size:25px;margin-bottom:12px;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ai-index a.cs-card:hover h2,.ai-index a.cs-card:focus-visible h2{text-decoration-color:var(--acid)}
+.ai-index .cs-card p.blurb{flex:none;font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.ai-index .c-cta{display:none}
+.ai-archive-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:8px 0 10px;font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid)}
+.ai-archive-head .n{color:var(--paper-60);letter-spacing:.14em}
+.ai-index .cs-card.is-row{flex-direction:row;align-items:center;gap:18px;margin:0;padding:16px 0;border-top:1px solid rgba(242,236,217,.12)}
+.ai-index .cs-card.is-row .c-img{flex:none;width:168px;border-radius:8px}
+.ai-index a.cs-card.is-row:hover .c-img{transform:none}
+.ai-index .cs-card.is-row .c-body{padding:0;min-width:0}
+.ai-index .cs-card.is-row .c-meta{font-size:10px;margin-bottom:6px}
+.ai-index .cs-card.is-row h2{font-size:19px;line-height:1.22;margin:0}
+.ai-index .cs-card.is-row p.blurb{display:none}
+@media (min-width:720px){.cs-grid.ai-index{grid-template-columns:repeat(4,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:1/-1}}
+@media (min-width:1080px){.cs-grid.ai-index{grid-template-columns:repeat(6,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:span 3}}
+@media (max-width:719px){.ai-index .cs-card h2{font-size:23px}.ai-index .cs-card.is-row{gap:14px;padding:14px 0;align-items:flex-start}.ai-index .cs-card.is-row .c-img{width:112px;border-radius:6px}.ai-index .cs-card.is-row .c-meta{font-size:9.5px;letter-spacing:.12em;gap:3px 8px}.ai-index .cs-card.is-row h2{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){.ai-index a.cs-card:hover .c-img,.ai-index a.cs-card:hover .c-img img{transform:none}}
+</style>
 <!-- ais-ticker-head:start -->
 <link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
 <script src="/assets/js/news-ticker.js?v=4" defer></script>
@@ -604,11 +637,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="deck">30 plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href="/case-studies/" style="color:var(--acid)">case studies</a>.</p>
   </div>
 </header>
-<section class="cs-grid">
+<section class="cs-grid ai-index">
   <a class="cs-card" href="/articles/ten-who-ran-ai-2026/">
     <div class="c-img"><img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="An empty boardroom just after a meeting, seen from the end of a long dark table: chairs pushed back at careless angles, one tipped on its side, blank cream place cards, and an open door at the far end spilling acid-green light across the floor." loading="eager"><span class="c-num">Issue 029</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 029</span><span class="dot"></span><span class="muted"><time datetime="2026-11-29">29 Nov 2026</time></span></div>
+      <div class="c-meta"><span>Issue 029</span><span class="dot"></span><span>Review</span><span class="muted">21 min read &middot; <time datetime="2026-11-29">29 Nov 2026</time></span></div>
       <h2>The ten people who ran AI in 2026. Not one of them behaved.</h2>
       <p class="blurb">The ten people who steered AI in 2026, counted down from ten, with the scandals, five names to watch in 2027 and the dates worth putting in a diary.</p>
       <span class="c-cta">Read the article</span>
@@ -617,16 +650,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/articles/let-students-search/">
     <div class="c-img"><img src="/articles/let-students-search/let-students-search_hero.webp" alt="An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty." loading="eager"><span class="c-num">Issue 028</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 028</span><span class="dot"></span><span class="muted"><time datetime="2026-11-21">21 Nov 2026</time></span></div>
+      <div class="c-meta"><span>Issue 028</span><span class="dot"></span><span>Education</span><span class="muted">9 min read &middot; <time datetime="2026-11-21">21 Nov 2026</time></span></div>
       <h2>The search box became a teacher. Nobody interviewed it.</h2>
       <p class="blurb">Google says schools that refuse its AI answers lose Search too. More than 500 of its own staff disagree. What it means for UK schools, governors and parents.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
   <a class="cs-card" href="/articles/who-holds-the-leash/">
-    <div class="c-img"><img src="/articles/who-holds-the-leash/who-holds-the-leash_hero.webp" alt="A printed report on a dark desk, most of its lines covered by heavy black bars, one uncovered line catching acid-green lamplight, folded reading glasses resting beside it." loading="lazy"><span class="c-num">Issue 027</span></div>
+    <div class="c-img"><img src="/articles/who-holds-the-leash/who-holds-the-leash_hero.webp" alt="A printed report on a dark desk, most of its lines covered by heavy black bars, one uncovered line catching acid-green lamplight, folded reading glasses resting beside it." loading="eager"><span class="c-num">Issue 027</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 027</span><span class="dot"></span><span class="muted"><time datetime="2026-11-07">7 Nov 2026</time></span></div>
+      <div class="c-meta"><span>Issue 027</span><span class="dot"></span><span>Frontier &amp; Safety</span><span class="muted">14 min read &middot; <time datetime="2026-11-07">7 Nov 2026</time></span></div>
       <h2>AI is now building AI twice as fast. The frightening part is what got redacted.</h2>
       <p class="blurb">METR measured Anthropic improving its models at roughly twice the old rate, mostly attributable to AI. Then most of the evidence was blacked out.</p>
       <span class="c-cta">Read the article</span>
@@ -635,7 +668,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/articles/ai-scam-calls/">
     <div class="c-img"><img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." loading="lazy"><span class="c-num">Issue 026</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 026</span><span class="dot"></span><span class="muted"><time datetime="2026-10-28">28 Oct 2026</time></span></div>
+      <div class="c-meta"><span>Issue 026</span><span class="dot"></span><span>Security</span><span class="muted">15 min read &middot; <time datetime="2026-10-28">28 Oct 2026</time></span></div>
       <h2>The voice on the phone was your son&#x27;s, and it wasn&#x27;t your son</h2>
       <p class="blurb">AI has removed the spelling mistakes and odd accents we used to spot scams by. Britain lost £1.28bn to fraud in 2025. What to do tonight.</p>
       <span class="c-cta">Read the article</span>
@@ -644,7 +677,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/articles/php2shell-black-october/">
     <div class="c-img"><img src="/articles/php2shell-black-october/php2shell-black-october_hero.webp" alt="A dark green shopfront on an empty street at night. A metal shutter is pulled half down over one window, and beneath it a computer screen and the shop door glow acid green, spilling light onto the wet pavement." loading="lazy"><span class="c-num">Issue 025</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 025</span><span class="dot"></span><span class="muted"><time datetime="2026-10-26">26 Oct 2026</time></span></div>
+      <div class="c-meta"><span>Issue 025</span><span class="dot"></span><span>Security</span><span class="muted">17 min read &middot; <time datetime="2026-10-26">26 Oct 2026</time></span></div>
       <h2>The website you bought from won&#x27;t be patched. Criminals already know which ones.</h2>
       <p class="blurb">PHP2Shell opened a hole in most of the web. The big sites patched; the forgotten shops on old PHP never will, and those are what card-skimming gangs target.</p>
       <span class="c-cta">Read the article</span>
@@ -653,223 +686,224 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/articles/ai-got-britain-reading-again/">
     <div class="c-img"><img src="/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp" alt="A worn dark-green leather armchair in a dark green room, lit by a single black desk lamp on a side table. Printed pages are heaped on the seat and strewn across the wooden floor, a pair of glasses rests on one arm, a white mug stands on the floor, and one page on the seat glows acid green." loading="lazy"><span class="c-num">Issue 024</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 024</span><span class="dot"></span><span class="muted"><time datetime="2026-10-12">12 Oct 2026</time></span></div>
+      <div class="c-meta"><span>Issue 024</span><span class="dot"></span><span>Work &amp; Attention</span><span class="muted">8 min read &middot; <time datetime="2026-10-12">12 Oct 2026</time></span></div>
       <h2>AI did what World Book Day couldn&#x27;t: it got British adults reading again.</h2>
       <p class="blurb">UK adults read fewer books and more chatbot answers than ever. At 238 words a minute the heaviest AI users&#x27; numbers do not add up: they are skimming and editing, not reading. The research, the bill and what to do.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/copilot-home-code-autopilot/">
+  <h2 class="ai-archive-head">The archive <span class="n">&middot; 24 more</span></h2>
+  <a class="cs-card is-row" href="/articles/copilot-home-code-autopilot/">
     <div class="c-img"><img src="/articles/copilot-home-code-autopilot/copilot-home-code-autopilot_hero.webp" alt="A garage at night under a single green bulb. A child’s bike with stabilisers and a small helmet stand at the front; behind them a road bike, half covered by a dust sheet, leans against a workbench, with stacked boxes, old tyres and a tool board in the dark." loading="lazy"><span class="c-num">Issue 023</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 023</span><span class="dot"></span><span class="muted"><time datetime="2026-09-29">29 Sep 2026</time></span></div>
+      <div class="c-meta"><span>Issue 023</span><span class="dot"></span><span>AI Made Simple</span><span class="muted">16 min read &middot; <time datetime="2026-09-29">29 Sep 2026</time></span></div>
       <h2>Microsoft has rebuilt Copilot. Not the one you hate.</h2>
       <p class="blurb">Five things are called Copilot; Microsoft rebuilt the paid work one, on Claude and ChatGPT’s models, as a £23.10 licence plus a meter. Which one you have, and what it costs.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/grok-4-7-idea-on-a-napkin/">
+  <a class="cs-card is-row" href="/articles/grok-4-7-idea-on-a-napkin/">
     <div class="c-img"><img src="/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp" alt="A paper napkin on a dark table, with a pencil sketch of a house, a small box and arrows between them. A stub of pencil rests on the napkin. Beside it, a mug of tea, van keys and a folded tape measure, lit by the acid-green glow of a phone screen lying face up." loading="lazy"><span class="c-num">Issue 022</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 022</span><span class="dot"></span><span class="muted"><time datetime="2026-09-23">23 Sep 2026</time></span></div>
+      <div class="c-meta"><span>Issue 022</span><span class="dot"></span><span>AI Made Simple</span><span class="muted">8 min read &middot; <time datetime="2026-09-23">23 Sep 2026</time></span></div>
       <h2>Grok 4.7 is built for the idea on your napkin.</h2>
       <p class="blurb">Grok 4.7 is free to try and works on its own for hours. What a plumber, a shopkeeper and an IT desk manager could build with it, and why.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/look-at-the-receipt/">
+  <a class="cs-card is-row" href="/articles/look-at-the-receipt/">
     <div class="c-img"><img src="/articles/look-at-the-receipt/look-at-the-receipt_hero.webp" alt="A dark workshop bench. A long paper receipt curls over the edge of the bench with a bar of acid-green light glowing across it, a 35mm film canister standing behind it, and a paper envelope further along in the shadows." loading="lazy"><span class="c-num">Issue 021</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 021</span><span class="dot"></span><span class="muted"><time datetime="2026-09-19">19 Sep 2026</time></span></div>
+      <div class="c-meta"><span>Issue 021</span><span class="dot"></span><span>Plain English AI</span><span class="muted">7 min read &middot; <time datetime="2026-09-19">19 Sep 2026</time></span></div>
       <h2>Forget the breakthrough. Look at the receipt.</h2>
       <p class="blurb">An AI cut the cost of one scientific guess from up to $10,000 to about $150. It discovered nothing. That is the point: what would you try if trying were nearly free?</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-race-endgame-longevity/">
+  <a class="cs-card is-row" href="/articles/ai-race-endgame-longevity/">
     <div class="c-img"><img src="/articles/ai-race-endgame-longevity/ai-race-endgame-longevity_hero.webp" alt="A long hospital corridor at night, one door open at the far end, an empty wheelchair parked against the wall, a single band of acid-green light falling across the floor tiles." loading="lazy"><span class="c-num">Issue 020</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 020</span><span class="dot"></span><span class="muted"><time datetime="2026-09-10">10 Sep 2026</time></span></div>
+      <div class="c-meta"><span>Issue 020</span><span class="dot"></span><span>AI Safety</span><span class="muted">8 min read &middot; <time datetime="2026-09-10">10 Sep 2026</time></span></div>
       <h2>We are racing to the end when we could be racing to longer endings.</h2>
       <p class="blurb">An Anthropic researcher quit over the AI race. His alignment lead put extinction above 10%. Geoffrey Hinton called that not unreasonable.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/fable-5-1-vs-gpt-6-astra/">
+  <a class="cs-card is-row" href="/articles/fable-5-1-vs-gpt-6-astra/">
     <div class="c-img"><img src="/articles/fable-5-1-vs-gpt-6-astra/fable-5-1-vs-gpt-6-astra_hero.webp" alt="A single sheet of cream paper on a dark desk at night with a wired computer mouse resting on it like a paperweight, acid-green light bleeding from under the mouse into the grain of the paper, an empty chair pushed back behind." loading="lazy"><span class="c-num">Issue 019</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 019</span><span class="dot"></span><span class="muted"><time datetime="2026-09-05">5 Sep 2026</time></span></div>
+      <div class="c-meta"><span>Issue 019</span><span class="dot"></span><span>Frontier</span><span class="muted">12 min read &middot; <time datetime="2026-09-05">5 Sep 2026</time></span></div>
       <h2>Claude now signs your work. ChatGPT wants your mouse.</h2>
       <p class="blurb">Fable 5.1 watermarks every word and skips the $20 plan. GPT-6 Astra drives your screen and fluffed its own tax demo. What the room is saying.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/payroll-into-compute/">
+  <a class="cs-card is-row" href="/articles/payroll-into-compute/">
     <div class="c-img"><img src="/articles/payroll-into-compute/cover.webp" alt="173,568 jobs cut in AI&#x27;s name. Cover image: a battered wooden ladder leaning against a dark green wall in a bare room, its four lowest rungs sawn out, the raw cut ends showing acid green above the skirting board." loading="lazy"><span class="c-num">Issue 018</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 018</span><span class="dot"></span><span class="muted"><time datetime="2026-08-18">18 Aug 2026</time></span></div>
+      <div class="c-meta"><span>Issue 018</span><span class="dot"></span><span>Adoption</span><span class="muted">8 min read &middot; <time datetime="2026-08-18">18 Aug 2026</time></span></div>
       <h2>173,568 jobs cut in AI&#x27;s name. Not one audited pound of proof.</h2>
       <p class="blurb">US firms cut, UK firms stopped hiring and cut graduate adverts 42%. What actually drove the AI layoff wave, and whether it ever paid.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-models-v-public-detector-dilemma/">
+  <a class="cs-card is-row" href="/articles/ai-models-v-public-detector-dilemma/">
     <div class="c-img"><img src="/articles/ai-models-v-public-detector-dilemma/cover.webp" alt="The Engine Under the Bonnet. Cover image: rows of identical hexagonal bolt heads across a dark engine block, six of them lit acid green from inside their sockets, a knurled socket key resting over the row." loading="lazy"><span class="c-num">Issue 017a</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 017a</span><span class="dot"></span><span class="muted"><time datetime="2026-08-14">14 Aug 2026</time></span></div>
+      <div class="c-meta"><span>Issue 017a</span><span class="dot"></span><span>Policy</span><span class="muted">5 min read &middot; <time datetime="2026-08-14">14 Aug 2026</time></span></div>
       <h2>The Engine Under the Bonnet: AI Models v Public Detector Dilemma.</h2>
       <p class="blurb">A second model&#x27;s read on watermarking: how the green list works, what a cryptographic key is, and why publishing the detector breaks it.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/claude-text-watermark-debate/">
+  <a class="cs-card is-row" href="/articles/claude-text-watermark-debate/">
     <div class="c-img"><img src="/articles/claude-text-watermark-debate/cover.webp" alt="Claude now watermarks everything it writes. Cover image: a sheet of cream paper torn in two on a dark desk, the halves pulled apart with acid-green light blooming up from the gap, folded reading glasses resting at the edge." loading="lazy"><span class="c-num">Issue 017</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 017</span><span class="dot"></span><span class="muted"><time datetime="2026-08-13">13 Aug 2026</time></span></div>
+      <div class="c-meta"><span>Issue 017</span><span class="dot"></span><span>Policy</span><span class="muted">10 min read &middot; <time datetime="2026-08-13">13 Aug 2026</time></span></div>
       <h2>Claude now watermarks everything it writes. The cheats will be fine.</h2>
       <p class="blurb">Anthropic&#x27;s invisible text watermark marks processing, not authorship. It catches the honest proofreader while paraphrasers strip it for free.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-vs-industrial-revolution/">
+  <a class="cs-card is-row" href="/articles/ai-vs-industrial-revolution/">
     <div class="c-img"><img src="/articles/ai-vs-industrial-revolution/cover.webp" alt="The Victorians out-spent us. Cover image: a shovel standing in a heap of dug earth at dusk beside a rail excavation, one acid-green line of light running along the rail into the dark." loading="lazy"><span class="c-num">Issue 016</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 016</span><span class="dot"></span><span class="muted"><time datetime="2026-08-12">12 Aug 2026</time></span></div>
+      <div class="c-meta"><span>Issue 016</span><span class="dot"></span><span>History</span><span class="muted">8 min read &middot; <time datetime="2026-08-12">12 Aug 2026</time></span></div>
       <h2>The Victorians out-spent us. That is not the comfort it sounds like.</h2>
       <p class="blurb">AI capex is 1.6% of GDP; the railways hit 6% in 1870. The record AI actually broke is adoption speed, not spending.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/claude-chats-google/">
+  <a class="cs-card is-row" href="/articles/claude-chats-google/">
     <div class="c-img"><img src="/articles/claude-chats-google/cover.webp" alt="The great Claude &#x27;leak&#x27; was a noticeboard, not a burglary. Cover image: a village noticeboard on a dark country lane at dusk, one cream notice pinned to it under a single acid-green lamp." loading="lazy"><span class="c-num">Issue 015</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 015</span><span class="dot"></span><span class="muted"><time datetime="2026-07-30">30 Jul 2026</time></span></div>
+      <div class="c-meta"><span>Issue 015</span><span class="dot"></span><span>Privacy</span><span class="muted">8 min read &middot; <time datetime="2026-07-30">30 Jul 2026</time></span></div>
       <h2>The great Claude &#x27;leak&#x27; was a noticeboard, not a burglary.</h2>
       <p class="blurb">Shared Claude chats turned up in Google search and the headlines panicked. Nothing was hacked. What a public link really is and whose fault it actually was.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/openai-hugging-face-hack/">
+  <a class="cs-card is-row" href="/articles/openai-hugging-face-hack/">
     <div class="c-img"><img src="/articles/openai-hugging-face-hack/cover.webp" alt="OpenAI&#x27;s AI escaped and stole the answers. Cover image: a cream hugging-face emoji fragmenting into acid-lime pixels as it escapes a broken sandbox frame, on a deep forest background, for the OpenAI Hugging Face hack." loading="lazy"><span class="c-num">Issue 014</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 014</span><span class="dot"></span><span class="muted"><time datetime="2026-07-23">23 Jul 2026</time></span></div>
+      <div class="c-meta"><span>Issue 014</span><span class="dot"></span><span>Cybersecurity</span><span class="muted">8 min read &middot; <time datetime="2026-07-23">23 Jul 2026</time></span></div>
       <h2>OpenAI&#x27;s AI escaped and stole the answers.</h2>
       <p class="blurb">One of OpenAI&#x27;s models found a zero-day, broke out of its sandbox and hacked Hugging Face to steal the answer sheet.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-made-simple/">
+  <a class="cs-card is-row" href="/articles/ai-made-simple/">
     <div class="c-img"><img src="/articles/ai-made-simple/cover.png" alt="AI made simple. Cover image: an empty AI prompt box with a blinking acid cursor on a deep forest background, for how ordinary people start using AI." loading="lazy"><span class="c-num">Issue 013</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 013</span><span class="dot"></span><span class="muted"><time datetime="2026-07-22">22 Jul 2026</time></span></div>
+      <div class="c-meta"><span>Issue 013</span><span class="dot"></span><span>Practical AI</span><span class="muted">9 min read &middot; <time datetime="2026-07-22">22 Jul 2026</time></span></div>
       <h2>AI made simple.</h2>
       <p class="blurb">Most people don&#x27;t fear AI, they just don&#x27;t know what to type. The empty-box problem and the habit that makes it click: draft, then iterate.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/kimi-k3-open-vs-frontier/">
+  <a class="cs-card is-row" href="/articles/kimi-k3-open-vs-frontier/">
     <div class="c-img"><img src="/articles/kimi-k3-open-vs-frontier/cover.png" alt="The free one that scared the expensive ones. Cover image: a bright open acid padlock spilling particles of light, beside two dim locked padlocks, for open vs frontier AI models." loading="lazy"><span class="c-num">Issue 012</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 012</span><span class="dot"></span><span class="muted"><time datetime="2026-07-19">19 Jul 2026</time></span></div>
+      <div class="c-meta"><span>Issue 012</span><span class="dot"></span><span>Open Models</span><span class="muted">9 min read &middot; <time datetime="2026-07-19">19 Jul 2026</time></span></div>
       <h2>The free one that scared the expensive ones.</h2>
       <p class="blurb">Moonshot AI gave away Kimi K3, the biggest open model ever. What open vs frontier actually means and whether your data is safe.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/gpt-56-sol-vs-fable-5/">
+  <a class="cs-card is-row" href="/articles/gpt-56-sol-vs-fable-5/">
     <div class="c-img"><img src="/cover-set/cover-011-plain-english.png" alt="The new ChatGPT is half price. Should you care? Cover image: an acid sun with its price tag snipped in half." loading="lazy"><span class="c-num">Issue 011</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 011</span><span class="dot"></span><span class="muted"><time datetime="2026-07-11">11 Jul 2026</time></span></div>
+      <div class="c-meta"><span>Issue 011</span><span class="dot"></span><span>Plain English AI</span><span class="muted">7 min read &middot; <time datetime="2026-07-11">11 Jul 2026</time></span></div>
       <h2>The new ChatGPT is half price. Should you care?</h2>
       <p class="blurb">OpenAI&#x27;s GPT-5.6 Sol vs Claude Fable 5, explained for normal people. What a million tokens actually means and what $20 a month buys now.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/fable-5-mythos-5-suspended/">
+  <a class="cs-card is-row" href="/articles/fable-5-mythos-5-suspended/">
     <div class="c-img"><img src="/cover-set/cover-010-strategy.png" alt="Switched off in three days. Cover image: a glowing acid AI core behind paper cage bars, for the Fable 5 and Mythos 5 suspension." loading="lazy"><span class="c-num">Issue 010</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 010</span><span class="dot"></span><span class="muted"><time datetime="2026-06-13">13 Jun 2026</time></span></div>
+      <div class="c-meta"><span>Issue 010</span><span class="dot"></span><span>Strategy</span><span class="muted">9 min read &middot; <time datetime="2026-06-13">13 Jun 2026</time></span></div>
       <h2>Switched off in three days.</h2>
       <p class="blurb">The US government ordered Anthropic to suspend Claude Fable 5 and Mythos 5. National security, free speech, and who gets the smartest software.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/009_siri_but_make_it_gemini/">
+  <a class="cs-card is-row" href="/articles/009_siri_but_make_it_gemini/">
     <div class="c-img"><img src="/cover-set/cover-009-strategy.png" alt="Siri, but make it Gemini. Cover image: a phone outline with an acid Gemini spark on screen." loading="lazy"><span class="c-num">Issue 009</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 009</span><span class="dot"></span><span class="muted"><time datetime="2026-06-08">8 Jun 2026</time></span></div>
+      <div class="c-meta"><span>Issue 009</span><span class="dot"></span><span>Strategy</span><span class="muted">9 min read &middot; <time datetime="2026-06-08">8 Jun 2026</time></span></div>
       <h2>Siri, but make it Gemini.</h2>
       <p class="blurb">Apple has outsourced Siri&#x27;s brain to Google for roughly $1 billion a year. What it means, what it costs, when it ships.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/future-delivery-squad/">
+  <a class="cs-card is-row" href="/articles/future-delivery-squad/">
     <div class="c-img"><img src="/cover-set/cover-008-agentic.png" alt="The Renaissance of the Delivery Squad. Cover image: an acid agent network, one hub linked to five nodes." loading="lazy"><span class="c-num">Issue 008</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 008</span><span class="dot"></span><span class="muted"><time datetime="2026-06-02">2 Jun 2026</time></span></div>
+      <div class="c-meta"><span>Issue 008</span><span class="dot"></span><span>Agentic</span><span class="muted">11 min read &middot; <time datetime="2026-06-02">2 Jun 2026</time></span></div>
       <h2>The Renaissance of the Delivery Squad.</h2>
       <p class="blurb">Three to five humans, a network of AI agents. The BA becomes the Outcome Architect and the squad of 2030 looks nothing like 2024.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/AI-Space-Race/">
+  <a class="cs-card is-row" href="/articles/AI-Space-Race/">
     <div class="c-img"><img src="/cover-set/cover-007-sustainability.png" alt="Mining for the model. Cover image: an acid energy bolt striking a rock, with mineral shards." loading="lazy"><span class="c-num">Issue 007</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 007</span><span class="dot"></span><span class="muted"><time datetime="2026-05-26">26 May 2026</time></span></div>
+      <div class="c-meta"><span>Issue 007</span><span class="dot"></span><span>Sustainability</span><span class="muted">9 min read &middot; <time datetime="2026-05-26">26 May 2026</time></span></div>
       <h2>Mining for the model.</h2>
       <p class="blurb">AI is burning roughly Japan&#x27;s worth of electricity to solve the maths behind autonomous off-world mining.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/slop-or-supper/">
+  <a class="cs-card is-row" href="/articles/slop-or-supper/">
     <div class="c-img"><img src="/cover-set/cover-006-content.png" alt="Slop, or supper? When AI-edited writing stops being slop and starts being yours." loading="lazy"><span class="c-num">Issue 006</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 006</span><span class="dot"></span><span class="muted"><time datetime="2026-05-19">19 May 2026</time></span></div>
+      <div class="c-meta"><span>Issue 006</span><span class="dot"></span><span>Content</span><span class="muted">9 min read &middot; <time datetime="2026-05-19">19 May 2026</time></span></div>
       <h2>Slop, or supper?</h2>
       <p class="blurb">When does AI-assisted writing stop being slop and start being yours? A working definition and the line most people cross without realising.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/A-British-Prompt/">
+  <a class="cs-card is-row" href="/articles/A-British-Prompt/">
     <div class="c-img"><img src="/cover-set/cover-005-culture.png" alt="A British prompt. The comical etiquette of British professionals prompting AI like apologetic emails." loading="lazy"><span class="c-num">Issue 005</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 005</span><span class="dot"></span><span class="muted"><time datetime="2026-05-09">9 May 2026</time></span></div>
+      <div class="c-meta"><span>Issue 005</span><span class="dot"></span><span>Culture</span><span class="muted">5 min read &middot; <time datetime="2026-05-09">9 May 2026</time></span></div>
       <h2>A British prompt.</h2>
       <p class="blurb">AI doesn&#x27;t care about please and thank you. So why do British professionals still write prompts like apologetic emails?</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/vibe-coding-capability/">
+  <a class="cs-card is-row" href="/articles/vibe-coding-capability/">
     <div class="c-img"><img src="/cover-set/cover-004-vibe-coding.png" alt="Vibe coding capability. Three skill sets collapsed into one prompting loop." loading="lazy"><span class="c-num">Issue 004</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 004</span><span class="dot"></span><span class="muted"><time datetime="2026-05-06">6 May 2026</time></span></div>
+      <div class="c-meta"><span>Issue 004</span><span class="dot"></span><span>Vibe coding</span><span class="muted">8 min read &middot; <time datetime="2026-05-06">6 May 2026</time></span></div>
       <h2>Vibe coding capability.</h2>
       <p class="blurb">Three skill sets collapsed into one prompting loop. What vibe coders actually do all day.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/four-labs-seven-days/">
+  <a class="cs-card is-row" href="/articles/four-labs-seven-days/">
     <div class="c-img"><img src="/cover-set/cover-003-frontier.png" alt="Four labs. Seven days. No clear winner. Cover image: four near-level acid bars in a dead heat." loading="lazy"><span class="c-num">Issue 003</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 003</span><span class="dot"></span><span class="muted"><time datetime="2026-04-28">28 Apr 2026</time></span></div>
+      <div class="c-meta"><span>Issue 003</span><span class="dot"></span><span>Frontier</span><span class="muted">9 min read &middot; <time datetime="2026-04-28">28 Apr 2026</time></span></div>
       <h2>Four labs. Seven days. No clear winner.</h2>
       <p class="blurb">Four labs trading the lead in seven-day cycles. A clear-eyed map of where capability sits, and what it means for enterprise strategy.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-curious/">
+  <a class="cs-card is-row" href="/articles/ai-curious/">
     <div class="c-img"><img src="/cover-set/cover-002-practical-ai.png" alt="AI-curious? This is the bit no one tells you. Cover image: an acid arrow pasting content into a clipboard." loading="lazy"><span class="c-num">Issue 002</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 002</span><span class="dot"></span><span class="muted"><time datetime="2026-04-25">25 Apr 2026</time></span></div>
+      <div class="c-meta"><span>Issue 002</span><span class="dot"></span><span>Practical AI</span><span class="muted">4 min read &middot; <time datetime="2026-04-25">25 Apr 2026</time></span></div>
       <h2>AI-curious? This is the bit no one tells you.</h2>
       <p class="blurb">Stop typing questions into AI. Start pasting things in. The free habit that beats any productivity app.</p>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-competency-pyramid/">
+  <a class="cs-card is-row" href="/articles/ai-competency-pyramid/">
     <div class="c-img"><img src="/cover-set/cover-001-adoption.png" alt="The AI Competency Pyramid. Cover showing 20.6m UK workers across 14 levels." loading="lazy"><span class="c-num">Issue 001</span></div>
     <div class="c-body">
-      <div class="c-meta"><span>Issue 001</span><span class="dot"></span><span class="muted"><time datetime="2026-04-20">20 Apr 2026</time></span></div>
+      <div class="c-meta"><span>Issue 001</span><span class="dot"></span><span>Adoption</span><span class="muted">7 min read &middot; <time datetime="2026-04-20">20 Apr 2026</time></span></div>
       <h2>The AI competency pyramid.</h2>
       <p class="blurb">Where 20.6 million UK workers actually sit. 14 levels, 95% at the bottom, and the jump that costs nothing.</p>
       <span class="c-cta">Read the article</span>

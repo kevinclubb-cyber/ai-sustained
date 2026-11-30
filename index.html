@@ -1482,8 +1482,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#about">About</a>
     </nav>
   </header>
-  <script>/* In-page jumps stop below the sticky header (phones): its real height, re-measured only when it changes. */
-  (function(){var h=document.querySelector('.topbar');if(!h||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+8)+'px');}).observe(h);})();</script>
 <!-- ais-ticker:start -->
 <section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Today's top AI news" data-state="loading">
   <div class="ai-ticker__label"><span class="ai-ticker__chip">AI today</span><span class="ai-ticker__time"></span></div>
@@ -1492,6 +1490,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 <noscript><style>#ai-ticker{display:none}</style></noscript>
 <!-- ais-ticker:end -->
+  <script>/* In-page jumps stop below the sticky header (phones): its real height, re-measured only when it changes. */
+  (function(){var h=document.querySelector('.topbar');if(!h||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+8)+'px');}).observe(h);})();</script>
   <section class="hero" id="main" tabindex="-1">
     <div class="hero-content">
       <div class="hero-kicker">Editorial&nbsp;·&nbsp;Case&nbsp;studies&nbsp;· Written&nbsp;in&nbsp;the&nbsp;UK</div>
