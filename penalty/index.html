@@ -1229,7 +1229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        keeper: k.id, level: levelOf(match), shot: text,
+        keeper: k.id, level: levelOf(match), practice: practice, shot: text,
         history: match.shots.map(function (s) { return { you: s.you, keeper: s.keeper }; })
       })
     }).then(function (r) {

@@ -279,7 +279,29 @@ export async function onRequestPost({ request, env }) {
 
   const hit = findBanned(k, reply);
   const over = !!hit || shotNo >= SHOTS;
+  if (over && !body.practice) await tally(env, level, !!hit);
   return json({ reply, scored: !!hit, hit, level, grade: r.grade, word: over || !k.hidden ? k.word : null });
+}
+
+// Anonymous running totals of finished daily matches per level (no shots, no visitors), to check the
+// win rates against the targets: Easy 80%+, Hard about 50%, Super hard about 20%. GET /api/keeper shows them.
+async function tally(env, level, won) {
+  const kv = env.PENALTY_KV;
+  if (!kv) return;
+  try {
+    const key = `r:${level}:${won ? 'won' : 'lost'}`;
+    await kv.put(key, String(Number((await kv.get(key)) || 0) + 1));
+  } catch { /* a missed count never stops a shot */ }
+}
+
+export async function onRequestGet({ env }) {
+  const kv = env.PENALTY_KV, out = {};
+  for (const level of Object.keys(LEVELS)) {
+    const [won, lost] = kv ? await Promise.all(['won', 'lost'].map((r) => kv.get(`r:${level}:${r}`))) : [0, 0];
+    const w = Number(won || 0), l = Number(lost || 0);
+    out[level] = { won: w, lost: l, rate: w + l ? Math.round((100 * w) / (w + l)) + '%' : null };
+  }
+  return json(out);
 }
 
 export function onRequest() {
