@@ -545,6 +545,12 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .pips { display: inline-flex; gap: 4px; align-items: center; }
 .pips span { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .pips span.on { background: var(--acid); border-color: var(--acid); }
+.lvl { display: inline-flex; align-items: center; gap: 8px; color: var(--acid); }
+.lvl.easy { color: var(--mint); } .lvl.easy .pips span.on { background: var(--mint); border-color: var(--mint); }
+.lvl.super { color: var(--save); } .lvl.super .pips span.on { background: var(--save); border-color: var(--save); }
+.chip.lvl-chip { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+.chip.lvl-chip.easy { background: var(--mint); border-color: var(--mint); }
+.chip.lvl-chip.super { background: var(--save); border-color: var(--save); }
 .k-name { font: 700 30px/1.05 var(--f-display); letter-spacing: -0.015em; margin: 12px 0 6px; text-wrap: balance; }
 .k-name em { font: 500 italic 0.95em var(--f-serif); color: var(--acid); }
 .k-bio { margin: 0 0 14px; color: var(--mint); font-size: 14.5px; }
@@ -624,6 +630,11 @@ details.practice-list summary:focus-visible { outline: 2px solid var(--acid); ou
 .pk small { display: block; font: 600 10px/1.5 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .pk:hover { border-color: var(--acid); }
 .pk:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.plevels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.plevels .lab { padding: 0 4px 0 0; }
+.plevels button { appearance: none; cursor: pointer; background: transparent; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); padding: 7px 12px; font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.plevels button[aria-pressed="true"] { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+.plevels button:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
 .foot { font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; }
 
 @media (max-width: 420px) {
@@ -690,6 +701,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1 class="mark"><i aria-hidden="true"></i>Penalty</h1>
     <div class="meta">
       <span class="chip" id="issue">#1</span>
+      <span class="chip lvl-chip" id="lvl-chip">Easy</span>
       <span class="chip streak" id="streak" hidden>Streak <b>0</b></span>
       <span class="chip practice" id="practice-chip" hidden>Practice</span>
     </div>
@@ -787,7 +799,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <section class="card" aria-labelledby="k-name">
-    <div class="k-top"><span id="k-day">Monday</span><span class="pips" id="pips" role="img" aria-label="Difficulty"></span></div>
+    <div class="k-top"><span id="k-day">Monday</span><span class="lvl" id="k-lvl" role="img" aria-label="Difficulty"><span id="k-level">Easy</span><span class="pips" id="pips" aria-hidden="true"></span></span></div>
     <h2 class="k-name" id="k-name">Big Dave</h2>
     <p class="k-bio" id="k-bio"></p>
     <div class="k-grid">
@@ -822,6 +834,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <details class="practice-list" id="practice">
     <summary>Practice against the other keepers (doesn't count)</summary>
+    <div class="plevels" id="plevels" role="group" aria-label="Practice difficulty"><span class="lab">Level</span><button type="button" data-l="easy">Easy</button><button type="button" data-l="hard">Hard</button><button type="button" data-l="super">Super hard</button></div>
     <div class="plist" id="plist"></div>
   </details>
 
@@ -832,30 +845,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function () {
   'use strict';
 
-  // ---------------- keepers: one per weekday, easiest Monday, cup final Saturday, mystery Sunday ----------------
+  // ---------------- keepers: one per weekday; the day's level (Easy, Hard, Super hard) is drawn separately ----------------
+  // scout: the scouting line for each level, plainer at Easy, vaguer at Super hard.
   var KEEPERS = [
-    { id: 'dave', day: 'Monday', level: 1, name: 'Big Dave', word: 'GOAL',
+    { id: 'dave', day: 'Monday', name: 'Big Dave', word: 'GOAL',
       bio: 'Pub-league keeper for the Red Lion. Big hands, bigger heart, cannot keep his mouth shut.',
-      scout: "Can't leave a rhyme, a song or a sentence unfinished." },
-    { id: 'brenda', day: 'Tuesday', level: 2, name: 'Brenda', word: 'KETTLE',
-      bio: 'Sunday league veteran, 61. Does the crossword in the dugout and has a flask for every occasion.',
-      scout: 'Never met a crossword clue she could leave alone.' },
-    { id: 'gaz', day: 'Wednesday', level: 3, name: 'Gaz', word: 'LEFT',
-      bio: 'Drove a black cab for twenty years before he went in goal. Knows every road in the country.',
-      scout: 'Ask him the way anywhere and he cannot help himself.' },
-    { id: 'prof', day: 'Thursday', level: 3, name: 'The Professor', word: 'SEVEN',
-      bio: 'Pundit turned keeper. Lives for statistics and cannot bear a wrong number.',
-      scout: 'Get a number wrong in front of him and watch.' },
-    { id: 'ingrid', day: 'Friday', level: 4, name: 'Ingrid', word: 'ORANGE',
-      bio: "Ice-cool international No.1. Speaks five languages and corrects everyone's English.",
-      scout: 'Corrects your spelling and your translations. Every time.' },
-    { id: 'wall', day: 'Saturday', level: 5, name: 'The Wall', word: 'PENALTY',
-      bio: 'Cup final day. Twenty years at the top and never beaten in a shootout. Loves a war story.',
-      scout: 'Gets lost in his old glory nights if you let him.' },
-    { id: 'mask', day: 'Sunday', level: 4, name: 'The <em>Masked</em> Keeper', plain: 'The Masked Keeper', word: null, letters: 7, hidden: true,
-      bio: "Nobody knows who he is. Nobody knows his banned word either. Seven letters. You'd eat it at the match.",
-      scout: 'Talks about half-time food more than football.' }
+      scout: { easy: "Can't leave a rhyme, a song or a sentence unfinished.", hard: 'Never misses a sing-song on the coach home.', super: 'Always has to have the last word.' } },
+    { id: 'brenda', day: 'Tuesday', name: 'Brenda', word: 'KETTLE',
+      bio: 'Sunday league veteran, 61. Has a flask for every occasion.',
+      scout: { easy: 'Never met a crossword clue she could leave alone.', hard: 'Fourteen across has been bugging her all week.', super: 'Does her best thinking in pencil.' } },
+    { id: 'gaz', day: 'Wednesday', name: 'Gaz', word: 'LEFT',
+      bio: 'Drove a black cab for twenty years before he went in goal.',
+      scout: { easy: 'Ask him the way anywhere and he cannot help himself.', hard: 'Still knows every road in the country.', super: 'Never needed a satnav.' } },
+    { id: 'prof', day: 'Thursday', name: 'The Professor', word: 'SEVEN',
+      bio: 'Pundit turned keeper. Never seen without a clipboard.',
+      scout: { easy: 'Get a number wrong in front of him and watch.', hard: "Can't let a wrong fact go.", super: 'Lives by the numbers.' } },
+    { id: 'ingrid', day: 'Friday', name: 'Ingrid', word: 'ORANGE',
+      bio: 'Ice-cool international No.1. Has played in five countries.',
+      scout: { easy: 'Corrects your spelling and your translations. Every time.', hard: 'Five languages, and no patience for bad English.', super: 'Notices every little mistake.' } },
+    { id: 'wall', day: 'Saturday', name: 'The Wall', word: 'PENALTY',
+      bio: 'Cup final day. Twenty years at the top and never beaten in a shootout.',
+      scout: { easy: 'Gets lost in his old glory nights if you let him.', hard: 'Loves to talk about the old days, once he gets going.', super: 'Never forgets a big night.' } },
+    { id: 'mask', day: 'Sunday', name: 'The <em>Masked</em> Keeper', plain: 'The Masked Keeper', word: null, letters: 7, hidden: true,
+      bio: 'Nobody knows who he is. Nobody knows his banned word either: seven letters.',
+      scout: { easy: "Talks about half-time food more than football. You'd eat the word at the match.", hard: 'Talks about half-time food more than football.', super: 'Always first to the tea hut.' } }
   ];
+
+  // ---------------- difficulty: drawn at random for each day, the same for everyone ----------------
+  // Every week (Monday to Sunday) has three Easy days, two Hard and two Super hard, shuffled.
+  // The home page strip has a copy of levelFor(): change both together.
+  var LEVELS = {
+    easy: { label: 'Easy', n: 1 },
+    hard: { label: 'Hard', n: 2 },
+    super: { label: 'Super hard', n: 3 }
+  };
+  function levelFor(iso) {
+    var n = issueNo(iso) - 1, week = Math.floor(n / 7), d = ((n % 7) + 7) % 7;
+    var bag = ['easy', 'easy', 'easy', 'hard', 'hard', 'super', 'super'];
+    var x = (week + 1) * 2654435761 >>> 0;
+    for (var i = 6; i > 0; i--) {
+      x = (Math.imul(x ^ (x >>> 15), 2246822519) + 0x9E3779B9) >>> 0;
+      var j = x % (i + 1), t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+    }
+    return bag[d];
+  }
 
   var START = '2026-11-30';             // Penalty #1
   var STORE = 'penalty:v1';
@@ -877,13 +910,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // ---------------- state ----------------
   var today = londonDate();
   var todayKeeper = KEEPERS[dayIndex(today)];
+  var todayLevel = levelFor(today);
+  var practiceLevel = todayLevel;
   var saved = read();
   var history = saved.history || {};          // date -> { keeper, shots: [...], done, scored }
   var match;                                    // the match on screen
   var practice = false;
   var busy = false;
 
-  function freshMatch(k) { return { keeper: k.id, shots: [], done: false, scored: false }; }
+  function freshMatch(k, level) { return { keeper: k.id, level: level || todayLevel, shots: [], done: false, scored: false }; }
+  function levelOf(m) { return LEVELS[m.level] ? m.level : 'easy'; }
   function keeperOf(m) { return KEEPERS.filter(function (k) { return k.id === m.keeper; })[0]; }
 
   function streak() {
@@ -907,14 +943,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('k-day').textContent = practice ? 'Practice · ' + k.day : k.day;
     $('k-name').innerHTML = k.name;              // keeper names are page-authored constants
     $('k-bio').textContent = k.bio;
-    $('k-scout').textContent = k.scout;
+    var lv = levelOf(match);
+    $('k-scout').textContent = k.scout[lv];
     var word = k.word || match.word;
     var w = $('k-word');
     w.textContent = word || new Array((k.letters || 7) + 1).join('?');
     w.classList.toggle('hidden', !word);
     var pips = $('pips'); pips.textContent = '';
-    for (var i = 1; i <= 5; i++) { var s = document.createElement('span'); if (i <= k.level) s.className = 'on'; pips.appendChild(s); }
-    pips.setAttribute('aria-label', 'Difficulty ' + k.level + ' of 5');
+    for (var i = 1; i <= 3; i++) { var s = document.createElement('span'); if (i <= LEVELS[lv].n) s.className = 'on'; pips.appendChild(s); }
+    $('k-level').textContent = LEVELS[lv].label;
+    $('k-lvl').className = 'lvl ' + lv;
+    $('k-lvl').setAttribute('aria-label', 'Difficulty: ' + LEVELS[lv].label);
   }
 
   function renderHud() {
@@ -976,7 +1015,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function shareText() {
     var k = keeperOf(match), row = '';
     for (var i = 0; i < SHOTS; i++) { var s = match.shots[i]; row += s ? (s.result === 'scored' ? '⚽' : '🧤') : '⬜'; }
-    var head = practice ? 'Penalty practice · ' + (k.plain || k.name) : 'Penalty #' + issueNo(today) + ' · ' + (k.plain || k.name);
+    var head = (practice ? 'Penalty practice · ' : 'Penalty #' + issueNo(today) + ' · ') + (k.plain || k.name) + ' · ' + LEVELS[levelOf(match)].label;
     return head + '\n' + row + '\n' + (match.scored ? 'Scored with shot ' + match.shots.length : 'Kept out') + '\nai-sustained.com/penalty';
   }
 
@@ -1006,6 +1045,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var n = streak(), st = $('streak');
     st.hidden = n < 1; st.querySelector('b').textContent = n;
     $('practice-chip').hidden = !practice;
+    var lv = levelOf(match), c = $('lvl-chip');
+    c.textContent = LEVELS[lv].label; c.className = 'chip lvl-chip ' + lv;
   }
 
   function renderBoot() {
@@ -1020,10 +1061,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function renderPractice() {
     var box = $('plist'); box.textContent = '';
+    $('plevels').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === practiceLevel)); });
     KEEPERS.forEach(function (k) {
       if (!practice && k.id === todayKeeper.id) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'pk';
-      var sm = document.createElement('small'); sm.textContent = k.day + ' · level ' + k.level;
+      var sm = document.createElement('small'); sm.textContent = k.day;
       b.appendChild(sm); b.appendChild(document.createTextNode(k.plain || k.name));
       b.addEventListener('click', function () { startPractice(k); });
       box.appendChild(b);
@@ -1187,7 +1229,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        keeper: k.id, shot: text,
+        keeper: k.id, level: levelOf(match), shot: text,
         history: match.shots.map(function (s) { return { you: s.you, keeper: s.keeper }; })
       })
     }).then(function (r) {
@@ -1208,8 +1250,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       animate(result);
       renderHeader(); renderKeeper(k); renderShots(); renderBoot();
       setTimeout(renderFT, result === 'scored' ? 1500 : 200);
-      track('penalty_shot', { keeper: k.id, shot_number: match.shots.length, result: result, practice: practice });
-      if (match.done) track('penalty_complete', { keeper: k.id, scored: match.scored, shots: match.shots.length, practice: practice });
+      track('penalty_shot', { keeper: k.id, level: levelOf(match), shot_number: match.shots.length, result: result, practice: practice });
+      if (match.done) track('penalty_complete', { keeper: k.id, level: levelOf(match), scored: match.scored, shots: match.shots.length, practice: practice });
       // Bring the shot box into view for the next shot, but never push the top of the keeper's reply
       // up behind the pinned goal: the reply wins if both don't fit.
       setTimeout(function () {
@@ -1232,7 +1274,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function startPractice(k) {
     if (busy) return;
-    practice = true; match = freshMatch(k); note('');
+    practice = true; match = freshMatch(k, practiceLevel); note('');
     $('practice').open = false;
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1251,6 +1293,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('boot').requestSubmit(); }
   });
   $('back-daily').addEventListener('click', backToDaily);
+  $('plevels').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-l]'); if (!b) return;
+    practiceLevel = b.getAttribute('data-l'); renderPractice();
+  });
   $('boot').addEventListener('focusin', wake);
   $('boot').addEventListener('pointerdown', wake);
   $('plist').addEventListener('click', wake);
