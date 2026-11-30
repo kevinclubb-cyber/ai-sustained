@@ -500,6 +500,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   a.cs-card:hover .c-cta { gap: 14px; }
   .c-cta::after { content: '→'; }
 
+  /* ============ CASE STUDY CARDS v2 (30 Nov 2026): frameless, to match the home catalogue ============ */
+  .cs-grid.cs-proof { column-gap: 40px; row-gap: 60px; padding-top: 32px; }
+  .cs-proof .cs-card { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .cs-proof a.cs-card:hover { transform: none; background: none; border-color: transparent; box-shadow: none; }
+  .cs-proof a.cs-card:active { transform: scale(.99); }
+  .cs-proof a.cs-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; border-radius: 12px; }
+  .cs-proof .c-img { aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: rgba(10,15,12,.5); box-shadow: 0 22px 44px -26px rgba(0,0,0,.75), 0 0 0 1px rgba(242,236,217,.08); transition: transform .25s ease, box-shadow .25s ease; }
+  .cs-proof a.cs-card:hover .c-img { transform: translateY(-4px); box-shadow: 0 30px 54px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(232,255,58,.35), 0 0 36px -8px rgba(232,255,58,.18); }
+  .cs-proof a.cs-card:hover .c-img img { transform: scale(1.04); }
+  .cs-proof .c-num, .cs-proof .c-cta { display: none; }
+  .cs-proof .c-body { padding: 20px 4px 0; }
+  .cs-proof .c-meta { font-size: 11px; letter-spacing: .14em; gap: 5px 10px; margin-bottom: 10px; color: var(--mint); }
+  .cs-proof .c-meta .dot { background: var(--mint); }
+  .cs-proof .c-meta .dot ~ .dot { display: none; }
+  .cs-proof .c-meta .muted { flex-basis: 100%; letter-spacing: .1em; }
+  .cs-proof .cs-card h2 { text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .cs-proof a.cs-card:hover h2, .cs-proof a.cs-card:focus-visible h2 { text-decoration-color: var(--acid); }
+  .cs-proof .cs-card p.blurb { flex: none; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .cs-proof .cs-metrics { margin: 18px 0 0; padding-top: 16px; border-top-color: rgba(242,236,217,.12); }
+  @media (min-width: 720px) and (max-width: 940px) { .cs-grid.cs-proof { grid-template-columns: repeat(2, 1fr); column-gap: 28px; } .cs-proof .cs-card h2 { font-size: 22px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .cs-proof .cs-metric .m-val { font-size: 18px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
+  @media (max-width: 640px) { .cs-grid.cs-proof { row-gap: 48px; padding-left: 20px; padding-right: 20px; } .cs-proof .cs-card h2 { font-size: 23px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .cs-proof .cs-metric .m-val { font-size: 19px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
+  @media (prefers-reduced-motion: reduce) { .cs-proof a.cs-card:hover .c-img, .cs-proof a.cs-card:hover .c-img img { transform: none; } }
+
   /* ============ WORK-WITH-ME ============ */
   .work { max-width: 1280px; margin: 0 auto; padding: 16px 32px 8px; }
   .work-inner { background: var(--acid); color: var(--ink); border-radius: 8px; padding: 44px 40px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; position: relative; overflow: hidden; }
@@ -656,15 +679,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="cs-grid">
+<section class="cs-grid cs-proof">
   <!-- CASE STUDY 001 — Shadow AI / ask the workforce (live) -->
   <a class="cs-card" href="/case-studies/shadow-ai-ask-the-workforce/">
     <div class="c-img">
       <img src="/case-studies/shadow-ai-ask-the-workforce/tile.webp" alt="Tile art for case study 001, asking the workforce about shadow AI use." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/shadow-ai-ask-the-workforce/cover.png'">
-      <span class="c-num">Case study 001</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 001</span>
+        <span class="dot"></span>
         <span>Agentic AI · Shadow AI</span>
         <span class="dot"></span>
         <span class="muted">AI adoption</span>
@@ -684,10 +708,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/single-source-of-truth/">
     <div class="c-img">
       <img src="/case-studies/single-source-of-truth/tile.webp" alt="Tile art for case study 002, many source systems joined into one governed warehouse." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/single-source-of-truth/cover.png'">
-      <span class="c-num">Case study 002</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 002</span>
+        <span class="dot"></span>
         <span>Data platform · Integration</span>
         <span class="dot"></span>
         <span class="muted">Multi-site · 1,400–1,800 sites</span>
@@ -707,10 +732,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/charles-virtual-agent/">
     <div class="c-img">
       <img src="/case-studies/charles-virtual-agent/tile.webp?v=2" alt="Tile art for case study 003, Charles, a semi-autonomous virtual agent." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/charles-virtual-agent/cover.png'">
-      <span class="c-num">Case study 003</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 003</span>
+        <span class="dot"></span>
         <span>Agentic AI · Virtual agents</span>
         <span class="dot"></span>
         <span class="muted">AI adoption</span>
@@ -730,10 +756,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/teach-it-once/">
     <div class="c-img">
       <img src="/case-studies/teach-it-once/cover.webp" alt="Cover art for case study 004 — a tabbed binder of written procedures under a single desk lamp." loading="lazy">
-      <span class="c-num">Case study 004</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 004</span>
+        <span class="dot"></span>
         <span>Practical AI · Skills</span>
         <span class="dot"></span>
         <span class="muted">AI adoption</span>
@@ -753,10 +780,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/screenshot-paste-build/">
     <div class="c-img">
       <img src="/case-studies/screenshot-paste-build/cover_cs005.webp" alt="Cover art for case study 005, a laptop showing a grid of quiz results with one row highlighted in acid yellow, a phone propped beside it mid-screenshot." loading="lazy">
-      <span class="c-num">Case study 005</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 005</span>
+        <span class="dot"></span>
         <span>AI Made Simple · No-code</span>
         <span class="dot"></span>
         <span class="muted">HubSpot · Quiz analytics</span>
@@ -776,10 +804,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/working-is-not-shipped/">
     <div class="c-img">
       <img src="/case-studies/working-is-not-shipped/cover.webp" alt="A single desk lamp lighting a stack of printed code, a green ring binder marked Review open beside it, one page pulled out and marked in acid-yellow highlighter." loading="lazy">
-      <span class="c-num">Case study 006</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 006</span>
+        <span class="dot"></span>
         <span>Vibe coding · Code review</span>
         <span class="dot"></span>
         <span class="muted">Production readiness · AI governance</span>
@@ -798,10 +827,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/pause-before-you-paste/">
     <div class="c-img">
       <img src="/case-studies/pause-before-you-paste/cover.webp" alt="An open office photocopier in a dark room, the lid raised and a sheet of printed rows on the glass, the scan bar halted at the edge of the page, its thin acid-lime line the only light. A mug sits beside it." loading="lazy">
-      <span class="c-num">Case study 007</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 007</span>
+        <span class="dot"></span>
         <span>AI governance &middot; Shadow AI</span>
         <span class="dot"></span>
         <span class="muted">Claude Team &middot; UK GDPR</span>
@@ -820,10 +850,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="cs-card" href="/case-studies/the-tool-reads-the-data/">
     <div class="c-img">
       <img src="/case-studies/the-tool-reads-the-data/cover.webp" alt="A dim back office at night: a deep filing drawer pulled open and packed with worn cream record wallets, a sheet with a pencil-drawn flowchart lying on top of the cabinet, and a closed laptop with one small acid-lime status light glowing." loading="lazy">
-      <span class="c-num">Case study 008</span>
     </div>
     <div class="c-body">
       <div class="c-meta">
+        <span>Case 008</span>
+        <span class="dot"></span>
         <span>Data residency &middot; Practical AI</span>
         <span class="dot"></span>
         <span class="muted">Claude Code &middot; UK GDPR</span>
