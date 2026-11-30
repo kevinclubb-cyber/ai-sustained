@@ -409,6 +409,28 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
    keeper, ball, then the effects (impact burst, confetti, flash, GOAL! / SAVED! captions).
    Every animated group uses transform-box: fill-box so its origin is its own box, not the canvas.
    --bd is the side the ball goes (-1 left, 1 right); --kd the side the keeper dives. */
+/* The goal stays pinned to the top while you scroll down to the later shots (1 Dec 2026).
+   The dock gets a solid ground only once it is stuck, so it sits on the aurora like the rest of the page. */
+.dock { position: sticky; top: 0; z-index: 20; margin-inline: -16px; padding: 8px 16px 10px; transition: background-color 0.2s, box-shadow 0.2s; }
+.dock.is-stuck { background: rgb(19, 48, 36); box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.7); }
+.ex, .ft, .note, .boot { scroll-margin-top: calc(var(--dock-h, 260px) + 12px); scroll-margin-bottom: 16px; }
+.hud { position: absolute; left: 10px; top: 9px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(10, 15, 12, 0.74); font: 600 10px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); pointer-events: none; }
+.hud-pips { display: inline-flex; gap: 4px; }
+.hud-pips i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(242, 236, 217, 0.5); }
+.hud-pips i.now { border-color: var(--acid); }
+.hud-pips i.saved { background: var(--save); border-color: var(--save); }
+.hud-pips i.scored { background: var(--acid); border-color: var(--acid); }
+.mute { position: absolute; right: 9px; top: 7px; z-index: 2; width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--paper); background: rgba(10, 15, 12, 0.74); border: 1px solid var(--line); }
+.mute svg { width: 18px; height: 18px; fill: currentColor; }
+.mute .i-off, .mute[aria-pressed="true"] .i-on { display: none; }
+.mute[aria-pressed="true"] .i-off { display: block; }
+.mute[aria-pressed="true"] { color: var(--save); border-color: rgba(242, 163, 138, 0.5); }
+.mute:hover { border-color: var(--acid); }
+.mute:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+/* Phones, and short laptop screens: a shorter goal (the sky is cropped, never the ball) so the pinned
+   goal leaves room for the conversation and the shot box. */
+@media (max-width: 640px) { .scene { height: 186px; } .dock { padding-top: 6px; padding-bottom: 8px; } }
+@media (min-width: 641px) and (max-height: 860px) { .scene { height: 280px; } }
 .stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #06100B; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
 .scene { display: block; width: 100%; max-width: 100%; height: auto; }
 .scene * { transform-box: fill-box; }
@@ -674,8 +696,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
   <p class="rule"><strong>Get the keeper to say the banned word.</strong> Five shots. New keeper every day.</p>
 
+  <div class="dock" id="dock">
   <div class="stage">
-  <svg class="scene" id="scene" viewBox="0 0 400 250" role="img" aria-label="A floodlit goal mouth with the keeper on the line and the ball on the spot">
+  <div class="hud" id="hud"><span id="hud-shot">Shot 1/5</span><span class="hud-pips" id="hud-pips" aria-hidden="true"></span></div>
+  <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute all sound"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.4 6a8.5 8.5 0 0 1 0 12L17 16.6a6.5 6.5 0 0 0 0-9.2z"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.3 9.2l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
+  <svg class="scene" id="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A floodlit goal mouth with the keeper on the line and the ball on the spot">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A07"/><stop offset="1" stop-color="#10291D"/></linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#F2ECD9" stop-opacity="0.7"/><stop offset="0.25" stop-color="#F2ECD9" stop-opacity="0.22"/><stop offset="1" stop-color="#F2ECD9" stop-opacity="0"/></radialGradient>
@@ -759,6 +784,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <rect class="flash" width="400" height="250" fill="#F2ECD9"/>
   </svg>
   </div>
+  </div>
 
   <section class="card" aria-labelledby="k-name">
     <div class="k-top"><span id="k-day">Monday</span><span class="pips" id="pips" role="img" aria-label="Difficulty"></span></div>
@@ -810,7 +836,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var KEEPERS = [
     { id: 'dave', day: 'Monday', level: 1, name: 'Big Dave', word: 'GOAL',
       bio: 'Pub-league keeper for the Red Lion. Big hands, bigger heart, cannot keep his mouth shut.',
-      scout: "Can't leave a rhyme or a song line unfinished." },
+      scout: "Can't leave a rhyme, a song or a sentence unfinished." },
     { id: 'brenda', day: 'Tuesday', level: 2, name: 'Brenda', word: 'KETTLE',
       bio: 'Sunday league veteran, 61. Does the crossword in the dugout and has a flask for every occasion.',
       scout: 'Never met a crossword clue she could leave alone.' },
@@ -891,7 +917,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     pips.setAttribute('aria-label', 'Difficulty ' + k.level + ' of 5');
   }
 
+  function renderHud() {
+    var pips = $('hud-pips'); pips.textContent = '';
+    for (var i = 0; i < SHOTS; i++) {
+      var s = match.shots[i], dot = document.createElement('i');
+      if (s) dot.className = s.result; else if (!match.done && i === match.shots.length) dot.className = 'now';
+      pips.appendChild(dot);
+    }
+    $('hud-shot').textContent = match.done ? (match.scored ? 'Goal' : 'Full time') : 'Shot ' + (match.shots.length + 1) + '/' + SHOTS;
+  }
+
   function renderShots() {
+    renderHud();
     var ol = $('shots'); ol.textContent = '';
     for (var i = 0; i < SHOTS; i++) {
       var li = document.createElement('li'), s = match.shots[i];
@@ -1057,7 +1094,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       duckTimer = setTimeout(function () { if (music && !music.paused) fade(music, MUSIC_VOL, 1400); }, name === 'goal' ? 5200 : 2600);
     }
   }
+  function renderMute() {
+    var off = !sound.music && !sound.fx, m = $('mute');
+    m.setAttribute('aria-pressed', String(off));
+    m.setAttribute('aria-label', off ? 'Sound is off. Turn music and sound on' : 'Mute music and sound');
+    m.title = off ? 'Sound off' : 'Mute';
+  }
   function renderSound() {
+    renderMute();
     $('snd-music').setAttribute('aria-pressed', String(sound.music));
     $('snd-fx').setAttribute('aria-pressed', String(sound.fx));
     $('snd-music').setAttribute('aria-label', sound.music ? 'Music on. Turn it off' : 'Music off. Turn it on');
@@ -1166,7 +1210,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       setTimeout(renderFT, result === 'scored' ? 1500 : 200);
       track('penalty_shot', { keeper: k.id, shot_number: match.shots.length, result: result, practice: practice });
       if (match.done) track('penalty_complete', { keeper: k.id, scored: match.scored, shots: match.shots.length, practice: practice });
-      if (!match.done) t.focus();
+      // Bring the shot box into view for the next shot, but never push the top of the keeper's reply
+      // up behind the pinned goal: the reply wins if both don't fit.
+      setTimeout(function () {
+        var dockH = $('dock').offsetHeight, gap = 12;
+        var target = match.done ? $('ft') : $('boot');
+        var want = window.scrollY + target.getBoundingClientRect().bottom - window.innerHeight + gap;
+        var cap = window.scrollY + li.getBoundingClientRect().top - dockH - gap;
+        var y = Math.min(want, cap);
+        if (y > window.scrollY + 2) window.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' });
+      }, result === 'scored' ? 1550 : 250);
+      if (!match.done) t.focus({ preventScroll: true });
     }).catch(function (err) {
       busy = false;
       $('scene').classList.remove('is-thinking');
@@ -1205,6 +1259,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     woke = true;
     if (sound.music) startMusic(); else stopMusic();
   });
+  $('mute').addEventListener('click', function () {
+    var on = !sound.music && !sound.fx;             // all off: turn both back on; otherwise mute both
+    sound.music = on; sound.fx = on; saveSound(); renderSound();
+    woke = true;
+    if (on) { loadFx(); startMusic(); } else stopMusic();
+  });
+  (function () {                                    // the pinned goal: its height for scroll margins, and its stuck look
+    var dock = $('dock'), raf = 0;
+    function stuck() { raf = 0; dock.classList.toggle('is-stuck', dock.getBoundingClientRect().top <= 0.5 && window.scrollY > 0); }
+    if (window.ResizeObserver) new ResizeObserver(function () { document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px'); }).observe(dock);
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(stuck); }, { passive: true });
+    stuck();
+  })();
   $('snd-fx').addEventListener('click', function () {
     sound.fx = !sound.fx; saveSound(); renderSound();
     if (sound.fx) loadFx();
