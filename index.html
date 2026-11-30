@@ -622,15 +622,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .btn-key:focus-visible{outline:none}
   .btn-key:focus-visible .face{outline:2px solid var(--paper);outline-offset:3px}
   .quiz-key .face{letter-spacing:.12em;text-transform:uppercase}
-  /* Penalty key (30 Nov 2026): the dark twin of the quiz key, for the daily game */
-  .pen-key .base{background:linear-gradient(180deg,#0E2A1D 0%,#050C08 100%)}
-  .pen-key .face{gap:10px;color:var(--acid);letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#2D6A4F 0%,#1B4332 55%,#153627 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 -3px 4px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(232,255,58,.6)}
-  .pen-key .face::after{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0))}
-  .pen-key:hover .face{background:linear-gradient(180deg,#367B5C 0%,#215440 55%,#183D2C 100%)}
-  .pen-key .face svg{width:20px;height:20px;flex:none}
-  .pen-key:hover .face svg{animation:penSpin .8s cubic-bezier(.3,.7,.4,1)}
-  @keyframes penSpin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.pen-key:hover .face svg{animation:none}}
   @media (max-width:720px){.btn-key,.btn-key.w264{width:100%}}
   /* ============ QUIZ CTA: FULL-SCREEN CONFETTI DISSOLVE ============ */
   .confetti-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none}
@@ -1488,7 +1479,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#editorial" class="active">Editorial</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/ledger/">Ledger</a>
-      <a href="/penalty/" data-pen="top_nav">Penalty</a>
+      <a href="#daily" data-play="top_nav">Play</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -1509,7 +1500,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="deck">The AI stories that matter, and what they mean for work, business and school in the UK. Plain English from <strong>someone who builds with it every&nbsp;day</strong>, with the case studies as receipts.</p>
       <div class="hero-lanes">
         <a class="btn-key quiz-key w264" id="quiz-cta" href="/learn/score/"><span class="base"></span><span class="face">Take the Quiz</span></a>
-        <a class="btn-key pen-key w264" id="penalty-cta" href="/penalty/" data-pen="hero_key"><span class="base"></span><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>Play Penalty</span></a>
       </div>
     </div>
   </section>
@@ -2208,86 +2198,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
   </section>
 
-  <!-- ============ PENALTY: TODAY'S KEEPER (30 Nov 2026) ============ -->
-  <!-- The daily game's hook: today's keeper and banned word, or how today's match went on this device.
-       The keeper rota mirrors KEEPERS in /penalty/index.html (Monday first); change both together. -->
+  <!-- ============ DAILY GAMES (draft, Dec 2026) ============ -->
+  <!-- The one home-page entry for the games. Sits under the editorial, never above it: the games exist
+       to bring readers back, the editorial is the point. Each tile shows today's game, or how this device
+       got on today. Penalty's keeper rota and levelFor() mirror /penalty/index.html; change both together.
+       One Shot's task title comes from GET /api/oneshot. -->
   <style>
-    .pen-strip { max-width: 1280px; margin: 0 auto 18px; padding: 0 32px; }
-    .pen-strip-inner {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px;
-      background: linear-gradient(100deg, rgba(10,15,12,0.55), rgba(27,67,50,0.35));
-      border: 1px solid rgba(242,236,217,0.16); border-left: 4px solid #E8FF3A; border-radius: 4px;
-      padding: 16px 22px; text-decoration: none; color: #F2ECD9;
-      transition: transform .2s, border-color .2s, box-shadow .2s;
-    }
-    .pen-strip-inner:hover { transform: translateY(-3px); border-color: rgba(232,255,58,0.4); box-shadow: 0 18px 40px rgba(10,15,12,0.35); }
-    .pen-strip-inner:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 3px; }
-    .pen-ball { width: 34px; height: 34px; flex: none; animation: penBounce 1.6s cubic-bezier(.5,0,.5,1) infinite; }
-    @keyframes penBounce { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-7px) rotate(140deg); } }
-    .pen-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 320px; }
-    .pen-tag { font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #E8FF3A; }
-    .pen-figure { font: 600 22px/1.25 'Space Grotesk', sans-serif; color: #F2ECD9; }
-    .pen-figure b { color: #E8FF3A; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; }
-    .pen-sub { font: 400 12.5px/1.45 'JetBrains Mono', monospace; color: #8FA398; }
-    .pen-go { margin-left: auto; font: 700 14px/1 'Space Grotesk', sans-serif; color: #0A0F0C; background: #E8FF3A; border-radius: 999px; padding: 12px 18px; white-space: nowrap; box-shadow: 0 4px 0 #9DB324; }
-    .pen-strip-inner:hover .pen-go { background: #F4FF7A; }
+    .daily { max-width: 1280px; margin: 0 auto 22px; padding: 0 32px; scroll-margin-top: 96px; }
+    .daily-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+    .daily-head h2 { margin: 0; font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #A9C5B4; }
+    .daily-head h2 b { color: #E8FF3A; font-weight: 600; }
+    .daily-head span { font: 500 11px/1.3 'JetBrains Mono', monospace; color: #8FA398; }
+    .daily-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dg { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 4px 14px; padding: 14px 18px; text-decoration: none; color: #F2ECD9;
+      background: rgba(10,15,12,0.45); border: 1px solid rgba(242,236,217,0.14); border-radius: 6px; transition: transform .2s, border-color .2s, background .2s; }
+    .dg:hover { transform: translateY(-2px); border-color: rgba(232,255,58,0.45); background: rgba(10,15,12,0.6); }
+    .dg:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 3px; }
+    .dg svg { width: 30px; height: 30px; grid-row: span 2; }
+    .dg-name { font: 600 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #E8FF3A; }
+    .dg-line { font: 600 16.5px/1.3 'Space Grotesk', sans-serif; grid-column: 2; min-width: 0; }
+    .dg-line b { font-family: 'JetBrains Mono', monospace; color: #E8FF3A; letter-spacing: 0.05em; font-weight: 700; }
+    .dg-go { grid-column: 3; grid-row: 1 / span 2; font: 700 13px/1 'Space Grotesk', sans-serif; color: #E8FF3A; white-space: nowrap; }
+    .dg:hover .dg-go { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 760px) { .daily-grid { grid-template-columns: 1fr; gap: 8px; } }
     @media (max-width: 640px) {
-      .pen-strip { padding: 0 20px; }
-      .pen-strip-inner { padding: 14px 16px; }
-      .pen-ball { display: none; }
-      .pen-figure { font-size: 19px; }
-      .pen-go { margin-left: 0; width: 100%; text-align: center; }
+      .daily-head span { display: none; }
+      .dg { padding: 12px 14px; gap: 2px 12px; grid-template-columns: 28px 1fr auto; }
+      .dg svg { width: 26px; height: 26px; }
+      .dg-line { font-size: 15.5px; }
     }
-    @media (prefers-reduced-motion: reduce) { .pen-ball { animation: none; } .pen-strip-inner:hover { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .dg { transition: none; } .dg:hover { transform: none; } }
   </style>
-  <section class="pen-strip" aria-label="Penalty, the daily game">
-    <a class="pen-strip-inner" href="/penalty/" data-pen="daily_strip">
-      <svg class="pen-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>
-      <span class="pen-text">
-        <span class="pen-tag" id="pen-tag">Penalty · the daily game</span>
-        <span class="pen-figure" id="pen-figure">Get the AI keeper to say the banned word.</span>
-        <span class="pen-sub" id="pen-sub">Five shots. A new keeper every day.</span>
-      </span>
-      <span class="pen-go" id="pen-go">Take your shots &rarr;</span>
-    </a>
+  <section class="daily" id="daily" aria-labelledby="daily-h">
+    <div class="daily-head"><h2 id="daily-h">Daily <b>·</b> two minutes each</h2><span>New every midnight</span></div>
+    <div class="daily-grid">
+      <a class="dg" href="/penalty/" data-play="penalty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>
+        <span class="dg-name" id="dg-pen-name">Penalty</span>
+        <span class="dg-line" id="dg-pen-line">Get the AI keeper to say the banned word.</span>
+        <span class="dg-go" id="dg-pen-go">Play &rarr;</span>
+      </a>
+      <a class="dg" href="/one-shot/" data-play="oneshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#E8FF3A" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#A9C5B4" stroke-width="1.6"/><circle cx="12" cy="12" r="1.8" fill="#E8FF3A"/></svg>
+        <span class="dg-name" id="dg-os-name">One Shot</span>
+        <span class="dg-line" id="dg-os-line">One task, one prompt, marked out of 100.</span>
+        <span class="dg-go" id="dg-os-go">Play &rarr;</span>
+      </a>
+    </div>
   </section>
   <script>
   (function () {
-    // Today's keeper by the London date, and this device's result if today's match is already played.
+    var $ = function (id) { return document.getElementById(id); };
+    var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+    var no = Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse('2026-11-30T12:00:00Z')) / 864e5) + 1;
+    function mine(store) { try { var v = JSON.parse(localStorage.getItem(store)) || {}; return v.history ? v.history[iso] : v[iso]; } catch (e) { return null; } }
+    function line(id, text, word) { var el = $(id); el.textContent = text; if (word) { var b = document.createElement('b'); b.textContent = word; el.appendChild(b); } }
+    // Penalty: today's keeper, word and level (same draw as levelFor() in /penalty/), or today's result.
     try {
       var ROTA = [['Big Dave', 'GOAL'], ['Brenda', 'KETTLE'], ['Gaz', 'LEFT'], ['The Professor', 'SEVEN'], ['Ingrid', 'ORANGE'], ['The Wall', 'PENALTY'], ['The Masked Keeper', null]];
-      var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
       var k = ROTA[(new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7];
-      var no = Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse('2026-11-30T12:00:00Z')) / 864e5) + 1;
-      var $ = function (id) { return document.getElementById(id); };
-      // Same draw as levelFor() in penalty/index.html: each week has 3 Easy, 2 Hard, 2 Super hard days, shuffled.
       var lv = (function () {
         var n = no - 1, week = Math.floor(n / 7), d = ((n % 7) + 7) % 7;
-        var bag = ['Easy', 'Easy', 'Easy', 'Hard', 'Hard', 'Super\u00a0hard', 'Super\u00a0hard'];
+        var bag = ['Easy', 'Easy', 'Easy', 'Hard', 'Hard', 'Super hard', 'Super hard'];
         var x = (week + 1) * 2654435761 >>> 0;
-        for (var i = 6; i > 0; i--) {
-          x = (Math.imul(x ^ (x >>> 15), 2246822519) + 0x9E3779B9) >>> 0;
-          var j = x % (i + 1), t = bag[i]; bag[i] = bag[j]; bag[j] = t;
-        }
+        for (var i = 6; i > 0; i--) { x = (Math.imul(x ^ (x >>> 15), 2246822519) + 0x9E3779B9) >>> 0; var j = x % (i + 1), t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
         return bag[d];
       })();
-      $('pen-tag').textContent = 'Penalty #' + no + ' \u00b7 today\u2019s keeper \u00b7 ' + lv;
-      var fig = $('pen-figure'); fig.textContent = k[0] + ' \u00b7 banned word ';
-      var b = document.createElement('b'); b.textContent = k[1] || '???????'; fig.appendChild(b);
-      $('pen-sub').textContent = k[1] ? 'Get the AI keeper to say it. Five shots.' : 'Nobody knows the word. Seven letters. Five shots to find it.';
-      var m = null; try { m = (JSON.parse(localStorage.getItem('penalty:v1')) || {}).history; m = m && m[iso]; } catch (e) {}
-      if (m && m.done) {
-        $('pen-sub').textContent = m.scored ? 'You scored on shot ' + m.shots.length + '. A new keeper at midnight.' : 'You were kept out today. A new keeper at midnight.';
-        $('pen-go').textContent = 'See your result \u2192';
-      } else if (m && m.shots && m.shots.length) {
-        $('pen-sub').textContent = (5 - m.shots.length) + ' shot' + (m.shots.length === 4 ? '' : 's') + ' left today.';
-        $('pen-go').textContent = 'Back to the spot \u2192';
-      }
+      $('dg-pen-name').textContent = 'Penalty #' + no + ' · ' + lv;
+      var m = mine('penalty:v1');
+      if (m && m.done) { line('dg-pen-line', m.scored ? 'You beat ' + k[0] + ' on shot ' + m.shots.length + '.' : k[0] + ' kept you out today.'); $('dg-pen-go').textContent = 'Result →'; }
+      else line('dg-pen-line', k[0] + ' · banned word ', k[1] || '???????');
     } catch (e) {}
-    // Clicks on either way in (hero key, this strip) go to GA4 as select_content.
-    document.querySelectorAll('[data-pen]').forEach(function (a) {
+    // One Shot: today's task title, or today's score on this device.
+    try {
+      var o = mine('oneshot:v1');
+      $('dg-os-name').textContent = 'One Shot #' + no;
+      if (o && typeof o.score === 'number') { line('dg-os-line', 'You scored ' + o.score + '/100 today.'); $('dg-os-go').textContent = 'Result →'; }
+      else fetch('/api/oneshot?n=' + no).then(function (r) { return r.json(); }).then(function (t) { if (t && t.title) line('dg-os-line', 'Today: ' + t.title); }).catch(function () {});
+    } catch (e) {}
+    // Clicks go to GA4 as select_content; source says which way in.
+    document.querySelectorAll('[data-play]').forEach(function (a) {
       a.addEventListener('click', function () {
-        if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'game', content_id: 'penalty', source: a.getAttribute('data-pen'), transport_type: 'beacon' });
+        var src = a.getAttribute('data-play'), game = src === 'top_nav' ? 'daily' : src;
+        if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'game', content_id: game, source: src === 'top_nav' ? 'top_nav' : 'daily_block', transport_type: 'beacon' });
       });
     });
   })();
