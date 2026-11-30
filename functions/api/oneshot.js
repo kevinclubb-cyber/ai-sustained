@@ -10,7 +10,8 @@
 // Claude never picks the number.
 //
 // Uses the same Cloudflare settings as Penalty: ANTHROPIC_API_KEY (Kevin's personal key), the
-// optional ONESHOT_MODEL (else PENALTY_MODEL), and the PENALTY_KV binding for caps and today's scores.
+// optional ONESHOT_MODEL (runs the player's prompt; else PENALTY_MODEL) and ONESHOT_MARKER_MODEL (marks it;
+// default Sonnet 5.5), and the PENALTY_KV binding for caps and today's scores.
 // The player's prompt and the AI's output are not stored; only the score is added to today's tally.
 
 // Each task: what the player sees (title, brief), the hidden checklist for the prompt (must), checks on
@@ -137,6 +138,7 @@ const ECONOMY = [
 ];
 
 const MAX_PROMPT = 600;
+const MARKER_MODEL = 'claude-sonnet-5-5';   // marking needs steadier judgement than running the prompt does
 const PER_VISITOR_DAY = 20;
 const START = '2026-11-30';    // One Shot #1, the same day as Penalty #1
 
@@ -168,7 +170,7 @@ async function claude(env, body) {
       'anthropic-version': '2026-10-21',
       'anthropic-beta': 'server-side-fallback-2026-07-01'
     },
-    body: JSON.stringify({ model: env.ONESHOT_MODEL || env.PENALTY_MODEL || 'claude-opus-5-5', fallbacks: 'default', ...body })
+    body: JSON.stringify({ model: env.ONESHOT_MODEL || env.PENALTY_MODEL || 'claude-opus-5-5', fallbacks: 'default', ...body })   // body.model wins
   });
   if (res.status === 401 || res.status === 403) throw { code: 'not_configured', status: 503 };
   if (res.status === 429 || res.status === 529) throw { code: 'busy', status: 503 };
@@ -263,6 +265,7 @@ export async function onRequestPost({ request, env }) {
 
     // 2. Mark it.
     const mark = await claude(env, {
+      model: env.ONESHOT_MARKER_MODEL || MARKER_MODEL,
       max_tokens: 2000,
       system: markerInstructions(task),
       messages: [{ role: 'user', content: `<prompt>\n${prompt}\n</prompt>\n\n<output>\n${output || '(The AI declined or gave no answer.)'}\n</output>` }],
