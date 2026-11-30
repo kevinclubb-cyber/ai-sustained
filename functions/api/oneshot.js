@@ -1,4 +1,4 @@
-// One Shot: a daily prompt-writing test. Cloudflare Pages Function at /api/oneshot. PROTOTYPE.
+// One Shot: a daily prompt-writing test. Cloudflare Pages Function at /api/oneshot. Live since 30 Nov 2026.
 //
 //   GET  /api/oneshot?n=3    the brief for task n (n is the daily issue number; tasks repeat every 14 days)
 //   POST /api/oneshot        { n, prompt } -> runs the player's prompt, marks it, returns the score

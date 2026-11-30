@@ -326,7 +326,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="A daily test of prompt writing from AI Sustained. One task, one prompt, one shot at 100.">
 <meta name="author" content="Kevin Clubb">
 <link rel="canonical" href="https://ai-sustained.com/one-shot/">
-<meta name="robots" content="noindex, nofollow"><!-- PROTOTYPE: not linked from the site, not in the sitemap -->
+<meta name="robots" content="index, follow">
 <meta property="og:title" content="One Shot: how good is your prompting?">
 <meta property="og:description" content="One task. One prompt. One shot at 100.">
 <meta property="og:type" content="website">
@@ -498,8 +498,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="wrap">
   <a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a>
 
-  <div class="proto" role="note">
-    <span>Prototype · not linked from the site</span>
+  <!-- Testing bar: only shown with ?proto in the address. Lets you play any of the 14 tasks and reset. -->
+  <div class="proto" id="proto" role="note" hidden>
+    <span>Test mode · any task, resettable</span>
     <label for="pick" class="sr">Task</label>
     <select id="pick" aria-label="Try another day's task"></select>
     <button type="button" id="reset">Reset this task</button>
@@ -581,7 +582,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var n = todayN, saved = read(), busy = false;
   var key = function () { return n === todayN ? today : 'task-' + n; };   // other days' tasks are prototype try-outs
 
-  // ---------- prototype picker: play any of the 14 tasks ----------
+  // ---------- test mode (?proto): play any of the 14 tasks, reset a played one ----------
+  if (/[?&]proto\b/.test(location.search)) $('proto').hidden = false;
   var pick = $('pick');
   for (var i = 0; i < TASKS; i++) {
     var o = document.createElement('option'), m = todayN + i;
