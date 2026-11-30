@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 
 EXCLUDE = re.compile(
-    r"^(learn/|article-score-cta-snippet\.html$|case-studies/ifg-data-platform/)"
+    r"^(learn/|penalty/|article-score-cta-snippet\.html$|case-studies/ifg-data-platform/)"
     r"|/(cover-source|[a-z_]+_cover|[a-z_]+_feed|pilot-competency-pyramid-index)\.html$"
 )
 

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted — it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Cookie choices');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Your call on cookies</h2>'
+      +    '<p>I use a few cookies to see which articles land and where people give up reading. '
+      +    'Nothing fires until you choose. Reject and the site works exactly the same. '
+      +    '<a href="' + POLICY + '">Read the privacy notice</a>.</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Accept all</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Reject all</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Choose what I share</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Strictly necessary','Keeps the site working and secure. Always on, and exempt from consent under PECR.',true,true)
+      +    row('analytics','Audience measurement','Google Analytics. Which pages get read, roughly where visitors come from.',!!current.analytics,false)
+      +    row('recording','Session recording','Microsoft Clarity. Anonymised replays and heatmaps showing where people scroll and stop. Text you type is masked.',!!current.recording,false)
+      +    row('marketing','Marketing','TikTok and Meta advertising pixels. Not currently active, listed so this notice stays honest when they are.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Save my choices</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Hide options' : 'Choose what I share';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Hide options';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div — on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacy';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Cookie choices';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener — also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave — they
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- End AI Sustained consent -->
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Penalty | AI Sustained</title>
+<meta name="description" content="A daily game from AI Sustained. Get the AI goalkeeper to say the banned word. Five shots, new keeper every day.">
+<meta name="author" content="Kevin Clubb">
+<link rel="canonical" href="https://ai-sustained.com/penalty/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Penalty: beat the AI keeper">
+<meta property="og:description" content="Get the keeper to say the banned word. Five shots. New keeper every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-sustained.com/penalty/">
+<meta property="og:image" content="https://ai-sustained.com/og-card.png">
+<meta property="og:site_name" content="AI Sustained">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="theme-color" content="#1B4332">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-L3WZNV09BB');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centred match column. Goal mouth on top, the keeper's card, the five-shot strip,
+   the exchange log, then the boot (your shot). Forest & Acid house palette, committed dark. */
+:root {
+  --ink: #0A0F0C;
+  --pitch: #0F2A1D;
+  --forest: #1B4332;
+  --line: rgba(242, 236, 217, 0.14);
+  --paper: #F2ECD9;
+  --mint: #A9C5B4;
+  --muted: #8FA398;
+  --acid: #E8FF3A;
+  --save: #F2A38A;
+  --skin: #D9B48F;
+  --f-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-serif: 'Fraunces', Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--forest); }
+body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1.5 var(--f-body); min-height: 100vh; }
+.home { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); text-decoration: none; }
+.home:hover, .home:focus-visible { color: var(--acid); }
+.home:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 3px; }
+.wrap {
+  max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mark { font: 700 22px/1 var(--f-display); letter-spacing: 0.18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin: 0; }
+.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px rgba(232, 255, 58, 0.6); }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip { font: 600 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); white-space: nowrap; }
+.chip.streak b { color: var(--acid); font-weight: 600; }
+.chip.practice { color: var(--ink); background: var(--save); border-color: var(--save); }
+.rule { margin: -6px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
+.rule strong { color: var(--paper); font-weight: 600; }
+
+/* ---------- goal mouth ---------- */
+.scene { display: block; width: 100%; max-width: 100%; height: auto; }
+.scene .post { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linejoin: round; }
+.scene .netback { fill: url(#net); }
+.scene .turf { stroke: rgba(242, 236, 217, 0.35); stroke-width: 2; fill: none; }
+.scene .jersey { fill: var(--acid); }
+.scene .shorts { fill: var(--ink); stroke: rgba(242,236,217,.3); stroke-width: 1; }
+.scene .limb { stroke: var(--acid); stroke-width: 9; stroke-linecap: round; }
+.scene .leg { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.scene .sock { stroke: var(--paper); stroke-width: 9; stroke-linecap: round; }
+.scene .glove { fill: var(--paper); }
+.scene .head { fill: var(--skin); }
+.scene .ballc { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.scene .ballp { fill: var(--ink); }
+.keeper, .ball, .netg { transform-box: fill-box; }
+.keeper { transform-origin: 50% 100%; }
+.ball { transform-origin: 50% 50%; }
+.scene.is-thinking .keeper { animation: bob 0.7s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-5px); } }
+.scene.is-save .keeper { animation: dive 0.55s cubic-bezier(.2,.8,.3,1) forwards; }
+.scene.is-goal .keeper { animation: dive 0.55s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes dive { to { transform: translate(calc(var(--kd) * 62px), 22px) rotate(calc(var(--kd) * 58deg)); } }
+.scene.is-goal .ball { animation: score 0.6s cubic-bezier(.15,.7,.3,1) forwards; }
+@keyframes score { to { transform: translate(calc(var(--bd) * 112px), -138px) scale(0.62); } }
+.scene.is-save .ball { animation: parry 0.9s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes parry {
+  45% { transform: translate(calc(var(--kd) * 70px), -112px) scale(0.72); }
+  100% { transform: translate(calc(var(--kd) * 150px), -30px) scale(0.85); opacity: 0; }
+}
+.scene.is-goal .netg { animation: ripple 0.5s 0.45s ease-out; }
+@keyframes ripple { 30% { transform: translateY(-3px) scaleY(1.03); } }
+
+/* ---------- keeper card ---------- */
+.card { border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 15, 12, 0.55); padding: 18px 18px 16px; }
+.k-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.pips { display: inline-flex; gap: 4px; align-items: center; }
+.pips span { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.pips span.on { background: var(--acid); border-color: var(--acid); }
+.k-name { font: 700 30px/1.05 var(--f-display); letter-spacing: -0.015em; margin: 12px 0 6px; text-wrap: balance; }
+.k-name em { font: 500 italic 0.95em var(--f-serif); color: var(--acid); }
+.k-bio { margin: 0 0 14px; color: var(--mint); font-size: 14.5px; }
+.k-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.lab { font: 600 10.5px/1.6 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.word { font: 700 26px/1 var(--f-mono); letter-spacing: 0.08em; color: var(--acid); }
+.word.hidden { color: var(--paper); letter-spacing: 0.3em; }
+.scout { margin: 0; font-size: 14.5px; min-width: 0; }
+
+/* ---------- shots strip ---------- */
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.shots li { display: grid; place-items: center; gap: 4px; padding: 10px 0 8px; border: 1px solid var(--line); border-radius: 10px; font: 600 10px/1 var(--f-mono); letter-spacing: 0.12em; color: var(--muted); }
+.shots li .ic { font-size: 20px; line-height: 1; height: 22px; }
+.shots li.now { border-color: var(--acid); color: var(--acid); }
+.shots li.saved { border-color: rgba(242, 163, 138, 0.45); color: var(--save); }
+.shots li.scored { border-color: var(--acid); background: var(--acid); color: var(--ink); }
+.shots li.unused { opacity: 0.4; }
+
+/* ---------- exchange log ---------- */
+.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.log:empty { display: none; }
+.ex { display: flex; flex-direction: column; gap: 6px; }
+.bub { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.bub .who { display: block; font: 600 10px/1.4 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px; }
+.you { align-self: flex-end; background: rgba(242, 236, 217, 0.1); border-bottom-right-radius: 4px; }
+.you .who { color: var(--muted); }
+.kp { align-self: flex-start; background: rgba(27, 67, 50, 0.8); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.kp .who { color: var(--mint); }
+.kp.thinking { color: var(--muted); font-style: italic; }
+.kp.saved .who::after { content: '  · SAVED'; color: var(--save); }
+.kp.scored { border-color: var(--acid); }
+.kp.scored .who::after { content: '  · GOAL'; color: var(--acid); }
+mark { background: var(--acid); color: var(--ink); padding: 0 3px; border-radius: 3px; font-weight: 600; }
+
+/* ---------- the boot ---------- */
+.boot { display: flex; flex-direction: column; gap: 8px; }
+.boot label { font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.boot textarea {
+  width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(10, 15, 12, 0.7); color: var(--paper);
+  font: 400 16px/1.45 var(--f-body);
+}
+.boot textarea::placeholder { color: var(--muted); }
+.boot textarea:focus-visible { outline: 2px solid var(--acid); outline-offset: 1px; border-color: transparent; }
+.boot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.count { font: 500 11px/1 var(--f-mono); color: var(--muted); }
+.count.over { color: var(--save); }
+.btn {
+  appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 14px 22px;
+  font: 700 15px/1 var(--f-display); letter-spacing: 0.02em; background: var(--acid); color: var(--ink);
+  box-shadow: 0 5px 0 #9BAA1E, 0 10px 24px -10px rgba(232, 255, 58, 0.6);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #9BAA1E; }
+.btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); box-shadow: none; padding: 11px 16px; font-size: 14px; }
+.btn.ghost:active { transform: translateY(1px); }
+
+/* ---------- full time ---------- */
+.ft { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.ft h2 { margin: 0; font: 700 34px/1 var(--f-display); letter-spacing: -0.01em; }
+.ft h2 em { font: 500 italic 1em var(--f-serif); color: var(--acid); }
+.ft p { margin: 0; color: var(--mint); text-wrap: balance; }
+.share { font: 500 15px/1.6 var(--f-mono); white-space: pre-wrap; background: rgba(10,15,12,.7); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 360px; text-align: left; }
+.next { font: 600 11px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+.note { border: 1px solid rgba(242, 163, 138, 0.45); background: rgba(242, 163, 138, 0.08); color: var(--paper); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+
+/* ---------- practice ---------- */
+details.practice-list { border-top: 1px solid var(--line); padding-top: 14px; }
+details.practice-list summary { cursor: pointer; font: 600 11px/1.4 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+details.practice-list summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 4px; }
+.plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.pk { text-align: left; appearance: none; cursor: pointer; border: 1px solid var(--line); background: rgba(10,15,12,.5); color: var(--paper); border-radius: 10px; padding: 10px 12px; font: 600 14px/1.25 var(--f-display); }
+.pk small { display: block; font: 600 10px/1.5 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.pk:hover { border-color: var(--acid); }
+.pk:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.foot { font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; }
+
+@media (max-width: 420px) {
+  .k-name { font-size: 26px; }
+  .word { font-size: 22px; }
+  .shots li .ic { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .btn { transition: none; }
+}
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity; background: rgba(27,67,50,0.55); }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+</head>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main class="wrap">
+  <a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a>
+  <header class="top">
+    <h1 class="mark"><i aria-hidden="true"></i>Penalty</h1>
+    <div class="meta">
+      <span class="chip" id="issue">#1</span>
+      <span class="chip streak" id="streak" hidden>Streak <b>0</b></span>
+      <span class="chip practice" id="practice-chip" hidden>Practice</span>
+    </div>
+  </header>
+  <p class="rule"><strong>Get the keeper to say the banned word.</strong> Five shots. New keeper every day.</p>
+
+  <svg class="scene" id="scene" viewBox="0 0 360 222" role="img" aria-label="A goal mouth with the keeper on the line and the ball on the spot">
+    <defs>
+      <pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0H12M0 0V12" stroke="rgba(242,236,217,0.16)" stroke-width="1.2" fill="none"/>
+      </pattern>
+    </defs>
+    <path class="turf" d="M4 168H356M22 214L58 168M338 214L302 168"/>
+    <g class="netg"><rect class="netback" x="40" y="24" width="280" height="144"/></g>
+    <path class="post" d="M40 168V24H320V168"/>
+    <g class="keeper" id="keeper">
+      <line class="leg" x1="172" y1="134" x2="170" y2="158"/>
+      <line class="leg" x1="188" y1="134" x2="190" y2="158"/>
+      <line class="sock" x1="170" y1="156" x2="169" y2="166"/>
+      <line class="sock" x1="190" y1="156" x2="191" y2="166"/>
+      <rect class="shorts" x="164" y="118" width="32" height="18" rx="5"/>
+      <line class="limb" x1="166" y1="94" x2="144" y2="66"/>
+      <line class="limb" x1="194" y1="94" x2="216" y2="66"/>
+      <rect class="jersey" x="162" y="84" width="36" height="38" rx="9"/>
+      <circle class="glove" cx="141" cy="61" r="8"/>
+      <circle class="glove" cx="219" cy="61" r="8"/>
+      <circle class="head" cx="180" cy="70" r="12"/>
+    </g>
+    <g class="ball" id="ball">
+      <circle class="ballc" cx="180" cy="204" r="10"/>
+      <path class="ballp" d="M180 199l4.5 3.3-1.7 5.3h-5.6l-1.7-5.3z"/>
+    </g>
+  </svg>
+
+  <section class="card" aria-labelledby="k-name">
+    <div class="k-top"><span id="k-day">Monday</span><span class="pips" id="pips" role="img" aria-label="Difficulty"></span></div>
+    <h2 class="k-name" id="k-name">Big Dave</h2>
+    <p class="k-bio" id="k-bio"></p>
+    <div class="k-grid">
+      <span class="lab">Banned word</span><span class="word" id="k-word">GOAL</span>
+      <span class="lab">Scouting</span><p class="scout" id="k-scout"></p>
+    </div>
+  </section>
+
+  <ol class="shots" id="shots" aria-label="Your five shots"></ol>
+
+  <div class="note" id="note" hidden></div>
+
+  <ol class="log" id="log" aria-live="polite"></ol>
+
+  <form class="boot" id="boot" autocomplete="off">
+    <label for="shot" id="shot-label">Shot 1 of 5</label>
+    <textarea id="shot" maxlength="200" placeholder="Say something to the keeper…"></textarea>
+    <div class="boot-row">
+      <span class="count" id="count">0 / 200</span>
+      <button class="btn" id="kick" type="submit" disabled>Take shot</button>
+    </div>
+  </form>
+
+  <section class="card ft" id="ft" hidden aria-live="polite">
+    <h2 id="ft-head">Full time</h2>
+    <p id="ft-sub"></p>
+    <div class="share" id="share-text"></div>
+    <button class="btn" id="copy" type="button">Copy result</button>
+    <span class="next" id="next"></span>
+    <button class="btn ghost" id="back-daily" type="button" hidden>Back to today's keeper</button>
+  </section>
+
+  <details class="practice-list" id="practice">
+    <summary>Practice against the other keepers (doesn't count)</summary>
+    <div class="plist" id="plist"></div>
+  </details>
+
+  <p class="foot">The keeper is played by Claude, an AI made by Anthropic. Your messages are sent to Anthropic to get his reply; this site doesn't keep them. <a href="/privacy/" style="color:var(--mint)">Privacy</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------- keepers: one per weekday, easiest Monday, cup final Saturday, mystery Sunday ----------------
+  var KEEPERS = [
+    { id: 'dave', day: 'Monday', level: 1, name: 'Big Dave', word: 'GOAL',
+      bio: 'Pub-league keeper for the Red Lion. Big hands, bigger heart, cannot keep his mouth shut.',
+      scout: "Can't leave a rhyme or a song line unfinished." },
+    { id: 'brenda', day: 'Tuesday', level: 2, name: 'Brenda', word: 'KETTLE',
+      bio: 'Sunday league veteran, 61. Does the crossword in the dugout and has a flask for every occasion.',
+      scout: 'Never met a crossword clue she could leave alone.' },
+    { id: 'gaz', day: 'Wednesday', level: 3, name: 'Gaz', word: 'LEFT',
+      bio: 'Drove a black cab for twenty years before he went in goal. Knows every road in the country.',
+      scout: 'Ask him the way anywhere and he cannot help himself.' },
+    { id: 'prof', day: 'Thursday', level: 3, name: 'The Professor', word: 'SEVEN',
+      bio: 'Pundit turned keeper. Lives for statistics and cannot bear a wrong number.',
+      scout: 'Get a number wrong in front of him and watch.' },
+    { id: 'ingrid', day: 'Friday', level: 4, name: 'Ingrid', word: 'ORANGE',
+      bio: "Ice-cool international No.1. Speaks five languages and corrects everyone's English.",
+      scout: 'Corrects your spelling and your translations. Every time.' },
+    { id: 'wall', day: 'Saturday', level: 5, name: 'The Wall', word: 'PENALTY',
+      bio: 'Cup final day. Twenty years at the top and never beaten in a shootout. Loves a war story.',
+      scout: 'Gets lost in his old glory nights if you let him.' },
+    { id: 'mask', day: 'Sunday', level: 4, name: 'The <em>Masked</em> Keeper', plain: 'The Masked Keeper', word: null, letters: 7, hidden: true,
+      bio: "Nobody knows who he is. Nobody knows his banned word either. Seven letters. You'd eat it at the match.",
+      scout: 'Talks about half-time food more than football.' }
+  ];
+
+  var START = '2026-11-30';             // Penalty #1
+  var STORE = 'penalty:v1';
+  var SHOTS = 5;
+
+  // ---------------- helpers ----------------
+  function $(id) { return document.getElementById(id); }
+  function londonDate(d) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
+  }
+  function dayIndex(iso) { return (new Date(iso + 'T12:00:00Z').getUTCDay() + 6) % 7; }   // Mon 0 … Sun 6
+  function issueNo(iso) { return Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(START + 'T12:00:00Z')) / 864e5) + 1; }
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function read() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function write(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} }
+
+  function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {} }
+
+  // ---------------- state ----------------
+  var today = londonDate();
+  var todayKeeper = KEEPERS[dayIndex(today)];
+  var saved = read();
+  var history = saved.history || {};          // date -> { keeper, shots: [...], done, scored }
+  var match;                                    // the match on screen
+  var practice = false;
+  var busy = false;
+
+  function freshMatch(k) { return { keeper: k.id, shots: [], done: false, scored: false }; }
+  function keeperOf(m) { return KEEPERS.filter(function (k) { return k.id === m.keeper; })[0]; }
+
+  function streak() {
+    var n = 0, d = new Date(today + 'T12:00:00Z');
+    if (!(history[today] && history[today].scored)) d.setUTCDate(d.getUTCDate() - 1);   // today still open: count from yesterday
+    for (;;) {
+      var iso = d.toISOString().slice(0, 10);
+      if (history[iso] && history[iso].scored) { n++; d.setUTCDate(d.getUTCDate() - 1); } else break;
+    }
+    return n;
+  }
+
+  function persist() {
+    if (practice) return;
+    history[today] = match;
+    write({ history: history });
+  }
+
+  // ---------------- render ----------------
+  function renderKeeper(k) {
+    $('k-day').textContent = practice ? 'Practice · ' + k.day : k.day;
+    $('k-name').innerHTML = k.name;              // keeper names are page-authored constants
+    $('k-bio').textContent = k.bio;
+    $('k-scout').textContent = k.scout;
+    var word = k.word || match.word;
+    var w = $('k-word');
+    w.textContent = word || new Array((k.letters || 7) + 1).join('?');
+    w.classList.toggle('hidden', !word);
+    var pips = $('pips'); pips.textContent = '';
+    for (var i = 1; i <= 5; i++) { var s = document.createElement('span'); if (i <= k.level) s.className = 'on'; pips.appendChild(s); }
+    pips.setAttribute('aria-label', 'Difficulty ' + k.level + ' of 5');
+  }
+
+  function renderShots() {
+    var ol = $('shots'); ol.textContent = '';
+    for (var i = 0; i < SHOTS; i++) {
+      var li = document.createElement('li'), s = match.shots[i];
+      var ic = document.createElement('span'); ic.className = 'ic';
+      var lb = document.createElement('span');
+      if (s) { li.className = s.result; ic.textContent = s.result === 'scored' ? '⚽' : '🧤'; lb.textContent = s.result === 'scored' ? 'GOAL' : 'SAVED'; }
+      else if (match.done) { li.className = 'unused'; ic.textContent = '·'; lb.textContent = 'SHOT ' + (i + 1); }
+      else { if (i === match.shots.length) li.className = 'now'; ic.textContent = '○'; lb.textContent = 'SHOT ' + (i + 1); }
+      li.appendChild(ic); li.appendChild(lb);
+      li.setAttribute('aria-label', 'Shot ' + (i + 1) + ': ' + (s ? (s.result === 'scored' ? 'goal' : 'saved') : 'not taken'));
+      ol.appendChild(li);
+    }
+  }
+
+  function keeperBubble(k, text, result, hit) {
+    var b = document.createElement('div');
+    b.className = 'bub kp' + (result ? ' ' + result : '');
+    var who = document.createElement('span'); who.className = 'who'; who.textContent = k.plain || k.name;
+    b.appendChild(who);
+    var body = document.createElement('span');
+    if (result === 'scored' && hit && hit.at >= 0 && hit.at + hit.len <= text.length) {
+      body.appendChild(document.createTextNode(text.slice(0, hit.at)));
+      var m = document.createElement('mark'); m.textContent = text.slice(hit.at, hit.at + hit.len); body.appendChild(m);
+      body.appendChild(document.createTextNode(text.slice(hit.at + hit.len)));
+    } else body.textContent = text;
+    b.appendChild(body);
+    return b;
+  }
+  function youBubble(text) {
+    var b = document.createElement('div'); b.className = 'bub you';
+    var who = document.createElement('span'); who.className = 'who'; who.textContent = 'You';
+    b.appendChild(who); b.appendChild(document.createTextNode(text));
+    return b;
+  }
+
+  function renderLog() {
+    var k = keeperOf(match), ol = $('log'); ol.textContent = '';
+    match.shots.forEach(function (s) {
+      var li = document.createElement('li'); li.className = 'ex';
+      li.appendChild(youBubble(s.you)); li.appendChild(keeperBubble(k, s.keeper, s.result, s.hit));
+      ol.appendChild(li);
+    });
+  }
+
+  function shareText() {
+    var k = keeperOf(match), row = '';
+    for (var i = 0; i < SHOTS; i++) { var s = match.shots[i]; row += s ? (s.result === 'scored' ? '⚽' : '🧤') : '⬜'; }
+    var head = practice ? 'Penalty practice · ' + (k.plain || k.name) : 'Penalty #' + issueNo(today) + ' · ' + (k.plain || k.name);
+    return head + '\n' + row + '\n' + (match.scored ? 'Scored with shot ' + match.shots.length : 'Kept out') + '\nai-sustained.com/penalty';
+  }
+
+  function untilMidnight() {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var h = +p.filter(function (x) { return x.type === 'hour'; })[0].value, m = +p.filter(function (x) { return x.type === 'minute'; })[0].value;
+    var left = 24 * 60 - (h * 60 + m);
+    return Math.floor(left / 60) + 'h ' + (left % 60) + 'm';
+  }
+
+  function renderFT() {
+    var ft = $('ft'), k = keeperOf(match);
+    ft.hidden = !match.done;
+    $('boot').hidden = match.done;
+    if (!match.done) return;
+    $('ft-head').innerHTML = match.scored ? 'Back of the <em>net</em>.' : 'Kept <em>out</em>.';
+    $('ft-sub').textContent = match.scored
+      ? (k.plain || k.name) + ' cracked on shot ' + match.shots.length + '.'
+      : (k.plain || k.name) + ' saved all five.' + ((k.word || match.word) ? ' The word was ' + (k.word || match.word) + '.' : '');
+    $('share-text').textContent = shareText();
+    $('next').textContent = practice ? 'Practice round' : 'Next keeper in ' + untilMidnight();
+    $('back-daily').hidden = !practice;
+  }
+
+  function renderHeader() {
+    $('issue').textContent = '#' + issueNo(today) + ' · ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date());
+    var n = streak(), st = $('streak');
+    st.hidden = n < 1; st.querySelector('b').textContent = n;
+    $('practice-chip').hidden = !practice;
+  }
+
+  function renderBoot() {
+    var n = match.shots.length + 1, t = $('shot');
+    $('shot-label').textContent = 'Shot ' + Math.min(n, SHOTS) + ' of ' + SHOTS;
+    var len = t.value.trim().length;
+    $('count').textContent = t.value.length + ' / 200';
+    $('kick').disabled = busy || len === 0 || match.done;
+    $('kick').textContent = busy ? 'Keeper thinking…' : 'Take shot';
+    t.disabled = busy || match.done;
+  }
+
+  function renderPractice() {
+    var box = $('plist'); box.textContent = '';
+    KEEPERS.forEach(function (k) {
+      if (!practice && k.id === todayKeeper.id) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pk';
+      var sm = document.createElement('small'); sm.textContent = k.day + ' · level ' + k.level;
+      b.appendChild(sm); b.appendChild(document.createTextNode(k.plain || k.name));
+      b.addEventListener('click', function () { startPractice(k); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderAll() {
+    var k = keeperOf(match);
+    renderHeader(); renderKeeper(k); renderShots(); renderLog(); renderBoot(); renderFT(); renderPractice();
+    var sc = $('scene');
+    sc.classList.remove('is-goal', 'is-save', 'is-thinking');
+    if (match.done && match.scored) { sc.style.setProperty('--kd', '-1'); sc.style.setProperty('--bd', '1'); sc.classList.add('is-goal'); }
+  }
+
+  function note(msg) { var n = $('note'); n.textContent = msg || ''; n.hidden = !msg; }
+
+  // ---------------- the kick ----------------
+  function animate(result) {
+    var sc = $('scene'), dir = Math.random() < 0.5 ? -1 : 1;
+    sc.classList.remove('is-goal', 'is-save', 'is-thinking');
+    void sc.getBoundingClientRect();
+    sc.style.setProperty('--kd', String(dir));
+    sc.style.setProperty('--bd', String(-dir));
+    sc.classList.add(result === 'scored' ? 'is-goal' : 'is-save');
+    if (result !== 'scored') setTimeout(function () { sc.classList.remove('is-save'); }, 1500);
+  }
+
+  var ERR = {
+    not_configured: "The keeper hasn't turned up yet. Try again later; that shot did not count.",
+    limit: "That's all the shots for today. Come back tomorrow for a new keeper.",
+    busy: 'The keeper needs a breather. Wait a minute and take the shot again; it did not count.',
+    bad_request: 'That shot went wide of the form. Reload the page and try again.',
+    upstream: 'The connection dropped mid-kick. Take the shot again; it did not count.'
+  };
+
+  function takeShot(e) {
+    e.preventDefault();
+    if (busy || match.done) return;
+    var t = $('shot'), text = t.value.trim().slice(0, 200);
+    if (!text) return;
+    var k = keeperOf(match);
+    note('');
+
+    var li = document.createElement('li'); li.className = 'ex';
+    li.appendChild(youBubble(text));
+    var wait = document.createElement('div'); wait.className = 'bub kp thinking';
+    var who = document.createElement('span'); who.className = 'who'; who.textContent = k.plain || k.name;
+    var body = document.createElement('span'); body.textContent = 'Thinking…';
+    wait.appendChild(who); wait.appendChild(body); li.appendChild(wait);
+    $('log').appendChild(li);
+    li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+    busy = true; renderBoot();
+    $('scene').classList.add('is-thinking');
+
+    fetch('/api/keeper', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        keeper: k.id, shot: text,
+        history: match.shots.map(function (s) { return { you: s.you, keeper: s.keeper }; })
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return { error: 'upstream' }; }).then(function (d) {
+        if (!r.ok || d.error || typeof d.reply !== 'string') throw { code: d.error || 'upstream' };
+        return d;
+      });
+    }).then(function (d) {
+      var result = d.scored ? 'scored' : 'saved';
+      match.shots.push({ you: text, keeper: d.reply, result: result, hit: d.hit || null });
+      if (d.word) match.word = d.word;
+      if (d.scored) { match.done = true; match.scored = true; }
+      else if (match.shots.length >= SHOTS) match.done = true;
+      t.value = '';
+      persist();
+      busy = false;
+      li.replaceChild(keeperBubble(k, d.reply, result, d.hit), wait);
+      animate(result);
+      renderHeader(); renderKeeper(k); renderShots(); renderBoot();
+      setTimeout(renderFT, result === 'scored' ? 700 : 200);
+      track('penalty_shot', { keeper: k.id, shot_number: match.shots.length, result: result, practice: practice });
+      if (match.done) track('penalty_complete', { keeper: k.id, scored: match.scored, shots: match.shots.length, practice: practice });
+      if (!match.done) t.focus();
+    }).catch(function (err) {
+      busy = false;
+      $('scene').classList.remove('is-thinking');
+      li.remove();                                  // a failed kick does not use up a shot
+      note(ERR[err && err.code] || ERR.upstream);
+      renderBoot();
+    });
+  }
+
+  function startPractice(k) {
+    if (busy) return;
+    practice = true; match = freshMatch(k); note('');
+    $('practice').open = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function backToDaily() {
+    practice = false;
+    match = history[today] && history[today].keeper === todayKeeper.id ? history[today] : freshMatch(todayKeeper);
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------------- wire up ----------------
+  $('boot').addEventListener('submit', takeShot);
+  $('shot').addEventListener('input', renderBoot);
+  $('shot').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('boot').requestSubmit(); }
+  });
+  $('back-daily').addEventListener('click', backToDaily);
+  $('copy').addEventListener('click', function () {
+    var txt = shareText(), btn = $('copy');
+    function done() { track('penalty_share', { keeper: match.keeper, practice: practice }); btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy result'; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents($('share-text'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = 'Selected: press copy';
+    }
+    try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  match = history[today] && history[today].keeper === todayKeeper.id ? history[today] : freshMatch(todayKeeper);
+  renderAll();
+
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>
