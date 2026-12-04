@@ -15,6 +15,8 @@ and, inside every article and case study, between marker comments:
   - a "Read next" link straight after the takeaway (ais-next)
   - a "Keep reading" block of three related pieces, before the footer, with
     the click tracking for all onward links (ais-more)
+  - the AI disclosure note under the news bar, linking to /ai-disclosure/
+    (ais-ai), plus publishingPrinciples in the Article structured data
   - breadcrumb structured data, the feed link and any missing social tags
 It also adds the analytics hostname guard (ais-ga-guard) to any page it
 touches that loads GA4 without one.
@@ -366,9 +368,56 @@ def head_block(text, url, title, desc, image, kind, crumbs, article=None):
     return "\n".join(lines)
 
 
+# AI disclosure. Every article and case study says, near the top and in plain
+# words, that the prose is drafted with AI and who is accountable for it. The
+# full policy lives at /ai-disclosure/. Structured data points there too.
+AI_POLICY = HOST + "/ai-disclosure/"
+AI_CSS = (
+    ".ais-ai{box-sizing:border-box;width:calc(100% - 32px);max-width:1100px;margin:14px auto 6px;"
+    "padding:12px 16px 12px 14px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;"
+    "border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}"
+    ".ais-ai *{box-sizing:border-box}"
+    ".ais-ai p{margin:0;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#F2ECD9}"
+    ".ais-ai-k{display:inline-block;margin-right:8px;font:600 11px/1.4 'JetBrains Mono',monospace;"
+    "letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}"
+    ".ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45);white-space:nowrap}"
+    ".ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}"
+    "@media(max-width:640px){.ais-ai{width:calc(100% - 24px);margin:10px auto 4px}.ais-ai p{font-size:13px}}"
+    "@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}"
+)
+
+
+def ai_block(p):
+    kind = "case study" if p["kind"] == "Case study" else "article"
+    source = (
+        "from Kevin Clubb's notes on real project work, client details generalised"
+        if kind == "case study"
+        else "from Kevin Clubb's brief, sources and house style"
+    )
+    return (
+        f'<aside class="ais-ai" role="note" aria-label="AI disclosure">\n<style>{AI_CSS}</style>\n'
+        f'<p><span class="ais-ai-k">AI disclosure</span>This {kind} was drafted with AI tools '
+        f"(ChatGPT, Claude and Gemini) {source}. Kevin directed, edited and fact-checked it, and is "
+        f"responsible for every word. Cover images are AI-generated. "
+        f'<a href="/ai-disclosure/">How we use AI</a></p>\n</aside>'
+    )
+
+
+def ensure_principles(text):
+    """Point the page's Article structured data at the AI disclosure policy."""
+    if '"publishingPrinciples"' in text:
+        return text
+    return re.sub(
+        r'(\n?)(\s*)("publisher"\s*:)',
+        lambda m: f'{m.group(1)}{m.group(2)}"publishingPrinciples": "{AI_POLICY}",{m.group(1) or " "}{m.group(2)}{m.group(3)}',
+        text,
+        count=1,
+    )
+
+
 def strip_markers(text):
     text = re.sub(r"\n<!-- ais-next:start -->[\s\S]*?<!-- ais-next:end -->", "", text)
-    return re.sub(r"<!-- ais-(head|more):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
+    return re.sub(r"<!-- ais-(head|more|ai):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
 
 
 changed = []
@@ -398,6 +447,7 @@ for p in items:
         "dateModified": p["date"],
         "mainEntityOfPage": HOST + p["url"],
         "author": {"@type": "Person", "name": "Kevin Clubb", "url": HOST + "/"},
+        "publishingPrinciples": AI_POLICY,
         "publisher": {
             "@type": "Organization",
             "name": "AI Sustained",
@@ -419,6 +469,9 @@ for p in items:
     picks = related(p, skip=set(slab) | ({nxt["url"]} if nxt else set()))
     text = between(text, "ais-more", more_block(p, picks, slab), r"<footer\b", last=True)
     text = ticker.ensure_ticker(text)
+    # AI disclosure straight under the news bar, so it sits above the headline.
+    text = between(text, "ais-ai", ai_block(p), r"<!-- ais-ticker:end -->\n?", before=False)
+    text = ensure_principles(text)
     if write(path, text):
         changed.append(path)
 
