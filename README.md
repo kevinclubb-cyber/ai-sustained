@@ -7,7 +7,7 @@
 **AI that survives Monday morning.**
 
 Practical, evidence-led writing on AI adoption, capability, agentic workflows and sustainability.
-By [Kevin Clubb](https://www.linkedin.com/in/kevinclubb), senior business analyst.
+By [Kevin Clubb](https://www.linkedin.com/in/kevinclubb), Head of AI and Automation.
 
 [**Read at ai-sustained.com →**](https://ai-sustained.com)
 
