@@ -322,13 +322,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>One Shot | AI Sustained</title>
-<meta name="description" content="A daily test of prompt writing from AI Sustained. One task, one prompt, one shot at 100.">
+<title>Rate My Prompt | AI Sustained</title>
+<meta name="description" content="Rate My Prompt, a daily game from AI Sustained. Write one prompt for the day's task; the AI runs it and marks it out of 100.">
 <meta name="author" content="Kevin Clubb">
 <link rel="canonical" href="https://ai-sustained.com/one-shot/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="One Shot: how good is your prompting?">
-<meta property="og:description" content="One task. One prompt. One shot at 100.">
+<meta property="og:title" content="Rate My Prompt: how good is your prompting?">
+<meta property="og:description" content="One task. One prompt. Marked out of 100.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-sustained.com/one-shot/">
 <meta property="og:image" content="https://ai-sustained.com/og-card.png">
@@ -350,7 +350,8 @@ gtag('config', 'G-L3WZNV09BB');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* One Shot: one centred column. The task card, the prompt box, then the marked result.
+/* Rate My Prompt (was One Shot until 4 Dec 2026; the URL stays /one-shot/). One centred column, laid out like Penalty:
+   switcher, name, the goal line, the how-it-works stage, the task card, the prompt box with its small print, then the result.
    Forest & Acid house palette, committed dark, same tokens as Penalty. PROTOTYPE. */
 :root {
   --ink: #0A0F0C; --forest: #1B4332; --line: rgba(242, 236, 217, 0.14); --paper: #F2ECD9;
@@ -378,17 +379,73 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .mark { font: 700 22px/1 var(--f-display); letter-spacing: 0.18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin: 0; }
-.mark i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--acid); position: relative; box-shadow: 0 0 12px rgba(232,255,58,0.45); }
-.mark i::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--acid); }
+.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px rgba(232, 255, 58, 0.6); }
 .chip { font: 600 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); white-space: nowrap; }
-.rule { margin: -6px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
+.rule { margin: -8px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
 .rule strong { color: var(--paper); font-weight: 600; }
+.goalline { margin: -4px 0 0; font: 700 clamp(25px, 6.4vw, 34px)/1.08 var(--f-display); letter-spacing: -0.015em; color: var(--paper); text-wrap: balance; }
+.goalline span { color: var(--acid); }
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ---------- the two daily games: one switcher, the same on both pages ---------- */
+.games { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 15, 12, 0.45); }
+.games a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border-radius: 999px; text-decoration: none; font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+.games a:hover { color: var(--acid); }
+.games a[aria-current="page"] { background: var(--acid); color: var(--ink); }
+.games a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.games svg { width: 14px; height: 14px; flex: none; }
+.fine { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.fine b { color: var(--mint); font-weight: 600; }
+.next-game { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 420px; text-align: left; text-decoration: none; color: var(--paper); border: 1px solid rgba(232, 255, 58, 0.5); border-radius: 12px; padding: 12px 14px; background: rgba(232, 255, 58, 0.07); transition: border-color .2s, background .2s; }
+.next-game:hover, .next-game:focus-visible { border-color: var(--acid); background: rgba(232, 255, 58, 0.12); outline: none; }
+.next-game svg { width: 34px; height: 34px; flex: none; }
+.next-game .ng-k { display: block; font: 600 10px/1.2 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acid); }
+.next-game .ng-t { display: block; margin-top: 4px; font: 600 16px/1.3 var(--f-display); }
+.next-game .ng-go { margin-left: auto; font: 700 13px/1 var(--f-display); color: var(--acid); white-space: nowrap; }
+
+/* ---------- how-it-works stage (same frame as Penalty's goal) ---------- */
+.stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #06100B; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
+.demo { display: block; width: 100%; height: auto; }
+.demo .d-lab { font: 600 11.5px/1 var(--f-mono); letter-spacing: 1.2px; text-transform: uppercase; fill: var(--mint); }
+.demo .d-n { fill: var(--acid); font-weight: 700; }
+.demo .d-card { fill: rgba(242, 236, 217, 0.05); stroke: rgba(242, 236, 217, 0.16); }
+.demo .d-ln { fill: var(--paper); opacity: 0.85; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.demo .d-ol { fill: var(--mint); opacity: 0.75; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.demo .d-ol:nth-child(1), .demo .d-ol:nth-child(5) { fill: var(--acid); opacity: 0.9; }
+.demo .d-caret { fill: var(--acid); opacity: 0; }
+.demo .d-arw { fill: none; stroke: rgba(242, 236, 217, 0.3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.demo .d-dot { fill: var(--acid); opacity: 0; }
+.demo .d-spark { fill: var(--acid); opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.demo .d-arc { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.demo .d-score { font: 700 21px/1 var(--f-display); fill: var(--paper); opacity: 0; }
+.demo .d-of { font: 600 8px/1 var(--f-mono); letter-spacing: 1px; fill: var(--muted); }
+.demo .d-pl { font: 600 9px/1 var(--f-mono); fill: var(--mint); }
+.demo .d-pt { fill: rgba(242, 236, 217, 0.14); }
+.demo .d-pf { fill: var(--acid); transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.demo .d-cap { font: 500 10px/1 var(--f-mono); letter-spacing: 0.3px; fill: var(--muted); }
+/* The loop is driven by classes s1 (typing), s2 (running), s3 (marking); see demo() in the script. */
+.demo.s1 .d-ln { transform: scaleX(1); transition: transform .4s var(--d) steps(8, end); }
+.demo.s1 .d-caret { animation: caret .8s steps(2, jump-none) infinite; }
+@keyframes caret { from { opacity: 1; } to { opacity: 0; } }
+.demo.s2 .d-dot1 { animation: dot .7s ease-in-out forwards; }
+.demo.s2 .d-spark { animation: spark 1.2s .5s ease-in-out 2; }
+@keyframes spark { 50% { opacity: 1; transform: rotate(90deg) scale(1.2); } }
+.demo.s2 .d-ol { transform: scaleX(1); transition: transform .35s calc(var(--d) + 2.4s) ease-out; }
+.demo.s3 .d-dot2 { animation: dot .7s ease-in-out forwards; }
+@keyframes dot { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(20px); } }
+.demo.s3 .d-arc { opacity: 1; stroke-dashoffset: calc(100 - var(--score, 86)); transition: stroke-dashoffset 1.2s .6s cubic-bezier(.2,.8,.2,1), opacity .1s .6s; }
+.demo.s3 .d-score { opacity: 1; transition: opacity .4s 1.2s; }
+.demo.s3 .d-pf { transform: scaleX(var(--w)); transition: transform .8s calc(var(--d) + .8s) cubic-bezier(.2,.8,.2,1); }
+.demo.s1 .d-ln, .demo.s2 .d-ln, .demo.s3 .d-ln { transform: scaleX(1); }
+.demo.s3 .d-ol { transform: scaleX(1); }
+.demo.fade { opacity: 0.0; transition: opacity .5s; }
+.demo { transition: opacity .5s; }
+@media (prefers-reduced-motion: reduce) { .demo *, .demo { transition: none !important; animation: none !important; } }
 
 .card { border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 15, 12, 0.55); padding: 18px; }
 .lab { font: 600 10.5px/1.4 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .task h2 { font: 700 28px/1.05 var(--f-display); letter-spacing: -0.015em; margin: 10px 0 10px; text-wrap: balance; }
 .task p.brief { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
-.how { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--mint); font-size: 13.5px; }
 
 .boot { display: flex; flex-direction: column; gap: 8px; }
 .boot label { font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
@@ -505,7 +562,11 @@ details.more summary:focus-visible { outline: 2px solid var(--acid); outline-off
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <main class="wrap">
-  <a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a>
+  <div class="bar-top"><a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a></div>
+  <nav class="games" aria-label="Daily games">
+    <a href="/penalty/" data-play="switch_penalty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="var(--forest)"/></svg>Penalty</a>
+    <a href="/one-shot/" aria-current="page" data-play="switch_rmp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>Rate My Prompt</a>
+  </nav>
 
   <!-- Testing bar: only shown with ?proto in the address. Lets you play any of the 14 tasks and reset. -->
   <div class="proto" id="proto" role="note" hidden>
@@ -516,16 +577,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <header class="top">
-    <h1 class="mark"><i aria-hidden="true"></i>One Shot</h1>
+    <h1 class="mark"><i aria-hidden="true"></i>Rate My Prompt</h1>
     <span class="chip" id="issue">#1</span>
   </header>
-  <p class="rule"><strong>One task. One prompt. One shot at 100.</strong> Write the prompt you would give an AI. We run it, then mark it.</p>
+  <p class="goalline">Write one prompt. The AI runs it and <span>marks it out of 100</span>.</p>
+  <p class="rule">One task. One go. New task every day.</p>
+
+  <!-- How it works, on a loop: you write a prompt, the AI runs it, it gets marked out of 100.
+       After you play, it stops on your own score (see demo() in the script). Decorative; the text says the same. -->
+  <div class="stage">
+  <svg class="demo" id="demo" viewBox="0 0 400 190" role="img" aria-label="How it works: you write a prompt, the AI runs it, and the answer is marked out of 100.">
+    <defs>
+      <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A12"/><stop offset="1" stop-color="#10291D"/></linearGradient>
+    </defs>
+    <rect width="400" height="190" fill="url(#dsky)"/>
+    <path d="M0 160H400" stroke="rgba(242,236,217,0.06)"/>
+    <!-- 1: your prompt -->
+    <text class="d-lab" x="16" y="30"><tspan class="d-n">1</tspan> Your prompt</text>
+    <rect class="d-card" x="14" y="40" width="112" height="116" rx="9"/>
+    <g class="d-type">
+      <rect class="d-ln" style="--d:0s" x="24" y="54" width="86" height="6" rx="3"/>
+      <rect class="d-ln" style="--d:.45s" x="24" y="68" width="78" height="6" rx="3"/>
+      <rect class="d-ln" style="--d:.9s" x="24" y="82" width="90" height="6" rx="3"/>
+      <rect class="d-ln" style="--d:1.35s" x="24" y="96" width="52" height="6" rx="3"/>
+      <rect class="d-ln" style="--d:1.8s" x="24" y="116" width="70" height="6" rx="3"/>
+      <rect class="d-ln" style="--d:2.25s" x="24" y="130" width="40" height="6" rx="3"/>
+    </g>
+    <rect class="d-caret" x="68" y="128" width="2" height="10"/>
+    <!-- arrow 1 -->
+    <path class="d-arw" d="M131 98H151M146 93L151 98L146 103"/>
+    <circle class="d-dot d-dot1" cx="131" cy="98" r="3"/>
+    <!-- 2: the AI runs it -->
+    <text class="d-lab" x="158" y="30"><tspan class="d-n">2</tspan> AI runs it</text>
+    <rect class="d-card" x="156" y="40" width="112" height="116" rx="9"/>
+    <g class="d-spark"><path d="M212 84l3.2 7.6 7.6 3.2-7.6 3.2-3.2 7.6-3.2-7.6-7.6-3.2 7.6-3.2z"/></g>
+    <g class="d-out">
+      <rect class="d-ol" style="--d:0s" x="166" y="54" width="44" height="6" rx="3"/>
+      <rect class="d-ol" style="--d:.25s" x="166" y="68" width="88" height="5" rx="2.5"/>
+      <rect class="d-ol" style="--d:.5s" x="166" y="79" width="80" height="5" rx="2.5"/>
+      <rect class="d-ol" style="--d:.75s" x="166" y="90" width="84" height="5" rx="2.5"/>
+      <rect class="d-ol" style="--d:1s" x="166" y="106" width="44" height="6" rx="3"/>
+      <rect class="d-ol" style="--d:1.25s" x="166" y="120" width="76" height="5" rx="2.5"/>
+      <rect class="d-ol" style="--d:1.5s" x="166" y="131" width="86" height="5" rx="2.5"/>
+      <rect class="d-ol" style="--d:1.75s" x="166" y="142" width="60" height="5" rx="2.5"/>
+    </g>
+    <!-- arrow 2 -->
+    <path class="d-arw" d="M273 98H293M288 93L293 98L288 103"/>
+    <circle class="d-dot d-dot2" cx="273" cy="98" r="3"/>
+    <!-- 3: marked out of 100 -->
+    <text class="d-lab" x="296" y="30"><tspan class="d-n">3</tspan> Marked</text>
+    <g transform="translate(344 74)">
+      <circle r="27" fill="none" stroke="rgba(242,236,217,0.14)" stroke-width="6"/>
+      <circle class="d-arc" id="d-arc" r="27" fill="none" stroke="#E8FF3A" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" pathLength="100"/>
+      <text class="d-score" id="d-score" y="7" text-anchor="middle">86</text>
+      <text class="d-of" y="19" text-anchor="middle">/ 100</text>
+    </g>
+    <g class="d-parts" font-size="0">
+      <text class="d-pl" x="296" y="122">Brief</text><rect class="d-pt" x="342" y="117" width="50" height="5" rx="2.5"/><rect class="d-pf" id="d-p0" style="--d:.1s;--w:.9" x="342" y="117" width="50" height="5" rx="2.5"/>
+      <text class="d-pl" x="296" y="134">Result</text><rect class="d-pt" x="342" y="129" width="50" height="5" rx="2.5"/><rect class="d-pf" id="d-p1" style="--d:.25s;--w:.85" x="342" y="129" width="50" height="5" rx="2.5"/>
+      <text class="d-pl" x="296" y="146">Clarity</text><rect class="d-pt" x="342" y="141" width="50" height="5" rx="2.5"/><rect class="d-pf" id="d-p2" style="--d:.4s;--w:1" x="342" y="141" width="50" height="5" rx="2.5"/>
+      <text class="d-pl" x="296" y="158">Economy</text><rect class="d-pt" x="342" y="153" width="50" height="5" rx="2.5"/><rect class="d-pf" id="d-p3" style="--d:.55s;--w:.66" x="342" y="153" width="50" height="5" rx="2.5"/>
+    </g>
+    <text class="d-cap" id="d-cap" x="200" y="178" text-anchor="middle">Example run · a sharp prompt gets a sharp answer</text>
+  </svg>
+  </div>
 
   <section class="card task" aria-labelledby="t-title">
     <p class="lab">Today's task</p>
     <h2 id="t-title">Loading…</h2>
     <p class="brief" id="t-brief"></p>
-    <p class="how">Marked out of 100 on four things: did your prompt cover what the task needs, did the AI's answer do the job, is it clear, and is it lean. Write it yourself: prompts padded with AI boilerplate lose points.</p>
   </section>
 
   <form class="boot" id="boot" autocomplete="off">
@@ -533,8 +653,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <textarea id="prompt" maxlength="600" placeholder="Write exactly what you would type to the AI…"></textarea>
     <div class="boot-row">
       <span class="count" id="count">0 / 600</span>
-      <button class="btn" id="go" type="submit" disabled>Take your shot</button>
+      <button class="btn" id="go" type="submit" disabled>Rate my prompt</button>
     </div>
+    <p class="fine"><b>How it's marked:</b> out of 100 on four things. Did your prompt cover what the task needs, did the AI's answer do the job, is it clear, and is it lean. Write it yourself: prompts padded with AI boilerplate lose points.</p>
   </form>
 
   <div class="note" id="note" hidden></div>
@@ -569,6 +690,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="share" id="share-text"></div>
     <button class="btn" id="copy" type="button">Copy result</button>
     <span class="next" id="next"></span>
+    <a class="next-game" href="/penalty/" data-play="rmp_end">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>
+      <span><span class="ng-k">Next daily game</span><span class="ng-t">Penalty: get the AI keeper to say the banned word</span></span>
+      <span class="ng-go">Play &rarr;</span>
+    </a>
     <a class="read-on" id="read-on" href="/articles/" data-src="oneshot_end">
       <span class="ro-k">While you wait for tomorrow</span>
       <span class="ro-t" id="ro-t">Read the latest issue of AI Sustained</span>
@@ -613,7 +739,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var t = $('prompt'), len = t.value.trim().length;
     $('count').textContent = t.value.length + ' / ' + MAX;
     $('go').disabled = busy || len < 10;
-    $('go').textContent = busy ? 'Marking…' : 'Take your shot';
+    $('go').textContent = busy ? 'Marking…' : 'Rate my prompt';
     t.disabled = busy;
   }
 
@@ -625,14 +751,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       $('t-title').textContent = t.title; $('t-brief').textContent = t.brief;
       var done = saved[key()];
       $('boot').hidden = !!done;
-      if (done) show(done, false); else { $('prompt').value = ''; renderBoot(); }
+      if (done) show(done, false); else { $('prompt').value = ''; renderBoot(); if (demoMine) demoReset(); }
     }).catch(function () { $('t-title').textContent = 'Could not load the task'; note('Check your connection and reload the page.'); });
   }
 
   var ERR = {
     limit: "That's the most goes one visitor can have today. Come back tomorrow.",
     busy: 'The AI is busy right now. Try again in a minute; this go did not count.',
-    not_configured: 'One Shot is not switched on yet.',
+    not_configured: 'Rate My Prompt is not switched on yet.',
     upstream: 'Something went wrong marking that. Try again; this go did not count.'
   };
   var STAGES = ['Running your prompt…', 'Reading the answer…', 'Marking against the brief…', 'Adding it up…'];
@@ -643,6 +769,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var prompt = $('prompt').value.trim().slice(0, MAX);
     if (prompt.length < 10) return;
     busy = true; renderBoot(); note('');
+    demoMine = true; demoClear(); demoStep('s1');                    // the stage plays the real run while it is marked
+    demoTimers.push(setTimeout(function () { demoStep('s1 s2'); }, 1600));
     var w = $('wait'), st = 0; w.hidden = false; $('wait-text').textContent = STAGES[0];
     var tick = setInterval(function () { st = Math.min(st + 1, STAGES.length - 1); $('wait-text').textContent = STAGES[st]; }, 2600);
     fetch('/api/oneshot', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ n: n, prompt: prompt, replay: n !== todayN }) })
@@ -653,7 +781,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         show(d, true);
         track('oneshot_score', { task: ((n - 1) % TASKS) + 1, score: d.score, today: n === todayN });
       })
-      .catch(function (err) { note(ERR[err && err.code] || ERR.upstream); })
+      .catch(function (err) { note(ERR[err && err.code] || ERR.upstream); demoReset(); })
       .then(function () { clearInterval(tick); w.hidden = true; busy = false; renderBoot(); });
   });
   $('prompt').addEventListener('input', renderBoot);
@@ -666,7 +794,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return 'Back to the <em>brief</em>.';
   }
 
+  // ---------- how-it-works stage ----------
+  // Loops an example run (type, run, mark) until the player has a score, then plays their own run once
+  // and stops on their score and part marks. Reduced motion: shows the end state, still.
+  var demoEl = $('demo'), demoTimers = [], demoMine = false;
+  function demoStep(cls) { demoEl.classList.remove('s1', 's2', 's3', 'fade'); if (cls) cls.split(' ').forEach(function (c) { demoEl.classList.add(c); }); }
+  function demoClear() { demoTimers.forEach(clearTimeout); demoTimers = []; }
+  function demoLoop() {
+    demoClear();
+    if (REDUCE) { demoStep('s1 s2 s3'); return; }
+    demoStep(''); void demoEl.getBoundingClientRect();
+    demoTimers.push(setTimeout(function () { demoStep('s1'); }, 300));
+    demoTimers.push(setTimeout(function () { demoStep('s1 s2'); }, 3200));
+    demoTimers.push(setTimeout(function () { demoStep('s1 s2 s3'); }, 7400));
+    if (!demoMine) {
+      demoTimers.push(setTimeout(function () { demoEl.classList.add('fade'); }, 11600));
+      demoTimers.push(setTimeout(demoLoop, 12200));
+    }
+  }
+  function demoScore(d, replay) {
+    demoMine = true;
+    demoEl.style.setProperty('--score', d.score);
+    $('d-score').textContent = d.score;
+    $('d-cap').textContent = 'Your run · ' + d.score + ' out of 100';
+    (d.parts || []).slice(0, 4).forEach(function (p, i) { var el = $('d-p' + i); if (el) el.style.setProperty('--w', p.of ? (p.got / p.of).toFixed(3) : 0); });
+    demoClear(); demoStep('s1 s2 s3');
+  }
+  var DEMO0 = { cap: $('d-cap').textContent, w: [0, 1, 2, 3].map(function (i) { return $('d-p' + i).style.getPropertyValue('--w'); }) };
+  function demoReset() {
+    demoMine = false; demoEl.style.removeProperty('--score'); $('d-score').textContent = '86'; $('d-cap').textContent = DEMO0.cap;
+    DEMO0.w.forEach(function (w, i) { $('d-p' + i).style.setProperty('--w', w); });
+    demoLoop();
+  }
+  demoLoop();
+
+  // The game switcher and end-screen link go to GA4 like the home page tiles.
+  document.querySelectorAll('[data-play]').forEach(function (a) {
+    a.addEventListener('click', function () { track('select_content', { content_type: 'game', content_id: /penalty|rmp_end/.test(a.getAttribute('data-play')) ? 'penalty' : 'oneshot', source: a.getAttribute('data-play'), transport_type: 'beacon' }); });
+  });
+
   function show(d, animate) {
+    demoScore(d, false);
     var res = $('res'); res.hidden = false; $('extra').hidden = false; $('sharebox').hidden = false;
     $('verdict').innerHTML = verdict(d.score);           // page-authored strings only
     var s = d.standing;
@@ -707,7 +875,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function shareText(d) {
     var row = d.parts.map(function (p) { var r = p.got / p.of; return r >= 0.99 ? '🟩' : r >= 0.6 ? '🟨' : '🟥'; }).join('');
-    return 'One Shot #' + n + ' · ' + d.score + '/100\n' + row + (d.penalty ? ' −' + d.penalty : '') + '\nai-sustained.com/one-shot';
+    return 'Rate My Prompt #' + n + ' · ' + d.score + '/100\n' + row + (d.penalty ? ' −' + d.penalty : '') + '\nai-sustained.com/one-shot';
   }
   function untilMidnight() {
     var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());

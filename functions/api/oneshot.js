@@ -1,4 +1,4 @@
-// One Shot: a daily prompt-writing test. Cloudflare Pages Function at /api/oneshot. Live since 30 Nov 2026.
+// Rate My Prompt (named One Shot until 4 Dec 2026): a daily prompt-writing test. Cloudflare Pages Function at /api/oneshot. Live since 30 Nov 2026.
 //
 //   GET  /api/oneshot?n=3    the brief for task n (n is the daily issue number; tasks repeat every 14 days)
 //   POST /api/oneshot        { n, prompt } -> runs the player's prompt, marks it, returns the score
@@ -181,7 +181,7 @@ const textOf = (msg) => (msg.content || []).filter((b) => b.type === 'text').map
 
 function markerInstructions(task) {
   return [
-    'You mark entries in One Shot, a daily game that tests how well people write a prompt for an AI.',
+    'You mark entries in Rate My Prompt, a daily game that tests how well people write a prompt for an AI.',
     'The player was given a task and wrote one prompt for it. That prompt was run, and you are shown what it produced.',
     'Answer every question with true or false, the same way every time.',
     '- Each question stands on its own. A short prompt can be clear and lean even if it misses most of the brief; a padded prompt can still cover the brief.',

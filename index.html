@@ -2207,7 +2207,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- The one home-page entry for the games. Sits under the editorial, never above it: the games exist
        to bring readers back, the editorial is the point. Each tile shows today's game, or how this device
        got on today. Penalty's keeper rota and levelFor() mirror /penalty/index.html; change both together.
-       One Shot's task title comes from GET /api/oneshot. -->
+       Rate My Prompt (was One Shot; URL still /one-shot/) takes its task title from GET /api/oneshot. -->
   <style>
     .daily { max-width: 1280px; margin: 0 auto 22px; padding: 0 32px; scroll-margin-top: 96px; }
     .daily-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
@@ -2244,8 +2244,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="dg-go" id="dg-pen-go">Play &rarr;</span>
       </a>
       <a class="dg" href="/one-shot/" data-play="oneshot">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#E8FF3A" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#A9C5B4" stroke-width="1.6"/><circle cx="12" cy="12" r="1.8" fill="#E8FF3A"/></svg>
-        <span class="dg-name" id="dg-os-name">One Shot</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#A9C5B4" stroke-width="2" opacity="0.45"/><path d="M12 2.5a9.5 9.5 0 0 1 9.1 12.3" fill="none" stroke="#E8FF3A" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#E8FF3A"/></svg>
+        <span class="dg-name" id="dg-os-name">Rate My Prompt</span>
         <span class="dg-line" id="dg-os-line">One task, one prompt, marked out of 100.</span>
         <span class="dg-go" id="dg-os-go">Play &rarr;</span>
       </a>
@@ -2274,10 +2274,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (m && m.done) { line('dg-pen-line', m.scored ? 'You beat ' + k[0] + ' on shot ' + m.shots.length + '.' : k[0] + ' kept you out today.'); $('dg-pen-go').textContent = 'Result →'; }
       else line('dg-pen-line', k[0] + ' · banned word ', k[1] || '???????');
     } catch (e) {}
-    // One Shot: today's task title, or today's score on this device.
+    // Rate My Prompt: today's task title, or today's score on this device.
     try {
       var o = mine('oneshot:v1');
-      $('dg-os-name').textContent = 'One Shot #' + no;
+      $('dg-os-name').textContent = 'Rate My Prompt #' + no;
       if (o && typeof o.score === 'number') { line('dg-os-line', 'You scored ' + o.score + '/100 today.'); $('dg-os-go').textContent = 'Result →'; }
       else fetch('/api/oneshot?n=' + no).then(function (r) { return r.json(); }).then(function (t) { if (t && t.title) line('dg-os-line', 'Today: ' + t.title); }).catch(function () {});
     } catch (e) {}
