@@ -2214,7 +2214,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .daily-head h2 { margin: 0; font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #A9C5B4; }
     .daily-head h2 b { color: #E8FF3A; font-weight: 600; }
     .daily-head span { font: 500 11px/1.3 'JetBrains Mono', monospace; color: #8FA398; }
-    .daily-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .daily-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 1100px) and (min-width: 761px) { .dg-line { font-size: 14px; } }
     .dg { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 4px 14px; padding: 14px 18px; text-decoration: none; color: #F2ECD9;
       background: rgba(10,15,12,0.45); border: 1px solid rgba(242,236,217,0.14); border-radius: 6px; transition: transform .2s, border-color .2s, background .2s; }
     .dg:hover { transform: translateY(-2px); border-color: rgba(232,255,58,0.45); background: rgba(10,15,12,0.6); }
@@ -2248,6 +2249,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="dg-name" id="dg-os-name">Rate My Prompt</span>
         <span class="dg-line" id="dg-os-line">One task, one prompt, marked out of 100.</span>
         <span class="dg-go" id="dg-os-go">Play &rarr;</span>
+      </a>
+      <a class="dg" href="/100/" data-play="hundred">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="#A9C5B4"/><rect x="10" y="3" width="4" height="18" rx="1" fill="#E8FF3A"/><rect x="17" y="9" width="4" height="12" rx="1" fill="#A9C5B4"/></svg>
+        <span class="dg-name">Asked 100 Times</span>
+        <span class="dg-line">Guess the AI's top five answers.</span>
+        <span class="dg-go">Play &rarr;</span>
       </a>
     </div>
   </section>
