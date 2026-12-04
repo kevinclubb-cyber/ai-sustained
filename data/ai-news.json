@@ -1,97 +1,97 @@
 {
-  "generated_at": "2026-12-03T07:00:10Z",
+  "generated_at": "2026-12-04T14:41:57Z",
   "window_hours": 24,
   "count": 10,
   "items": [
     {
       "rank": 1,
-      "title": "Bernie Sanders declares AI ‘national emergency’ in US Senate speech",
-      "url": "https://www.theguardian.com/us-news/2026/dec/02/ai-national-emergency-bernie-sanders-senate-speech",
+      "title": "What’s next for Nvidia and its beleaguered CEO Jensen Huang?",
+      "url": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next",
       "source": "The Guardian",
-      "published_at": "2026-12-02T19:37:59Z",
-      "outlets": 2,
-      "score": 8.5
+      "published_at": "2026-12-04T13:15:27Z",
+      "outlets": 3,
+      "score": 12.8
     },
     {
       "rank": 2,
-      "title": "‘Do ⁠not ignore this’: OpenAI, Anthropic and Microsoft issue urgent call for switch to advanced encryption",
-      "url": "https://www.theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "title": "‘They’re all trying to outsmart each other’: how AI is distorting the jobs market for seekers and recruiters alike",
+      "url": "https://www.theguardian.com/technology/2026/dec/05/how-ai-is-distorting-job-market-jobseekers-recruitment-applications-unemployment-australia",
       "source": "The Guardian",
-      "published_at": "2026-12-03T06:24:45Z",
+      "published_at": "2026-12-04T14:00:56Z",
       "outlets": 1,
       "score": 6.9
     },
     {
       "rank": 3,
-      "title": "US lawmakers say top Nvidia lawyer contradicted Huang as tech boss set for public hearing",
-      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "title": "Tech giants agree to 10 rules for AI development after meeting with the King",
+      "url": "https://www.bbc.co.uk/news/articles/cq4gnw481y3mo?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
-      "published_at": "2026-12-03T05:14:35Z",
+      "published_at": "2026-12-04T13:17:20Z",
+      "outlets": 1,
+      "score": 6.8
+    },
+    {
+      "rank": 4,
+      "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+      "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "published_at": "2026-12-04T12:41:08Z",
       "outlets": 1,
       "score": 6.7
     },
     {
-      "rank": 4,
-      "title": "Huang's Nvidia comeback sends troubling message to women, tech leaders say",
-      "url": "https://www.bbc.co.uk/news/articles/cr62pdz2d67eo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-03T00:31:07Z",
-      "outlets": 1,
-      "score": 6.0
-    },
-    {
       "rank": 5,
-      "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
-      "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-      "source": "TechCrunch",
-      "published_at": "2026-12-02T14:35:00Z",
-      "outlets": 2,
-      "score": 5.5
+      "title": "HPE Hybrid Cloud biz burns through quarterly AI budget in a month",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/04/hpe-hybrid-cloud-biz-burns-through-quarterly-ai-budget-in-a-month/5314206",
+      "source": "The Register",
+      "published_at": "2026-12-04T09:30:00Z",
+      "outlets": 1,
+      "score": 5.2
     },
     {
       "rank": 6,
-      "title": "Canva shrinks some AI costs by 85 percent by renting GPUs by the hour instead of paying for tokens",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/03/canva-shrinks-some-ai-costs-by-85-percent-by-renting-gpus-by-the-hour-instead-of-paying-for-tokens/5314144",
+      "title": "Jensen Huang did not wear a leather jacket for his Senate roasting",
+      "url": "https://www.theregister.com/legal/2026/12/04/jensen-huang-did-not-wear-a-leather-jacket-for-his-senate-roasting/5314486",
       "source": "The Register",
-      "published_at": "2026-12-03T00:35:26Z",
+      "published_at": "2026-12-04T08:01:00Z",
       "outlets": 1,
       "score": 5.0
     },
     {
       "rank": 7,
-      "title": "NSA pushes post-quantum cryptography, but quantum computers not the cause",
-      "url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095",
-      "source": "The Register",
-      "published_at": "2026-12-02T21:59:00Z",
+      "title": "DoorDash systems were hacked using ‘automated AI tools’",
+      "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+      "source": "The Verge",
+      "published_at": "2026-12-04T13:57:34Z",
+      "outlets": 1,
+      "score": 4.9
+    },
+    {
+      "rank": 8,
+      "title": "The biggest obstacle to runaway AI is paying for compute",
+      "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+      "source": "TechCrunch",
+      "published_at": "2026-12-04T13:00:00Z",
+      "outlets": 1,
+      "score": 4.7
+    },
+    {
+      "rank": 9,
+      "title": "Google is forcing websites to upgrade their encryption by March 2027 or face full-screen Chrome warnings",
+      "url": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/",
+      "source": "The Decoder",
+      "published_at": "2026-12-04T12:21:26Z",
       "outlets": 1,
       "score": 4.6
     },
     {
-      "rank": 8,
-      "title": "Google launches real-time audio models Gemini 4 Live and Gemini 4 Live Translate",
-      "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
-      "source": "The Decoder",
-      "published_at": "2026-12-02T19:43:05Z",
-      "outlets": 1,
-      "score": 4.3
-    },
-    {
-      "rank": 9,
-      "title": "New Human Rights Complaint Targets OpenAI’s Emissions",
-      "url": "https://www.wired.com/story/new-human-rights-complaint-targets-openais-emissions/",
-      "source": "Wired",
-      "published_at": "2026-12-03T00:00:00Z",
-      "outlets": 1,
-      "score": 3.9
-    },
-    {
       "rank": 10,
-      "title": "Famed hacker George Hotz admits AI is now smarter than he is, six months after calling coding agents a costly mistake",
-      "url": "https://the-decoder.com/famed-hacker-george-hotz-admits-ai-is-now-smarter-than-he-is-six-months-after-calling-coding-agents-a-costly-mistake/",
-      "source": "The Decoder",
-      "published_at": "2026-12-02T20:37:49Z",
+      "title": "AI video can now reframe reality, making it harder than ever to tell what’s real",
+      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+      "source": "The Verge",
+      "published_at": "2026-12-04T12:00:00Z",
       "outlets": 1,
-      "score": 3.4
+      "score": 4.6
     }
   ]
 }
