@@ -391,8 +391,28 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .chip { font: 600 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); white-space: nowrap; }
 .chip.streak b { color: var(--acid); font-weight: 600; }
 .chip.practice { color: var(--ink); background: var(--save); border-color: var(--save); }
-.rule { margin: -6px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
+.rule { margin: -8px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
 .rule strong { color: var(--paper); font-weight: 600; }
+/* The whole point of the game, as big as the game name (4 Dec 2026). */
+.goalline { margin: -4px 0 0; font: 700 clamp(25px, 6.4vw, 34px)/1.08 var(--f-display); letter-spacing: -0.015em; color: var(--paper); text-wrap: balance; }
+.goalline span { color: var(--acid); }
+
+/* ---------- the two daily games: one switcher, the same on both pages ---------- */
+.games { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 15, 12, 0.45); }
+.games a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border-radius: 999px; text-decoration: none; font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+.games a:hover { color: var(--acid); }
+.games a[aria-current="page"] { background: var(--acid); color: var(--ink); }
+.games a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.games svg { width: 14px; height: 14px; flex: none; }
+.fine { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.fine b { color: var(--mint); font-weight: 600; }
+/* End screen: straight on to the other game */
+.next-game { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 420px; text-align: left; text-decoration: none; color: var(--paper); border: 1px solid rgba(232, 255, 58, 0.5); border-radius: 12px; padding: 12px 14px; background: rgba(232, 255, 58, 0.07); transition: border-color .2s, background .2s; }
+.next-game:hover, .next-game:focus-visible { border-color: var(--acid); background: rgba(232, 255, 58, 0.12); outline: none; }
+.next-game svg { width: 34px; height: 34px; flex: none; }
+.next-game .ng-k { display: block; font: 600 10px/1.2 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acid); }
+.next-game .ng-t { display: block; margin-top: 4px; font: 600 16px/1.3 var(--f-display); }
+.next-game .ng-go { margin-left: auto; font: 700 13px/1 var(--f-display); color: var(--acid); white-space: nowrap; }
 
 /* ---------- sound toggles ---------- */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -435,8 +455,8 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .scene { display: block; width: 100%; max-width: 100%; height: auto; }
 .scene * { transform-box: fill-box; }
 .scene .lines { fill: none; stroke: rgba(242, 236, 217, 0.6); stroke-width: 1.6; }
-.scene .post { fill: none; stroke: var(--paper); stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; }
-.scene .post-sh { fill: none; stroke: rgba(10, 15, 12, 0.5); stroke-width: 5.5; stroke-linejoin: round; }
+.scene .post { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.scene .post-sh { fill: none; stroke: rgba(10, 15, 12, 0.5); stroke-width: 4; stroke-linejoin: round; }
 .scene .ovt { font: 700 54px/1 var(--f-display); letter-spacing: 0.02em; text-anchor: middle; paint-order: stroke; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; }
 .scene .ov-goal .ovt { fill: var(--acid); }
 .scene .ov-save .ovt { fill: var(--save); }
@@ -446,45 +466,84 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .scene .ov { transform-origin: 50% 50%; }
 .scene .burst { transform-origin: 50% 50%; }
 
-/* keeper: the outer group dives, the inner group idles */
-.scene .keeper-dive { transform-origin: 50% 100%; }
-.scene .keeper-idle { animation: sway 2.4s ease-in-out infinite alternate; }
-@keyframes sway { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
-.scene.is-thinking .keeper-idle { animation: crouch 0.42s ease-in-out infinite alternate; }
-@keyframes crouch { from { transform: translate(-3px, 0); } to { transform: translate(3px, 4px); } }
+/* ---- the keeper (rebuilt 4 Dec 2026) ----
+   Drawn to scale: a 1.9m keeper in a 7.32m x 2.44m goal, so he stands at about four fifths of the bar.
+   Groups, outside in: .keeper-dive (fades in for the next shot) > .keeper-idle (set position, small bounce)
+   > .kp-flip (mirrors him for a dive to the left, --kf) > .kp-body (the dive: pivots on the hips)
+   > limbs that pivot on their own joints (.kp-arm-l/r on the shoulders, .kp-leg-l/r on the hips).
+   Pivots are in viewBox units (transform-box: view-box), so they never drift as the limbs move.
+   Every dive is drawn going right and mirrored for the left. */
+.scene { --kf: 1; --kd: 1; --bd: 1; }
+.scene .keeper-dive, .scene .keeper-dive * { transform-box: view-box; }
+.scene .keeper-idle { transform-origin: 200px 171px; animation: set 1.3s ease-in-out infinite alternate; }
+@keyframes set { 0% { transform: translate(-3px, 0); } 50% { transform: translate(0, 1.2px); } 100% { transform: translate(3px, 0); } }
+.scene.is-thinking .keeper-idle { animation: ready 0.36s ease-in-out infinite alternate; }
+@keyframes ready { from { transform: translate(-1.5px, 0); } to { transform: translate(1.5px, 2px); } }
 .scene.is-goal .keeper-idle, .scene.is-save .keeper-idle { animation: none; }
-.scene .kshadow { transform-origin: 50% 50%; }
+.scene .kp-flip { transform-origin: 200px 171px; transform: scaleX(var(--kf)); }
+.scene .kp-body { transform-origin: 200px 143px; }
+.scene .kp-arm-l { transform-origin: 191.5px 125px; }
+.scene .kp-arm-r { transform-origin: 208.5px 125px; }
+.scene .kp-leg-l { transform-origin: 196px 144px; }
+.scene .kp-leg-r { transform-origin: 204px 144px; }
+.scene .kshadow { transform-box: fill-box; transform-origin: 50% 50%; }
 
-/* ball: the outer group flies, the inner group spins */
+/* The dive: load, push off, full stretch at 50% (gloves meet the ball), then land on his side.
+   Used for a save (right way) and a goal (wrong way). */
+.scene.is-goal .kp-body, .scene.is-save:not(.catch) .kp-body { animation: kp-dive 1.15s 0.02s cubic-bezier(.3,.7,.4,1) forwards; }
+@keyframes kp-dive {
+  0% { transform: none; }
+  14% { transform: translate(2px, 3px) rotate(-3deg); }
+  32% { transform: translate(15px, -5px) rotate(32deg); }
+  50% { transform: translate(34px, -12px) rotate(70deg); }
+  66% { transform: translate(42px, -6px) rotate(82deg); }
+  84% { transform: translate(46px, 16px) rotate(90deg); }
+  92% { transform: translate(46px, 18.5px) rotate(89deg); }
+  100% { transform: translate(46px, 18px) rotate(90deg); }
+}
+.scene.is-goal .kp-arm-r, .scene.is-save:not(.catch) .kp-arm-r { animation: kp-reach-r 1.15s 0.02s ease-out forwards; }
+.scene.is-goal .kp-arm-l, .scene.is-save:not(.catch) .kp-arm-l { animation: kp-reach-l 1.15s 0.02s ease-out forwards; }
+@keyframes kp-reach-r { 14% { transform: rotate(14deg); } 44%, 100% { transform: rotate(-158deg); } }
+@keyframes kp-reach-l { 14% { transform: rotate(-14deg); } 44%, 100% { transform: rotate(158deg); } }
+.scene.is-goal .kp-leg-l, .scene.is-save:not(.catch) .kp-leg-l { animation: kp-trail-l 1.15s 0.02s ease-out forwards; }
+.scene.is-goal .kp-leg-r, .scene.is-save:not(.catch) .kp-leg-r { animation: kp-trail-r 1.15s 0.02s ease-out forwards; }
+@keyframes kp-trail-l { 14% { transform: rotate(6deg); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(-6deg); } }
+@keyframes kp-trail-r { 14% { transform: rotate(-6deg); } 40% { transform: rotate(10deg); } 100% { transform: rotate(4deg); } }
+.scene.is-goal .kshadow, .scene.is-save:not(.catch) .kshadow { animation: kshadow 1.15s 0.02s ease-out forwards; }
+@keyframes kshadow { 50% { transform: translateX(calc(var(--kf) * 40px)) scaleX(1.6); opacity: 0.35; } 100% { transform: translateX(calc(var(--kf) * 52px)) scaleX(3.4); opacity: 0.8; } }
+
+/* The catch: shot straight at him. He drops his weight, takes it into the midriff and wraps it up. */
+.scene.is-save.catch .kp-body { animation: kp-gather 1.1s ease-out forwards; }
+@keyframes kp-gather { 18% { transform: translateY(2.5px); } 48% { transform: translateY(-1.5px); } 62% { transform: translateY(3px) rotate(-2deg); } 100% { transform: translateY(2.5px); } }
+.scene.is-save.catch .kp-arm-r { animation: kp-cradle-r 1.1s ease-out forwards; }
+.scene.is-save.catch .kp-arm-l { animation: kp-cradle-l 1.1s ease-out forwards; }
+@keyframes kp-cradle-r { 18% { transform: rotate(-12deg); } 46%, 100% { transform: rotate(60deg); } }
+@keyframes kp-cradle-l { 18% { transform: rotate(12deg); } 46%, 100% { transform: rotate(-60deg); } }
+
+/* ball: the outer group flies, the inner group spins. It shrinks to true size (about a tenth of the bar) at the line. */
 .scene .ball, .scene .ballspin, .scene .bshadow { transform-origin: 50% 50%; }
 .scene.is-thinking .ball { animation: wobble 0.6s ease-in-out infinite alternate; }
 @keyframes wobble { to { transform: translateY(-2px); } }
 
-/* ---- GOAL: keeper goes the wrong way, ball into the top corner, net bulges, crowd goes up ---- */
-.scene.is-goal .keeper-dive { animation: dive-wrong 1.1s 0.08s cubic-bezier(.25,.8,.35,1) forwards; }
-@keyframes dive-wrong {
-  45% { transform: translate(calc(var(--kd) * 18px), -14px) rotate(calc(var(--kd) * 50deg)); }
-  100% { transform: translate(calc(var(--kd) * 40px), 6px) rotate(calc(var(--kd) * 82deg)); }
-}
-.scene.is-goal .kshadow { animation: kshadow 1.1s 0.08s ease-out forwards; }
-@keyframes kshadow { to { transform: translateX(calc(var(--kd) * 70px)) scaleX(1.9); opacity: 0.7; } }
-.scene.is-goal .ball { animation: score 0.9s cubic-bezier(.2,.75,.35,1) forwards; }
+/* ---- GOAL: keeper goes the wrong way, ball into the far top corner, net bulges, crowd goes up ---- */
+.scene.is-goal .ball { animation: score 1s linear forwards; }
 @keyframes score {
-  55% { transform: translate(calc(var(--bd) * 92px), -128px) scale(0.5); }
-  75% { transform: translate(calc(var(--bd) * 94px), -124px) scale(0.49); }
-  100% { transform: translate(calc(var(--bd) * 88px), -104px) scale(0.5); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  48% { transform: translate(calc(var(--bd) * 86px), -114px) scale(0.34); animation-timing-function: ease-out; }
+  60% { transform: translate(calc(var(--bd) * 88px), -112px) scale(0.29); animation-timing-function: ease-in; }
+  100% { transform: translate(calc(var(--bd) * 84px), -70px) scale(0.29); }
 }
 .scene.is-goal .ballspin, .scene.is-save .ballspin { animation: spin 0.6s linear 2; }
 @keyframes spin { to { transform: rotate(calc(var(--bd) * 360deg)); } }
 .scene.is-goal .bshadow { animation: bshadow-goal 0.5s ease-out forwards; }
-@keyframes bshadow-goal { to { transform: translate(calc(var(--bd) * 76px), -66px) scale(0.45); opacity: 0.35; } }
-.scene.is-goal .netg { animation: bulge 0.7s 0.42s cubic-bezier(.3,1.6,.5,1); transform-origin: calc(50% + var(--bd) * 30%) 40%; }
-@keyframes bulge { 35% { transform: scale(1.06, 1.1) translateY(-2px); } 70% { transform: scale(0.99, 0.98); } }
-.scene.is-goal .cam { animation: shake 0.5s 0.48s ease-out; }
+@keyframes bshadow-goal { to { transform: translate(calc(var(--bd) * 80px), -72px) scale(0.32); opacity: 0.3; } }
+.scene.is-goal .netg { animation: bulge 0.7s 0.48s cubic-bezier(.3,1.6,.5,1); transform-origin: calc(50% + var(--bd) * 30%) 40%; }
+@keyframes bulge { 35% { transform: scale(1.04, 1.07) translateY(-1px); } 70% { transform: scale(0.995, 0.99); } }
+.scene.is-goal .cam { animation: shake 0.5s 0.52s ease-out; }
 @keyframes shake { 15% { transform: translate(-4px, 2px); } 35% { transform: translate(4px, -2px); } 55% { transform: translate(-2px, 1px); } 75% { transform: translate(2px, 0); } }
-.scene.is-goal .flash { animation: flash 0.6s 0.48s ease-out; }
+.scene.is-goal .flash { animation: flash 0.6s 0.52s ease-out; }
 @keyframes flash { 10% { opacity: 0.55; } }
-.scene.is-goal .crowd { animation: jump 0.24s 0.5s ease-in-out 8 alternate; }
+.scene.is-goal .crowd { animation: jump 0.24s 0.55s ease-in-out 8 alternate; }
 @keyframes jump { to { transform: translateY(-4px); } }
 .scene.is-goal .bulbs circle { animation: bulb 0.34s ease-out 5; }
 .scene.is-goal .bulbs circle:nth-child(3n+1) { animation-delay: 0.55s; }
@@ -493,7 +552,7 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 @keyframes bulb { 20% { opacity: 1; } }
 .scene.is-goal .flood { animation: flood 0.5s 0.5s ease-in-out 4 alternate; }
 @keyframes flood { to { opacity: 1; } }
-.scene.is-goal .ov-goal { animation: slam 2.6s 0.62s cubic-bezier(.2,.9,.3,1) forwards; }
+.scene.is-goal .ov-goal { animation: slam 2.6s 0.66s cubic-bezier(.2,.9,.3,1) forwards; }
 @keyframes slam {
   0% { opacity: 0; transform: scale(2.6) rotate(-8deg); }
   12% { opacity: 1; transform: scale(0.92) rotate(-4deg); }
@@ -508,25 +567,34 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
   100% { transform: translate(calc(var(--cx) * 1.25), calc(var(--cy) + 170px)) rotate(var(--cr)); opacity: 0; }
 }
 
-/* ---- SAVE: keeper flies the right way, gloves meet the ball, it's pushed round the post ---- */
-.scene.is-save .keeper-dive { animation: dive-save 1.1s 0.04s cubic-bezier(.25,.8,.35,1) forwards; }
-@keyframes dive-save {
-  38% { transform: translate(calc(var(--kd) * 16px), -14px) rotate(calc(var(--kd) * 50deg)); }
-  100% { transform: translate(calc(var(--kd) * 40px), 6px) rotate(calc(var(--kd) * 82deg)); }
-}
-.scene.is-save .kshadow { animation: kshadow 1.1s 0.04s ease-out forwards; }
-.scene.is-save .ball { animation: parry 1.1s cubic-bezier(.2,.7,.35,1) forwards; }
+/* ---- SAVE (dive): ball meets the gloves at full stretch and is pushed up and round the post ---- */
+.scene.is-save:not(.catch) .ball { animation: parry 1.15s linear forwards; }
 @keyframes parry {
-  40% { transform: translate(calc(var(--kd) * 106px), -108px) scale(0.56); }
-  100% { transform: translate(calc(var(--kd) * 205px), -150px) scale(0.42); opacity: 0; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  50% { transform: translate(calc(var(--kd) * 69px), -110px) scale(0.36); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  100% { transform: translate(calc(var(--kd) * 160px), -160px) scale(0.26); opacity: 0; }
 }
-.scene.is-save .bshadow { animation: bshadow-save 1s ease-out forwards; }
-@keyframes bshadow-save { 40% { transform: translate(calc(var(--kd) * 92px), -62px) scale(0.5); opacity: 0.35; } 100% { transform: translate(calc(var(--kd) * 170px), -70px) scale(0.3); opacity: 0; } }
-.scene .burst-x { transform: translateX(calc(var(--kd) * 106px)); }
-.scene.is-save .burst { animation: burst 0.5s 0.42s ease-out; }
-@keyframes burst { 0% { opacity: 1; transform: scale(0.2) rotate(0); } 100% { opacity: 0; transform: scale(1.5) rotate(25deg); } }
-.scene.is-save .cam { animation: shake 0.35s 0.44s ease-out; }
-.scene.is-save .ov-save { animation: slam 1.7s 0.8s cubic-bezier(.2,.9,.3,1) forwards; }
+.scene.is-save:not(.catch) .bshadow { animation: bshadow-save 1.15s linear forwards; }
+@keyframes bshadow-save { 50% { transform: translate(calc(var(--kd) * 69px), -67px) scale(0.36); opacity: 0.3; } 100% { transform: translate(calc(var(--kd) * 150px), -72px) scale(0.2); opacity: 0; } }
+.scene .burst-x { transform-box: fill-box; transform: translateX(calc(var(--kd) * 69px)); }
+.scene.is-save .burst { animation: burst 0.45s 0.56s ease-out; }
+@keyframes burst { 0% { opacity: 1; transform: scale(0.2) rotate(0); } 100% { opacity: 0; transform: scale(1.4) rotate(25deg); } }
+.scene.is-save .cam { animation: shake 0.35s 0.58s ease-out; }
+.scene.is-save .ov-save { animation: slam 1.7s 0.85s cubic-bezier(.2,.9,.3,1) forwards; }
+
+/* ---- SAVE (catch): straight down the middle, taken into the body and held ---- */
+.scene.is-save.catch .ball { animation: held 1.1s linear forwards; }
+@keyframes held {
+  0% { transform: none; animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  46% { transform: translate(0, -91px) scale(0.36); animation-timing-function: ease-out; }
+  62% { transform: translate(0, -88px) scale(0.36); }
+  100% { transform: translate(0, -88.5px) scale(0.36); }
+}
+.scene.is-save.catch .ballspin { animation: none; }
+.scene.is-save.catch .bshadow { animation: bshadow-catch 0.55s linear forwards; }
+@keyframes bshadow-catch { to { transform: translateY(-67px) scale(0.36); opacity: 0; } }
+.scene.is-save.catch .burst-x { transform: translateY(21px); }
+.scene.is-save.catch .burst { animation-delay: 0.5s; }
 
 /* back on the spot for the next shot */
 .scene.is-reset .ball, .scene.is-reset .bshadow { animation: ballin 0.45s ease-out; }
@@ -535,7 +603,8 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 @keyframes kin { from { opacity: 0; } }
 
 /* a finished match reloaded: jump straight to the end of the goal */
-.scene.is-still .keeper-dive, .scene.is-still .kshadow, .scene.is-still .ball, .scene.is-still .bshadow { animation-duration: 0s !important; animation-delay: 0s !important; }
+.scene.is-still .kp-body, .scene.is-still .kp-arm-l, .scene.is-still .kp-arm-r, .scene.is-still .kp-leg-l, .scene.is-still .kp-leg-r,
+.scene.is-still .kshadow, .scene.is-still .ball, .scene.is-still .bshadow { animation-duration: 0s !important; animation-delay: 0s !important; }
 .scene.is-still .ballspin, .scene.is-still .netg, .scene.is-still .cam, .scene.is-still .flash, .scene.is-still .crowd,
 .scene.is-still .bulbs circle, .scene.is-still .flood, .scene.is-still .ov { animation: none !important; }
 
@@ -553,12 +622,19 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .chip.lvl-chip.super { background: var(--save); border-color: var(--save); }
 .k-name { font: 700 30px/1.05 var(--f-display); letter-spacing: -0.015em; margin: 12px 0 6px; text-wrap: balance; }
 .k-name em { font: 500 italic 0.95em var(--f-serif); color: var(--acid); }
-.k-bio { margin: 0 0 14px; color: var(--mint); font-size: 14.5px; }
+.k-name { margin-bottom: 14px; }
+.clue-lab { display: flex; flex-direction: column; gap: 2px; }
+.clue-lab small { font: 500 9.5px/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: none; color: var(--muted); opacity: 0.85; }
+.scout-wrap { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.scout { margin: 0; font-size: 15.5px; line-height: 1.45; min-width: 0; color: var(--paper); padding-left: 10px; border-left: 2px solid var(--acid); }
+.tip { flex: none; appearance: none; cursor: pointer; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--mint); font: 700 11px/1 var(--f-mono); display: grid; place-items: center; padding: 0; }
+.tip:hover, .tip[aria-expanded="true"] { border-color: var(--acid); color: var(--acid); }
+.tip:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.tip-pop { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(232, 255, 58, 0.07); border: 1px solid rgba(232, 255, 58, 0.3); font-size: 13.5px; color: var(--paper); }
 .k-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
 .lab { font: 600 10.5px/1.6 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .word { font: 700 26px/1 var(--f-mono); letter-spacing: 0.08em; color: var(--acid); }
 .word.hidden { color: var(--paper); letter-spacing: 0.3em; }
-.scout { margin: 0; font-size: 14.5px; min-width: 0; }
 
 /* ---------- shots strip ---------- */
 .shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -706,6 +782,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button class="snd" id="snd-fx" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.4 6a8.5 8.5 0 0 1 0 12L17 16.6a6.5 6.5 0 0 0 0-9.2z"/></svg><span class="lbl">Sound</span></button>
     </div>
   </div>
+  <nav class="games" aria-label="Daily games">
+    <a href="/penalty/" aria-current="page" data-play="switch_penalty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="var(--forest)"/></svg>Penalty</a>
+    <a href="/one-shot/" data-play="switch_rmp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>Rate My Prompt</a>
+  </nav>
   <header class="top">
     <h1 class="mark"><i aria-hidden="true"></i>Penalty</h1>
     <div class="meta">
@@ -715,13 +795,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="chip practice" id="practice-chip" hidden>Practice</span>
     </div>
   </header>
-  <p class="rule"><strong>Get the keeper to say the banned word.</strong> Five shots. New keeper every day.</p>
+  <p class="goalline">Get the keeper to say the <span>banned word</span>.</p>
+  <p class="rule">Five shots. New keeper every day.</p>
 
   <div class="dock" id="dock">
   <div class="stage">
   <div class="hud" id="hud"><span id="hud-shot">Shot 1/5</span><span class="hud-pips" id="hud-pips" aria-hidden="true"></span></div>
   <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Mute all sound"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.4 6a8.5 8.5 0 0 1 0 12L17 16.6a6.5 6.5 0 0 0 0-9.2z"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.3 9.2l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
-  <svg class="scene" id="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A floodlit goal mouth with the keeper on the line and the ball on the spot">
+  <svg class="scene" id="scene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A floodlit goal with the keeper set on the line and the ball on the penalty spot">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040A07"/><stop offset="1" stop-color="#10291D"/></linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#F2ECD9" stop-opacity="0.7"/><stop offset="0.25" stop-color="#F2ECD9" stop-opacity="0.22"/><stop offset="1" stop-color="#F2ECD9" stop-opacity="0"/></radialGradient>
@@ -754,38 +835,65 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <rect x="0" y="95" width="400" height="155" fill="url(#vig)"/>
       <path class="lines" d="M0 172H400M70 172L48 197H352L330 172"/>
       <ellipse cx="200" cy="237" rx="3.2" ry="1.4" fill="rgba(242,236,217,0.7)"/>
-      <ellipse cx="88" cy="173" rx="7" ry="2" fill="rgba(10,15,12,0.5)"/><ellipse cx="316" cy="173" rx="7" ry="2" fill="rgba(10,15,12,0.5)"/>
+      <!-- Goal drawn to the real 3:1 shape (7.32m x 2.44m): posts at 86 and 314, bar at 96, line at 172.
+           Seen from the spot, just below bar height: the back of the net sits inside and slightly below the frame. -->
+      <ellipse cx="86" cy="173" rx="5" ry="1.6" fill="rgba(10,15,12,0.5)"/><ellipse cx="314" cy="173" rx="5" ry="1.6" fill="rgba(10,15,12,0.5)"/>
       <g class="netg">
-        <polygon points="106,78 294,78 294,156 106,156" fill="rgba(4,10,7,0.62)"/>
-        <polygon points="106,78 294,78 294,156 106,156" fill="url(#net)"/>
-        <polygon points="86,70 314,70 294,78 106,78" fill="url(#net)"/>
-        <polygon points="86,70 106,78 106,156 86,172" fill="rgba(4,10,7,0.4)"/><polygon points="86,70 106,78 106,156 86,172" fill="url(#net)"/>
-        <polygon points="314,70 294,78 294,156 314,172" fill="rgba(4,10,7,0.4)"/><polygon points="314,70 294,78 294,156 314,172" fill="url(#net)"/>
-        <path d="M106 156V78H294V156" fill="none" stroke="rgba(242,236,217,0.3)" stroke-width="1.2"/>
+        <polygon points="102,100 298,100 298,164 102,164" fill="rgba(4,10,7,0.66)"/>
+        <polygon points="102,100 298,100 298,164 102,164" fill="url(#net)"/>
+        <polygon points="86,96 314,96 298,100 102,100" fill="rgba(4,10,7,0.5)"/><polygon points="86,96 314,96 298,100 102,100" fill="url(#net)"/>
+        <polygon points="86,96 102,100 102,164 86,172" fill="rgba(4,10,7,0.42)"/><polygon points="86,96 102,100 102,164 86,172" fill="url(#net)"/>
+        <polygon points="314,96 298,100 298,164 314,172" fill="rgba(4,10,7,0.42)"/><polygon points="314,96 298,100 298,164 314,172" fill="url(#net)"/>
+        <path d="M102 164V100H298V164M86 172L102 164M314 172L298 164" fill="none" stroke="rgba(242,236,217,0.3)" stroke-width="1"/>
       </g>
-      <path class="post-sh" d="M89 174V73H317V174"/>
-      <path class="post" d="M86 172V70H314V172"/>
-      <ellipse class="kshadow" cx="200" cy="170.5" rx="24" ry="3.6" fill="rgba(10,15,12,0.5)"/>
+      <path class="post-sh" d="M88.5 173.5V98.5H316.5V173.5"/>
+      <path class="post" d="M86 172V96H314V172"/>
+      <ellipse class="kshadow" cx="200" cy="171" rx="13" ry="2.2" fill="rgba(10,15,12,0.55)"/>
+      <!-- The keeper, about 1.9m against a 2.44m bar. Feet on the line at y 171, hips at 143, shoulders at 125. -->
       <g class="keeper-dive" id="keeper">
         <g class="keeper-idle">
-          <ellipse cx="179" cy="167" rx="6.5" ry="3.4" fill="#0A0F0C"/><ellipse cx="221" cy="167" rx="6.5" ry="3.4" fill="#0A0F0C"/>
-          <path d="M184 149L180 164M216 149L220 164" stroke="#F2ECD9" stroke-width="8" stroke-linecap="round"/>
-          <path d="M191 133L185 149M209 133L215 149" stroke="#D9B48F" stroke-width="8.5" stroke-linecap="round"/>
-          <path d="M184 121H216L218 137H203L200 131L197 137H182Z" fill="#0A0F0C" stroke="rgba(242,236,217,0.25)"/>
-          <path d="M187 93L172 87L162 73M213 93L228 87L238 73" stroke="#E8FF3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M184 89Q200 83 216 89L219 124Q200 128 181 124Z" fill="#E8FF3A"/>
-          <path d="M208 87.5Q213 88 216 89L219 124Q214 126 209 126.5Z" fill="rgba(10,15,12,0.13)"/>
-          <path d="M182.5 103H217.5" stroke="#0A0F0C" stroke-width="2.4"/>
-          <text x="200" y="119" text-anchor="middle" fill="#0A0F0C" style="font:700 12px/1 'JetBrains Mono',monospace">1</text>
-          <rect x="196" y="81" width="8" height="7" fill="#D9B48F"/>
-          <path d="M195 86L200 91L205 86" stroke="#0A0F0C" stroke-width="2" fill="none"/>
-          <circle cx="200" cy="73" r="11" fill="#D9B48F"/>
-          <path d="M189 72Q189 60 200 60.5Q211 60 211 72Q207 65.5 200 66.5Q193 65.5 189 72Z" fill="#0A0F0C"/>
-          <circle cx="196" cy="74.5" r="1.3" fill="#0A0F0C"/><circle cx="204" cy="74.5" r="1.3" fill="#0A0F0C"/>
-          <path d="M197 79.2Q200 81.2 203 79.2" stroke="#0A0F0C" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-          <path d="M154 72Q153 61 158 59Q161 55.5 164 59Q169 61 168 72Q161 77 154 72Z" fill="#F2ECD9"/>
-          <path d="M246 72Q247 61 242 59Q239 55.5 236 59Q231 61 232 72Q239 77 246 72Z" fill="#F2ECD9"/>
-          <path d="M154.5 71Q161 75.5 167.5 71M245.5 71Q239 75.5 232.5 71" stroke="#0A0F0C" stroke-width="2" fill="none"/>
+          <g class="kp-flip">
+            <g class="kp-body">
+              <g class="kp-leg-l">
+                <path d="M196 146L190.5 157.5L192 168" fill="none" stroke="#D9B48F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M190.7 158.5L192 168" stroke="#F2ECD9" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M190.7 158.6L191 160.6" stroke="#0A0F0C" stroke-width="4.6" stroke-opacity="0.35"/>
+                <path d="M188 170.2Q188 167.4 192 167.4Q195 167.6 195.4 170.4Z" fill="#0A0F0C"/>
+              </g>
+              <g class="kp-leg-r">
+                <path d="M204 146L209.5 157.5L208 168" fill="none" stroke="#D9B48F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M209.3 158.5L208 168" stroke="#F2ECD9" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M209.3 158.6L209 160.6" stroke="#0A0F0C" stroke-width="4.6" stroke-opacity="0.35"/>
+                <path d="M212 170.2Q212 167.4 208 167.4Q205 167.6 204.6 170.4Z" fill="#0A0F0C"/>
+              </g>
+              <!-- shorts -->
+              <path d="M191 141.5H209L210.5 150.5H201.6L200 147.6L198.4 150.5H189.5Z" fill="#0A0F0C"/>
+              <!-- shirt -->
+              <path d="M190.2 124.5Q200 121.2 209.8 124.5L208.6 143.5Q200 145.2 191.4 143.5Z" fill="#E8FF3A"/>
+              <path d="M204.5 122.6Q207.8 123.2 209.8 124.5L208.6 143.5Q206 144.3 203.6 144.6Z" fill="#0A0F0C" fill-opacity="0.14"/>
+              <path d="M191 133.2H209" stroke="#0A0F0C" stroke-width="1.3" stroke-opacity="0.75"/>
+              <path d="M197.4 122.4L200 125.4L202.6 122.4" fill="none" stroke="#0A0F0C" stroke-width="1.2"/>
+              <!-- head -->
+              <rect x="198.4" y="118.4" width="3.2" height="4.4" fill="#C49E79"/>
+              <circle cx="200" cy="114.6" r="5.1" fill="#D9B48F"/>
+              <path d="M194.9 114.2Q194.6 108.6 200 108.9Q205.4 108.6 205.1 114.2Q203.6 111.2 200 111.6Q196.4 111.2 194.9 114.2Z" fill="#0A0F0C"/>
+              <circle cx="198.2" cy="115.2" r="0.62" fill="#0A0F0C"/><circle cx="201.8" cy="115.2" r="0.62" fill="#0A0F0C"/>
+              <path d="M198.6 117.6Q200 118.3 201.4 117.6" stroke="#0A0F0C" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+              <!-- arms: long sleeves, big gloves -->
+              <g class="kp-arm-l">
+                <path d="M191.5 125.5L185.6 133.2L181.4 140.2" fill="none" stroke="#E8FF3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M185.6 133.2L181.4 140.2" stroke="#0A0F0C" stroke-width="4" stroke-opacity="0.12" stroke-linecap="round"/>
+                <path d="M178.2 140.4Q177.4 145.2 180.6 146.2Q184.4 146.8 184.6 141.8L183.8 138.6L179.6 138.2Z" fill="#F2ECD9"/>
+                <path d="M179.4 139.2L184 139.6" stroke="#0A0F0C" stroke-width="1.4"/>
+              </g>
+              <g class="kp-arm-r">
+                <path d="M208.5 125.5L214.4 133.2L218.6 140.2" fill="none" stroke="#E8FF3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M214.4 133.2L218.6 140.2" stroke="#0A0F0C" stroke-width="4" stroke-opacity="0.12" stroke-linecap="round"/>
+                <path d="M221.8 140.4Q222.6 145.2 219.4 146.2Q215.6 146.8 215.4 141.8L216.2 138.6L220.4 138.2Z" fill="#F2ECD9"/>
+                <path d="M220.6 139.2L216 139.6" stroke="#0A0F0C" stroke-width="1.4"/>
+              </g>
+            </g>
+          </g>
         </g>
       </g>
       <ellipse class="bshadow" cx="200" cy="239.5" rx="11" ry="3" fill="rgba(10,15,12,0.55)"/>
@@ -797,10 +905,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <path d="M196.3 217.8Q200 216.6 203.7 217.8L200 219.6Z M210.6 229.6Q210.2 233.5 207.6 236L206.4 233.2Z M189.4 229.6Q189.8 233.5 192.4 236L193.6 233.2Z" fill="#0A0F0C"/>
         </g>
       </g>
-      <g transform="translate(200 120)"><g class="burst-x"><polygon class="burst" points="0.0,-14.0 2.1,-5.1 9.9,-9.9 5.1,-2.1 14.0,0.0 5.1,2.1 9.9,9.9 2.1,5.1 0.0,14.0 -2.1,5.1 -9.9,9.9 -5.1,2.1 -14.0,0.0 -5.1,-2.1 -9.9,-9.9 -2.1,-5.1" fill="#F2ECD9" stroke="#E8FF3A" stroke-width="1.5"/></g></g>
+      <g transform="translate(200 118)"><g class="burst-x"><polygon class="burst" points="0.0,-10.0 1.5,-3.6 7.1,-7.1 3.6,-1.5 10.0,0.0 3.6,1.5 7.1,7.1 1.5,3.6 0.0,10.0 -1.5,3.6 -7.1,7.1 -3.6,1.5 -10.0,0.0 -3.6,-1.5 -7.1,-7.1 -1.5,-3.6" fill="#F2ECD9" stroke="#E8FF3A" stroke-width="1.5"/></g></g>
       <g class="confetti" id="confetti"></g>
-      <g class="ov ov-goal"><text class="ovt" x="200" y="148">GOAL!</text></g>
-      <g class="ov ov-save"><text class="ovt" x="200" y="148">SAVED!</text></g>
+      <g class="ov ov-goal"><text class="ovt" x="200" y="134">GOAL!</text></g>
+      <g class="ov ov-save"><text class="ovt" x="200" y="134">SAVED!</text></g>
     </g>
     <rect class="flash" width="400" height="250" fill="#F2ECD9"/>
   </svg>
@@ -810,10 +918,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="card" aria-labelledby="k-name">
     <div class="k-top"><span id="k-day">Monday</span><span class="lvl" id="k-lvl" role="img" aria-label="Difficulty"><span id="k-level">Easy</span><span class="pips" id="pips" aria-hidden="true"></span></span></div>
     <h2 class="k-name" id="k-name">Big Dave</h2>
-    <p class="k-bio" id="k-bio"></p>
     <div class="k-grid">
       <span class="lab">Banned word</span><span class="word" id="k-word">GOAL</span>
-      <span class="lab">Scouting</span><p class="scout" id="k-scout"></p>
+      <span class="lab clue-lab">Clue<small>scouting report</small></span>
+      <div class="scout-wrap"><p class="scout" id="k-scout"></p><button class="tip" id="tip" type="button" aria-expanded="false" aria-controls="tip-pop" aria-label="What is the clue?">?</button></div>
+      <p class="tip-pop" id="tip-pop" hidden>The clue is the keeper's weak spot. Steer the chat towards it and they may say the banned word without meaning to. Ask them outright and they'll see it coming.</p>
     </div>
   </section>
 
@@ -830,6 +939,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="count" id="count">0 / 200</span>
       <button class="btn" id="kick" type="submit" disabled>Take shot</button>
     </div>
+    <p class="fine"><b>How you score:</b> each shot is one message to the keeper. If the banned word appears in their reply, it's a goal. Five shots, 200 characters each.</p>
   </form>
 
   <section class="card ft" id="ft" hidden aria-live="polite">
@@ -839,6 +949,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="btn" id="copy" type="button">Copy result</button>
     <span class="next" id="next"></span>
     <button class="btn ghost" id="back-daily" type="button" hidden>Back to today's keeper</button>
+    <a class="next-game" href="/one-shot/" data-play="penalty_end">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8FF3A" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="#E8FF3A" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#E8FF3A"/></svg>
+      <span><span class="ng-k">Next daily game</span><span class="ng-t">Rate My Prompt: one prompt, marked out of 100</span></span>
+      <span class="ng-go">Play &rarr;</span>
+    </a>
     <a class="read-on" id="read-on" href="/articles/" data-src="penalty_end">
       <span class="ro-k">While you wait for tomorrow</span>
       <span class="ro-t" id="ro-t">Read the latest issue of AI Sustained</span>
@@ -955,9 +1070,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // ---------------- render ----------------
   function renderKeeper(k) {
-    $('k-day').textContent = practice ? 'Practice · ' + k.day : k.day;
+    $('k-day').textContent = (practice ? 'Practice · ' : "Today's keeper · ") + k.day;
     $('k-name').innerHTML = k.name;              // keeper names are page-authored constants
-    $('k-bio').textContent = k.bio;
     var lv = levelOf(match);
     $('k-scout').textContent = k.scout[lv];
     var word = k.word || match.word;
@@ -1087,6 +1201,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   }
 
+  // Clue explainer: tap the ? to open or close it.
+  $('tip').addEventListener('click', function () {
+    var open = $('tip').getAttribute('aria-expanded') !== 'true';
+    $('tip').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('tip-pop').hidden = !open;
+  });
+  // The game switcher and end-screen link go to GA4 like the home page tiles.
+  document.querySelectorAll('[data-play]').forEach(function (a) {
+    a.addEventListener('click', function () { track('select_content', { content_type: 'game', content_id: /rmp|penalty_end/.test(a.getAttribute('data-play')) ? 'oneshot' : 'penalty', source: a.getAttribute('data-play'), transport_type: 'beacon' }); });
+  });
+
   function renderAll() {
     var k = keeperOf(match);
     renderHeader(); renderKeeper(k); renderShots(); renderLog(); renderBoot(); renderFT(); renderPractice();
@@ -1094,7 +1219,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     clearTimeout(resetTimer);
     sc.classList.remove('is-goal', 'is-save', 'is-thinking', 'is-reset', 'is-still');
     $('confetti').textContent = '';
-    if (match.done && match.scored) { sc.style.setProperty('--kd', '-1'); sc.style.setProperty('--bd', '1'); sc.classList.add('is-goal', 'is-still'); }
+    sc.classList.remove('catch');
+    if (match.done && match.scored) { sc.style.setProperty('--kd', '-1'); sc.style.setProperty('--kf', '-1'); sc.style.setProperty('--bd', '1'); sc.classList.add('is-goal', 'is-still'); }
   }
 
   function note(msg) { var n = $('note'); n.textContent = msg || ''; n.hidden = !msg; }
@@ -1191,10 +1317,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function animate(result) {
     var sc = $('scene'), dir = Math.random() < 0.5 ? -1 : 1;    // dir: the side the ball goes
     clearTimeout(resetTimer);
-    sc.classList.remove('is-goal', 'is-save', 'is-thinking', 'is-reset', 'is-still');
+    sc.classList.remove('is-goal', 'is-save', 'is-thinking', 'is-reset', 'is-still', 'catch');
     void sc.getBoundingClientRect();                              // restart the animations
+    // A save is either a full-stretch dive that pushes the ball round the post, or (one in three)
+    // a shot straight at the keeper that is caught and held. --kf mirrors the keeper; --kd moves the ball.
+    var caught = result !== 'scored' && Math.random() < 0.34;
+    var kd = caught ? 0 : (result === 'scored' ? -dir : dir);       // goal: keeper guesses wrong
     sc.style.setProperty('--bd', String(dir));
-    sc.style.setProperty('--kd', String(result === 'scored' ? -dir : dir));   // goal: keeper guesses wrong
+    sc.style.setProperty('--kd', String(kd));
+    sc.style.setProperty('--kf', String(kd || 1));
+    if (caught) sc.classList.add('catch');
     if (result === 'scored') {
       sc.classList.add('is-goal');
       confetti(dir);
@@ -1203,7 +1335,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       sc.classList.add('is-save');
       setTimeout(function () { playFx('miss'); }, REDUCE ? 0 : 380);
       if (!match.done) resetTimer = setTimeout(function () {
-        sc.classList.remove('is-save'); sc.classList.add('is-reset');
+        sc.classList.remove('is-save', 'catch'); sc.classList.add('is-reset');
         resetTimer = setTimeout(function () { sc.classList.remove('is-reset'); }, 500);
       }, 2300);
     }
