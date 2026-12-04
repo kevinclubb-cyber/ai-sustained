@@ -511,6 +511,41 @@ details.more summary:focus-visible { outline: 2px solid var(--acid); outline-off
 }
 @media (prefers-reduced-motion: reduce) { .btn, .bar i, .dial .arc { transition: none; } .wait i { animation-duration: 2.4s; } }
 
+/* ---------- STARDUST: the mark arriving (4 Dec 2026) ----------
+   The result builds in order: the card lands, the dial counts up and rings, the verdict and the coach's line
+   rise in, then each part fills and its ticks pop one by one. A high mark gets confetti off the dial.
+   Only while body has .sd-marked, so a reloaded result sits still. */
+.snd { appearance: none; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; cursor: pointer; }
+.snd:hover { color: var(--acid); } .snd:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.stage { background: radial-gradient(120% 80% at 50% -10%, rgba(232,255,58,0.08), transparent 60%), #06100B; }
+.dial .arc { filter: drop-shadow(0 0 6px rgba(232,255,58,0.65)); }
+.dial::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; pointer-events: none; }
+#res { position: relative; overflow: hidden; }
+.sd-marked #res { animation: sd-deal 0.6s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes sd-deal { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.sd-marked.sd-high #res { border-color: rgba(232,255,58,0.55); box-shadow: 0 0 44px -14px rgba(232,255,58,0.55); }
+.sd-marked.sd-high #res::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.16), transparent); animation: sd-sweep 1.1s 1.25s ease-out forwards; pointer-events: none; }
+@keyframes sd-sweep { to { left: 130%; } }
+.sd-marked .dial { animation: sd-bump 0.6s 1.1s cubic-bezier(.2,1.8,.4,1); }
+@keyframes sd-bump { 40% { transform: scale(1.12); } }
+.sd-marked .dial::after { animation: sd-ring 1.2s 1.1s ease-out; }
+@keyframes sd-ring { 0% { box-shadow: 0 0 0 0 rgba(232,255,58,0.85); } 100% { box-shadow: 0 0 0 26px rgba(232,255,58,0); } }
+.sd-marked .verdict { animation: sd-rise 0.5s 0.95s both; }
+.sd-marked .verdict em { display: inline-block; animation: sd-slam 0.6s 1.15s cubic-bezier(.2,1.7,.4,1) both; }
+@keyframes sd-slam { from { opacity: 0; transform: scale(1.8) rotate(-4deg); } to { opacity: 1; transform: none; } }
+.sd-marked .standing { animation: sd-rise 0.5s 1.2s both; }
+.sd-marked .coach { animation: sd-rise 0.5s 1.4s both; }
+@keyframes sd-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.sd-marked .part { animation: sd-rise 0.45s both; animation-delay: calc(1.6s + var(--sd-i, 0) * 0.45s); }
+.sd-marked .part .bar i { transition-delay: calc(1.7s + var(--sd-i, 0) * 0.45s); }
+.sd-marked .part h3 b { display: inline-block; animation: sd-bump 0.5s both; animation-delay: calc(2.3s + var(--sd-i, 0) * 0.45s); }
+.sd-marked .part li { animation: sd-tick 0.35s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes sd-tick { from { opacity: 0; transform: translateX(-8px) scale(0.9); } to { opacity: 1; transform: none; } }
+.part li:not(.no)::before { text-shadow: 0 0 8px rgba(232,255,58,0.6); }
+.sd-marked #extra { animation: sd-rise 0.5s 2.2s both; }
+.sd-marked #sharebox { animation: sd-rise 0.5s 2.4s both; }
+@media (prefers-reduced-motion: reduce) { .sd-marked *, .sd-marked #res { animation: none !important; } .sd-marked .part .bar i { transition-delay: 0s; } }
+
   /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
   /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
      replaces the fields when script and WebGL are available (html[data-fx="gl"]).
@@ -562,7 +597,7 @@ details.more summary:focus-visible { outline: 2px solid var(--acid); outline-off
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <main class="wrap">
-  <div class="bar-top"><a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a></div>
+  <div class="bar-top"><a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a><button class="snd" id="sd-snd" type="button" aria-pressed="true">Sound on</button></div>
   <nav class="games" aria-label="Daily games">
     <a href="/penalty/" data-play="switch_penalty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="var(--forest)"/></svg>Penalty</a>
     <a href="/one-shot/" aria-current="page" data-play="switch_rmp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>Rate My Prompt</a>
@@ -851,6 +886,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var ul = document.createElement('ul');
       p.items.forEach(function (it) { var li = document.createElement('li'); li.textContent = it.label; if (!it.ok) li.className = 'no'; ul.appendChild(li); });
       box.appendChild(h); box.appendChild(bar); box.appendChild(ul); parts.appendChild(box);
+      box.style.setProperty('--sd-i', parts.children.length - 1);
+      if (animate) [].forEach.call(ul.children, function (li, j) { li.style.animationDelay = (1.9 + (parts.children.length - 1) * 0.45 + j * 0.07) + 's'; });
       setTimeout(function () { fill.style.width = (100 * p.got / p.of) + '%'; }, animate ? 120 : 0);
     });
     var tl = $('tells-list'); tl.textContent = '';
@@ -871,6 +908,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('share-text').textContent = shareText(d);
     $('next').textContent = n === todayN ? 'New task in ' + untilMidnight() : 'Prototype try-out';
     if (animate) res.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    if (animate) stardustMarked(d.score);
+  }
+
+  // The mark arriving: a chime that fits the score, and confetti off the dial for a strong one.
+  // The staged build of the card itself is CSS, under STARDUST in the stylesheet.
+  var sdSound = true; try { sdSound = localStorage.getItem('ais:sound') !== 'off'; } catch (e) {}
+  function sdLabel() { var b = $('sd-snd'); b.textContent = sdSound ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', sdSound); }
+  $('sd-snd').addEventListener('click', function () { sdSound = !sdSound; try { localStorage.setItem('ais:sound', sdSound ? 'on' : 'off'); } catch (e) {} sdLabel(); });
+  sdLabel();
+  function stardustMarked(score) {
+    var S = window.Stardust; if (!S) return;
+    document.body.classList.toggle('sd-high', score >= 75);
+    S.flag('sd-marked', 6500);
+    var notes = score >= 90 ? [523, 659, 784, 1047, 784, 1047, 1319] : score >= 75 ? [523, 659, 784, 1047] : score >= 40 ? [523, 659] : [330, 262];
+    setTimeout(function () {
+      if (sdSound) notes.forEach(function (f, i) { S.tone(f, i * 0.11, score >= 75 ? 0.55 : 0.4); });
+      var dial = document.querySelector('.dial');
+      if (score >= 90) { S.from(dial, 130, 2.8, 14); setTimeout(function () { S.cannons($('res'), 60); }, 350); }
+      else if (score >= 75) S.from(dial, 70, 2.2, 11);
+    }, S.REDUCE ? 0 : 1100);
   }
 
   function shareText(d) {
@@ -1063,6 +1120,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   a.addEventListener('click', function () {
     try { if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: id ? 'article' : 'index', content_id: id || 'articles', source: a.getAttribute('data-src'), transport_type: 'beacon' }); } catch (e) {}
   });
+})();
+</script>
+<script>
+/* STARDUST: celebration layer shared by the daily games (added 4 Dec 2026).
+   A full-page confetti canvas and a few small synth cues. Purely decorative: the games work the same without it,
+   and it does nothing for visitors who ask their device for reduced motion. */
+window.Stardust = (function () {
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';
+  document.body.appendChild(cv);
+  var cx = cv.getContext('2d'), parts = [], running = false;
+  function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  var COLS = ['#E8FF3A', '#F4FF7A', '#F2ECD9', '#7BE0A2', '#FF8C61'];
+  function burst(x, y, count, spread, up, angle) {
+    if (REDUCE) return;
+    for (var i = 0; i < count; i++) {
+      var a = (angle === undefined ? -Math.PI / 2 : angle) + (Math.random() - 0.5) * spread, v = (up || 10) * (0.45 + Math.random());
+      parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 4 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, c: COLS[i % COLS.length], life: 1, round: Math.random() < 0.3 });
+    }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function frame() {
+    var d = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function (p) { return p.life > 0 && p.y < innerHeight + 30; });
+    parts.forEach(function (p) {
+      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= 0.008;
+      cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life * 2.5); cx.fillStyle = p.c;
+      if (p.round) { cx.beginPath(); cx.arc(0, 0, p.w * d / 2, 0, 7); cx.fill(); } else cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d * Math.abs(Math.cos(p.r * 2)) + 1);
+      cx.restore();
+    });
+    if (parts.length) requestAnimationFrame(frame); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  function from(el, count, spread, up) { if (!el) return; var r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, count, spread, up); }
+  // Two cannons from the bottom corners of an element, firing inwards and up.
+  function cannons(el, count) {
+    if (!el) return; var r = el.getBoundingClientRect();
+    burst(r.left + 8, r.bottom - 8, count, 0.9, 15, -Math.PI / 3); burst(r.right - 8, r.bottom - 8, count, 0.9, 15, -2 * Math.PI / 3);
+  }
+  function flag(cls, ms) { document.body.classList.add(cls); setTimeout(function () { document.body.classList.remove(cls); }, ms); }
+  var ac;
+  function tone(f, at, dur, type, vol) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || 0.15, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  return { REDUCE: REDUCE, burst: burst, from: from, cannons: cannons, flag: flag, tone: tone };
 })();
 </script>
 </body>
