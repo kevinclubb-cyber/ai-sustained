@@ -1,0 +1,5 @@
+# Local QA screenshots and Python caches: never commit
+.qa-*.png
+__pycache__/
+*.pyc
+.DS_Store

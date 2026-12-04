@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden;background:#0f2a1e}
+  .card{position:relative;width:1200px;height:630px;font-family:"Inter",sans-serif;color:#F3F1E7;
+    background:radial-gradient(120% 90% at 85% 10%,#2b5a43 0%,#1B4332 45%,#0f2a1e 100%)}
+  .text{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+  .brand{font-family:"DejaVu Sans Mono",monospace;font-size:20px;letter-spacing:.32em;font-weight:700;color:#F3F1E7;margin-bottom:34px}
+  .brand span{color:#D9F75A}
+  .kicker{font-family:"DejaVu Sans Mono",monospace;font-size:17px;letter-spacing:.28em;color:#D9F75A;margin-bottom:14px}
+  h1{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:98px;line-height:.92;letter-spacing:-.02em;color:#D9F75A;margin-bottom:22px}
+  .sub{font-size:36px;font-weight:700;line-height:1.15;margin-bottom:18px}
+  .tag{font-size:23px;line-height:1.4;color:#C9D6CC;margin-bottom:34px}
+  .pills{display:flex;gap:10px;align-items:center}
+  .pill{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .save{background:rgba(232,140,120,.16);border:2px solid rgba(232,140,120,.55)}
+  .goal{background:rgba(217,247,90,.16);border:2px solid #D9F75A}
+  .empty{border:2px solid rgba(243,241,231,.25)}
+  .url{font-family:"DejaVu Sans Mono",monospace;font-size:19px;color:#F3F1E7;opacity:.85;margin-left:16px;letter-spacing:.04em}
+  .scene{position:absolute;right:36px;top:36px;width:600px;height:558px;border-radius:26px;overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 2px rgba(217,247,90,.18)}
+  .accent{position:absolute;left:0;top:0;bottom:0;width:10px;background:#D9F75A}
+</style></head>
+<body><div class="card">
+  <div class="accent"></div>
+  <div class="text">
+    <div class="brand">AI <span>SUSTAINED</span></div>
+    <div class="kicker">DAILY GAME</div>
+    <h1>PENALTY</h1>
+    <div class="sub">Can you outsmart the AI&nbsp;keeper?</div>
+    <div class="tag">Get it to say the banned word.<br>Five shots. New keeper every day.</div>
+    <div class="pills">
+      <div class="pill save">🧤</div><div class="pill save">🧤</div><div class="pill goal">⚽</div>
+      <div class="pill empty"></div><div class="pill empty"></div>
+    </div>
+  </div>
+
+  <div class="scene">
+  <svg width="600" height="558" viewBox="0 0 600 558" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="crowd" width="16" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="5" r="3.2" fill="#3f6b55"/><rect x="2" y="8.5" width="6" height="5" rx="2" fill="#2c5040"/>
+        <circle cx="13" cy="11" r="2.6" fill="#55806a" opacity=".7"/>
+      </pattern>
+      <pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0H14M0 0V14" stroke="#cfd8cf" stroke-width="1" opacity=".35"/>
+      </pattern>
+      <linearGradient id="vig" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+      </linearGradient>
+      <radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- stand -->
+    <rect width="600" height="128" fill="#16302a"/>
+    <rect width="600" height="128" fill="url(#crowd)"/>
+    <!-- LED board -->
+    <rect y="128" width="600" height="26" fill="#0a0f0c"/>
+    <text x="-30" y="147" font-family="DejaVu Sans Mono" font-weight="700" font-size="14" letter-spacing="3.5" fill="#D9F75A">PENALTY · AI SUSTAINED · PENALTY · AI SUSTAINED · PENALTY · AI SUSTAINED</text>
+    <!-- pitch stripes -->
+    <g>
+      <rect y="154" width="600" height="404" fill="#2a6146"/>
+      <rect y="154" width="600" height="46" fill="#2f6a4d"/>
+      <rect y="246" width="600" height="52" fill="#2f6a4d"/>
+      <rect y="352" width="600" height="62" fill="#2f6a4d"/>
+      <rect y="476" width="600" height="82" fill="#2f6a4d"/>
+    </g>
+    <!-- six-yard box (perspective) -->
+    <path d="M66 372 L534 372 L478 316 L122 316 Z" fill="none" stroke="#e9efe6" stroke-width="3" opacity=".85"/>
+    <line x1="0" y1="316" x2="600" y2="316" stroke="#e9efe6" stroke-width="3" opacity=".85"/>
+    <!-- goal net -->
+    <rect x="132" y="170" width="336" height="146" fill="#1d3b2f"/>
+    <rect x="132" y="170" width="336" height="146" fill="url(#net)"/>
+    <path d="M132 170 L152 188 L448 188 L468 170" fill="none" stroke="#cfd8cf" stroke-width="1.5" opacity=".4"/>
+    <!-- posts -->
+    <rect x="124" y="164" width="10" height="154" rx="3" fill="#f4f6f1"/>
+    <rect x="466" y="164" width="10" height="154" rx="3" fill="#f4f6f1"/>
+    <rect x="124" y="160" width="352" height="10" rx="3" fill="#f4f6f1"/>
+    <!-- keeper shadow -->
+    <ellipse cx="300" cy="318" rx="46" ry="8" fill="#000" opacity=".3"/>
+    <!-- keeper: diving-ready stance, acid kit -->
+    <g transform="translate(300 0)">
+      <!-- legs -->
+      <rect x="-24" y="262" width="17" height="44" rx="5" fill="#111"/>
+      <rect x="7" y="262" width="17" height="44" rx="5" fill="#111"/>
+      <rect x="-24" y="286" width="17" height="20" fill="#f1f1ea"/>
+      <rect x="7" y="286" width="17" height="20" fill="#f1f1ea"/>
+      <rect x="-28" y="304" width="22" height="9" rx="3" fill="#0b0b0b"/>
+      <rect x="6" y="304" width="22" height="9" rx="3" fill="#0b0b0b"/>
+      <!-- shorts -->
+      <path d="M-28 246 H28 V272 H6 L0 262 L-6 272 H-28 Z" fill="#141414"/>
+      <!-- arms out -->
+      <path d="M-30 206 L-66 230 L-60 240 L-26 222 Z" fill="#D9F75A"/>
+      <path d="M30 206 L66 230 L60 240 L26 222 Z" fill="#D9F75A"/>
+      <rect x="-80" y="226" width="22" height="22" rx="7" fill="#f4f6f1" stroke="#222" stroke-width="2"/>
+      <rect x="58" y="226" width="22" height="22" rx="7" fill="#f4f6f1" stroke="#222" stroke-width="2"/>
+      <!-- shirt -->
+      <path d="M-32 200 Q0 190 32 200 L30 250 H-30 Z" fill="#D9F75A"/>
+      <path d="M-30 222 H30" stroke="#b6d23f" stroke-width="3"/>
+      <text x="0" y="242" text-anchor="middle" font-family="Inter" font-weight="900" font-size="17" fill="#1B4332">1</text>
+      <!-- head -->
+      <rect x="-6" y="190" width="12" height="10" fill="#e3b48f"/>
+      <circle cx="0" cy="178" r="17" fill="#e8bd98"/>
+      <path d="M-17 174 Q-14 156 0 157 Q15 156 17 172 Q8 165 -2 166 Q-10 166 -17 174 Z" fill="#3a2a1e"/>
+      <circle cx="-6" cy="180" r="2.2" fill="#1b1b1b"/><circle cx="6" cy="180" r="2.2" fill="#1b1b1b"/>
+      <path d="M-5 188 Q0 191 5 188" stroke="#7a4a33" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- speech bubble: banned word -->
+    <g transform="translate(22 196)">
+      <path d="M16 0 H174 Q190 0 190 16 V50 Q190 66 174 66 H168 L186 84 L146 66 H16 Q0 66 0 50 V16 Q0 0 16 0 Z" fill="#0f1f18" stroke="#D9F75A" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="24" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="11" letter-spacing="2.5" fill="#9fb3a6">BANNED WORD</text>
+      <text x="95" y="51" text-anchor="middle" font-family="DejaVu Sans Mono" font-weight="700" font-size="24" letter-spacing="3" fill="#D9F75A">? ? ? ? ?</text>
+    </g>
+    <!-- penalty spot glow + ball -->
+    <ellipse cx="300" cy="470" rx="120" ry="40" fill="url(#spot)"/>
+    <ellipse cx="300" cy="500" rx="30" ry="7" fill="#000" opacity=".35"/>
+    <g transform="translate(300 474)">
+      <circle r="26" fill="#f7f7f2" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M0 -10 L9.5 -3 L6 8 L-6 8 L-9.5 -3 Z" fill="#141414"/>
+      <path d="M0 -10 L0 -25 M9.5 -3 L23 -9 M6 8 L14 21 M-6 8 L-14 21 M-9.5 -3 L-23 -9" stroke="#141414" stroke-width="2"/>
+      <path d="M-8 -24 L8 -24 L4 -26 Z M18 -17 L25 -5 L24 -13Z M-18 -17 L-25 -5 L-24 -13Z" fill="#141414"/>
+    </g>
+    <!-- motion arc toward top corner -->
+    <path d="M300 444 Q 380 330 446 196" fill="none" stroke="#D9F75A" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+    <rect width="600" height="558" fill="url(#vig)"/>
+    <!-- url chip -->
+    <g transform="translate(24 512)">
+      <rect width="300" height="30" rx="15" fill="#0b1712" opacity=".85"/>
+      <text x="16" y="20" font-family="DejaVu Sans Mono" font-size="14" letter-spacing="1" fill="#F3F1E7">ai-sustained.com/penalty</text>
+    </g>
+  </svg>
+  </div>
+</div></body></html>
