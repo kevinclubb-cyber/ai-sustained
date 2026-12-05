@@ -130,6 +130,15 @@ Article and case study pages move readers on with two **generated** blocks, both
 
 **Analytics hostname guard (`ais-ga-guard`).** All 49 pages that load GA4 carry, just before the Tag Manager snippet and outside the consent block, a one-line script that sets `window['ga-disable-G-L3WZNV09BB'] = true` unless the host is `ai-sustained.com` or `www.ai-sustained.com`. Previews on `pages.dev` and local servers send nothing to GA4 (Tag Manager and gtag.js still load). `build-discovery.py` adds it to any page it touches that lacks it; a new page outside the script's reach needs it added. Before 28 Nov 2026, `localhost` and `pages.dev` hits did reach the live property, so filter old reports on `hostName = ai-sustained.com`.
 
+## Watch: short films (added 5 Dec 2026)
+
+`/watch/` is the hub and each film has its own folder: `watch/<slug>/index.html`, `<slug>.mp4`, `poster.webp`, `og.jpg` (1200x630). The pages were made by cloning `ai-disclosure/index.html` (consent, GTM, GA4, ticker, aurora, footer) and swapping the head tags and `<main>`; the `WATCH` CSS block sits at the end of the main `<style>`. They are not in `build-discovery.py`'s loop, so the social tags, `VideoObject` structured data, sitemap entries, `llms.txt` line and search entry (`"type": "Page"`, `"ref": "Watch"`) are written by hand.
+
+- **Cloudflare Pages rejects any file over 25 MiB.** Encode the web MP4 under that (the first film is 1080x1920, H.264 CRF 25, about 21 MB). No Git LFS.
+- Films carry burned-in captions; the page also carries a transcript and a sourced table of every figure.
+- The player sends `video_start`, `video_progress` (25, 50, 75) and `video_complete` to GA4.
+- The home page links here from the top bar only.
+
 ## Known pre-existing breakage
 
 Not regressions; don't "fix" them by accident, and don't count them as new:
