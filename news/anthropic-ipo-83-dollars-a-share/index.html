@@ -424,7 +424,9 @@ button{font:inherit;color:inherit}
 .nav-links{display:flex;align-items:center;gap:18px;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .nav-links a{text-decoration:none;color:var(--mint);padding:6px 0;white-space:nowrap}
 .nav-links a:hover{color:var(--acid)}
-.nav-links a.on{color:var(--ink);background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);padding:6px 11px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #AEC42A,0 10px 14px -8px rgba(232,255,58,.5);transform:translateY(-2px)}
+.nav-links a.on{color:var(--ink);background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);padding:6px 11px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #AEC42A,0 10px 14px -8px rgba(232,255,58,.5);transform:translateY(-2px);transition:transform .09s,box-shadow .09s}
+.nav-links a.on:hover{background:linear-gradient(180deg,#F8FF8F,var(--acid) 62%)}
+.nav-links a.on:active{transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #AEC42A,0 4px 8px -6px rgba(232,255,58,.5)}
 .nav-links a:focus-visible{outline-color:var(--acid)}
 @media(max-width:759px){.nav-links a.opt{display:none}.nav-links{gap:14px;letter-spacing:.1em}}
 /* The tagline lives inside the wordmark picture, so the wordmark is never hidden and never under 44px tall (its letters
@@ -1002,27 +1004,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="more" aria-labelledby="more-h" data-rv>
     <div class="sec-h"><h2 class="kick" id="more-h"><i></i>More breaking</h2></div>
     <div class="cards">
+      <a class="card tilt t-lilac" href="/news/ai-attacks-unemployment-systems-17-states/" data-topic="Cyber security">
+        <div class="card-top" data-fx="threads" data-fx-seed="8" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.03">17</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T16:57:00Z">10 Dec 2026, 16:57 GMT</time></div>
+          <h3>AI attacks hit unemployment systems in at least 17 US states</h3>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <a class="card tilt t-mint" href="/news/congress-ai-encryption-hearing-not-if-but-when/" data-topic="AI safety">
+        <div class="card-top" data-fx="silk" data-fx-seed="7" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:1;--em:4.59">But when</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T15:15:00Z">10 Dec 2026, 15:15 GMT</time></div>
+          <h3>Congress opens “Not If, But When” hearing on AI and encryption</h3>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
       <a class="card tilt t-butter" href="/news/nvidia-huang-1-dollar-salary/" data-topic="Nvidia">
-        <div class="card-top" data-fx="contours" data-fx-seed="6" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.09">$1</span></div>
+        <div class="card-top" data-fx="contours" data-fx-seed="6" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:1.09">$1</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T00:40:00Z">10 Dec 2026, 00:40 GMT</time></div>
           <h3>Nvidia cuts Jensen Huang’s salary to $1 a year</h3>
-          <span class="go" aria-hidden="true">Read</span>
-        </div>
-      </a>
-      <a class="card tilt t-sky" href="/news/microsoft-ai-slipping-beyond-our-control/" data-topic="AI safety">
-        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:1;--em:4.18">65 pages</span></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-08T18:00:00Z">8 Dec 2026, 18:00 GMT</time></div>
-          <h3>Microsoft warns AI is “slipping beyond our control”</h3>
-          <span class="go" aria-hidden="true">Read</span>
-        </div>
-      </a>
-      <a class="card tilt t-peach" href="/news/huang-i-do-not-recall-138-times/" data-topic="Nvidia">
-        <div class="card-top" data-fx="threads" data-fx-seed="4" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:1.73">138</span></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-05T00:50:00Z">5 Dec 2026, 00:50 GMT</time></div>
-          <h3>Jensen Huang said “I do not recall” 138 times under oath</h3>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
