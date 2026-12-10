@@ -357,7 +357,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="article:modified_time" content="2026-12-10T00:40:00Z">
 <meta property="article:author" content="Kevin Clubb">
 <meta property="article:section" content="Breaking">
-<script>(function(e){e.className+=' js';try{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off'}catch(x){}})(document.documentElement)</script>
+<script>(function(e){e.className+=' js';try{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back'}catch(x){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -789,6 +789,43 @@ html:not(.js) .mini{display:none}
 .marq{overflow:hidden;background:linear-gradient(180deg,var(--acid-hi),var(--acid));padding:13px 0;transform:rotate(-1.2deg) scale(1.03);margin:4px -14px;box-shadow:0 6px 0 #B4C92A,0 26px 30px -16px rgba(27,67,50,.45);position:relative;z-index:2}
 .marq .tape-run{animation-duration:46s}
 .marq .tape-run span{font-size:clamp(15px,2.2vw,22px);letter-spacing:-.005em}
+/* Index additions (10 Dec 2026, from a review of the page): the impact line on every card, the UK tag, two day
+   dividers (the newest day and Earlier), "Remember my place" (only with the reader's say-so: see news.js), a feed
+   link under the call to action, and a shorter hero on phones and for readers who asked the page to remember them. */
+.tag.uk i{background:var(--lilac-d);border-radius:2px}
+.card-impact{font-size:14.5px;line-height:1.45;color:var(--text);padding:10px 12px 11px;border-radius:13px;background:var(--tone-hi);border:1.5px solid var(--line);box-shadow:inset 0 1px 0 #fff}
+.card-impact b{font-family:var(--jb);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tone-d);margin-right:3px}
+.card--lead .card-impact{font-size:15.5px;max-width:60ch}
+.day{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:-8px}
+.day::after{content:"";flex:1;min-width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.day .tag,.tag.fresh-count{white-space:normal;height:auto;min-height:30px;padding-top:5px;padding-bottom:5px;line-height:1.35}
+.since-line .tag i{background:var(--coral)}
+.since-line::after{background:linear-gradient(90deg,var(--acid-mid),transparent)}
+.since{display:flex;align-items:center}
+.js .home .sec-h{min-height:49px}
+.card-top .fresh{position:absolute;right:12px;bottom:10px;z-index:3}
+.news-back .home .tags>.tag:not(.fresh-count){display:none}
+.news-back .home .tags{min-height:30px}
+.cards .none{grid-column:1/-1;padding:8px 0 4px;color:var(--muted)}
+.since-note:not(:empty){margin:-4px 0 16px;font-size:15px;line-height:1.5;color:var(--muted)}
+.cta .cta-feed{margin:22px auto 0;font-size:14.5px}
+.cta-feed a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.news-back .home .standfirst{display:none}
+.news-back .home .stage-in{padding-top:16px;padding-bottom:20px;gap:10px}
+.news-back .home .motion{top:16px}
+.news-back .home h1{font-size:clamp(24px,4.4vw,40px)}
+@media(max-width:719px){
+  .home{gap:22px}
+  .home .stage-in{padding:16px 16px 20px;gap:10px}
+  .home h1{font-size:clamp(26px,7.4vw,30px);margin-top:2px}
+  .home .sf-more,.home .marq{display:none}
+  .card--lead .card-top{min-height:146px;padding:14px 18px}
+  .card--lead .card-top .num{--fs:clamp(84px,27vw,118px)}
+  .card--lead .card-top .num--s{--fs:clamp(54px,15vw,80px)}
+  .card--lead .card-top .num--xs{--fs:clamp(40px,10vw,60px)}
+  .card--lead .card-body{padding:16px 16px 22px;gap:11px}
+  .card--lead h2{font-size:clamp(24px,6.6vw,27px)}
+}
 
 /* footer */
 .foot{margin-top:46px;background:var(--forest);color:rgba(242,236,217,.7);padding:30px 0 34px}
@@ -907,7 +944,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="stage t-butter" data-par data-fx="contours" data-fx-seed="6">
       <i class="pat pat-stripes" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:2"><i></i>Nvidia</span></div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:3"><i></i>Nvidia</span></div>
         <div class="times"><time datetime="2026-12-10T00:40:00Z">Published 10 Dec 2026, 00:40 GMT</time></div>
         <div class="splash">
           <div class="numwrap"><i class="burst" aria-hidden="true"></i><span class="num num--l" data-count style="--i:0;--em:1.09">$1</span><p class="num-label">annual salary, through fiscal 2028</p></div>
@@ -1026,31 +1063,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="b3d" href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener" data-cta="linkedin">Follow on LinkedIn</a>
     <a class="b3d dk" href="/articles/" data-cta="editorials">Read the editorials</a>
   </div>
+  <p class="cta-feed">Prefer a feed reader? <a href="/news/feed.xml" type="application/rss+xml" data-cta="feed">Add the news feed</a></p>
 </section>
   <section class="more" aria-labelledby="more-h" data-rv>
     <div class="sec-h"><h2 class="kick" id="more-h"><i></i>More breaking</h2></div>
     <div class="cards">
-      <a class="card tilt t-peach" href="/news/huang-i-do-not-recall-138-times/" data-topic="Nvidia">
+      <a class="card tilt t-peach" href="/news/huang-i-do-not-recall-138-times/" data-topic="Nvidia" data-pub="2026-12-05T00:50:00Z" data-at="2026-12-05T00:50:00Z">
         <div class="card-top" data-fx="threads" data-fx-seed="4" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.73">138</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-05T00:50:00Z">5 Dec 2026, 00:50 GMT</time></div>
           <h3>Jensen Huang said “I do not recall” 138 times under oath</h3>
+          <p class="card-impact"><b>What it means:</b> The tally is ammunition. The two committee chairmen want export control legislation passed before the end of the year.</p>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
-      <a class="card tilt t-lilac" href="/news/huang-senate-nvidia-chips-smuggled-china/" data-topic="Nvidia">
+      <a class="card tilt t-lilac" href="/news/huang-senate-nvidia-chips-smuggled-china/" data-topic="Nvidia" data-pub="2026-12-03T17:00:00Z" data-at="2026-12-03T17:00:00Z">
         <div class="card-top" data-fx="silk" data-fx-seed="3" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:1;--em:4.83">Smuggled</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-03T17:00:00Z">3 Dec 2026, 17:00 GMT</time></div>
           <h3>Jensen Huang tells senators Nvidia chips are being smuggled into China</h3>
+          <p class="card-impact"><b>What it means:</b> Smuggling claims now come from Nvidia’s own boss, which matters to investors and to the lawmakers who write the export rules.</p>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
-      <a class="card tilt t-peach" href="/news/dow-falls-1587-points-ai-funding-fears-fed/" data-topic="Markets">
+      <a class="card tilt t-peach" href="/news/dow-falls-1587-points-ai-funding-fears-fed/" data-topic="Markets" data-pub="2026-12-10T22:11:00Z" data-at="2026-12-10T22:11:00Z">
         <div class="card-top" data-fx="caustics" data-fx-seed="9" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l num--tail" style="--i:2;--em:2.57">1,587</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T22:11:00Z">10 Dec 2026, 22:11 GMT</time></div>
           <h3>The Dow plunges 1,587 points as AI funding fears meet the Fed</h3>
+          <p class="card-impact"><b>What it means:</b> The worry has moved to who pays for AI. Nvidia itself warns its data centre partners are struggling to raise money.</p>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
@@ -1864,18 +1905,140 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     paintAudio();
   });
 
-  /* index: topic filter */
+  /* index: day dividers. The build puts the stories under two: the newest story's day, with its date, and
+     "Earlier". Here the first is called Today or Yesterday when it is, by the UK calendar. */
+  var grid = $('[data-grid]');
+  function ukDay(t) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(t).forEach(function (x) { p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day;
+    } catch (e) { return ''; }
+  }
+  if (grid) {
+    var today = ukDay(new Date()), ymd = today.split('-'), yesterday = '';
+    if (today) yesterday = new Date(Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2] - 1)).toISOString().slice(0, 10);
+    $$('[data-day]', grid).forEach(function (dv) {
+      var day = dv.getAttribute('data-day'), rel = day === today ? 'Today' : day === yesterday ? 'Yesterday' : '', tag = $('.tag', dv);
+      if (rel && tag) { tag.classList.add('live'); tag.insertBefore(d.createTextNode(rel + ' \u00b7 '), $('time', tag)); }
+    });
+  }
+  /* a divider shows only while a story under it shows; the last-visit line only with every story showing */
+  function tidyDividers(all) {
+    var cur = null, seen = false;
+    [].slice.call(grid.children).forEach(function (k) {
+      if (k.hasAttribute('data-day')) { if (cur) cur.hidden = !seen; cur = k; seen = false; }
+      else if (k.hasAttribute('data-topic') && !k.hidden) seen = true;
+    });
+    if (cur) cur.hidden = !seen;
+    $$('[data-since-line]', grid).forEach(function (l) { l.hidden = !all; });
+  }
+
+  /* index: topic filter. It sorts the stories under the filter row; the headline story above it stays put. */
   var chips = $$('[data-filter]');
-  if (chips.length) {
-    var grid = $('[data-grid]'), cards = grid ? $$('[data-topic]', grid) : [];
+  if (chips.length && grid) {
+    var cards = $$('[data-topic]', grid);
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
         var f = c.getAttribute('data-filter');
         chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
-        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); });
+        var any = false;
+        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
+        tidyDividers(f === '*');
+        var none = $('[data-none]', grid);
+        if (none) none.hidden = any;
       });
     });
   }
+
+  /* index: "Remember my place". Nothing is kept until the reader presses the key. Then the time of the visit is
+     kept in this browser (ais_news_last_visit, the only thing stored) and never sent anywhere. On the next visit
+     the hero is shorter (the early script in the page head adds html.news-back), stories published or updated
+     since are tagged, a line marks where the last visit ended, and the hero says how many are new. The time moves
+     on after five seconds on the page or the first scroll. "Forget my place" deletes it. Labels: config.json. */
+  (function () {
+    var box = $('[data-since]'), key = box && $('[data-since-key]', box), note = $('[data-since-note]');
+    if (!box || !key || !grid) return;
+    var KEY = 'ais_news_last_visit', L = {};
+    try { L = JSON.parse(box.getAttribute('data-labels')) || {}; } catch (e) { return; }
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function put(v) {
+      try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); return true; } catch (e) { return false; }
+    }
+    var timer = 0;
+    function say(text) {
+      if (!note) return;
+      note.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.textContent = ''; }, 9000);
+    }
+    function label() {
+      var on = !!get();
+      key.textContent = on ? L.forget : L.remember;
+      key.title = on ? '' : L.remember_hint;
+    }
+    box.hidden = false;
+    label();
+    key.addEventListener('click', function () {
+      if (get()) { put(''); root.classList.remove('news-back'); $$('.fresh-count').forEach(function (x) { x.remove(); }); say(L.forgotten); }
+      else say(put(new Date().toISOString()) ? L.saved : L.blocked);
+      label();
+    });
+
+    var last = Date.parse(get() || '');
+    if (isNaN(last)) return;
+    var cards = $$('.home [data-topic]'), fresh = 0, lastNew = null;
+    cards.forEach(function (c) {
+      var isNew = Date.parse(c.getAttribute('data-pub')) > last, isUpd = !isNew && Date.parse(c.getAttribute('data-at')) > last;
+      if (isNew) lastNew = c;
+      if (!isNew && !isUpd) return;
+      fresh++;
+      /* a sticker on the card's top panel, placed over it so nothing below moves */
+      var t = d.createElement('span'), top = $('.card-top', c);
+      t.className = 'tag live fresh';
+      t.innerHTML = '<i></i>';
+      t.appendChild(d.createTextNode(isNew ? L.new_tag : L.update_tag));
+      if (top) top.appendChild(t);
+    });
+    /* the line goes under the last new story in the list, unless every story is new; when only the headline
+       story is new, its tag says so and no line is needed */
+    if (lastNew && lastNew.parentNode === grid && lastNew !== cards[cards.length - 1]) {
+      var when = '';
+      try {
+        when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(last));
+      } catch (e) {}
+      var line = d.createElement('div'), lt = d.createElement('span');
+      line.className = 'day since-line';
+      line.setAttribute('data-since-line', '');
+      lt.className = 'tag';
+      lt.innerHTML = '<i></i>';
+      lt.appendChild(d.createTextNode(L.line + (when ? ' \u00b7 ' + when : '')));
+      line.appendChild(lt);
+      grid.insertBefore(line, lastNew.nextSibling);
+    }
+    /* how many are new, in the hero. With html.news-back the hero's own tags are hidden from the first paint and
+       the row keeps its height, so this lands without moving anything. */
+    var tags = $('.home .tags');
+    if (tags) {
+      var ct = d.createElement('span');
+      ct.className = 'tag fresh-count' + (fresh ? ' live' : '');
+      ct.style.setProperty('--i', '1');
+      ct.innerHTML = '<i></i>';
+      ct.appendChild(d.createTextNode(fresh ? (fresh === 1 ? L.count_one : String(L.count_many).replace('{n}', fresh)) : L.count_none));
+      tags.appendChild(ct);
+    }
+    /* the visit counts once the reader has had a look */
+    var done = false;
+    function stamp() {
+      if (done) return;
+      done = true;
+      removeEventListener('scroll', stamp);
+      if (get()) put(new Date().toISOString());
+    }
+    setTimeout(stamp, 5000);
+    addEventListener('scroll', stamp, { passive: true });
+  })();
 
   /* BREAKING chime (index page). Pressing the B plays one eight-note Westminster phrase, one note for each letter.
      The B sinks deep into its base and springs back; the other seven hop on their own notes. Nothing sounds until

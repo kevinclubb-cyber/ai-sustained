@@ -6,6 +6,7 @@ published: 2026-12-10T22:11:00Z
 hero: "1,587"
 hero_label: "points off the Dow in a single day"
 deck: "The Dow fell 1,587 points, or 3.13%, on 10 December, its worst day since 5 November, after Nscale paused an Anthropic-linked data centre while it looks for financing and the Fed signalled more rate rises."
+impact: "The worry has moved to who pays for AI. Nvidia itself warns its data centre partners are struggling to raise money."
 description: "The Dow fell 1,587 points as AI funding fears met a hawkish Fed: Nscale's paused West Virginia data centre, Nvidia's warning, CoreWeave and Nebius."
 status: developing
 single_source: false

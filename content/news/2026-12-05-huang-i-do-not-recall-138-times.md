@@ -5,6 +5,7 @@ published: 2026-12-05T00:50:00Z
 hero: "138"
 hero_label: "times Huang said \"I do not recall\" under oath"
 deck: "Two US House committees have published the transcript of the Nvidia chief executive's closed-door interview on AI chips and China, and counted 260 non-answers."
+impact: "The tally is ammunition. The two committee chairmen want export control legislation passed before the end of the year."
 status: settled
 single_source: false
 topic: "Nvidia"

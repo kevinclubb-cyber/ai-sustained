@@ -6,6 +6,7 @@ published: 2026-12-10T16:57:00Z
 hero: "17"
 hero_label: "states' unemployment systems hit since 4 December"
 deck: "A state official told the AP that AI attacks have hit unemployment systems in at least 17 US states since 4 December, and at least seven states have taken their portals offline."
+impact: "It falls on people who have just lost an income, through a portal that goes dark or a payment sent to someone else's account."
 description: "AI attacks have hit unemployment systems in at least 17 US states since 4 December: which portals went offline, claims in dead people's names, and the investigation."
 status: developing
 single_source: false

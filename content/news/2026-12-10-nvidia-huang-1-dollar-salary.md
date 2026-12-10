@@ -6,6 +6,7 @@ updated:
 hero: "$1"
 hero_label: "annual salary, through fiscal 2028"
 deck: "Nvidia has cut chief executive Jensen Huang's salary to $1 a year through fiscal 2028, according to its delayed quarterly report filed on 9 December."
+impact: "A $1 salary is a statement, not a saving. He is back at the same desk, with federal and state investigations still under way."
 status: developing
 single_source: false
 topic: "Nvidia"

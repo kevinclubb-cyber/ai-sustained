@@ -6,6 +6,8 @@ published: 2026-11-28T17:00:00Z
 hero: "Offline"
 hero_label: "Universal Credit, PIP and state pension services"
 deck: "The Department for Work and Pensions has confirmed a cyber attack. Universal Credit, PIP and state pension services are offline, while regular payments continue as normal."
+impact: "Payments are still going out, but Universal Credit, PIP and state pension services are offline with no restore date given."
+uk: true
 status: developing
 single_source: false
 topic: "Cyber security"

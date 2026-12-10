@@ -6,6 +6,7 @@ published: 2026-12-10T15:15:00Z
 hero: "But when"
 hero_label: "from the title of the hearing: Not If, But When"
 deck: "A US House Homeland Security subcommittee is questioning four expert witnesses on frontier AI and encryption, after reporting that Anthropic found a way to break a leading form of post-quantum encryption."
+impact: "Encryption keeps bank logins and messages private, so a weakness here reaches almost everyone. Officials say there is no immediate, widespread threat."
 description: "Congress's \"Not If, But When\" hearing on AI and encryption: the Anthropic findings behind it, the NSA's warning and the Chrome deadline, explained."
 status: developing
 single_source: false

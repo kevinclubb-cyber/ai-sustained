@@ -56,6 +56,20 @@ SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800
 
 with open(os.path.join(HERE, "config.json"), encoding="utf-8") as f:
     CFG = json.load(f)
+CFG.setdefault("impact_label", "What it means")
+CFG.setdefault("cta_feed_text", "Prefer a feed reader?")
+CFG.setdefault("cta_feed_label", "Add the news feed")
+CFG.setdefault("filter_none", "Nothing more on this topic yet.")
+CFG["since"] = {**{
+    "remember": "Remember my place", "forget": "Forget my place",
+    "remember_hint": "Keeps the time of this visit in this browser, so stories that are new next time get marked. Nothing is sent anywhere.",
+    "saved": "Done. Next time, stories that are new get marked. The time of this visit is kept in this browser only.",
+    "forgotten": "Forgotten. Nothing is kept now.",
+    "blocked": "This browser is not letting the page keep anything, so it cannot remember your place.",
+    "new_tag": "New", "update_tag": "New update",
+    "count_one": "1 new since last visit", "count_many": "{n} new since last visit", "count_none": "You're up to date",
+    "line": "Your last visit",
+}, **(CFG.get("since") or {})}
 with open(os.path.join(HERE, "hero-widths.json"), encoding="utf-8") as f:
     HERO_W = json.load(f)["widths"]
 TAILS = set("gjpqyµýþÿ,;§¸Çç_¡/@\\¿()Q[]{}|¦")
@@ -415,6 +429,9 @@ def load():
             print(f"  image file not found: {os.path.join(MEDIA, image)}", file=sys.stderr)
             image = ""
         hero = str(fm.get("hero") or "").strip()
+        impact = str(fm.get("impact") or "").strip()
+        if not impact:
+            print(f"  note: {name}: no impact line, so its card has no \"{CFG['impact_label']}\" line. Add impact: in the front matter.", file=sys.stderr)
         if hero and hero_em(hero) > 7:
             print(f'  note: {name}: hero "{hero}" is long, so it will be drawn small. One short word or a number works best.', file=sys.stderr)
         stories.append(
@@ -433,6 +450,8 @@ def load():
                 "status": status if status in STATUS else "developing",
                 "single_source": bool(fm.get("single_source")),
                 "topic": str(fm.get("topic") or "").strip(),
+                "impact": impact,
+                "uk": bool(fm.get("uk")),
                 "facts": strs(fm.get("facts")),
                 "sources": sources,
                 "updates": updates,
@@ -547,11 +566,17 @@ def cta_block():
     <a class="b3d" href="{esc(CFG['linkedin_url'])}" target="_blank" rel="noopener" data-cta="linkedin">{show(CFG['cta_primary_label'])}</a>
     <a class="b3d dk" href="{esc(CFG['cta_secondary_url'])}" data-cta="editorials">{show(CFG['cta_secondary_label'])}</a>
   </div>
+  <p class="cta-feed">{show(CFG['cta_feed_text'])} <a href="/news/feed.xml" type="application/rss+xml" data-cta="feed">{show(CFG['cta_feed_label'])}</a></p>
 </section>"""
 
 
 def status_tag(s):
     return f'<span class="tag s-{s["status"]}" style="--i:1"><i></i>{STATUS[s["status"]]}</span>'
+
+
+def uk_tag(s, i=2):
+    """A UK tag for stories that happen in the UK or land on UK readers first (uk: true)."""
+    return f'<span class="tag uk" style="--i:{i}"><i></i>UK</span>' if s["uk"] else ""
 
 
 def hero_em(text):
@@ -617,7 +642,7 @@ def head(title, desc, url, image, og_type, ld, extra=""):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
-{extra}<script>(function(e){{e.className+=' js';try{{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off'}}catch(x){{}}}})(document.documentElement)</script>
+{extra}<script>(function(e){{e.className+=' js';try{{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back'}}catch(x){{}}}})(document.documentElement)</script>
 {FONTS}
 <style>
 {CSS}</style>
@@ -645,7 +670,7 @@ def stage(s):
     times = f'<time datetime="{iso(s["published"])}">Published {uk_time(s["published"])}</time>'
     if s["updated"]:
         times += f'<time class="upd" datetime="{iso(s["updated"])}">Last updated {uk_time(s["updated"])}</time>'
-    topic = f'<span class="tag" style="--i:2"><i></i>{show(s["topic"])}</span>' if s["topic"] else ""
+    topic = f'<span class="tag" style="--i:3"><i></i>{show(s["topic"])}</span>' if s["topic"] else ""
     label = f'<p class="num-label">{show(s["hero_label"])}</p>' if s["hero_label"] else ""
     numwrap = f'<div class="numwrap"><i class="burst" aria-hidden="true"></i>{num(s, count=True)}{label}</div>' if s["hero"] else ""
     deck = f'<p class="deck">{show(s["deck"])}</p>' if s["deck"] else ""
@@ -657,7 +682,7 @@ def stage(s):
     return f"""<header class="stage t-{s['tone']}" data-par data-fx="{s['fx']}" data-fx-seed="{s['seed']}">
       <i class="pat pat-{s['pat']}" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{topic}</div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{uk_tag(s)}{topic}</div>
         <div class="times">{times}</div>
         <div class="{cls}">
           {numwrap}
@@ -839,13 +864,16 @@ def share_row(s):
 def card(s, i=0, lead=False):
     h = "h2" if lead else "h3"
     deck = f'<p class="card-deck">{show(s["deck"])}</p>' if lead and s["deck"] else ""
+    impact = f'<p class="card-impact"><b>{show(CFG["impact_label"])}:</b> {show(s["impact"])}</p>' if s["impact"] else ""
     go = '<span class="b3d" aria-hidden="true">Read the story</span>' if lead else '<span class="go" aria-hidden="true">Read</span>'
-    return f"""      <a class="card tilt t-{s['tone']}{' card--lead' if lead else ''}" href="{s['url']}" data-topic="{esc(s['topic'])}">
+    # data-pub and data-at (the last change) let "Remember my place" mark what is new since a reader's last visit
+    return f"""      <a class="card tilt t-{s['tone']}{' card--lead' if lead else ''}" href="{s['url']}" data-topic="{esc(s['topic'])}" data-pub="{iso(s['published'])}" data-at="{iso(s['updated'] or s['published'])}">
         <div class="card-top" data-fx="{s['fx']}" data-fx-seed="{s['seed']}" data-fx-still><i class="pat pat-{s['pat']}" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i>{num(s, i=i) or tiles()}</div>
         <div class="card-body">
-          <div class="card-meta">{status_tag(s)}<time datetime="{iso(s['published'])}">{uk_time(s['published'])}</time></div>
+          <div class="card-meta">{status_tag(s)}{uk_tag(s)}<time datetime="{iso(s['published'])}">{uk_time(s['published'])}</time></div>
           <{h}>{show(s['title'])}</{h}>
           {deck}
+          {impact}
           {go}
         </div>
       </a>"""
@@ -1044,6 +1072,41 @@ def story_page(s, stories):
     return page
 
 
+def day_groups(stories):
+    """The cards under the headline story, under two dividers: the headline's own day, if more stories share it
+    (scripts/news/news.js calls it Today or Yesterday when it is, by the UK calendar), and "Earlier" for the rest.
+    One divider per day would leave rows with a single card on wide screens while most days carry one or two."""
+    if len(stories) < 2:
+        return ""
+    first = stories[0]["published"].astimezone(UK).date()
+
+    def divider(key, label):
+        return f'      <div class="day" data-day="{key}"><span class="tag"><i></i>{label}</span></div>'
+
+    out, earlier = [], False
+    for i, s in enumerate(stories[1:], 1):
+        day = s["published"].astimezone(UK).date()
+        if i == 1 and day == first:
+            out.append(divider(first.isoformat(), f'<time datetime="{first.isoformat()}">{first.strftime("%A")} {first.day} {first.strftime("%b %Y")}</time>'))
+        if not earlier and day != first:
+            out.append(divider("earlier", "Earlier"))
+            earlier = True
+        out.append(card(s, i))
+    out.append(f'      <p class="empty none" data-none hidden>{show(CFG["filter_none"])}</p>')
+    return "\n".join(out)
+
+
+def since_key():
+    """"Remember my place": a key that only appears with script on. Nothing is kept until the reader presses it; then
+    the time of the visit stays in their browser (ais_news_last_visit), never sent. Labels: scripts/news/config.json."""
+    L = {k: typo(v) for k, v in CFG["since"].items()}
+    return (
+        f'<div class="since" data-since hidden data-labels="{esc(json.dumps(L, ensure_ascii=False))}">'
+        f'<button type="button" class="b3d sm alt" data-since-key style="--w:{key_width([L["remember"], L["forget"]])}px" title="{esc(L["remember_hint"])}">{esc(L["remember"])}</button>'
+        "</div>"
+    )
+
+
 INDEX_TITLE = "Breaking AI news, the moment it lands | AI Sustained"
 INDEX_DESC = (
     "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, "
@@ -1085,7 +1148,8 @@ def index_page(stories):
     }
     # the fixed picture (news/og.jpg) names no story, so long-kept previews such as a LinkedIn Featured card never go stale
     image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else (image_for(stories[0]) if stories else HOST + "/og-card.png")
-    cards = "\n".join(card(s, i, lead=(i == 0)) for i, s in enumerate(stories)) or '      <p class="empty">No stories yet.</p>'
+    lead = card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>'
+    cards = day_groups(stories)
     topics = {}
     for s in stories:
         if s["topic"]:
@@ -1111,13 +1175,17 @@ def index_page(stories):
       <div class="tags">{latest}{count}</div>
       {tiles("big", chime=True)}
       <h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>
-      <p class="standfirst">The headline, the one number that matters, the key facts and the sources. Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</p>
+      <p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>
       {MOTION_KEY}
     </div>
   </header>
   {marq}
-  <section aria-labelledby="all-h">
-    {kick("all-h", "Every story")}
+  <div class="lead-wrap">
+{lead}
+  </div>
+  <section aria-labelledby="all-h"{'' if len(stories) > 1 else ' hidden'}>
+    {kick("all-h", "More stories", since_key())}
+    <p class="since-note" data-since-note role="status"></p>
     {chips}
     <div class="cards" data-grid>
 {cards}
@@ -1408,7 +1476,8 @@ def update_llms(stories):
         f"Short, dated news entries: headline, key facts, why it matters and sources. Index: {HOST}/news/ . Feed: {HOST}/news/feed.xml",
     ]
     for s in stories:
-        lines.append(f"- [{typo(s['title'])}]({HOST}{s['url']}) ({uk_short(s['published'])}): {typo(s['description'])}")
+        impact = f" {CFG['impact_label']}: {typo(s['impact'])}" if s["impact"] else ""
+        lines.append(f"- [{typo(s['title'])}]({HOST}{s['url']}) ({uk_short(s['published'])}): {typo(s['description'])}{impact}")
     return text + "\n".join(lines) + "\n"
 
 

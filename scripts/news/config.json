@@ -4,5 +4,23 @@
   "cta_text": "The story lands on LinkedIn first. The longer reads live in the editorials.",
   "cta_primary_label": "Follow on LinkedIn",
   "cta_secondary_label": "Read the editorials",
-  "cta_secondary_url": "/articles/"
+  "cta_secondary_url": "/articles/",
+  "cta_feed_text": "Prefer a feed reader?",
+  "cta_feed_label": "Add the news feed",
+  "impact_label": "What it means",
+  "since": {
+    "remember": "Remember my place",
+    "forget": "Forget my place",
+    "remember_hint": "Keeps the time of this visit in this browser, so stories that are new next time get marked. Nothing is sent anywhere.",
+    "saved": "Done. Next time, stories that are new get marked. The time of this visit is kept in this browser only.",
+    "forgotten": "Forgotten. Nothing is kept now.",
+    "blocked": "This browser is not letting the page keep anything, so it cannot remember your place.",
+    "new_tag": "New",
+    "update_tag": "New update",
+    "count_one": "1 new since last visit",
+    "count_many": "{n} new since last visit",
+    "count_none": "You're up to date",
+    "line": "Your last visit"
+  },
+  "filter_none": "Nothing more on this topic yet."
 }

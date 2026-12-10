@@ -6,6 +6,7 @@ published: 2026-12-03T17:00:00Z
 hero: "Smuggled"
 hero_label: "Huang's word to the US Senate for where Nvidia chips went"
 deck: "Nvidia chief executive Jensen Huang told US senators he believes computers containing Nvidia chips are being smuggled into China, a year after the company denied it."
+impact: "Smuggling claims now come from Nvidia's own boss, which matters to investors and to the lawmakers who write the export rules."
 status: settled
 single_source: false
 topic: "Nvidia"

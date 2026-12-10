@@ -5,6 +5,7 @@ published: 2026-12-08T18:00:00Z
 hero: "65 pages"
 hero_label: "Microsoft's white paper, AI Safety Can't Wait"
 deck: "Microsoft president Brad Smith has asked for a bipartisan US law in the first half of 2027 that would let government delay or halt frontier AI models it judges too dangerous."
+impact: "One of AI's biggest sellers now wants a law, in the first half of 2027, that would let government delay or halt the most advanced models."
 status: developing
 single_source: false
 topic: "AI safety"

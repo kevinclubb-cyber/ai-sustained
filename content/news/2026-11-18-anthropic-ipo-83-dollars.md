@@ -5,6 +5,7 @@ published: 2026-11-18T22:30:00Z
 hero: "$83"
 hero_label: "IPO price per share, above the $70 to $78 range"
 deck: "Anthropic, the company behind Claude, has priced its IPO at $83 a share, above its $70 to $78 range, valuing it at north of $1.4 trillion."
+impact: "A private valuation turns public. From the first trade, anyone can see what the market thinks the company behind Claude is worth."
 status: settled
 single_source: false
 topic: "Anthropic"

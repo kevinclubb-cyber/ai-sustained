@@ -291,18 +291,140 @@
     paintAudio();
   });
 
-  /* index: topic filter */
+  /* index: day dividers. The build puts the stories under two: the newest story's day, with its date, and
+     "Earlier". Here the first is called Today or Yesterday when it is, by the UK calendar. */
+  var grid = $('[data-grid]');
+  function ukDay(t) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(t).forEach(function (x) { p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day;
+    } catch (e) { return ''; }
+  }
+  if (grid) {
+    var today = ukDay(new Date()), ymd = today.split('-'), yesterday = '';
+    if (today) yesterday = new Date(Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2] - 1)).toISOString().slice(0, 10);
+    $$('[data-day]', grid).forEach(function (dv) {
+      var day = dv.getAttribute('data-day'), rel = day === today ? 'Today' : day === yesterday ? 'Yesterday' : '', tag = $('.tag', dv);
+      if (rel && tag) { tag.classList.add('live'); tag.insertBefore(d.createTextNode(rel + ' \u00b7 '), $('time', tag)); }
+    });
+  }
+  /* a divider shows only while a story under it shows; the last-visit line only with every story showing */
+  function tidyDividers(all) {
+    var cur = null, seen = false;
+    [].slice.call(grid.children).forEach(function (k) {
+      if (k.hasAttribute('data-day')) { if (cur) cur.hidden = !seen; cur = k; seen = false; }
+      else if (k.hasAttribute('data-topic') && !k.hidden) seen = true;
+    });
+    if (cur) cur.hidden = !seen;
+    $$('[data-since-line]', grid).forEach(function (l) { l.hidden = !all; });
+  }
+
+  /* index: topic filter. It sorts the stories under the filter row; the headline story above it stays put. */
   var chips = $$('[data-filter]');
-  if (chips.length) {
-    var grid = $('[data-grid]'), cards = grid ? $$('[data-topic]', grid) : [];
+  if (chips.length && grid) {
+    var cards = $$('[data-topic]', grid);
     chips.forEach(function (c) {
       c.addEventListener('click', function () {
         var f = c.getAttribute('data-filter');
         chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
-        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); });
+        var any = false;
+        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
+        tidyDividers(f === '*');
+        var none = $('[data-none]', grid);
+        if (none) none.hidden = any;
       });
     });
   }
+
+  /* index: "Remember my place". Nothing is kept until the reader presses the key. Then the time of the visit is
+     kept in this browser (ais_news_last_visit, the only thing stored) and never sent anywhere. On the next visit
+     the hero is shorter (the early script in the page head adds html.news-back), stories published or updated
+     since are tagged, a line marks where the last visit ended, and the hero says how many are new. The time moves
+     on after five seconds on the page or the first scroll. "Forget my place" deletes it. Labels: config.json. */
+  (function () {
+    var box = $('[data-since]'), key = box && $('[data-since-key]', box), note = $('[data-since-note]');
+    if (!box || !key || !grid) return;
+    var KEY = 'ais_news_last_visit', L = {};
+    try { L = JSON.parse(box.getAttribute('data-labels')) || {}; } catch (e) { return; }
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function put(v) {
+      try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); return true; } catch (e) { return false; }
+    }
+    var timer = 0;
+    function say(text) {
+      if (!note) return;
+      note.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.textContent = ''; }, 9000);
+    }
+    function label() {
+      var on = !!get();
+      key.textContent = on ? L.forget : L.remember;
+      key.title = on ? '' : L.remember_hint;
+    }
+    box.hidden = false;
+    label();
+    key.addEventListener('click', function () {
+      if (get()) { put(''); root.classList.remove('news-back'); $$('.fresh-count').forEach(function (x) { x.remove(); }); say(L.forgotten); }
+      else say(put(new Date().toISOString()) ? L.saved : L.blocked);
+      label();
+    });
+
+    var last = Date.parse(get() || '');
+    if (isNaN(last)) return;
+    var cards = $$('.home [data-topic]'), fresh = 0, lastNew = null;
+    cards.forEach(function (c) {
+      var isNew = Date.parse(c.getAttribute('data-pub')) > last, isUpd = !isNew && Date.parse(c.getAttribute('data-at')) > last;
+      if (isNew) lastNew = c;
+      if (!isNew && !isUpd) return;
+      fresh++;
+      /* a sticker on the card's top panel, placed over it so nothing below moves */
+      var t = d.createElement('span'), top = $('.card-top', c);
+      t.className = 'tag live fresh';
+      t.innerHTML = '<i></i>';
+      t.appendChild(d.createTextNode(isNew ? L.new_tag : L.update_tag));
+      if (top) top.appendChild(t);
+    });
+    /* the line goes under the last new story in the list, unless every story is new; when only the headline
+       story is new, its tag says so and no line is needed */
+    if (lastNew && lastNew.parentNode === grid && lastNew !== cards[cards.length - 1]) {
+      var when = '';
+      try {
+        when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(last));
+      } catch (e) {}
+      var line = d.createElement('div'), lt = d.createElement('span');
+      line.className = 'day since-line';
+      line.setAttribute('data-since-line', '');
+      lt.className = 'tag';
+      lt.innerHTML = '<i></i>';
+      lt.appendChild(d.createTextNode(L.line + (when ? ' \u00b7 ' + when : '')));
+      line.appendChild(lt);
+      grid.insertBefore(line, lastNew.nextSibling);
+    }
+    /* how many are new, in the hero. With html.news-back the hero's own tags are hidden from the first paint and
+       the row keeps its height, so this lands without moving anything. */
+    var tags = $('.home .tags');
+    if (tags) {
+      var ct = d.createElement('span');
+      ct.className = 'tag fresh-count' + (fresh ? ' live' : '');
+      ct.style.setProperty('--i', '1');
+      ct.innerHTML = '<i></i>';
+      ct.appendChild(d.createTextNode(fresh ? (fresh === 1 ? L.count_one : String(L.count_many).replace('{n}', fresh)) : L.count_none));
+      tags.appendChild(ct);
+    }
+    /* the visit counts once the reader has had a look */
+    var done = false;
+    function stamp() {
+      if (done) return;
+      done = true;
+      removeEventListener('scroll', stamp);
+      if (get()) put(new Date().toISOString());
+    }
+    setTimeout(stamp, 5000);
+    addEventListener('scroll', stamp, { passive: true });
+  })();
 
   /* BREAKING chime (index page). Pressing the B plays one eight-note Westminster phrase, one note for each letter.
      The B sinks deep into its base and springs back; the other seven hop on their own notes. Nothing sounds until
