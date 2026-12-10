@@ -27,6 +27,17 @@ sources:
     url: "https://www.forbes.com/sites/siladityaray/2026/12/10/cyberattacks-target-unemployment-systems-in-at-least-17-states-forcing-several-offline/"
   - name: "BleepingComputer"
     url: "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/"
+  - name: "Axios"
+    url: "https://www.axios.com/2026/12/10/payroll-delays-states-cyber-incident"
+  - name: "CBS News Chicago"
+    url: "https://www.cbsnews.com/chicago/news/illinois-statewide-accounting-management-system-offline/"
+  - name: "Fox 10 Phoenix, citing AP"
+    url: "https://www.fox10phoenix.com/news/cyberattack-behind-arizona-state-payroll-issue-associated-press-reports"
+  - name: "WOI Des Moines (via Yahoo News)"
+    url: "https://yahoo.com/news/us/articles/iowa-state-payment-system-taken-180926985.html"
+updates:
+  - at: 2026-12-10T20:35:00Z
+    text: "It's spreading from unemployment to payroll. Illinois, Iowa, Arizona and Colorado are warning that state paychecks could be late after IT vendor CGI took its systems offline over suspicious activity. Arizona says nearly 40,000 state workers didn't get correct paychecks. Whether this part was AI-assisted isn't confirmed yet. A tough week to be on a US state payroll."
 why: "Unemployment benefits are what people live on between jobs, so a portal that goes dark, or a payment sent to someone else's account, falls on people who have just lost an income. It also fits a pattern: AP links it to a run of attacks last month on the Canadian government, Britain's pensions department and an unclassified CIA system, which appeared to involve AI tools. Haywood Talcove, chief executive of LexisNexis Risk Solutions Government, told AP the attacks could already be more widespread, and that government agencies \"need to block AI agents for now\"."
 explain:
   - term: "Unemployment insurance"
@@ -41,6 +52,9 @@ next:
   - "Who is behind the attacks, and whether they are coordinated. Nobody has said."
   - "When the portals come back. Texas says payments continue and Wisconsin is still processing claims in the meantime."
   - "The Labor Department's criminal investigation, first reported by the Washington Post."
+  - "Whether the payroll outage at CGI is linked to the unemployment attacks, and whether AI played any part. AP says it is not yet clear that the attacks are related."
+  - "What CGI finds. It says someone was trying to get into the databases of Advantage, its finance software for governments, and that there is no evidence client data was taken."
+  - "When state pay is back to normal. Iowa said it expected its system back on Thursday 10 December, though some payments could still be late. Arizona is paying staff from its 26 November payroll, which risks some being paid too much or too little."
 timeline:
   title: "The attacks so far"
   events:
@@ -53,9 +67,13 @@ timeline:
       text: "Texas's unemployment benefits portal and four other systems have been offline for days under an \"emergency maintenance\" notice, BleepingComputer reports."
     - date: "9 Dec 2026"
       text: "States tell the US Labor Department about the attacks at a meeting. That evening AP finds unemployment sites offline in at least nine states, and the Washington Post reports a criminal investigation."
+    - date: "9 Dec 2026"
+      text: "IT vendor CGI takes systems offline over suspicious activity on its servers. Illinois says pay for state employees and retirees is delayed, and Arizona and Colorado have the same outage."
     - date: "10 Dec 2026"
       text: "AP reports the Labor Department inspector general's statement: the attacks are being investigated through a \"whole-of-government response\"."
       story: ai-attacks-unemployment-systems-17-states
+    - date: "10 Dec 2026"
+      text: "Iowa's payment system is offline too, and Illinois, Iowa, Arizona and Colorado all warn that state paychecks could be late. Whether AI played any part in the payroll outage is not confirmed."
 board:
   title: "The unemployment sites AP found offline"
   down_label: "Offline"

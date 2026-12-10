@@ -314,6 +314,11 @@ html:not(.js) .flip-f i{display:none}
 .ev.here::before{background:var(--acid);box-shadow:0 0 0 0 rgba(27,67,50,.4);animation:ping 1.8s ease-out infinite}
 @keyframes ping{to{box-shadow:0 0 0 14px rgba(27,67,50,0)}}
 .ev p{font-size:15px;line-height:1.45;flex:1}
+/* updates (10 Dec 2026): wider cards than the timeline, and the newest lit acid like "You are here", so a returning reader sees what changed */
+.updates .ev{flex-basis:min(100%,620px)}
+.updates .ev p{font-size:16.5px;line-height:1.5}
+.updates .ev:first-child{background:linear-gradient(165deg,#FBFFC9,#F0FF86);--edge:#B9CF36}
+.updates .ev:first-child::before{background:var(--acid);animation:ping 1.8s ease-out infinite}
 .ev .when{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
 .ev .you{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
 

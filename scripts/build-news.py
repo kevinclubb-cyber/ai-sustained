@@ -1025,12 +1025,12 @@ def story_page(s, stories):
         {shot}
       </div>
     </section>
+    {updates}
     {figure(s)}
     {why}
     {explain}
     {sofar}
     {watch}
-    {updates}
     {sources}
     {related}
     {share_row(s)}
