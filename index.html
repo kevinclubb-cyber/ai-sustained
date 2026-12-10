@@ -1478,8 +1478,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
       <span class="topbar-byline">by Kevin Clubb</span>
     </div>
-    <style>/* Six links do not fit a phone: About gives way to Watch (5 Dec 2026). */ @media (max-width: 480px) { .topbar-nav a[href="#about"] { display: none; } }</style>
+    <style>/* Six links do not fit a phone: About gives way to Watch (5 Dec 2026). */ @media (max-width: 480px) { .topbar-nav a[href="#about"] { display: none; } } /* Breaking joined the bar on 10 Dec 2026, so Ledger also steps aside on phones. */ .topbar-nav a.nav-breaking { background: var(--acid); color: var(--ink); padding: 4px 8px; border-bottom: 0; } .topbar-nav a.nav-breaking:hover { color: var(--ink); background: var(--acid-hi, #F4FF7A); } @media (max-width: 480px) { .topbar-nav a[href="/ledger/"] { display: none; } }</style>
     <nav class="topbar-nav">
+      <a href="/news/" class="nav-breaking">Breaking</a>
       <a href="#editorial" class="active">Editorial</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/ledger/">Ledger</a>

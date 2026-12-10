@@ -1,0 +1,22 @@
+# Running timelines shared by several stories. A story opts in with
+#   timeline: nvidia-huang
+# Add an event here once and every story on that thread shows it.
+# "story" is the slug of the Breaking story for that event, if there is one.
+nvidia-huang:
+  title: "Nvidia and Jensen Huang: the story so far"
+  events:
+    - date: "11 Nov 2026"
+      text: "Huang resigns over breaches of Nvidia's code of conduct, as a spy scandal breaks. He forfeits about $189 million in unvested shares."
+    - date: "23 Nov 2026"
+      text: "The board reinstates him."
+    - date: "3 Dec 2026"
+      text: "Huang tells the US Senate he believes computers with Nvidia chips are being smuggled into China."
+      story: huang-senate-nvidia-chips-smuggled-china
+    - date: "5 Dec 2026"
+      text: "Two House committees publish the transcript of his closed-door interview: \"I do not recall\" 138 times."
+      story: huang-i-do-not-recall-138-times
+    - date: "9 Dec 2026"
+      text: "Nvidia files its delayed quarterly report. Huang's salary is cut to $1 a year through fiscal 2028."
+      story: nvidia-huang-1-dollar-salary
+    - date: "10 Dec 2026"
+      text: "A classified, closed-door hearing with the House Intelligence Committee is scheduled."

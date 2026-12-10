@@ -150,6 +150,14 @@ For future-me reading this:
 
 ---
 
+## Breaking news (5-minute workflow)
+
+1. `python3 scripts/news.py "Headline here"` creates `content/news/YYYY-MM-DD-slug.md` and prints its path (or use `/news-entry` in Claude Code with the pasted LinkedIn pack).
+2. Fill in the front matter and 2 to 4 short paragraphs. Empty optional fields are fine.
+3. Commit and push. GitHub builds `/news/`, the share image, feeds and sitemaps, and Cloudflare publishes it.
+4. An update: add one item to `updates:`, set `updated:`, push.
+5. To preview first: `python3 scripts/build-news.py` (needs `pip install pyyaml pillow`), then `python3 -m http.server 8787`.
+
 ## Brand assets
 
 | File | Use |

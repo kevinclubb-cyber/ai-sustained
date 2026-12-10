@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted — it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Cookie choices');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Your call on cookies</h2>'
+      +    '<p>I use a few cookies to see which articles land and where people give up reading. '
+      +    'Nothing fires until you choose. Reject and the site works exactly the same. '
+      +    '<a href="' + POLICY + '">Read the privacy notice</a>.</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Accept all</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Reject all</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Choose what I share</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Strictly necessary','Keeps the site working and secure. Always on, and exempt from consent under PECR.',true,true)
+      +    row('analytics','Audience measurement','Google Analytics. Which pages get read, roughly where visitors come from.',!!current.analytics,false)
+      +    row('recording','Session recording','Microsoft Clarity. Anonymised replays and heatmaps showing where people scroll and stop. Text you type is masked.',!!current.recording,false)
+      +    row('marketing','Marketing','TikTok and Meta advertising pixels. Not currently active, listed so this notice stays honest when they are.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Save my choices</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Hide options' : 'Choose what I share';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Hide options';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div — on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacy';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Cookie choices';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener — also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave — they
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- End AI Sustained consent -->
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jensen Huang said “I do not recall” 138 times under oath | AI Sustained</title>
+<meta name="description" content="Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/">
+<meta name="author" content="Kevin Clubb">
+<meta name="theme-color" content="#1B4332">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="alternate" type="application/rss+xml" title="AI Sustained Breaking" href="/news/feed.xml">
+<meta property="og:site_name" content="AI Sustained">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jensen Huang said “I do not recall” 138 times under oath | AI Sustained">
+<meta property="og:description" content="Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.">
+<meta property="og:url" content="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/">
+<meta property="og:image" content="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jensen Huang said “I do not recall” 138 times under oath | AI Sustained">
+<meta name="twitter:description" content="Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.">
+<meta name="twitter:image" content="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/og.jpg">
+<meta property="article:published_time" content="2026-12-05T00:50:00Z">
+<meta property="article:modified_time" content="2026-12-05T00:50:00Z">
+<meta property="article:author" content="Kevin Clubb">
+<meta property="article:section" content="Breaking">
+<script>(function(e){e.className+=' js';try{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off'}catch(x){}})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Breaking: pastel, moving, soft 3D. One button system (.b3d), tinted shadows, no hard black.
+   Layout idea: a forest brand bar, then a stack of rounded pastel panels, each with one job. */
+:root{
+  --forest:#1B4332;--forest-deep:#102C21;--ink:#0A0F0C;--paper:#F2ECD9;--paper-hi:#FAF6E8;
+  --acid:#E8FF3A;--acid-hi:#F4FF7A;--acid-mid:#CFE62E;--coral:#FF8C61;
+  --mint:#D8F3DC;--lilac:#DDD4F6;--peach:#FFD9C5;--sky:#CDE6F4;--butter:#F8F1B4;
+  --mint-d:#2D6A4F;--lilac-d:#5B4A9E;--peach-d:#B4532B;--sky-d:#2A6A8C;--butter-d:#857A1F;
+  --text:#1F3329;--muted:#4A5F54;--line:rgba(27,67,50,.2);
+  --tone:#fff;--tone-hi:#fff;--tone-d:var(--mint-d);--edge:#D9D1B5;--glow:rgba(27,67,50,.34);--ray:rgba(27,67,50,.12);
+  --soft:0 26px 40px -18px rgba(27,67,50,.42);--r:24px;--ease:cubic-bezier(.22,1,.36,1);
+  --sg:'Space Grotesk',system-ui,sans-serif;--fr:'Fraunces',Georgia,serif;--in:'Inter',system-ui,sans-serif;--jb:'JetBrains Mono',ui-monospace,monospace;
+}
+.t-mint,.cyc>:nth-child(5n+1){--tone:var(--mint);--tone-hi:#F0FBF2;--tone-d:var(--mint-d);--edge:#A6D3B2;--glow:rgba(45,106,79,.4);--ray:rgba(45,106,79,.15)}
+.t-lilac,.cyc>:nth-child(5n+2){--tone:var(--lilac);--tone-hi:#F3EFFD;--tone-d:var(--lilac-d);--edge:#B8AAE6;--glow:rgba(91,74,158,.4);--ray:rgba(91,74,158,.14)}
+.t-peach,.cyc>:nth-child(5n+3){--tone:var(--peach);--tone-hi:#FFEFE6;--tone-d:var(--peach-d);--edge:#EFB096;--glow:rgba(180,83,43,.36);--ray:rgba(180,83,43,.13)}
+.t-sky,.cyc>:nth-child(5n+4){--tone:var(--sky);--tone-hi:#EAF5FB;--tone-d:var(--sky-d);--edge:#9BC8E1;--glow:rgba(42,106,140,.4);--ray:rgba(42,106,140,.14)}
+.t-butter,.cyc>:nth-child(5n+5){--tone:var(--butter);--tone-hi:#FDFADC;--tone-d:var(--butter-d);--edge:#DAD07F;--glow:rgba(140,130,40,.42);--ray:rgba(133,122,31,.17)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:86px}
+body{margin:0;background:var(--paper-hi);color:var(--text);font-family:var(--in);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--acid);color:var(--ink);padding:10px 14px;font-weight:600;z-index:99;border-radius:8px}
+.skip:focus{left:8px;top:8px}
+
+/* moving ground: never plain cream */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#FBF8EC,#F3F8EF)}
+.bg i{position:absolute;width:76vmax;height:76vmax;border-radius:50%;will-change:transform}
+.bg i:nth-child(1){left:-28vmax;top:-24vmax;background:radial-gradient(closest-side,rgba(216,243,220,.95),transparent 72%);animation:drift1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){right:-32vmax;top:12vh;background:radial-gradient(closest-side,rgba(221,212,246,.85),transparent 72%);animation:drift2 32s ease-in-out infinite alternate}
+.bg i:nth-child(3){left:6vw;bottom:-40vmax;background:radial-gradient(closest-side,rgba(255,217,197,.85),transparent 72%);animation:drift3 30s ease-in-out infinite alternate}
+.bg b{position:absolute;inset:-44px;background-image:radial-gradient(rgba(27,67,50,.15) 1.3px,transparent 1.9px);background-size:22px 22px;animation:panT 7s linear infinite}
+@keyframes drift1{to{transform:translate(14vw,10vh) scale(1.2)}}
+@keyframes drift2{to{transform:translate(-16vw,-12vh) scale(.85)}}
+@keyframes drift3{to{transform:translate(-10vw,-18vh) scale(1.25)}}
+@keyframes panT{to{transform:translate(22px,22px)}}
+@keyframes panG{to{transform:translate(26px,26px)}}
+@keyframes panS{from{transform:rotate(25deg) translateX(0)}to{transform:rotate(25deg) translateX(19.5px)}}
+@keyframes rings{to{transform:scale(1.14)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* brand bar */
+#prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--acid);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+.nav{position:sticky;top:0;z-index:60;background:rgba(27,67,50,.97);color:var(--mint);box-shadow:0 16px 26px -18px rgba(27,67,50,.7)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-brand .mark,.nav-brand .word{height:44px;width:auto}
+.nav-links{display:flex;align-items:center;gap:18px;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.nav-links a{text-decoration:none;color:var(--mint);padding:6px 0;white-space:nowrap}
+.nav-links a:hover{color:var(--acid)}
+.nav-links a.on{color:var(--ink);background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);padding:6px 11px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #AEC42A,0 10px 14px -8px rgba(232,255,58,.5);transform:translateY(-2px)}
+.nav-links a:focus-visible{outline-color:var(--acid)}
+@media(max-width:759px){.nav-links a.opt{display:none}.nav-links{gap:14px;letter-spacing:.1em}}
+/* The tagline lives inside the wordmark picture, so the wordmark is never hidden and never under 44px tall (its letters
+   then read like 13px type). On a phone the brand takes a row of its own with the links beneath, and once the page
+   scrolls only the links stay pinned: the negative top lets the brand row slide away.
+   56 = 11 padding + 44 brand + 9 gap, less 8 kept as air above the links. */
+@media(max-width:600px){
+  html{scroll-padding-top:64px}
+  .nav{top:-56px}
+  .nav-in{flex-wrap:wrap;row-gap:9px}
+  .nav-brand,.nav-links{flex:0 0 100%}
+  .nav-links{flex-wrap:wrap;row-gap:4px}
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 0}
+.page{display:flex;flex-direction:column;gap:30px}
+.page>*{min-width:0}
+
+/* the one button system: soft, tinted 3D */
+.b3d{--f1:var(--acid-hi);--f2:var(--acid);--sd:#AEC42A;--gl:rgba(140,160,30,.5);--d:7px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;width:204px;height:54px;padding:0 14px;margin-top:8px;border-radius:16px;border:1.5px solid rgba(10,15,12,.14);background:linear-gradient(180deg,var(--f1) 0%,var(--f2) 62%);color:var(--ink);font-family:var(--sg);font-weight:700;font-size:16px;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;transform:translateY(calc(var(--d)*-1));box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -9px 12px -5px rgba(10,15,12,.09),0 var(--d) 0 0 var(--sd),0 calc(var(--d) + 1.5px) 0 0 rgba(10,15,12,.1),0 calc(var(--d) + 16px) 24px -8px var(--gl);transition:transform .14s cubic-bezier(.3,.7,.4,1.4),box-shadow .14s}
+.b3d::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);transition:left .65s ease;pointer-events:none}
+.b3d:hover{--d:10px}
+.b3d:hover::before{left:130%}
+.b3d:active,.b3d.pressed{--d:2px;transition-duration:.05s}
+.b3d:focus-visible{outline:3px solid var(--forest);outline-offset:4px}
+.b3d.alt{--f1:#fff;--f2:#F4EFDF;--sd:#CFC6A6;--gl:rgba(27,67,50,.32)}
+.b3d.dk{--f1:#3A8262;--f2:#22553F;--sd:#143A2B;--gl:rgba(27,67,50,.5);color:var(--paper)}
+.b3d.mint{--f1:#F0FBF2;--f2:var(--mint);--sd:#8FC3A0;--gl:rgba(45,106,79,.45)}
+.b3d.lilac{--f1:#F3EFFD;--f2:var(--lilac);--sd:#A898DC;--gl:rgba(91,74,158,.45)}
+.b3d.peach{--f1:#FFEFE6;--f2:var(--peach);--sd:#E89B7A;--gl:rgba(180,83,43,.42)}
+.b3d.sky{--f1:#EAF5FB;--f2:var(--sky);--sd:#86B9D6;--gl:rgba(42,106,140,.45)}
+.b3d.butter{--f1:#FDFADC;--f2:var(--butter);--sd:#CFC56A;--gl:rgba(140,130,40,.4)}
+.b3d.sm{width:var(--w,clamp(84px,27.5vw,124px));height:44px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;border-radius:13px;--d:5px;margin-top:5px}
+.b3d.sm:hover{--d:8px}
+.b3d.sm:active,.b3d.sm.pressed{--d:1px}
+.b3d.wide{width:100%}
+.b3d[aria-current="true"],.b3d.is-on{--f1:#3A8262;--f2:#22553F;--sd:#143A2B;--gl:rgba(27,67,50,.5);color:var(--paper)}
+
+/* labels: same height everywhere */
+.tag,.kick{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:#FFFDF6;color:var(--forest);font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--edge),0 10px 14px -8px rgba(27,67,50,.35)}
+.tag i,.kick i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tone-d)}
+.kick{max-width:100%;height:auto;min-height:30px;padding:5px 12px;line-height:1.35;white-space:normal}
+.tag.live{background:linear-gradient(180deg,var(--acid-hi),var(--acid));border-color:rgba(10,15,12,.14);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #AEC42A,0 10px 14px -8px rgba(140,160,30,.6)}
+.tag.live i{background:var(--forest);animation:pulse 1.8s ease-in-out infinite}
+.tag.s-developing i{background:var(--coral);animation:pulse 1.8s ease-in-out infinite}
+.tag.s-updated i{background:var(--sky-d)}
+.tag.s-settled i{background:var(--mint-d);border-radius:2px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-n{font-family:var(--jb);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+
+/* BREAKING tiles */
+.tiles{display:inline-flex;gap:4px;padding-top:9px;text-decoration:none}
+.tile{--ts:32px;--d:5px;flex:none;display:grid;place-items:center;width:var(--ts);height:var(--ts);border-radius:27%;border:1.5px solid rgba(10,15,12,.13);background:linear-gradient(180deg,var(--tone-hi),var(--tone) 62%);color:var(--forest);font-family:var(--sg);font-weight:700;font-size:calc(var(--ts)*.6);line-height:1;box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -6px 8px -4px rgba(10,15,12,.08),0 var(--d) 0 0 var(--edge),0 calc(var(--d) + 10px) 14px -6px var(--glow);transform:translateY(calc(var(--d)*-1));animation:hop 5.6s var(--ease) infinite;animation-delay:calc(var(--i)*.09s + 1s)}
+@keyframes hop{0%,13%,100%{transform:translateY(calc(var(--d)*-1))}5%{transform:translateY(calc(var(--d)*-1 - 10px)) rotate(-5deg)}9%{transform:translateY(calc(var(--d)*-1 + 3px))}}
+.tile.pressed{--d:1px;animation:none}
+.tiles.big .tile{--ts:clamp(31px,8.9vw,104px);--d:clamp(5px,1vw,10px)}
+.tiles.big{gap:clamp(4px,.9vw,11px);padding-top:16px}
+/* The eight keys that play the chime (index page). Each letter is a holder that keeps its place, takes the idle hop
+   and, for the B, the click; and a face inside it that the chime moves. The face sinks, squashes and springs from
+   its foot, and its edge (--d) collapses with it, so the key reads as pressed into its base. --shade darkens it. */
+.tkey{--ring:5px;flex:none;display:grid;position:relative;border-radius:27%;animation:hop2 5.6s var(--ease) infinite;animation-delay:calc(var(--i)*.09s + 1s)}
+@keyframes hop2{0%,13%,100%{transform:none}5%{transform:translateY(-10px) rotate(-5deg)}9%{transform:translateY(3px)}}
+.tkey .tile{animation:none;transform-origin:50% 100%;box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -6px 8px -4px rgba(10,15,12,.08),inset 0 0 0 200px rgba(10,15,12,var(--shade,0)),inset 0 7px 9px -5px rgba(10,15,12,var(--shade2,0)),0 var(--d) 0 0 var(--edge),0 calc(var(--d) + 10px) 14px -6px var(--glow)}
+button.tkey{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.tkey::before{content:"";position:absolute;inset:-8px -2px}
+button.tkey:focus-visible{outline:0}
+button.tkey:focus-visible::after{content:"";position:absolute;inset:calc(clamp(5px,1vw,10px)*-1 - var(--ring)) calc(var(--ring)*-1) calc(var(--ring)*-1);border:3px solid var(--forest);border-radius:30%;pointer-events:none}
+@media(max-width:600px){.tkey{--ring:3px}button.tkey:focus-visible::after{border-width:2px}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.bar-meta{font-family:var(--jb);font-size:11px;font-weight:600;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:4px 14px;flex-wrap:wrap;flex:1 1 300px;min-width:0}
+.bar-meta nav{min-width:0;overflow-wrap:break-word;text-wrap:balance}
+.bar-meta [aria-current]{color:var(--forest)}
+.crumbs{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{text-decoration:none;color:var(--forest)}
+
+/* panels */
+.panel{position:relative;border-radius:var(--r);background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),var(--soft);padding:22px 18px 26px;isolation:isolate;overflow:hidden}
+.panel.tone{background:linear-gradient(165deg,var(--tone-hi),var(--tone))}
+.pat{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;overflow:hidden;-webkit-mask-image:radial-gradient(circle at 90% 8%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 90% 8%,#000 0,transparent 60%)}
+.pat.bl{-webkit-mask-image:radial-gradient(circle at 6% 96%,#000 0,transparent 52%);mask-image:radial-gradient(circle at 6% 96%,#000 0,transparent 52%)}
+.pat::before{content:"";position:absolute;inset:-60px}
+.pat-dots::before{background-image:radial-gradient(var(--tone-d) 1.6px,transparent 2.2px);background-size:22px 22px;animation:panT 4s linear infinite}
+.pat-grid::before{background-image:linear-gradient(var(--tone-d) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--tone-d) 1.5px,transparent 1.5px);background-size:26px 26px;animation:panG 5s linear infinite;opacity:.8}
+.pat-stripes::before{inset:-70%;background-image:repeating-linear-gradient(90deg,transparent 0 18px,var(--tone-d) 18px 19.5px);transform:rotate(25deg);animation:panS 1.6s linear infinite}
+.pat-rings::before{inset:0;background:repeating-radial-gradient(circle at 90% 8%,transparent 0 16px,var(--tone-d) 16px 17.5px);transform-origin:90% 8%;animation:rings 6s ease-in-out infinite alternate}
+.pat-rings.bl::before{background:repeating-radial-gradient(circle at 6% 96%,transparent 0 16px,var(--tone-d) 16px 17.5px);transform-origin:6% 96%}
+/* Fluid patterns (scripts/news/fluid.js): one canvas under a surface's content, drawn in that surface's colours.
+   The CSS pattern above stays in the page as the fallback and is hidden only once a frame has been drawn.
+   --fx-x and --fx-y say where the pattern is strongest and --fx-reach how far that goes (in surface heights),
+   so each layout keeps the strong part by the hero word and lets it fall away under the reading text. */
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.fx-on>.fx{opacity:1}
+.fx-on>.pat{display:none}
+/* The San Francisco skyline: a faint ink watermark along the foot of the Breaking box, under the words and over
+   the moving pattern. The drawing is scripts/news/skyline.svg (the view from the Bay: the Bay Bridge landing on
+   the city, the downtown towers, Telegraph Hill). Phones see the middle of it, from the tallest tower to the
+   Pyramid; wider screens see the whole view. */
+.skyline{position:absolute;right:-96px;bottom:0;width:900px;height:auto;aspect-ratio:1200/270;z-index:-1;pointer-events:none;opacity:.19;mix-blend-mode:multiply}
+.fx-on :is(.times,.byline,.num-label,.deck,.standfirst),.cta.fx-on p{text-shadow:0 0 2px var(--tone-hi),0 0 6px var(--tone-hi),0 0 12px var(--tone-hi)}
+
+/* stage: the top of a story */
+.stage{position:relative;border-radius:30px;background:linear-gradient(160deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 8px 0 var(--edge),var(--soft);overflow:hidden;isolation:isolate}
+.stage{--fx-x:.5;--fx-y:.24;--fx-reach:.78;--fx-calm:.4}
+.stage-in{padding:20px 18px 26px;display:flex;flex-direction:column;gap:16px}
+.tags{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+.tags .tag{animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.3s)}
+/* Pause motion: a small symbol key in the corner of the stage, in the family of the labels beside it.
+   Two bars while things move, a play arrow once they are held. Its touch area is larger than it looks. */
+.motion{position:absolute;top:13px;right:13px;z-index:2;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:10px;border:1.5px solid var(--line);background:#FFFDF6;box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--edge);cursor:pointer;opacity:.8;transition:opacity .2s,transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.motion::after{content:"";position:absolute;inset:-8px}
+.motion:hover,.motion:focus-visible{opacity:1}
+.motion:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--edge)}
+.motion i{width:10px;height:11px;background:linear-gradient(90deg,var(--forest) 0 3.5px,transparent 3.5px 6.5px,var(--forest) 6.5px)}
+.motion.is-off i{width:0;height:0;margin-left:2px;background:none;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--forest)}
+.js .stage .tags{padding-right:30px}
+@media(max-width:480px){.stage .tag{padding:0 10px;letter-spacing:.08em}}
+.times{display:flex;flex-wrap:wrap;gap:2px 16px;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.times .upd{color:var(--forest)}
+.splash{display:grid;gap:14px;container-type:inline-size}
+.numwrap{position:relative;justify-self:start;max-width:100%;translate:calc(var(--px,0)*12px) calc(var(--py,0)*9px);transition:translate .4s var(--ease)}
+.stage>.pat{translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-12px);transition:translate .5s var(--ease)}
+.burst{position:absolute;left:50%;top:46%;width:max(150%,330px);aspect-ratio:1;z-index:-1;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--ray) 0 7deg,transparent 7deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 22%,transparent 80%);mask-image:radial-gradient(closest-side,#000 22%,transparent 80%);transform:translate(-50%,-50%);animation:burst 70s linear infinite}
+@keyframes burst{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* The hero word. --fs is its size when there is room; --em (set by the build) is how wide the word is, so it is
+   shrunk to fit the box it sits in (--room). The fill is clipped to the letters and only painted inside this box,
+   so the padding has to reach past every tail and accent; the minus margins hand that space back to the layout. */
+.num{--fs:clamp(108px,37vw,204px);--room:100cqi;display:inline-block;font-family:var(--fr);font-weight:900;font-size:var(--fs);line-height:.84;letter-spacing:-.045em;font-variant-numeric:lining-nums;padding:.2em .09em .25em .05em;margin:-.15em -.06em -.16em -.05em;color:var(--forest);background:linear-gradient(105deg,var(--forest) 0 42%,#58BC8F 50%,var(--forest) 58% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 var(--edge)) drop-shadow(0 18px 14px var(--glow));animation:sheen 6s ease-in-out infinite,floaty 7s ease-in-out infinite;white-space:nowrap}
+@keyframes sheen{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes floaty{50%{transform:translateY(-7px) rotate(-1.2deg)}}
+.num--s{--fs:clamp(62px,19vw,128px)}
+.num--xs{--fs:clamp(44px,12.5vw,88px)}
+.num--tail{margin-bottom:-.05em}
+@supports (width:1cqi){.num{font-size:min(var(--fs),calc(var(--room)/var(--em,5)))}}
+.num-label{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);max-width:32ch;margin-top:4px}
+.headline h1{font-family:var(--sg);font-weight:700;font-size:clamp(30px,7.7vw,54px);line-height:1.03;letter-spacing:-.032em;color:var(--forest);text-wrap:balance;overflow-wrap:break-word}
+.headline.long h1{font-size:clamp(27px,6.6vw,44px)}
+.deck{font-size:clamp(16.5px,2.2vw,19px);line-height:1.46;font-weight:500;color:var(--text);margin-top:12px;max-width:56ch}
+.byline{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.byline a{color:var(--forest)}
+.stage-in>*{animation:rise .7s var(--ease) both}
+.stage-in>:nth-child(2){animation-delay:.08s}.stage-in>:nth-child(3){animation-delay:.16s}.stage-in>:nth-child(4){animation-delay:.24s}
+.shot{border-radius:20px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 7px 0 var(--edge),0 26px 30px -16px rgba(27,67,50,.45);transform:rotate(-1.6deg);background:#fff;max-width:340px;margin:26px auto 6px;transition:transform .5s var(--ease)}
+.shot:hover{transform:rotate(0deg) scale(1.02)}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-family:var(--jb);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 12px 10px}
+.tape{overflow:hidden;background:linear-gradient(180deg,var(--acid-hi),var(--acid));border-top:1.5px solid rgba(10,15,12,.1);padding:10px 0}
+.tape-run{display:flex;width:max-content;animation:slide 34s linear infinite}
+.tape-run span{font-family:var(--sg);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);padding:0 15px;display:inline-flex;align-items:center;gap:30px;white-space:nowrap}
+.tape-run span::after{content:"";width:12px;height:12px;background:var(--forest);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spin 5s linear infinite}
+
+/* the short version: story-style fact cards */
+.reel-bars{display:flex;gap:5px;margin-bottom:12px}
+.reel-bars i{flex:1;height:6px;border-radius:99px;background:rgba(27,67,50,.14);overflow:hidden}
+.reel-bars b{display:block;height:100%;background:var(--forest);border-radius:99px;transform:scaleX(0);transform-origin:0 50%}
+.reel-bars i.done b,.reel-bars i.hold b{transform:scaleX(1)}
+.reel-bars i.hold b{opacity:.45}
+.reel-bars i.on b{animation:fill var(--dur,5s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.track{--pad:14px;position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:12px var(--pad) 46px;margin:0 calc(var(--pad)*-1) -26px;overscroll-behavior-x:contain}
+.belt,.chips,.chapters{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
+.reel .track{gap:44px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline-offset:-2px;border-radius:26px}
+.reel-card{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:center;min-height:264px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-radius:24px;padding:20px 20px 26px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),0 24px 30px -18px var(--glow);overflow:hidden;isolation:isolate}
+.reel-card .n{position:absolute;z-index:-1;right:.1em;bottom:-.14em;font-family:var(--fr);font-weight:900;font-size:clamp(230px,44vw,420px);line-height:.8;letter-spacing:-.05em;color:var(--tone-d);opacity:.14;pointer-events:none}
+.reel-card .k{align-self:flex-start;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.72);font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tone-d);box-shadow:0 3px 0 var(--edge)}
+.reel-card p{font-family:var(--sg);font-weight:700;font-size:clamp(25px,4.4vw,44px);line-height:1.1;letter-spacing:-.03em;color:var(--forest);text-wrap:balance;max-width:19em}
+.ctl{display:flex;gap:12px;justify-content:center}
+html:not(.js) .ctl,html:not(.js) .reel-bars,html:not(.js) .js-only{display:none}
+html:not(.js) .reel .track{flex-direction:column;gap:14px;overflow:visible}
+html:not(.js) .reel-card{min-height:0;flex:none}
+html:not(.js) .reel-card .n{font-size:150px}
+
+/* the story */
+.story{padding:26px 20px 28px}
+.prose>p,.prose>h3{max-width:800px}
+.prose p{font-size:17.5px;line-height:1.66;margin-bottom:15px}
+.prose>p:first-child{font-size:clamp(19.5px,2.6vw,23px);line-height:1.46;font-weight:500;color:var(--forest)}
+.prose>:last-child{margin-bottom:0}
+.prose a,.note a,.ai-note a,.standfirst a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.prose h3{font-family:var(--sg);font-size:19px;margin:18px 0 8px;color:var(--forest)}
+.scale{counter-reset:sc;display:grid;gap:14px;margin:8px 0 22px}
+.scale li{counter-increment:sc;position:relative;border-radius:18px;padding:15px 16px 16px 62px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 5px 0 var(--edge),0 18px 20px -14px var(--glow);font-size:16px;line-height:1.5}
+.scale li::before{content:counter(sc);position:absolute;left:14px;top:13px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);font-family:var(--sg);font-weight:700;font-size:15px;color:var(--forest);box-shadow:0 3px 0 var(--edge)}
+
+/* figures drawn from the story's own numbers */
+.note{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:14px;max-width:62ch}
+.lanes{display:grid;gap:14px}
+.lane{border-radius:20px;padding:16px 16px 18px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 6px 0 var(--edge),0 20px 24px -16px var(--glow)}
+.lane-l{font-size:15px;line-height:1.4;font-weight:500;color:var(--forest)}
+.lane-v{font-family:var(--fr);font-weight:900;font-size:clamp(30px,8vw,52px);line-height:1;letter-spacing:-.03em;color:var(--forest);font-variant-numeric:tabular-nums lining-nums;margin-top:10px;overflow-wrap:anywhere}
+.lane-v small{font-family:var(--jb);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tone-d);display:block;margin-top:8px}
+.tally{display:grid;gap:22px}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.8vw,6px);max-width:560px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--lilac-d);box-shadow:0 2px 0 rgba(91,74,158,.3);transition:transform .5s var(--ease);transition-delay:calc(var(--i)*5ms)}
+.dots i.b{background:var(--peach-d);box-shadow:0 2px 0 rgba(180,83,43,.3)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.legend li{--c:var(--lilac-d);border-radius:18px;padding:14px 16px 16px;background:linear-gradient(165deg,#F3EFFD,var(--lilac));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 5px 0 #B8AAE6,0 18px 20px -14px rgba(91,74,158,.4)}
+.legend li.b{--c:var(--peach-d);background:linear-gradient(165deg,#FFEFE6,var(--peach));box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 5px 0 #EFB096,0 18px 20px -14px rgba(180,83,43,.36)}
+.legend b{display:block;font-family:var(--fr);font-weight:900;font-size:clamp(46px,11vw,84px);line-height:.9;letter-spacing:-.04em;color:var(--c)}
+.legend span{display:block;font-size:15.5px;line-height:1.35;margin-top:8px;color:var(--forest);font-weight:500}
+.rng{position:relative;height:150px;margin:6px 8px 0}
+.rng-line{position:absolute;left:0;right:0;top:86px;height:10px;border-radius:99px;background:rgba(27,67,50,.12)}
+.rng-band{position:absolute;top:78px;height:26px;border-radius:99px;background:linear-gradient(180deg,#F3EFFD,var(--lilac));border:1.5px solid var(--line);box-shadow:0 4px 0 #B8AAE6;transform-origin:0 50%;transition:transform .9s var(--ease) .2s}
+.rng-band b,.rng-pin b{position:absolute;top:36px;font-family:var(--jb);font-size:12px;font-weight:600;color:var(--forest);white-space:nowrap}
+.rng-band b:first-child{left:0}.rng-band b:last-child{right:0}
+.rng-pin{position:absolute;top:0;width:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1) 1s,opacity .3s 1s}
+.rng-pin span{position:absolute;left:0;top:0;transform:translateX(-50%);display:grid;place-items:center;min-width:76px;height:54px;padding:0 12px;border-radius:16px;background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);border:1.5px solid rgba(10,15,12,.14);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 6px 0 #AEC42A,0 20px 20px -8px rgba(140,160,30,.5);font-family:var(--fr);font-weight:900;font-size:28px;color:var(--ink)}
+.rng-pin::after{content:"";position:absolute;left:-2px;top:62px;width:4px;height:36px;border-radius:4px;background:var(--forest)}
+.rng-pin b{top:116px;transform:translateX(-50%)}
+.board{display:grid;gap:16px}
+.col{border-radius:20px;padding:16px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 6px 0 var(--edge),0 20px 24px -16px var(--glow)}
+.col h3{font-family:var(--sg);font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--forest);margin-bottom:10px}
+.col li{position:relative;padding:9px 0 9px 26px;font-size:15.5px;line-height:1.45;border-top:1.5px solid rgba(27,67,50,.1)}
+.col li:first-child{border-top:0}
+.col li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--tone-d);box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.col.down li::before{background:var(--coral);animation:pulse 1.6s ease-in-out infinite}
+.quote blockquote p{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(25px,5vw,42px);line-height:1.16;letter-spacing:-.015em;color:var(--forest);text-wrap:balance;max-width:22em}
+.quote blockquote::before{content:"\201C";display:block;font-family:var(--fr);font-weight:900;font-size:110px;line-height:.62;color:var(--tone-d);opacity:.55;margin-top:14px}
+.quote figcaption{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-top:16px}
+
+/* why it matters */
+.why p{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(21px,3.5vw,30px);line-height:1.34;color:var(--forest);max-width:31em}
+.hl{background:linear-gradient(transparent 60%,var(--acid) 60%,var(--acid) 93%,transparent 93%) no-repeat;background-size:100% 100%;transition:background-size 1.2s var(--ease) .35s}
+
+/* jargon buster: flip cards */
+.flips{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr))}
+.flip{display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin:0;cursor:pointer;perspective:1000px;-webkit-tap-highlight-color:transparent;border-radius:20px}
+.flip-in{position:relative;display:grid;min-height:176px;height:100%;transition:transform .75s var(--ease);transform-style:preserve-3d}
+.flip-f,.flip-b{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-radius:20px;padding:18px;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 6px 0 var(--edge),0 22px 24px -16px var(--glow);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flip-f{background:linear-gradient(165deg,var(--tone-hi),var(--tone))}
+.flip-b{background:#fff;transform:rotateY(180deg);font-size:15px;line-height:1.5;color:var(--text);justify-content:center}
+.flip-f b{font-family:var(--sg);font-weight:700;font-size:21px;line-height:1.1;letter-spacing:-.02em;color:var(--forest)}
+.flip-f i{font-style:normal;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tone-d);display:inline-flex;align-items:center;gap:8px}
+.flip-f i::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin 3s linear infinite}
+.flip.on .flip-in{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .flip-in{transform:rotateY(12deg)}.flip.on:hover .flip-in{transform:rotateY(168deg)}}
+html:not(.js) .flip-in{display:block;min-height:0;transform:none}
+html:not(.js) .flip-b{transform:none;margin-top:10px}
+html:not(.js) .flip-f i{display:none}
+
+/* the story so far: a belt of events */
+.belt{padding-top:30px}
+.ev{position:relative;flex:0 0 min(80%,256px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:206px;border-radius:20px;padding:16px;background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 6px 0 var(--edge),0 22px 24px -16px rgba(27,67,50,.3)}
+.ev::before{content:"";position:absolute;top:-22px;left:20px;width:16px;height:16px;border-radius:50%;background:#fff;border:3.5px solid var(--forest);z-index:1}
+.ev::after{content:"";position:absolute;top:-15.5px;left:28px;width:calc(100% + 14px);height:3px;border-radius:3px;background:var(--forest);opacity:.28;transform-origin:0 50%;transition:transform .7s var(--ease);transition-delay:calc(var(--i)*.14s)}
+.ev:last-child::after{display:none}
+.ev.here{background:linear-gradient(165deg,#FBFFC9,#F0FF86);--edge:#B9CF36}
+.ev.here::before{background:var(--acid);box-shadow:0 0 0 0 rgba(27,67,50,.4);animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 14px rgba(27,67,50,0)}}
+.ev p{font-size:15px;line-height:1.45;flex:1}
+.ev .when{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.ev .you{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+
+/* what to watch next */
+.next{display:grid;gap:14px}
+.next li{position:relative;border-radius:18px;padding:15px 16px 16px 58px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 5px 0 var(--edge),0 18px 20px -14px var(--glow);font-size:16px;line-height:1.5}
+.next li::before{content:"\2192";position:absolute;left:16px;top:13px;font-family:var(--sg);font-weight:700;font-size:22px;color:var(--tone-d);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+/* sources and share */
+.srcs{display:grid;gap:14px;padding-top:5px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#FCFAF2);border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 5px 0 var(--edge),0 16px 18px -12px rgba(27,67,50,.3);text-decoration:none;font-family:var(--sg);font-weight:500;font-size:15.5px;line-height:1.25;color:var(--forest);transform:translateY(-5px);transition:transform .14s cubic-bezier(.3,.7,.4,1.4),box-shadow .14s}
+.chip:hover{transform:translateY(-8px);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 8px 0 var(--edge),0 22px 20px -12px rgba(27,67,50,.34)}
+.chip:active{transform:translateY(-1px);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 1px 0 var(--edge)}
+.chip::after{content:"\2197";font-family:var(--jb);font-weight:600;flex:none;color:var(--tone-d)}
+.chip span{display:flex;align-items:center;gap:12px}
+.chip span::before{content:counter(src);counter-increment:src;flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--mint);font-family:var(--jb);font-size:12px;font-weight:600}
+.srcs{counter-reset:src}
+.single{font-size:14.5px;line-height:1.45;border-radius:14px;border:1.5px dashed var(--peach-d);padding:10px 13px;margin-bottom:16px;background:var(--peach)}
+.share-grid{display:grid;grid-template-columns:repeat(3,clamp(84px,27.5vw,124px));justify-content:center;gap:12px}
+.share-grid .b3d.sm{padding:0 4px}
+.ai-note{font-size:13px;color:var(--muted);text-align:center}
+
+/* listen */
+.listen-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 16px;align-items:center}
+.listen.has-cover .listen-grid{grid-template-columns:92px minmax(0,1fr)}
+.listen-main,.listen-top{display:contents}
+.listen-grid>*,.listen-main>*,.listen-top>*{grid-column:1/-1}
+.listen.has-cover .cover{grid-column:1;grid-row:1}
+.listen.has-cover .listen-meta{grid-column:2;grid-row:1}
+.listen-meta{order:-1}
+.listen-top .b3d{width:100%}
+.cover{width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line);box-shadow:0 5px 0 var(--edge),0 20px 22px -12px var(--glow);transform:rotate(-3deg)}
+.listen.playing .cover{animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) translateY(-5px)}}
+.listen-meta b{display:block;font-family:var(--sg);font-weight:700;font-size:19px;line-height:1.15;letter-spacing:-.015em;color:var(--forest)}
+.listen-meta span{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.b3d .ico{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor}
+.b3d.playing .ico{width:13px;height:16px;border:0;background:linear-gradient(90deg,currentColor 0 36%,transparent 36% 64%,currentColor 64%)}
+.wave{display:flex;align-items:center;gap:2px;height:72px;margin-top:4px;cursor:pointer;touch-action:none;border-radius:12px}
+.wave i{flex:1;min-width:0;height:var(--h,30%);border-radius:99px;background:rgba(27,67,50,.2);transition:background .2s,transform .2s}
+.wave i.on{background:var(--forest)}
+.listen.playing .wave i.on{animation:eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-73ms)}
+@keyframes eq{to{transform:scaleY(.72)}}
+.listen-time{display:flex;justify-content:space-between;font-family:var(--jb);font-size:11.5px;font-weight:600;color:var(--muted);margin-top:-6px;font-variant-numeric:tabular-nums}
+.cap{min-height:2.5em;font-family:var(--sg);font-weight:700;font-size:clamp(21px,3.4vw,30px);line-height:1.16;letter-spacing:-.025em;color:var(--forest);margin-top:2px;text-wrap:balance}
+.cap.swap{animation:rise .35s var(--ease)}
+.chapters{margin-top:10px}
+.chapters .b3d{scroll-snap-align:center}
+.transcript{position:relative;margin-top:6px;font-size:15px;line-height:1.6}
+.transcript summary{cursor:pointer;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);padding:6px 0}
+.transcript p{margin-top:8px;max-width:66ch}
+html:not(.js) .listen-grid,html:not(.js) .chapters{display:none}
+.js .listen audio{display:none}
+.listen audio{width:100%}
+.mini{position:fixed;left:50%;bottom:14px;z-index:65;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 10px;border-radius:20px;background:rgba(255,253,246,.96);border:1.5px solid var(--line);box-shadow:0 6px 0 #EFB096,0 26px 30px -12px rgba(27,67,50,.5);transform:translate(-50%,160%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;max-width:calc(100vw - 24px)}
+.mini.show{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease),visibility 0s}
+html:not(.js) .mini{display:none}
+.mini span{font-family:var(--jb);font-size:11.5px;font-weight:600;color:var(--forest);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* call to action */
+.cta{text-align:center;padding:36px 18px 38px;--fx-amount:.55}
+.cta h2{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(25px,5.2vw,38px);line-height:1.12;color:var(--forest);text-wrap:balance}
+.cta p{font-size:16px;margin:10px auto 22px;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center}
+
+/* cards */
+.cards{display:grid;gap:26px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,292px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),var(--soft);text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{--ty:-6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 11px 0 var(--edge),0 36px 46px -18px rgba(27,67,50,.46)}
+.card[hidden]{display:none}
+.card-top{position:relative;height:158px;padding:0 18px;display:grid;place-items:center;container-type:inline-size;background:linear-gradient(165deg,var(--tone-hi),var(--tone));overflow:hidden;isolation:isolate;border-bottom:1.5px solid var(--line)}
+.card-top .num{--fs:84px;animation:floaty 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.7s)}
+.card-top .num--s{--fs:54px}
+.card-top .num--xs{--fs:38px}
+@supports (width:1cqi){.card-top .tile{--ts:min(32px,calc((100cqi - 28px)/8))}}
+.card-top .burst{width:330px;top:50%}
+.card-body{display:flex;flex-direction:column;gap:11px;flex:1;padding:16px 16px 20px}
+.card-meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.card time{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card h3,.card h2{font-family:var(--sg);font-weight:700;font-size:21px;line-height:1.12;letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
+.card-deck{font-size:15.5px;line-height:1.5}
+.card .go{margin-top:auto;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);display:inline-flex;gap:8px;align-items:center}
+.card .go::after{content:"\2192";transition:transform .3s var(--ease)}
+.card:hover .go::after{transform:translateX(6px)}
+.more-all{text-align:center}
+
+/* index */
+.home .stage-in{align-items:flex-start;gap:14px;padding-bottom:30px}
+.home .stage{--fx-amount:.42;--fx-reach:0}
+.home h1{font-family:var(--sg);font-weight:700;font-size:clamp(30px,6.4vw,58px);line-height:1.02;letter-spacing:-.035em;color:var(--forest);margin-top:8px}
+.home h1 em{font-family:var(--fr);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.standfirst{font-size:clamp(16.5px,2.1vw,19px);line-height:1.5;max-width:54ch}
+.chips .b3d{scroll-snap-align:start}
+.card--lead .card-top{height:auto;min-height:210px;padding:26px 18px}
+.card--lead .card-top .num{--fs:clamp(108px,30vw,190px)}
+.card--lead .card-top .num--s{--fs:clamp(62px,17vw,120px)}
+.card--lead .card-top .num--xs{--fs:clamp(44px,11vw,84px)}
+.card--lead .card-top .burst{width:max(120%,420px)}
+.card--lead h2{font-size:clamp(27px,5vw,44px);line-height:1.04;letter-spacing:-.03em}
+.card--lead .card-body{padding:20px 18px 26px;gap:14px}
+.card--lead .b3d{margin-top:14px}
+.empty{padding:30px 0;text-align:center}
+.marq{overflow:hidden;background:linear-gradient(180deg,var(--acid-hi),var(--acid));padding:13px 0;transform:rotate(-1.2deg) scale(1.03);margin:4px -14px;box-shadow:0 6px 0 #B4C92A,0 26px 30px -16px rgba(27,67,50,.45);position:relative;z-index:2}
+.marq .tape-run{animation-duration:46s}
+.marq .tape-run span{font-size:clamp(15px,2.2vw,22px);letter-spacing:-.005em}
+
+/* footer */
+.foot{margin-top:46px;background:var(--forest);color:rgba(242,236,217,.7);padding:30px 0 34px}
+.foot-in{max-width:1080px;margin:0 auto;padding:0 16px;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.foot a{color:var(--mint);text-decoration:none;white-space:nowrap;display:inline-block}
+.foot a:hover{color:var(--acid)}
+.foot a:focus-visible{outline-color:var(--acid)}
+.ais-fl{margin-bottom:7px;line-height:2.1}
+
+/* scroll reveal: only ever hides what script has taken charge of */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv:not(.in) .hl{background-size:0% 100%}
+.rv:not(.in) .ev::after{transform:scaleX(0)}
+.rv:not(.in) .dots i{transform:scale(0)}
+.rv:not(.in) .rng-band{transform:scaleX(0)}
+.rv:not(.in) .rng-pin{transform:translateY(-40px);opacity:0}
+.rv:not(.in) .scale li,.rv:not(.in) .next li{opacity:0;transform:translateX(-18px)}
+.scale li,.next li{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.scale li:nth-child(2),.next li:nth-child(2){transition-delay:.12s}
+.scale li:nth-child(3),.next li:nth-child(3){transition-delay:.24s}
+.scale li:nth-child(4){transition-delay:.36s}
+
+@media(min-width:720px){
+  .wrap{padding:28px 24px 0}
+  .bar-meta{justify-content:flex-end;text-align:right}
+  .page{gap:38px}
+  .panel{padding:30px 32px 34px}
+  .stage-in{padding:30px 36px 38px;gap:20px}
+  .motion{top:30px;right:36px}
+  .js .stage .tags{padding-right:44px}
+  .track{--pad:24px}
+  .chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .reel-card{min-height:330px;padding:30px 34px 38px}
+  .story{padding:36px 40px 40px}
+  .prose p{font-size:18.5px}
+  .story.has-shot .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:46px;align-items:start}
+  .story.has-shot .scale{grid-template-columns:1fr}
+  .story.has-shot .scale li{padding:15px 16px 16px 62px}
+  .shot{position:sticky;top:102px;margin:6px 0 0;max-width:none}
+  .listen.has-cover .listen-grid{grid-template-columns:200px minmax(0,1fr);gap:0 40px}
+  .listen-main{display:block}
+  .listen.has-cover .listen-main{grid-column:2}
+  .listen-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .listen-top .b3d{width:204px}
+  .listen-meta{order:0}
+  .listen.has-cover .cover{grid-row:auto}
+  .wave{margin-top:20px}
+  .listen-time{margin-top:8px}
+  .cap{margin-top:14px}
+  .scale{grid-template-columns:repeat(3,1fr)}
+  .scale li{padding:60px 16px 18px}
+  .lanes,.board{grid-template-columns:1fr 1fr}
+  .next{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .srcs{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .share-grid{grid-template-columns:repeat(6,124px)}
+  .card--lead{grid-column:1/-1;flex-direction:row}
+  .card--lead .card-top{flex:0 0 42%;border-bottom:0;border-right:1.5px solid var(--line)}
+  .card--lead .card-body{justify-content:center;padding:30px 34px}
+  .home .stage-in{padding:40px 44px 46px}
+  .home .motion{top:40px;right:44px}
+  .skyline{right:0;width:max(108%,900px)}
+  .marq{margin:6px -24px}
+  .cap{min-height:2.4em}
+}
+@media(min-width:900px){
+  .splash{grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center}
+  .splash.plain{grid-template-columns:1fr}
+  .splash .num{--room:calc(56cqi - 22px)}
+  .stage{--fx-x:.24;--fx-y:.5;--fx-reach:1.05}
+  .tally{grid-template-columns:minmax(0,560px) minmax(200px,1fr);gap:40px;align-items:center}
+  .legend{grid-template-columns:1fr}
+}
+@media(max-width:480px){.cta .b3d{width:100%;max-width:320px}}
+/* Pause motion key: everything that moves by itself holds where it is; entrances jump to their end so nothing
+   is left half shown. With reduced motion set on the device the page starts still, and stays so until the
+   reader presses Play motion (html.motion-on). */
+html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important}
+html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html:not(.motion-on) .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/#article", "headline": "Jensen Huang said “I do not recall” 138 times under oath", "description": "Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.", "image": ["https://ai-sustained.com/news/huang-i-do-not-recall-138-times/og.jpg"], "datePublished": "2026-12-05T00:50:00Z", "dateModified": "2026-12-05T00:50:00Z", "mainEntityOfPage": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "url": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "inLanguage": "en-GB", "isAccessibleForFree": true, "articleSection": "Breaking", "articleBody": "Nvidia’s Jensen Huang said “I do not recall” 138 times under oath. Not a memory chip man, then. That is the tally from two US House committees, which have just published the transcript of his closed-door interview on AI chips and China. Add 122 counts of “I don’t know” and you reach 260 non-answers. Unusually for a hardware company, nothing at all was recalled. The questions were about whether Nvidia’s most advanced AI chips are reaching China despite US export controls. By the committees’ account, Huang acknowledged there is evidence of smuggling. The two chairmen now want export control legislation passed before the end of the year. For a sense of scale, 260 is roughly: One every three minutes, across an interview reported at 11 to 12 hours. The speaking clock gives more away. Four pub quizzes’ worth of blank answer sheets, with change. Presumably the team name was left empty too. One for every desk in a large school exam hall. Same number of blank papers, fewer excuses about the dog. A few years ago Nvidia made graphics cards so video games looked nicer. Now it builds the machines meant to out-think us all, and by the committees’ account its chief executive could not recall whether he holds a US security clearance. Progress.", "author": {"@type": "Person", "name": "Kevin Clubb", "url": "https://kevinclubb.com/", "sameAs": ["https://www.linkedin.com/in/kevin-clubb"]}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".headline h1", ".deck", ".facts"]}, "about": {"@type": "Thing", "name": "Nvidia"}, "keywords": "Nvidia", "citation": [{"@type": "CreativeWork", "name": "NPR (via OPB)", "url": "https://www.opb.org/article/2026/12/05/u-s-house-releases-more-details-of-jensen-huangs-testimony/"}, {"@type": "CreativeWork", "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"}, {"@type": "CreativeWork", "name": "ITV News", "url": "https://www.itv.com/news/2026-12-05/nvidias-huang-said-he-did-not-know-or-could-not-recall-more-than-200-times"}], "mentions": [{"@type": "DefinedTerm", "name": "Under oath", "description": "A formal promise to tell the truth. Knowingly lying under oath is a crime, which is one reason witnesses say they do not recall."}, {"@type": "DefinedTerm", "name": "Closed-door interview", "description": "Questioning by committee staff and members in private. The public only sees it if the committee later publishes the transcript, as happened here."}, {"@type": "DefinedTerm", "name": "Export controls", "description": "Government rules on what can be sold abroad and to whom. The US restricts sales of the most advanced AI chips to China."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Breaking", "item": "https://ai-sustained.com/news/"}, {"@type": "ListItem", "position": 3, "name": "Jensen Huang said “I do not recall” 138 times under oath", "item": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/"}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip to the story</a>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div id="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Site">
+  <div class="nav-in">
+    <a href="/" class="nav-brand">
+      <img class="mark" src="/learn/logo_mark_white.png" alt="AI Sustained" width="44" height="44">
+      <img class="word" src="/learn/wordmark_white.png" alt="AI Sustained. AI that survives Monday morning." width="196" height="44">
+    </a>
+    <div class="nav-links">
+      <a href="/news/" class="on" aria-current="false">Breaking</a>
+      <a href="/articles/">Editorial</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/watch/" class="opt">Watch</a>
+      <a href="/learn/" class="opt">Learn</a>
+    </div>
+  </div>
+</nav>
+<main id="main" class="wrap page">
+  <div class="bar">
+    <a href="/news/" aria-label="Breaking: every story"><span class="tiles" aria-hidden="true"><span class="tile t-butter" style="--i:0">B</span><span class="tile t-mint" style="--i:1">R</span><span class="tile t-lilac" style="--i:2">E</span><span class="tile t-peach" style="--i:3">A</span><span class="tile t-sky" style="--i:4">K</span><span class="tile t-butter" style="--i:5">I</span><span class="tile t-mint" style="--i:6">N</span><span class="tile t-lilac" style="--i:7">G</span></span></a>
+    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">Breaking</a> / <span aria-current="page">Jensen Huang said “I do not recall” 138 times under oath</span></nav><span>Saturday 5 December 2026</span></div>
+  </div>
+  <article class="page">
+    <header class="stage t-peach" data-par data-fx="threads" data-fx-seed="4">
+      <i class="pat pat-dots" aria-hidden="true"></i>
+      <div class="stage-in">
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-settled" style="--i:1"><i></i>Settled</span><span class="tag" style="--i:2"><i></i>Nvidia</span></div>
+        <div class="times"><time datetime="2026-12-05T00:50:00Z">Published 5 Dec 2026, 00:50 GMT</time></div>
+        <div class="splash">
+          <div class="numwrap"><i class="burst" aria-hidden="true"></i><span class="num num--l" data-count style="--i:0;--em:1.73">138</span><p class="num-label">times Huang said “I do not recall” under oath</p></div>
+          <div class="headline long">
+            <h1>Jensen Huang said “I do not recall” 138 times under oath</h1>
+            <p class="deck">Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.</p>
+            <p class="byline">By <a href="https://kevinclubb.com/" rel="author">Kevin Clubb</a> · AI Sustained</p>
+          </div>
+        </div>
+        <button type="button" class="motion" data-motion hidden aria-label="Pause motion" title="Pause motion"><i aria-hidden="true"></i></button>
+      </div>
+      <div class="tape" aria-hidden="true"><div class="tape-run" style="animation-duration:45s"><span>Nvidia</span><span>138: times Huang said “I do not recall” under oath</span><span>5 Dec 2026</span><span>Settled</span><span>Jensen Huang said “I do not recall” 138 times under oath</span><span>Nvidia</span><span>138: times Huang said “I do not recall” under oath</span><span>5 Dec 2026</span><span>Settled</span><span>Jensen Huang said “I do not recall” 138 times under oath</span><span>Nvidia</span><span>138: times Huang said “I do not recall” under oath</span><span>5 Dec 2026</span><span>Settled</span><span>Jensen Huang said “I do not recall” 138 times under oath</span><span>Nvidia</span><span>138: times Huang said “I do not recall” under oath</span><span>5 Dec 2026</span><span>Settled</span><span>Jensen Huang said “I do not recall” 138 times under oath</span></div></div>
+    </header>
+    <section class="reel facts" aria-labelledby="facts-h" data-car data-reel data-rv>
+      <div class="sec-h"><h2 class="kick" id="facts-h"><i></i>The short version</h2><span class="sec-n js-only" aria-hidden="true"><span data-now>1</span> / 5</span></div>
+      <div class="reel-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <ol class="track cyc" data-track tabindex="0" aria-label="Key facts, 5 cards">
+        <li class="reel-card"><i class="pat pat-dots" aria-hidden="true"></i><span class="n" aria-hidden="true">1</span><span class="k" aria-hidden="true">Fact 1 of 5</span><p>Jensen Huang said “I do not recall” 138 times under oath, by the tally of two US House committees.</p></li>
+        <li class="reel-card"><i class="pat pat-rings" aria-hidden="true"></i><span class="n" aria-hidden="true">2</span><span class="k" aria-hidden="true">Fact 2 of 5</span><p>Add 122 counts of “I don’t know” and the total is 260 non-answers.</p></li>
+        <li class="reel-card"><i class="pat pat-stripes" aria-hidden="true"></i><span class="n" aria-hidden="true">3</span><span class="k" aria-hidden="true">Fact 3 of 5</span><p>The interview was reported at 11 to 12 hours long.</p></li>
+        <li class="reel-card"><i class="pat pat-grid" aria-hidden="true"></i><span class="n" aria-hidden="true">4</span><span class="k" aria-hidden="true">Fact 4 of 5</span><p>By the committees’ account, Huang acknowledged there is evidence of smuggling.</p></li>
+        <li class="reel-card"><i class="pat pat-dots" aria-hidden="true"></i><span class="n" aria-hidden="true">5</span><span class="k" aria-hidden="true">Fact 5 of 5</span><p>The two chairmen want export control legislation passed before the end of the year.</p></li>
+      </ol>
+      <div class="ctl">
+        <button type="button" class="b3d sm alt" data-prev>Back</button>
+        <button type="button" class="b3d sm butter" data-toggle aria-pressed="false">Pause</button>
+        <button type="button" class="b3d sm" data-next>Next</button>
+      </div>
+    </section>
+    <section class="panel story has-shot" aria-labelledby="story-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="story-h"><i></i>The story, as first reported</h2><span class="sec-n">1 min read</span></div>
+      <div class="story-grid">
+        <div class="prose">
+<p>Nvidia’s Jensen Huang said “I do not recall” 138 times under oath. Not a memory chip man, then.</p>
+<p>That is the tally from two US House committees, which have just published the transcript of his closed-door interview on AI chips and China. Add 122 counts of “I don’t know” and you reach 260 non-answers. Unusually for a hardware company, nothing at all was recalled.</p>
+<p>The questions were about whether Nvidia’s most advanced AI chips are reaching China despite US export controls. By the committees’ account, Huang acknowledged there is evidence of smuggling. The two chairmen now want export control legislation passed before the end of the year.</p>
+<p>For a sense of scale, 260 is roughly:</p>
+<ul class="scale cyc">
+  <li>One every three minutes, across an interview reported at 11 to 12 hours. The speaking clock gives more away.</li>
+  <li>Four pub quizzes’ worth of blank answer sheets, with change. Presumably the team name was left empty too.</li>
+  <li>One for every desk in a large school exam hall. Same number of blank papers, fewer excuses about the dog.</li>
+</ul>
+<p>A few years ago Nvidia made graphics cards so video games looked nicer. Now it builds the machines meant to out-think us all, and by the committees’ account its chief executive could not recall whether he holds a US security clearance. Progress.</p>
+        </div>
+        <figure class="shot"><img src="/news/huang-i-do-not-recall-138-times/huang-138-card.jpg" alt="Social card for this story: 138 times he said “I do not recall”. Plus 122 counts of “I don’t know”. 260 non-answers in one interview." loading="lazy"><figcaption>The card that went out with the post</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel fig" aria-labelledby="fig-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="fig-h"><i></i>260 non-answers, one dot each</h2></div>
+      <div class="tally">
+        <div class="dots" role="img" aria-label="138 “I do not recall” and 122 “I don’t know”"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82"></i><i style="--i:83"></i><i style="--i:84"></i><i style="--i:85"></i><i style="--i:86"></i><i style="--i:87"></i><i style="--i:88"></i><i style="--i:89"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i><i style="--i:96"></i><i style="--i:97"></i><i style="--i:98"></i><i style="--i:99"></i><i style="--i:100"></i><i style="--i:101"></i><i style="--i:102"></i><i style="--i:103"></i><i style="--i:104"></i><i style="--i:105"></i><i style="--i:106"></i><i style="--i:107"></i><i style="--i:108"></i><i style="--i:109"></i><i style="--i:110"></i><i style="--i:111"></i><i style="--i:112"></i><i style="--i:113"></i><i style="--i:114"></i><i style="--i:115"></i><i style="--i:116"></i><i style="--i:117"></i><i style="--i:118"></i><i style="--i:119"></i><i style="--i:120"></i><i style="--i:121"></i><i style="--i:122"></i><i style="--i:123"></i><i style="--i:124"></i><i style="--i:125"></i><i style="--i:126"></i><i style="--i:127"></i><i style="--i:128"></i><i style="--i:129"></i><i style="--i:130"></i><i style="--i:131"></i><i style="--i:132"></i><i style="--i:133"></i><i style="--i:134"></i><i style="--i:135"></i><i style="--i:136"></i><i style="--i:137"></i><i class=b style="--i:138"></i><i class=b style="--i:139"></i><i class=b style="--i:140"></i><i class=b style="--i:141"></i><i class=b style="--i:142"></i><i class=b style="--i:143"></i><i class=b style="--i:144"></i><i class=b style="--i:145"></i><i class=b style="--i:146"></i><i class=b style="--i:147"></i><i class=b style="--i:148"></i><i class=b style="--i:149"></i><i class=b style="--i:150"></i><i class=b style="--i:151"></i><i class=b style="--i:152"></i><i class=b style="--i:153"></i><i class=b style="--i:154"></i><i class=b style="--i:155"></i><i class=b style="--i:156"></i><i class=b style="--i:157"></i><i class=b style="--i:158"></i><i class=b style="--i:159"></i><i class=b style="--i:160"></i><i class=b style="--i:161"></i><i class=b style="--i:162"></i><i class=b style="--i:163"></i><i class=b style="--i:164"></i><i class=b style="--i:165"></i><i class=b style="--i:166"></i><i class=b style="--i:167"></i><i class=b style="--i:168"></i><i class=b style="--i:169"></i><i class=b style="--i:170"></i><i class=b style="--i:171"></i><i class=b style="--i:172"></i><i class=b style="--i:173"></i><i class=b style="--i:174"></i><i class=b style="--i:175"></i><i class=b style="--i:176"></i><i class=b style="--i:177"></i><i class=b style="--i:178"></i><i class=b style="--i:179"></i><i class=b style="--i:180"></i><i class=b style="--i:181"></i><i class=b style="--i:182"></i><i class=b style="--i:183"></i><i class=b style="--i:184"></i><i class=b style="--i:185"></i><i class=b style="--i:186"></i><i class=b style="--i:187"></i><i class=b style="--i:188"></i><i class=b style="--i:189"></i><i class=b style="--i:190"></i><i class=b style="--i:191"></i><i class=b style="--i:192"></i><i class=b style="--i:193"></i><i class=b style="--i:194"></i><i class=b style="--i:195"></i><i class=b style="--i:196"></i><i class=b style="--i:197"></i><i class=b style="--i:198"></i><i class=b style="--i:199"></i><i class=b style="--i:200"></i><i class=b style="--i:201"></i><i class=b style="--i:202"></i><i class=b style="--i:203"></i><i class=b style="--i:204"></i><i class=b style="--i:205"></i><i class=b style="--i:206"></i><i class=b style="--i:207"></i><i class=b style="--i:208"></i><i class=b style="--i:209"></i><i class=b style="--i:210"></i><i class=b style="--i:211"></i><i class=b style="--i:212"></i><i class=b style="--i:213"></i><i class=b style="--i:214"></i><i class=b style="--i:215"></i><i class=b style="--i:216"></i><i class=b style="--i:217"></i><i class=b style="--i:218"></i><i class=b style="--i:219"></i><i class=b style="--i:220"></i><i class=b style="--i:221"></i><i class=b style="--i:222"></i><i class=b style="--i:223"></i><i class=b style="--i:224"></i><i class=b style="--i:225"></i><i class=b style="--i:226"></i><i class=b style="--i:227"></i><i class=b style="--i:228"></i><i class=b style="--i:229"></i><i class=b style="--i:230"></i><i class=b style="--i:231"></i><i class=b style="--i:232"></i><i class=b style="--i:233"></i><i class=b style="--i:234"></i><i class=b style="--i:235"></i><i class=b style="--i:236"></i><i class=b style="--i:237"></i><i class=b style="--i:238"></i><i class=b style="--i:239"></i><i class=b style="--i:240"></i><i class=b style="--i:241"></i><i class=b style="--i:242"></i><i class=b style="--i:243"></i><i class=b style="--i:244"></i><i class=b style="--i:245"></i><i class=b style="--i:246"></i><i class=b style="--i:247"></i><i class=b style="--i:248"></i><i class=b style="--i:249"></i><i class=b style="--i:250"></i><i class=b style="--i:251"></i><i class=b style="--i:252"></i><i class=b style="--i:253"></i><i class=b style="--i:254"></i><i class=b style="--i:255"></i><i class=b style="--i:256"></i><i class=b style="--i:257"></i><i class=b style="--i:258"></i><i class=b style="--i:259"></i></div>
+        <ul class="legend"><li><b>138</b><span>“I do not recall”</span></li><li class=b><b>122</b><span>“I don’t know”</span></li></ul>
+      </div>
+      <p class="note">The tally is the two House committees’ own count.</p>
+    </section>
+    <section class="panel tone t-lilac why" aria-labelledby="why-h" data-rv>
+      <i class="pat pat-grid" aria-hidden="true"></i>
+      <div class="sec-h"><h2 class="kick" id="why-h"><i></i>Why it matters</h2></div>
+      <p><span class="hl">The transcript puts a count on something that is usually a matter of impression.</span> The questions were about whether Nvidia’s most advanced AI chips are reaching China despite US export controls, and the two committee chairmen are using the tally to press for a new law before the end of the year.</p>
+    </section>
+    <section class="explain" aria-labelledby="exp-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="exp-h"><i></i>Jargon buster</h2></div>
+      <div class="flips cyc">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>Under oath</b><i>Flip for the meaning</i></span><span class="flip-b">A formal promise to tell the truth. Knowingly lying under oath is a crime, which is one reason witnesses say they do not recall.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>Closed-door interview</b><i>Flip for the meaning</i></span><span class="flip-b">Questioning by committee staff and members in private. The public only sees it if the committee later publishes the transcript, as happened here.</span></span></button>
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="flip-f"><b>Export controls</b><i>Flip for the meaning</i></span><span class="flip-b">Government rules on what can be sold abroad and to whom. The US restricts sales of the most advanced AI chips to China.</span></span></button>
+      </div>
+    </section>
+    <section class="sofar" aria-labelledby="sofar-h" data-car data-rv>
+      <div class="sec-h"><h2 class="kick" id="sofar-h"><i></i>Nvidia and Jensen Huang: the story so far</h2></div>
+      <ol class="track belt" data-track tabindex="0" aria-label="Timeline, 6 events">
+        <li class="ev" style="--i:0"><span class="when">11 Nov 2026</span><p>Huang resigns over breaches of Nvidia’s code of conduct, as a spy scandal breaks. He forfeits about $189 million in unvested shares.</p></li>
+        <li class="ev" style="--i:1"><span class="when">23 Nov 2026</span><p>The board reinstates him.</p></li>
+        <li class="ev" style="--i:2"><span class="when">3 Dec 2026</span><p>Huang tells the US Senate he believes computers with Nvidia chips are being smuggled into China.</p><a class="b3d sm alt" href="/news/huang-senate-nvidia-chips-smuggled-china/">Read it</a></li>
+        <li class="ev here" style="--i:3"><span class="when">5 Dec 2026</span><p>Two House committees publish the transcript of his closed-door interview: “I do not recall” 138 times.</p><span class="you">You are here</span></li>
+        <li class="ev" style="--i:4"><span class="when">9 Dec 2026</span><p>Nvidia files its delayed quarterly report. Huang’s salary is cut to $1 a year through fiscal 2028.</p><a class="b3d sm alt" href="/news/nvidia-huang-1-dollar-salary/">Read it</a></li>
+        <li class="ev" style="--i:5"><span class="when">10 Dec 2026</span><p>A classified, closed-door hearing with the House Intelligence Committee is scheduled.</p></li>
+      </ol>
+      <div class="ctl">
+        <button type="button" class="b3d sm alt" data-prev>Earlier</button>
+        <button type="button" class="b3d sm" data-next>Later</button>
+      </div>
+    </section>
+    <section class="watch" aria-labelledby="watch-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="watch-h"><i></i>What to watch next</h2></div>
+      <ul class="next cyc">
+        <li>The two chairmen want export control legislation passed before the end of the year.</li>
+      </ul>
+    </section>
+    <section class="sources" aria-labelledby="src-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="src-h"><i></i>Sources</h2></div>
+      <ol class="srcs">
+        <li><a class="chip" href="https://www.opb.org/article/2026/12/05/u-s-house-releases-more-details-of-jensen-huangs-testimony/" target="_blank" rel="noopener"><span>NPR (via OPB)</span></a></li>
+        <li><a class="chip" href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank" rel="noopener"><span>TechCrunch</span></a></li>
+        <li><a class="chip" href="https://www.itv.com/news/2026-12-05/nvidias-huang-said-he-did-not-know-or-could-not-recall-more-than-200-times" target="_blank" rel="noopener"><span>ITV News</span></a></li>
+      </ol>
+    </section>
+    <section class="share" aria-labelledby="share-h" data-rv>
+      <div class="sec-h"><h2 class="kick" id="share-h"><i></i>Share</h2></div>
+      <div class="share-grid">
+        <button type="button" class="b3d sm wide" data-copy="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/" hidden>Copy link</button>
+        <a class="b3d sm wide alt" href="https://x.com/intent/post?text=Jensen%20Huang%20said%20%E2%80%9CI%20do%20not%20recall%E2%80%9D%20138%20times%20under%20oath&amp;url=https%3A%2F%2Fai-sustained.com%2Fnews%2Fhuang-i-do-not-recall-138-times%2F" target="_blank" rel="noopener">X</a>
+        <a class="b3d sm wide sky" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fai-sustained.com%2Fnews%2Fhuang-i-do-not-recall-138-times%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="b3d sm wide mint" href="https://wa.me/?text=Jensen%20Huang%20said%20%E2%80%9CI%20do%20not%20recall%E2%80%9D%20138%20times%20under%20oath%20https%3A//ai-sustained.com/news/huang-i-do-not-recall-138-times/" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="b3d sm wide lilac" href="https://bsky.app/intent/compose?text=Jensen%20Huang%20said%20%E2%80%9CI%20do%20not%20recall%E2%80%9D%20138%20times%20under%20oath%20https%3A//ai-sustained.com/news/huang-i-do-not-recall-138-times/" target="_blank" rel="noopener">Bluesky</a>
+        <a class="b3d sm wide peach" href="mailto:?subject=Jensen%20Huang%20said%20%E2%80%9CI%20do%20not%20recall%E2%80%9D%20138%20times%20under%20oath&amp;body=Jensen%20Huang%20said%20%E2%80%9CI%20do%20not%20recall%E2%80%9D%20138%20times%20under%20oath%20https%3A//ai-sustained.com/news/huang-i-do-not-recall-138-times/">Email</a>
+      </div>
+    </section>
+    <p class="ai-note">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
+  </article>
+  <section class="panel tone t-mint cta" aria-labelledby="cta-h" data-rv data-fx="threads" data-fx-seed="9">
+  <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
+  <h2 id="cta-h">I post AI news as it breaks, in plain English.</h2>
+  <p>The story lands on LinkedIn first. The longer reads live in the editorials.</p>
+  <div class="cta-row">
+    <a class="b3d" href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener" data-cta="linkedin">Follow on LinkedIn</a>
+    <a class="b3d dk" href="/articles/" data-cta="editorials">Read the editorials</a>
+  </div>
+</section>
+  <section class="more" aria-labelledby="more-h" data-rv>
+    <div class="sec-h"><h2 class="kick" id="more-h"><i></i>More breaking</h2></div>
+    <div class="cards">
+      <a class="card tilt t-butter" href="/news/nvidia-huang-1-dollar-salary/" data-topic="Nvidia">
+        <div class="card-top" data-fx="contours" data-fx-seed="6" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.09">$1</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T00:40:00Z">10 Dec 2026, 00:40 GMT</time></div>
+          <h3>Nvidia cuts Jensen Huang’s salary to $1 a year</h3>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <a class="card tilt t-lilac" href="/news/huang-senate-nvidia-chips-smuggled-china/" data-topic="Nvidia">
+        <div class="card-top" data-fx="silk" data-fx-seed="3" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:1;--em:4.83">Smuggled</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-03T17:00:00Z">3 Dec 2026, 17:00 GMT</time></div>
+          <h3>Jensen Huang tells senators Nvidia chips are being smuggled into China</h3>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <a class="card tilt t-sky" href="/news/microsoft-ai-slipping-beyond-our-control/" data-topic="AI safety">
+        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:2;--em:4.18">65 pages</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-08T18:00:00Z">8 Dec 2026, 18:00 GMT</time></div>
+          <h3>Microsoft warns AI is “slipping beyond our control”</h3>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+    </div>
+  </section>
+  <p class="more-all"><a class="b3d alt" href="/news/">Every story</a></p>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="ais-fl"><a href="/">ai-sustained.com</a> · <a href="/news/">Breaking</a> · <a href="/articles/">Editorial</a> · <a href="/news/feed.xml">News feed</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div><div class="ais-fc">AI Sustained · Breaking · 2026</div>
+  </div>
+</footer>
+<script>
+/* Fluid patterns for the Breaking pages.
+   Slow, organic movement drawn with WebGL in the page's own colours: five patterns, one small engine,
+   no library. Each surface keeps its CSS pattern underneath, so nothing is lost without WebGL or script.
+   Patterns: contours (folding contour lines), silk (ribbons with fine fibres), caustics (moving light seams),
+   threads (fine bending filaments) and marble (pastel liquid folds).
+   Kept gentle on purpose: fixed composition, no zooms or flashes, 30 frames a second at most, a capped
+   drawing size, paused when off screen, in a hidden tab, when the reader presses Pause motion, and still
+   by default for readers who ask their device for less motion. */
+(function (w, d) {
+  'use strict';
+  if (w.AISFluid) return;   // loaded once, even where the page script is run again
+
+  var TAU = 6.283185307179586;
+  var CYCLE = 48;            // seconds for one full loop at speed 1
+  var MAX_PIXELS = 560000;   // drawing size cap for one surface
+  var MAX_DPR = 1.5;
+  var FRAME_MS = 1000 / 30;
+
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+
+  /* Shared pieces: hash, gradient noise, fractal noise. P is the loop phase (0 to 2 pi), so every
+     pattern returns exactly to its start and never drifts into the blocky numbers large times give. */
+  var COMMON = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+    'precision highp float;',
+    '#else',
+    'precision mediump float;',
+    '#endif',
+    'uniform vec2 R;',          // drawing size in pixels
+    'uniform float P;',         // loop phase
+    'uniform float S;',         // seed
+    'uniform float Z;',         // pixels for one pattern unit
+    'uniform float A;',         // strength, 0 to 1
+    'uniform vec2 F;',          // where the pattern is strongest (0 to 1 across the surface)
+    'uniform float G;',         // how far the strong area reaches (0 = everywhere)
+    'uniform float K;',         // strength left outside that reach
+    'uniform vec3 C0,C1,C2,C3,C4;',
+    'float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
+    'vec2 hash2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}',
+    'vec2 grad(vec2 i){float t=6.2831853*hash(i);return vec2(cos(t),sin(t));}',
+    'float gn(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);',
+    ' float a=dot(grad(i),f),b=dot(grad(i+vec2(1.,0.)),f-vec2(1.,0.)),c=dot(grad(i+vec2(0.,1.)),f-vec2(0.,1.)),e=dot(grad(i+vec2(1.,1.)),f-vec2(1.,1.));',
+    ' return mix(mix(a,b,u.x),mix(c,e,u.x),u.y)*1.4;}',
+    'float fbm(vec2 p){float s=0.,m=.5;for(int i=0;i<4;i++){s+=m*gn(p);p=p*2.03+vec2(17.3,9.1);m*=.5;}return s;}',
+    'float fbm3(vec2 p){float s=0.,m=.5;for(int i=0;i<3;i++){s+=m*gn(p);p=p*2.03+vec2(17.3,9.1);m*=.5;}return s;}',
+    /* a line of even width whatever the slope of the field under it */
+    'float lineAt(float v,float px,float halfWidth){float f=abs(fract(v-.5)-.5);return 1.-smoothstep(max(0.,halfWidth-.6)*px,(halfWidth+.6)*px,f);}',
+    /* strength falls away from the focus point, so text areas stay calm */
+    'float reach(vec2 st){if(G<=0.)return 1.;float q=distance(st*vec2(R.x/R.y,1.),F*vec2(R.x/R.y,1.));return mix(K,1.,1.-smoothstep(G*.35,G,q));}',
+    'vec3 pattern(vec2 p,vec2 st,vec2 c1);',
+    'void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 st=fc/R;vec2 p=fc/Z+vec2(S*7.31,S*3.17);',
+    ' vec3 col=pattern(p,st,vec2(cos(P),sin(P)));',
+    ' float n=hash(gl_FragCoord.xy+S);',                       // still grain: takes the band edge off soft blends
+    ' gl_FragColor=vec4(col+(n-.5)*.012,1.);}'
+  ].join('\n');
+
+  var PATTERNS = {
+    /* Liquid contours: contour lines folding over a warped field, every fourth line stronger, like a moving map. */
+    contours: [
+      'vec3 pattern(vec2 p,vec2 st,vec2 c1){',
+      ' vec2 c2=vec2(cos(2.*P),sin(2.*P));',
+      ' vec2 q=p*.40;',
+      ' vec2 wv=vec2(fbm3(q+.5*c1),fbm3(q+vec2(5.2,1.3)-.5*c1.yx));',
+      ' float h=fbm3(q+1.1*wv+.2*c2);',
+      ' float v=h*18.;',
+      ' float px=AA(v);',
+      ' float k=reach(st)*A;',
+      ' float minor=lineAt(v,px,.45);',
+      ' float major=lineAt(v*.25,px*.25,.9);',
+      ' vec3 col=mix(C0,C1,smoothstep(-.45,.5,h));',
+      ' col=mix(col,C3,.11*k*step(.5,fract(v*.125)));',        // broad zones a shade deeper, like stacked paper
+      ' col=mix(col,C3,.55*k*minor);',
+      ' col=mix(col,C2,.42*k*major);',
+      ' return col;}'
+    ].join('\n'),
+
+    /* Silk currents: soft ribbons crossing the surface, each with fine fibres inside and a lit edge.
+       Ribbons are placed against the surface itself (top to bottom), so every size of surface gets its share. */
+    silk: [
+      'vec3 ribbon(vec3 col,vec2 p,vec2 s,float fi,vec3 tint,float k,vec2 c1){',
+      ' float H=R.y/Z,W=R.x/Z;',
+      ' float dir=mod(fi,2.)*2.-1.;',
+      ' float base=H*(.10+.20*fi)+.12*sin(fi*2.1+S);',
+      ' float tilt=(.16-.08*fi)*dir;',
+      ' float y=base+tilt*(s.x-.5*W)+.20*sin(p.x*(1.05+.13*fi)+P*dir+fi*1.7)+.07*sin(p.x*2.3-2.*P*dir+fi*4.)+.16*gn(vec2(p.x*.6+fi*7.,fi*3.+S)+.45*c1);',
+      ' float wd=.19+.06*sin(p.x*.7+fi*2.+P);',
+      ' float dd=(s.y-y)/wd;',
+      ' float env=smoothstep(1.,.2,abs(dd));',
+      ' float fib=.5+.5*sin(dd*26.+4.*gn(vec2(p.x*1.6+fi*3.,dd*1.4+fi)));',
+      ' col=mix(col,tint,env*k*(.34+.30*fib));',
+      ' col=mix(col,C4,.34*k*env*smoothstep(.20,0.,abs(abs(dd)-.72)));',
+      ' return col;}',
+      'vec3 pattern(vec2 p,vec2 st,vec2 c1){',
+      ' float k=reach(st)*A;',
+      ' vec2 s=st*R/Z;',
+      ' vec3 col=mix(C0,C1,smoothstep(0.,1.,st.y*.8+.25*fbm3(p*.4+.3*c1)));',
+      ' col=ribbon(col,p,s,0.,C3,k,c1);',
+      ' col=ribbon(col,p,s,1.,C2,k*.42,c1);',
+      ' col=ribbon(col,p,s,2.,C3,k,c1);',
+      ' col=ribbon(col,p,s,3.,C2,k*.36,c1);',
+      ' col=ribbon(col,p,s,4.,C3,k,c1);',
+      ' return col;}'
+    ].join('\n'),
+
+    /* Water caustics: a net of light seams between drifting cells, as on the floor of a pool. */
+    caustics: [
+      'float seam(vec2 p){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;',
+      ' for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=hash2(i+g);',
+      '  float turns=1.+floor(o.x*2.);o=.5+.36*sin(P*turns+6.2831853*o);vec2 r=g+o-f;float dq=dot(r,r);',
+      '  if(dq<d1){d2=d1;d1=dq;}else if(dq<d2){d2=dq;}}}',
+      ' return sqrt(d2)-sqrt(d1);}',
+      'vec3 pattern(vec2 p,vec2 st,vec2 c1){',
+      ' float k=reach(st)*A;',
+      ' vec2 wv=vec2(gn(p*.55+.5*c1),gn(p*.55+vec2(3.1,7.7)-.5*c1.yx));',
+      ' float s1=seam(p*.95+.42*wv);',
+      ' float s2=seam(p*1.7-.30*wv+vec2(4.3,1.9));',
+      ' float light=pow(1.-smoothstep(0.,.22,s1),2.4)+.38*pow(1.-smoothstep(0.,.18,s2),2.8);',
+      ' float deep=smoothstep(.15,.75,s1);',
+      ' vec3 col=mix(C0,C1,.55+.45*fbm3(p*.35-.2*c1));',
+      ' col=mix(col,C3,.34*k*deep);',
+      ' col=mix(col,C4,clamp(light,0.,1.)*.62*k);',
+      ' return col;}'
+    ].join('\n'),
+
+    /* Magnetic threads: fine filaments bending together through the surface, brighter where a slow glow passes. */
+    threads: [
+      'vec3 pattern(vec2 p,vec2 st,vec2 c1){',
+      ' float k=reach(st)*A;',
+      ' float wv=fbm3(p*.55+.45*c1);',
+      ' float w2=gn(p*1.25-.4*c1.yx+vec2(2.,5.));',
+      ' float v=(p.y+.62*wv+.13*w2+.16*p.x)*11.;',
+      ' float px=AA(v);',
+      ' float id=floor(v+.5);',
+      ' float along=.5+.5*gn(vec2(p.x*.9+id*.37+c1.x*.6,id*1.31));',
+      ' float line=lineAt(v,px,.5)*(.22+.78*smoothstep(.25,.8,along));',
+      ' float glow=exp(-pow((st.x-(.5+.42*c1.x))*2.1,2.))*exp(-pow((st.y-(.5+.3*c1.y))*1.6,2.));',
+      ' vec3 col=mix(C0,C1,smoothstep(-.4,.5,wv));',
+      ' col=mix(col,C3,.16*k*glow);',
+      ' col=mix(col,C2,k*line*(.55+.45*glow));',
+      ' return col;}'
+    ].join('\n'),
+
+    /* Opal marbling: the five pastels folding into each other like marbled paper, with narrow pale veins
+       where one fold meets the next. */
+    marble: [
+      'vec3 fold(float t){t=fract(t)*5.;float f=smoothstep(.12,.88,fract(t));',
+      ' if(t<1.)return mix(C1,C4,f);if(t<2.)return mix(C4,C2,f);if(t<3.)return mix(C2,C3,f);if(t<4.)return mix(C3,C0,f);return mix(C0,C1,f);}',
+      'vec3 pattern(vec2 p,vec2 st,vec2 c1){',
+      ' vec2 c2=vec2(cos(2.*P),sin(2.*P));',
+      ' vec2 q0=p*.26;',
+      ' vec2 q=vec2(fbm3(q0+.42*c1),fbm3(q0+vec2(5.2,1.3)+.42*c1.yx));',
+      ' vec2 r=vec2(fbm3(q0+1.7*q+vec2(1.7,9.2)+.22*c2),fbm3(q0+1.7*q+vec2(8.3,2.8)-.22*c2.yx));',
+      ' float f=fbm3(q0+1.9*r);',
+      ' float t=f*1.25+.48*q.x+.25*r.y;',
+      ' float k=reach(st)*A;',
+      ' vec3 col=fold(t);',
+      ' col=mix(col,vec3(1.),.10+.26*smoothstep(-.1,.6,r.x));',      // pearly light where the folds lift
+      ' col=mix(vec3(1.,.992,.965),col,.22+.78*clamp(A,0.,1.));',    // a lower strength washes the colour towards pearl
+      ' float v=t*5.;',
+      ' float vein=lineAt(v,AA(v),.55);',
+      ' col=mix(col,vec3(1.),.62*k*vein);',
+      ' return col;}'
+    ].join('\n')
+  };
+
+  var reduce = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var list = [];             // live surfaces
+  var userPaused = false;
+  var allowed = !reduce.matches;   // with reduced motion: still until the reader presses Play
+
+  function rgb(str) {
+    // "#RRGGBB", "#RGB" or "rgb(r, g, b)" to three floats
+    str = (str || '').trim();
+    var m = /^#([0-9a-f]{3,8})$/i.exec(str);
+    if (m) {
+      var h = m[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+    }
+    m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(str);
+    if (m) return [m[1] / 255, m[2] / 255, m[3] / 255];
+    return null;
+  }
+
+  function tone(el, name, fallback) {
+    // read a colour custom property the way the page resolves it for this element
+    var probe = d.createElement('i');
+    probe.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden;color:var(' + name + ')';
+    el.appendChild(probe);
+    var c = rgb(w.getComputedStyle(probe).color);
+    el.removeChild(probe);
+    return c || rgb(fallback) || [1, 1, 1];
+  }
+
+  function palette(el, kind) {
+    var white = [1, 1, 1];
+    if (kind === 'marble') {
+      return [tone(el, '--butter', '#F8F1B4'), tone(el, '--mint', '#D8F3DC'), tone(el, '--lilac', '#DDD4F6'), tone(el, '--peach', '#FFD9C5'), tone(el, '--sky', '#CDE6F4')];
+    }
+    if (kind === 'forest') {   // the dark sign-off panel: forest ground, acid threads
+      return [tone(el, '--forest-deep', '#102C21'), tone(el, '--forest', '#1B4332'), tone(el, '--acid', '#E8FF3A'), tone(el, '--mint-d', '#2D6A4F'), white];
+    }
+    // a pastel surface: light ground, its mid shade for fine lines, its dark shade for the strong ones
+    return [tone(el, '--tone-hi', '#FFFFFF'), tone(el, '--tone', '#D8F3DC'), tone(el, '--tone-d', '#2D6A4F'), tone(el, '--edge', '#A6D3B2'), white];
+  }
+
+  function build(gl, kind) {
+    var deriv = gl.getExtension('OES_standard_derivatives');
+    var fs = (deriv ? '#extension GL_OES_standard_derivatives : enable\n#define AA(x) fwidth(x)\n' : '#define AA(x) (2.2/Z)\n') + COMMON + '\n' + PATTERNS[kind];
+    function sh(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { var msg = gl.getShaderInfoLog(s); gl.deleteShader(s); throw new Error(msg || 'shader'); }
+      return s;
+    }
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fs);
+    var prog = gl.createProgram();
+    gl.attachShader(prog, v); gl.attachShader(prog, f);
+    gl.bindAttribLocation(prog, 0, 'a');
+    gl.linkProgram(prog);
+    gl.deleteShader(v); gl.deleteShader(f);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { var m2 = gl.getProgramInfoLog(prog); gl.deleteProgram(prog); throw new Error(m2 || 'link'); }
+    var u = {};
+    ['R', 'P', 'S', 'Z', 'A', 'F', 'G', 'K', 'C0', 'C1', 'C2', 'C3', 'C4'].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
+    return { prog: prog, u: u };
+  }
+
+  function context(canvas) {
+    var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false };
+    var gl = null;
+    try { gl = canvas.getContext('webgl', o) || canvas.getContext('experimental-webgl', o); } catch (e) {}
+    if (!gl) return null;
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    return gl;
+  }
+
+  function draw(gl, p, o, width, height, ratio, phase) {
+    gl.viewport(0, 0, width, height);
+    gl.useProgram(p.prog);
+    gl.uniform2f(p.u.R, width, height);
+    gl.uniform1f(p.u.P, phase);
+    gl.uniform1f(p.u.S, o.seed);
+    gl.uniform1f(p.u.Z, o.unit * ratio);
+    gl.uniform1f(p.u.A, o.amount);
+    gl.uniform2f(p.u.F, o.focus[0], o.focus[1]);
+    gl.uniform1f(p.u.G, o.reach);
+    gl.uniform1f(p.u.K, o.calm);
+    for (var i = 0; i < 5; i++) gl.uniform3f(p.u['C' + i], o.colours[i][0], o.colours[i][1], o.colours[i][2]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function size(el, scale) {
+    var r = el.getBoundingClientRect();
+    var cw = Math.max(1, Math.round(el.clientWidth || r.width)), ch = Math.max(1, Math.round(el.clientHeight || r.height));
+    var ratio = Math.min(w.devicePixelRatio || 1, MAX_DPR) * (scale || 1);
+    var over = (cw * ratio) * (ch * ratio) / MAX_PIXELS;
+    if (over > 1) ratio /= Math.sqrt(over);
+    return { w: Math.max(2, Math.round(cw * ratio)), h: Math.max(2, Math.round(ch * ratio)), ratio: ratio };
+  }
+
+  /* Settings for one surface. Each can be an attribute (data-fx-seed="3") or, so a breakpoint can change it,
+     a CSS custom property on the element (--fx-x, --fx-y, --fx-reach, --fx-calm, --fx-amount, --fx-unit). */
+  function options(el) {
+    var cs = w.getComputedStyle(el);
+    function num(attr, prop, fallback) {
+      var v = parseFloat(el.getAttribute(attr));
+      if (isNaN(v) && prop) v = parseFloat(cs.getPropertyValue(prop));
+      return isNaN(v) ? fallback : v;
+    }
+    var kind = el.getAttribute('data-fx') || 'contours';
+    return {
+      kind: PATTERNS[kind] ? kind : 'contours',
+      colours: palette(el, el.getAttribute('data-fx-palette') || (kind === 'marble' ? 'marble' : 'tone')),
+      seed: num('data-fx-seed', '', 1),
+      unit: Math.max(40, num('data-fx-unit', '--fx-unit', 150)),
+      amount: Math.max(0, Math.min(1.5, num('data-fx-amount', '--fx-amount', 1))),
+      focus: [num('data-fx-x', '--fx-x', .5), num('data-fx-y', '--fx-y', .5)],
+      reach: Math.max(0, num('data-fx-reach', '--fx-reach', 0)),
+      calm: Math.max(0, Math.min(1, num('data-fx-calm', '--fx-calm', .34))),
+      speed: Math.max(0, Math.min(2, num('data-fx-speed', '', .65)))
+    };
+  }
+
+  /* A surface with its own canvas, moving while it is on screen. */
+  function Surface(el) {
+    var self = this;
+    self.el = el;
+    self.o = options(el);
+    self.canvas = d.createElement('canvas');
+    self.canvas.className = 'fx';
+    self.canvas.setAttribute('aria-hidden', 'true');
+    self.gl = context(self.canvas);
+    if (!self.gl) throw new Error('no webgl');
+    self.p = build(self.gl, self.o.kind);
+    self.t = (self.o.seed * 7.77) % CYCLE;   // each surface starts at its own point in the loop
+    self.last = 0; self.seen = false; self.raf = 0; self.scale = 1; self.slow = 0; self.frames = 0; self.dead = false;
+    el.insertBefore(self.canvas, el.firstChild);
+
+    self.onLost = function (e) { e.preventDefault(); self.stop(); el.classList.remove('fx-on'); };
+    self.onBack = function () { try { self.gl = context(self.canvas); self.p = build(self.gl, self.o.kind); self.frame(true); el.classList.add('fx-on'); self.wake(); } catch (err) {} };
+    self.canvas.addEventListener('webglcontextlost', self.onLost, false);
+    self.canvas.addEventListener('webglcontextrestored', self.onBack, false);
+
+    if ('IntersectionObserver' in w) {
+      self.io = new IntersectionObserver(function (es) { self.seen = es[es.length - 1].isIntersecting; self.wake(); }, { rootMargin: '80px' });
+      self.io.observe(el);
+    } else { self.seen = true; }
+    if ('ResizeObserver' in w) {
+      self.ro = new ResizeObserver(function () { self.o = options(el); if (!self.raf) self.frame(true); });
+      self.ro.observe(el);
+    }
+    self.frame(true);
+    el.classList.add('fx-on');
+    self.wake();
+  }
+  Surface.prototype.frame = function (force) {
+    if (this.dead || !this.gl || this.gl.isContextLost()) return;
+    var s = size(this.el, this.scale);
+    if (this.canvas.width !== s.w || this.canvas.height !== s.h) { this.canvas.width = s.w; this.canvas.height = s.h; }
+    else if (!force && !this.raf) return;
+    draw(this.gl, this.p, this.o, s.w, s.h, s.ratio, (this.t / CYCLE) * TAU);
+  };
+  Surface.prototype.wake = function () {
+    var self = this;
+    var run = !self.dead && self.seen && !d.hidden && !userPaused && allowed;
+    if (run && !self.raf) {
+      self.last = 0;
+      var tick = function (now) {
+        self.raf = w.requestAnimationFrame(tick);
+        if (!self.last) { self.last = now; return; }
+        var dt = now - self.last;
+        if (dt < FRAME_MS - 4) return;
+        self.last = now;
+        // if frames keep arriving late the drawing size is too much for this device: step it down, twice at most
+        self.frames++;
+        if (dt > 55) self.slow++;
+        if (self.frames === 45) { if (self.slow > 18 && self.scale > .5) { self.scale *= .72; } self.frames = 0; self.slow = 0; }
+        self.t = (self.t + Math.min(dt, 100) / 1000 * self.o.speed) % CYCLE;
+        self.frame(true);
+      };
+      self.raf = w.requestAnimationFrame(tick);
+    } else if (!run && self.raf) { self.stop(); }
+  };
+  Surface.prototype.stop = function () { if (this.raf) { w.cancelAnimationFrame(this.raf); this.raf = 0; } };
+  Surface.prototype.destroy = function () {
+    this.dead = true; this.stop();
+    if (this.io) this.io.disconnect();
+    if (this.ro) this.ro.disconnect();
+    this.canvas.removeEventListener('webglcontextlost', this.onLost, false);
+    this.canvas.removeEventListener('webglcontextrestored', this.onBack, false);
+    try { var x = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {}
+    if (this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
+    this.el.classList.remove('fx-on');
+    this.gl = null;
+  };
+
+  /* Small surfaces (story cards) share one hidden WebGL canvas: each gets a still frame copied onto a plain
+     canvas, and only the card under the pointer moves. That keeps a page of cards to one WebGL context. */
+  var shared = null;
+  function Shared() {
+    this.canvas = d.createElement('canvas');
+    this.gl = context(this.canvas);
+    if (!this.gl) throw new Error('no webgl');
+    this.progs = {};
+    var self = this;
+    this.canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.lost = true; }, false);
+    this.canvas.addEventListener('webglcontextrestored', function () { self.gl = context(self.canvas); self.progs = {}; self.lost = false; }, false);
+  }
+  Shared.prototype.render = function (o, s, phase) {
+    if (this.lost || !this.gl || this.gl.isContextLost()) return false;
+    if (!this.progs[o.kind]) this.progs[o.kind] = build(this.gl, o.kind);
+    if (this.canvas.width !== s.w || this.canvas.height !== s.h) { this.canvas.width = s.w; this.canvas.height = s.h; }
+    draw(this.gl, this.progs[o.kind], o, s.w, s.h, s.ratio, phase);
+    return true;
+  };
+
+  /* Still frames are drawn one per animation frame, so several cards nearing the screen together
+     (a fast scroll, a jump down the page) never hold the page up while they are all drawn at once. */
+  var waiting = [], pump = 0;
+  function soon(s) {
+    if (waiting.indexOf(s) < 0) waiting.push(s);
+    if (!pump) pump = w.requestAnimationFrame(nextStill);
+  }
+  function nextStill() {
+    var s = waiting.shift();
+    pump = 0;
+    if (s && !s.dead) { s.paint(); if (s.done && s.io) { s.io.disconnect(); s.io = null; } }
+    if (waiting.length) pump = w.requestAnimationFrame(nextStill);
+  }
+
+  function Still(el) {
+    var self = this;
+    self.el = el;
+    self.o = options(el);
+    self.canvas = d.createElement('canvas');
+    self.canvas.className = 'fx';
+    self.canvas.setAttribute('aria-hidden', 'true');
+    self.ctx = self.canvas.getContext('2d');
+    if (!self.ctx) throw new Error('no canvas');
+    if (!shared) shared = new Shared();
+    self.t = (self.o.seed * 7.77) % CYCLE;
+    self.raf = 0; self.last = 0; self.over = false; self.dead = false; self.done = false;
+    el.insertBefore(self.canvas, el.firstChild);
+    self.paint = function () {
+      if (self.dead) return;
+      var s = size(el, 1);
+      if (!shared.render(self.o, s, (self.t / CYCLE) * TAU)) return;
+      if (self.canvas.width !== s.w || self.canvas.height !== s.h) { self.canvas.width = s.w; self.canvas.height = s.h; }
+      self.ctx.drawImage(shared.canvas, 0, 0);
+      if (!self.done) { self.done = true; el.classList.add('fx-on'); }
+    };
+    // draw when the card nears the screen, not all at once on load
+    if ('IntersectionObserver' in w) {
+      self.io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) soon(self); }, { rootMargin: '300px' });
+      self.io.observe(el);
+    } else { self.paint(); }
+    if ('ResizeObserver' in w) {
+      self.ro = new ResizeObserver(function () { self.o = options(el); if (self.done && !self.raf) self.paint(); });
+      self.ro.observe(el);
+    }
+    // the card under a mouse pointer comes alive; touch screens keep the still
+    var host = el.closest('a,button') || el;
+    self.host = host;
+    self.enter = function () { self.over = true; self.wake(); };
+    self.leave = function () { self.over = false; self.wake(); };
+    if (w.matchMedia && w.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      host.addEventListener('pointerenter', self.enter);
+      host.addEventListener('pointerleave', self.leave);
+    }
+  }
+  Still.prototype.wake = function () {
+    var self = this;
+    var run = !self.dead && self.over && self.done && !d.hidden && !userPaused && allowed;
+    if (run && !self.raf) {
+      self.last = 0;
+      var tick = function (now) {
+        self.raf = w.requestAnimationFrame(tick);
+        if (!self.last) { self.last = now; return; }
+        var dt = now - self.last;
+        if (dt < FRAME_MS - 4) return;
+        self.last = now;
+        self.t = (self.t + Math.min(dt, 100) / 1000 * self.o.speed * 1.6) % CYCLE;
+        self.paint();
+      };
+      self.raf = w.requestAnimationFrame(tick);
+    } else if (!run && self.raf) { w.cancelAnimationFrame(self.raf); self.raf = 0; }
+  };
+  Still.prototype.stop = function () { if (this.raf) { w.cancelAnimationFrame(this.raf); this.raf = 0; } };
+  Still.prototype.destroy = function () {
+    this.dead = true; this.stop();
+    if (this.io) this.io.disconnect();
+    if (this.ro) this.ro.disconnect();
+    this.host.removeEventListener('pointerenter', this.enter);
+    this.host.removeEventListener('pointerleave', this.leave);
+    if (this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
+    this.el.classList.remove('fx-on');
+  };
+
+  function wakeAll() { list.forEach(function (s) { s.wake(); }); }
+
+  var api = {
+    supported: null,
+    /* Find every [data-fx] surface under root and bring it to life. Safe to call again: it starts clean. */
+    start: function (root) {
+      api.stop();
+      var els = (root || d).querySelectorAll('[data-fx]');
+      for (var i = 0; i < els.length; i++) {
+        try {
+          list.push(els[i].getAttribute('data-fx-still') !== null ? new Still(els[i]) : new Surface(els[i]));
+          api.supported = true;
+        } catch (e) {
+          if (api.supported === null) api.supported = false;
+          if (w.console && console.warn && e && e.message !== 'no webgl') console.warn('Fluid pattern not shown: ' + e.message);
+        }
+      }
+      return list.length;
+    },
+    stop: function () {
+      list.forEach(function (s) { s.destroy(); });
+      list = [];
+      waiting = [];
+      if (pump) { w.cancelAnimationFrame(pump); pump = 0; }
+      if (shared) { try { var x = shared.gl && shared.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {} shared = null; }
+    },
+    /* The reader's Pause motion key. */
+    setPaused: function (on) {
+      userPaused = !!on;
+      if (!on) allowed = true;   // pressing Play is the reader's own choice, also with reduced motion set
+      wakeAll();
+    },
+    paused: function () { return userPaused || !allowed; },
+    count: function () { return list.length; },
+    kinds: Object.keys(PATTERNS)
+  };
+
+  d.addEventListener('visibilitychange', wakeAll);
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { allowed = !reduce.matches; wakeAll(); });
+  w.AISFluid = api;
+})(window, document);
+</script>
+<script>
+(function () {
+  'use strict';
+  var d = document, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c) { return (c || d).querySelector(s); }
+  function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
+  function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function track(name, params) { if (typeof gtag === 'function') { params = params || {}; params.transport_type = 'beacon'; gtag('event', name, params); } }
+
+  /* Pause motion: one key for everything that moves by itself (the fluid patterns, the tape, the floating
+     pieces, the fact reel). The choice is kept on this device and nothing else is stored. With reduced motion
+     set on the device the page starts still, and this key is the reader's way to play it. */
+  var root = d.documentElement, fluid = window.AISFluid, motionHooks = [];
+  var still = root.classList.contains('motion-off') || (reduce && !root.classList.contains('motion-on'));
+  function setMotion(off) {
+    still = off;
+    root.classList.toggle('motion-off', off);
+    if (!off) root.classList.add('motion-on');
+    if (fluid) fluid.setPaused(off);
+    try { localStorage.setItem('ais_motion', off ? 'off' : 'on'); } catch (e) {}
+    $$('[data-motion]').forEach(motionLabel);
+    motionHooks.forEach(function (h) { h(off); });
+  }
+  function motionLabel(k) {
+    var say = still ? 'Play motion' : 'Pause motion';
+    k.classList.toggle('is-off', still);
+    k.setAttribute('aria-label', say);
+    k.title = say;
+  }
+  $$('[data-motion]').forEach(function (k) {
+    k.hidden = false;
+    motionLabel(k);
+    k.addEventListener('click', function () { setMotion(!still); });
+  });
+  if (fluid) {
+    if (root.classList.contains('motion-off')) fluid.setPaused(true);
+    fluid.start(d);
+  }
+
+  /* reading progress */
+  var prog = $('#prog');
+  if (prog) {
+    var queued = false;
+    var paint = function () { queued = false; var h = d.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  /* reveal on scroll: only hides what is still below the fold when this runs */
+  if ('IntersectionObserver' in window && !still) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    $$('[data-rv]').forEach(function (el) {
+      if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add('rv'); io.observe(el); }
+    });
+  }
+
+  /* hero number counts up */
+  $$('[data-count]').forEach(function (el) {
+    var m = el.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/);
+    if (!m || still) return;
+    var n = parseInt(m[2].replace(/,/g, ''), 10);
+    if (!(n >= 10)) return;
+    el.style.minWidth = el.offsetWidth + 'px';
+    var t0 = null;
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + Math.round(n * e).toLocaleString('en-GB') + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    };
+    el.textContent = m[1] + '0' + m[3];
+    requestAnimationFrame(step);
+  });
+
+  /* carousels: native scrollers with keys, arrows and (for the fact reel) a timed advance */
+  $$('[data-car]').forEach(function (car) {
+    var tr = $('[data-track]', car);
+    if (!tr) return;
+    var items = [].slice.call(tr.children), prev = $('[data-prev]', car), next = $('[data-next]', car), now = $('[data-now]', car);
+    function idx() {
+      var c = tr.scrollLeft + tr.clientWidth / 2, best = 0, bd = Infinity;
+      items.forEach(function (it, i) { var dd = Math.abs(it.offsetLeft + it.offsetWidth / 2 - c); if (dd < bd) { bd = dd; best = i; } });
+      return best;
+    }
+    function go(i, smooth) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var it = items[i];
+      tr.scrollTo({ left: it.offsetLeft - (tr.clientWidth - it.offsetWidth) / 2, behavior: (reduce || smooth === false) ? 'auto' : 'smooth' });
+    }
+    if (prev) prev.addEventListener('click', function () { go(idx() - 1); });
+    if (next) next.addEventListener('click', function () { go(idx() + 1); });
+    tr.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+    });
+    var here = $('.here', tr);
+    if (here) go(items.indexOf(here), false);
+
+    if (!car.hasAttribute('data-reel')) return;
+    var bars = $$('.reel-bars i', car), toggle = $('[data-toggle]', car);
+    var cur = 0, timer = null, paused = still, byKey = still, held = false, inview = false, ended = false;
+    function dur(i) { return Math.max(3800, items[i].textContent.trim().split(/\s+/).length * 330 + 1400); }
+    function label() { if (toggle) { toggle.textContent = ended ? 'Replay' : paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-pressed', paused ? 'true' : 'false'); } }
+    function run() {
+      clearTimeout(timer);
+      bars.forEach(function (b, k) { b.className = k < cur ? 'done' : ''; });
+      if (now) now.textContent = cur + 1;
+      var b = bars[cur];
+      if (!b) return;
+      if (paused || held || !inview) { b.className = 'hold'; return; }
+      void b.offsetWidth;
+      var ms = dur(cur);
+      b.style.setProperty('--dur', ms + 'ms');
+      b.className = 'on';
+      timer = setTimeout(function () {
+        if (cur < items.length - 1) { go(cur + 1); }
+        else { ended = true; paused = true; b.className = 'done'; label(); }
+      }, ms);
+    }
+    var sq = false;
+    tr.addEventListener('scroll', function () {
+      if (sq) return; sq = true;
+      requestAnimationFrame(function () { sq = false; var i = idx(); if (i !== cur) { cur = i; if (ended && cur < items.length - 1) { ended = false; label(); } run(); } });
+    }, { passive: true });
+    if (toggle) toggle.addEventListener('click', function () {
+      byKey = false;
+      if (ended) { ended = false; paused = false; cur = 0; go(0); } else { paused = !paused; }
+      label(); run();
+    });
+    /* the Pause motion key holds the reel too, and gives it back only if it was the key that stopped it */
+    motionHooks.push(function (off) {
+      if (off && !paused && !ended) { paused = true; byKey = true; label(); run(); }
+      else if (!off && byKey && paused && !ended) { byKey = false; paused = false; label(); run(); }
+    });
+    function hold(v) { return function () { if (held !== v) { held = v; run(); } }; }
+    tr.addEventListener('pointerdown', hold(true));
+    addEventListener('pointerup', hold(false));
+    addEventListener('pointercancel', hold(false));
+    if (matchMedia('(hover: hover)').matches) { tr.addEventListener('mouseenter', hold(true)); tr.addEventListener('mouseleave', hold(false)); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inview = es[0].isIntersecting; run(); }, { threshold: 0.6 }).observe(tr);
+    } else { inview = true; }
+    label(); run();
+  });
+
+  /* flip cards */
+  $$('.flip').forEach(function (f) {
+    f.addEventListener('click', function () { var on = f.classList.toggle('on'); f.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  });
+
+  /* cards lean towards the pointer */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.tilt').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+    });
+  }
+
+  /* the top of a story leans a little towards the pointer */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('[data-par]').forEach(function (st) {
+      st.addEventListener('pointermove', function (e) {
+        var r = st.getBoundingClientRect();
+        st.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+        st.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      });
+      st.addEventListener('pointerleave', function () { st.style.removeProperty('--px'); st.style.removeProperty('--py'); });
+    });
+  }
+
+  /* tiles and keys press down (the chime, further down, owns its own keys while it plays, and its B always) */
+  $$('.tile').forEach(function (t) {
+    t.addEventListener('pointerdown', function () {
+      if (t.parentNode.hasAttribute('data-chime-b') || (chimeBusy && t.closest('[data-chime]'))) return;
+      t.classList.add('pressed'); setTimeout(function () { t.classList.remove('pressed'); }, 260);
+    });
+  });
+  $$('.b3d').forEach(function (k) {
+    k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') k.classList.add('pressed'); });
+    k.addEventListener('keyup', function () { k.classList.remove('pressed'); });
+    k.addEventListener('blur', function () { k.classList.remove('pressed'); });
+  });
+
+  /* copy link: shown only when script is on */
+  $$('[data-copy]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var t = b.textContent, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = t; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, function () {});
+    });
+  });
+
+  /* live counters, worked out from the story's own figures */
+  $$('[data-counters]').forEach(function (box) {
+    var lanes = $$('[data-rate]', box);
+    if (!lanes.length) return;
+    var t0 = performance.now(), clock = $('[data-clock]', box);
+    lanes.forEach(function (l) { l.setAttribute('data-static', l.innerHTML); });
+    var tick = function () {
+      var s = (performance.now() - t0) / 1000;
+      lanes.forEach(function (l) {
+        var v = parseFloat(l.getAttribute('data-rate')) * s, dec = parseInt(l.getAttribute('data-dec'), 10) || 2;
+        l.firstChild.nodeValue = l.getAttribute('data-prefix') + v.toFixed(dec);
+      });
+      if (clock) clock.textContent = mmss(s);
+    };
+    lanes.forEach(function (l) { l.innerHTML = ' <small>' + l.getAttribute('data-per') + '</small>'; l.insertBefore(d.createTextNode(''), l.firstChild); });
+    tick(); setInterval(tick, 100);
+  });
+
+  /* audio overview: one player, chapters, read-along line, and a mini bar that follows the reader */
+  $$('[data-audio]').forEach(function (box) {
+    var au = $('audio', box);
+    if (!au) return;
+    au.removeAttribute('controls');
+    var mini = $('[data-mini]'), plays = $$('[data-play]', box).concat(mini ? $$('[data-play]', mini) : []);
+    var wave = $('[data-wave]', box), bars = wave ? $$('i', wave) : [], curEl = $('[data-cur]', box), durEl = $('[data-dur]', box), cap = $('[data-cap]', box), miniT = mini ? $('[data-mini-t]', mini) : null;
+    var chaps = $$('[data-at]', box), caps = [], total = parseFloat(box.getAttribute('data-dur')) || 0, lastCap = -1, started = false, visible = true;
+    try { caps = JSON.parse(($('[data-caps]', box) || {}).textContent || '[]'); } catch (e) { caps = []; }
+    function dur() { return (isFinite(au.duration) && au.duration) || total || 0; }
+    function setPlaying(on) {
+      box.classList.toggle('playing', on);
+      plays.forEach(function (p) { p.classList.toggle('playing', on); p.setAttribute('aria-label', on ? 'Pause the audio' : 'Play the audio'); var l = $('[data-play-l]', p); if (l) l.textContent = on ? 'Pause' : (au.currentTime > 0.5 ? 'Resume' : l.getAttribute('data-idle')); });
+      if (mini) mini.classList.toggle('show', on && !visible);
+    }
+    function paintAudio() {
+      var t = au.currentTime, D = dur(), p = D ? t / D : 0;
+      bars.forEach(function (b, i) { b.classList.toggle('on', (i + 0.5) / bars.length <= p); });
+      if (curEl) curEl.textContent = mmss(t);
+      if (durEl && D) durEl.textContent = mmss(D);
+      if (miniT) miniT.textContent = mmss(t) + ' / ' + mmss(D);
+      if (wave) wave.setAttribute('aria-valuenow', Math.round(t));
+      var ci = -1;
+      for (var i = 0; i < caps.length; i++) if (t >= caps[i].at - 0.05) ci = i;
+      if (cap && ci !== lastCap) { lastCap = ci; cap.textContent = ci >= 0 ? caps[ci].text : ''; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
+      var ch = -1;
+      chaps.forEach(function (c, i) { if (t >= parseFloat(c.getAttribute('data-at')) - 0.05) ch = i; });
+      chaps.forEach(function (c, i) { c.classList.toggle('is-on', i === ch && (t > 0 || !au.paused)); });
+    }
+    function toggle() {
+      if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } else { au.pause(); }
+    }
+    /* Jumping needs a host that serves part of a file on request. Where one does not (some local
+       preview servers), the jump is lost, so the file is loaded whole once and the jump made again. */
+    var want = 0, wantAt = 0, whole = false;
+    function recheck() {
+      if (whole || Date.now() - wantAt < 700 || au.seeking || Math.abs(au.currentTime - want) < 4 || !window.fetch || !window.URL) return;
+      whole = true;
+      var playing = !au.paused, t = want;
+      fetch(au.currentSrc || au.src).then(function (r) { return r.blob(); }).then(function (b) {
+        var ready = function () { au.removeEventListener('loadedmetadata', ready); try { au.currentTime = t; } catch (e) {} if (playing) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } };
+        au.addEventListener('loadedmetadata', ready);
+        au.src = URL.createObjectURL(b);
+        au.load();
+      }).catch(function () {});
+    }
+    function seek(t) {
+      t = Math.max(0, Math.min(dur() - 0.2, t));
+      try { au.currentTime = t; } catch (e) {}
+      want = t; wantAt = Date.now();
+      if (!whole && t > 1) setTimeout(recheck, 800);
+      paintAudio();
+    }
+    plays.forEach(function (p) { p.addEventListener('click', toggle); });
+    au.addEventListener('play', function () { setPlaying(true); if (!started) { started = true; track('audio_start', { content_id: box.getAttribute('data-id') }); } });
+    au.addEventListener('pause', function () { setPlaying(false); });
+    au.addEventListener('ended', function () { setPlaying(false); track('audio_complete', { content_id: box.getAttribute('data-id') }); });
+    au.addEventListener('timeupdate', paintAudio);
+    au.addEventListener('loadedmetadata', paintAudio);
+    if (wave) {
+      var at = function (e) { var r = wave.getBoundingClientRect(); seek(dur() * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); };
+      var drag = false;
+      wave.addEventListener('pointerdown', function (e) { drag = true; at(e); });
+      addEventListener('pointermove', function (e) { if (drag) at(e); });
+      addEventListener('pointerup', function () { drag = false; });
+      wave.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); seek(au.currentTime + 5); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); seek(au.currentTime - 5); }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+      });
+    }
+    /* chapter keys in the player, and "Hear it" keys beside the sections they match */
+    chaps.concat($$('[data-hear]')).forEach(function (c) { c.addEventListener('click', function () { seek(parseFloat(c.getAttribute('data-at'))); if (au.paused) toggle(); }); });
+    if ('IntersectionObserver' in window && mini) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; mini.classList.toggle('show', !au.paused && !visible); }, { threshold: 0.15 }).observe(box);
+    }
+    paintAudio();
+  });
+
+  /* index: topic filter */
+  var chips = $$('[data-filter]');
+  if (chips.length) {
+    var grid = $('[data-grid]'), cards = grid ? $$('[data-topic]', grid) : [];
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var f = c.getAttribute('data-filter');
+        chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
+        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); });
+      });
+    });
+  }
+
+  /* BREAKING chime (index page). Pressing the B plays one eight-note Westminster phrase, one note for each letter.
+     The B sinks deep into its base and springs back; the other seven hop on their own notes. Nothing sounds until
+     the B is pressed, and presses made while it plays are ignored. The notes are made in the browser (no sound
+     file), and the keys are moved by the audio clock, so sound and movement stay together.
+     Tuning: CHIME for the notes, times and volume; pressB and hopKey for the movement; strike for the tone. */
+  var chimeBusy = false;
+  (function () {
+    var group = $('[data-chime]');
+    if (!group || !group.firstElementChild) return;
+    var CHIME = {
+      notes: [329.63, 261.63, 293.66, 196.00, 196.00, 293.66, 329.63, 261.63],   /* E4 C4 D4 G3, then G3 D4 E4 C4 */
+      onsets: [0, 400, 800, 1200, 2000, 2400, 2800, 3200],                       /* ms from the shared start */
+      length: 5400,   /* ms: the whole phrase, with the last note dying away */
+      level: 0.35,    /* master volume */
+      lead: 0.05,     /* s from the press to the first note, once the audio clock is running */
+      wait: 2000,     /* ms to wait for the browser's sound before giving up */
+      press: 380,     /* ms: the B's press and spring */
+      hop: 240        /* ms: each later key's hop */
+    };
+    function clamp(lo, v, hi) { return Math.max(lo, Math.min(v, hi)); }
+    /* A pose is [px down from rest, widen, squash, shade 0 to 1]. A track is a list of [ms, pose, how to ease in]. */
+    function pressB(H) {   /* down hard, a short hold at the bottom, spring up past rest, settle */
+      var D = clamp(10, 0.18 * H, 24), U = clamp(6, 0.10 * H, 14), S = clamp(2, 0.025 * H, 4), rest = [0, 1, 1, 0];
+      return [[0, rest], [80, [D, 1.06, 0.72, 1], 'in'], [125, [D, 1.06, 0.72, 1]], [220, [-U, 0.98, 1.05, 0], 'out'], [300, [S, 1.02, 0.97, 0]], [380, rest, 'out']];
+    }
+    function hopKey(H) {   /* up on the note, a small squash on landing */
+      var up = clamp(5, 0.09 * H, 12), land = clamp(2, 0.025 * H, 4), rest = [0, 1, 1, 0];
+      return [[0, rest], [65, [-up, 0.99, 1.03, 0], 'out'], [170, [land, 1.02, 0.97, 0]], [240, rest, 'out']];
+    }
+    function eased(t, how) { return how === 'in' ? t * t : how === 'out' ? 1 - Math.pow(1 - t, 3) : t * t * (3 - 2 * t); }
+    function poseAt(trk, ms) {
+      var i, a, b, k;
+      if (ms <= trk[0][0]) return trk[0][1];
+      for (i = 1; i < trk.length; i++) {
+        if (ms <= trk[i][0]) {
+          a = trk[i - 1]; b = trk[i]; k = eased((ms - a[0]) / (b[0] - a[0]), b[2]);
+          return a[1].map(function (v, n) { return v + (b[1][n] - v) * k; });
+        }
+      }
+      return trk[trk.length - 1][1];
+    }
+    function pulse(ms, len) { var top = len * 0.25; return ms <= 0 || ms >= len ? 0 : ms < top ? ms / top : 1 - (ms - top) / (len - top); }
+
+    /* the B becomes a real button; the other letters stay decoration */
+    var first = group.firstElementChild, btn = d.createElement('button'), note = d.createElement('span');
+    btn.type = 'button';
+    btn.className = first.className;
+    btn.style.setProperty('--i', '0');
+    btn.setAttribute('data-chime-b', '');
+    btn.setAttribute('aria-label', 'B: play the news chime');
+    btn.title = 'Play the news chime';
+    while (first.firstChild) btn.appendChild(first.firstChild);
+    group.replaceChild(btn, first);
+    group.removeAttribute('aria-hidden');
+    var keys = $$('.tkey', group), faces = keys.map(function (k) { return k.firstElementChild; });
+    keys.forEach(function (k, i) { (i ? k : faces[0]).setAttribute('aria-hidden', 'true'); });
+    note.className = 'vh';
+    note.setAttribute('role', 'status');
+    group.appendChild(note);
+
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, master = null, voices = [];
+    var run = 0, raf = 0, held = false, pressedAt = 0, t0 = null, page0 = 0, lag = 0, H = 0, rest = 0, tracks = [], phase = [];
+    var idleHeld = false, bottomed = false, giveUp = 0, safety = 0, sleep = 0;
+
+    /* drawing a key */
+    function paint(face, p) {
+      /* the edge under the face shrinks as the face goes down and grows as it rises, so the foot of the key
+         stays on the ground; pushed past the ground it keeps a sliver of edge and sinks */
+      var edge = Math.max(1.5, rest - p[0]);
+      face.style.transform = 'translateY(' + (p[0] - rest).toFixed(2) + 'px) scaleX(' + p[1].toFixed(4) + ') scaleY(' + p[2].toFixed(4) + ')';
+      face.style.setProperty('--d', (edge / p[2]).toFixed(2) + 'px');
+      face.style.setProperty('--shade', (0.1 * p[3]).toFixed(3));
+      face.style.setProperty('--shade2', (0.3 * p[3]).toFixed(3));
+    }
+    function shade(face, amount) {   /* still pages: a brief darkening in place of the movement */
+      face.style.transform = '';
+      face.style.removeProperty('--d');
+      face.style.setProperty('--shade', (0.16 * amount).toFixed(3));
+      face.style.setProperty('--shade2', (0.34 * amount).toFixed(3));
+    }
+    function wipe(face) { face.style.transform = ''; face.style.removeProperty('--d'); face.style.removeProperty('--shade'); face.style.removeProperty('--shade2'); }
+    function holdIdle() {   /* stop the idle hop where it is and ease each key to rest, so only the chime moves them */
+      if (still) return;
+      idleHeld = true;
+      keys.forEach(function (k) {
+        var m = getComputedStyle(k).transform;
+        k.style.animation = 'none';
+        if (m && m !== 'none' && m !== 'matrix(1, 0, 0, 1, 0, 0)') {
+          k.style.transform = m;
+          void k.offsetWidth;
+          k.style.transition = 'transform .16s ease-out';
+          k.style.transform = 'none';
+        }
+      });
+    }
+    function freeIdle() {
+      if (!idleHeld) return;
+      idleHeld = false;
+      keys.forEach(function (k) { k.style.animation = ''; k.style.transition = ''; k.style.transform = ''; });
+    }
+    function settle() { faces.forEach(wipe); freeIdle(); }
+
+    /* sound: a soft, piano-like note from a few partials, the upper ones dying away sooner */
+    function strike(freq, at, end) {
+      [[1, 1, 0.62], [2, 0.42, 0.42], [3, 0.2, 0.3], [4, 0.09, 0.22], [5, 0.04, 0.16]].forEach(function (p) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = freq * p[0] * (1 + 0.00035 * p[0] * p[0]);
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(0.5 * p[1], at + 0.006);
+        g.gain.setTargetAtTime(0, at + 0.006, p[2]);
+        o.connect(g);
+        g.connect(master);
+        o.start(at);
+        o.stop(end);
+        voices.push(o);
+      });
+    }
+    function schedule() {
+      var end = t0 + CHIME.length / 1000;
+      master = ctx.createGain();
+      master.gain.value = CHIME.level;
+      master.gain.setValueAtTime(CHIME.level, end - 0.12);
+      master.gain.linearRampToValueAtTime(0, end);
+      master.connect(ctx.destination);
+      CHIME.notes.forEach(function (f, i) { strike(f, t0 + CHIME.onsets[i] / 1000, end); });
+      voices[voices.length - 1].onended = finish;   /* the audio clock says when the phrase is over */
+      safety = setTimeout(finish, (t0 - ctx.currentTime) * 1000 + CHIME.length + 700);
+    }
+    function hush() {   /* stop whatever is sounding, with a short fade */
+      var m = master, now;
+      voices.forEach(function (o) { o.onended = null; });
+      if (ctx && m) {
+        now = ctx.currentTime;
+        try { m.gain.cancelScheduledValues(now); m.gain.setValueAtTime(m.gain.value, now); m.gain.linearRampToValueAtTime(0, now + 0.04); } catch (e) {}
+        voices.forEach(function (o) { try { o.stop(now + 0.06); } catch (e) {} });
+        setTimeout(function () { try { m.disconnect(); } catch (e) {} }, 200);
+      }
+      voices = [];
+      master = null;
+    }
+    function unlock() {
+      clearTimeout(giveUp); clearTimeout(safety);
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      chimeBusy = false;
+      btn.removeAttribute('aria-disabled');
+      clearTimeout(sleep);
+      sleep = setTimeout(function () { if (!chimeBusy && ctx && ctx.state === 'running') { try { ctx.suspend(); } catch (e) {} } }, 8000);
+    }
+    function finish() {   /* the phrase has played out */
+      if (!chimeBusy) return;
+      voices.forEach(function (o) { o.onended = null; });
+      if (master) { try { master.disconnect(); } catch (e) {} }
+      voices = [];
+      master = null;
+      settle();
+      unlock();
+    }
+    function cancel(why) {   /* tab hidden, page left, or no sound: stop, put every key back, free the B */
+      if (!chimeBusy) return;
+      run++;
+      hush();
+      settle();
+      unlock();
+      if (why) note.textContent = why;
+    }
+
+    /* ms since the first note was heard. It follows the audio clock, less the delay the browser reports between
+       making a sound and the speaker playing it; the page clock only smooths the steps in the audio clock. */
+    function delay() { return Math.min(0.3, (ctx.baseLatency || 0) + (ctx.outputLatency || 0)) * 1000; }
+    function heard(now) {
+      var fresh = delay(), byPage, gap;
+      if (Math.abs(fresh - lag) > 4) { page0 += fresh - lag; lag = fresh; }
+      byPage = now - page0;
+      gap = (ctx.currentTime - t0) * 1000 - lag - byPage;
+      if (gap > 12 || gap < -70) { page0 -= gap; byPage += gap; }
+      return byPage;
+    }
+    function begin() {
+      var lead = CHIME.lead;
+      lag = delay();
+      /* If the first note cannot be heard within about a tenth of a second (slow speakers, wireless headphones),
+         the B goes down at once, as it does when the sound is still waking, and springs back with its note. */
+      if (lead * 1000 + lag > 110) held = true;
+      if (held) lead = Math.max(lead, (90 - (performance.now() - pressedAt)) / 1000);   /* let the B reach the bottom first */
+      t0 = ctx.currentTime + lead;
+      page0 = performance.now() + lead * 1000 + lag;
+      schedule();
+    }
+    function frame() {
+      var now = performance.now(), ms, i, at, len, last = CHIME.onsets[7] + CHIME.hop;   /* the time now, not the frame's start: a busy page can run this late */
+      raf = 0;
+      if (!chimeBusy) return;
+      ms = t0 === null ? -1 : heard(now);
+      for (i = 0; i < 8; i++) {
+        len = i ? CHIME.hop : CHIME.press;
+        /* a B that went down before the sound was ready waits at the bottom, then only springs back with its note */
+        at = i || !held ? ms - CHIME.onsets[i] : ms < 0 ? Math.min(now - pressedAt, 100) : 125 + ms;
+        if (at <= 0 || phase[i] === 2) continue;
+        if (at >= len) { wipe(faces[i]); phase[i] = 2; continue; }
+        /* a slow frame must not skip the bottom of the press: show it once, then spring */
+        if (!i && !bottomed && at >= 80) { bottomed = true; if (at > 125) at = 125; }
+        phase[i] = 1;
+        if (still) shade(faces[i], i || !held ? pulse(at, len) : ms < 0 ? Math.min(1, at / 60) : Math.max(0, 1 - ms / (len - 125)));
+        else paint(faces[i], poseAt(tracks[i], at));
+      }
+      if (t0 !== null && ms > last + 60) { settle(); return; }   /* the keys are home; the last note is still dying away */
+      raf = requestAnimationFrame(frame);
+    }
+    function play() {
+      var mine, tf, m, wake;
+      if (chimeBusy) return;
+      chimeBusy = true;   /* set before anything can wait, so a second press cannot start a second phrase */
+      mine = ++run;
+      clearTimeout(sleep);
+      btn.setAttribute('aria-disabled', 'true');
+      note.textContent = '';
+      faces.forEach(function (f) { f.classList.remove('pressed'); });
+      tf = getComputedStyle(faces[1]).transform;
+      m = /matrix\(([^)]+)\)/.exec(tf || '');
+      rest = m ? -parseFloat(m[1].split(',')[5]) || 0 : 0;   /* how far a key face stands above its foot */
+      H = faces[1].offsetHeight;
+      tracks = faces.map(function (f, i) { return i ? hopKey(H) : pressB(H); });
+      phase = [0, 0, 0, 0, 0, 0, 0, 0];
+      t0 = null;
+      held = false;
+      bottomed = false;
+      pressedAt = performance.now();
+      holdIdle();
+      if (ctx && ctx.state === 'closed') ctx = null;
+      try { if (!ctx && AC) ctx = new AC(); } catch (e) { ctx = null; }
+      if (!ctx) { cancel('The chime could not play: this browser has no sound for web pages.'); return; }
+      if (ctx.state === 'running') begin();
+      else {
+        held = true;   /* the B goes down at once and waits at the bottom for the sound */
+        giveUp = setTimeout(function () { if (mine === run && t0 === null) cancel('The chime could not play: the sound did not start. Try again.'); }, CHIME.wait);
+        try { wake = ctx.resume(); } catch (e) { wake = null; }
+        if (wake && wake.then) {
+          wake.then(function () {
+            if (mine !== run || !chimeBusy || t0 !== null) return;
+            clearTimeout(giveUp);
+            if (ctx && ctx.state === 'running') begin(); else cancel('The chime could not play: the sound did not start. Try again.');
+          }, function () { if (mine === run && chimeBusy && t0 === null) { clearTimeout(giveUp); cancel('The chime could not play: the sound did not start. Try again.'); } });
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    btn.addEventListener('click', play);
+    d.addEventListener('visibilitychange', function () { if (d.hidden) cancel(); });
+    addEventListener('pagehide', function () {
+      cancel();
+      clearTimeout(sleep);
+      if (ctx && ctx.close) { try { ctx.close(); } catch (e) {} }
+      ctx = null;
+    });
+  })();
+
+  /* which call to action was pressed (existing analytics only) */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cta]');
+    if (a) track('select_content', { content_type: 'news_cta', content_id: a.getAttribute('data-cta') });
+  });
+})();
+</script>
+</body>
+</html>
