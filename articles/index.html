@@ -386,7 +386,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
   }
   .topbar-logo img.wordmark {
-    height: 36px; width: auto; display: block;
+    height: 44px; width: auto; display: block;   /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
     filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
   }
   .topbar-byline {
@@ -398,13 +398,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .topbar-nav a { color: var(--mint); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color 0.15s, color 0.15s; }
   .topbar-nav a:hover { color: var(--acid); border-bottom-color: var(--acid); }
   .topbar-nav a.active { color: var(--acid); border-bottom-color: var(--acid); }
+  /* Tagline readable on every screen (10 Dec 2026). The wordmark is never hidden now. Where the links no longer fit
+     beside it, the brand takes a row of its own and the links sit beneath. On the pinned header only the row of
+     links stays on screen: the negative top lets the brand row scroll away, so the pinned bar is slimmer than before. */
+  @media (max-width: 1099px) {
+    .topbar-byline { display: none; }   /* the byline gives its room to the wordmark before any link has to wrap */
+  }
+  @media (max-width: 909px) {
+    .topbar-wrap { top: -64px; }   /* 64 = 4 border + 14 padding + 44 brand + 10 gap, less 8 kept as air above the links */
+    .topbar { flex-wrap: wrap; row-gap: 10px; }
+    .topbar-left, .topbar-nav { flex: 0 0 100%; }
+    .topbar-nav { flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; align-items: center; }
+    .topbar-nav a { white-space: nowrap; }
+  }
   @media (max-width: 860px) {
-    .topbar-logo img.mark { height: 36px; }
-    .topbar-logo img.wordmark { display: none; }
-    .topbar-byline { display: none; }
-    .topbar-nav { gap: 14px; font-size: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .topbar-nav { gap: 11px; font-size: 10px; letter-spacing: 0.08em; }
     .topbar-nav a.ext { display: none; }
-    .topbar-nav { flex-wrap: nowrap; gap: 11px; letter-spacing: 0.08em; }   /* five links on one line (Penalty added 1 Dec 2026) */
+  }
+  @media (max-width: 640px) {
+    .topbar-wrap { top: -60px; }
+    .topbar { padding: 10px 20px; }
+  }
+  @media (max-width: 339px) {
+    .topbar { padding-left: 14px; padding-right: 14px; }
+    .topbar-nav { gap: 8px; letter-spacing: 0.04em; }
   }
 
   /* ============ HERO — two-column: argument left, evidence right ============ */

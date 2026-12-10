@@ -369,9 +369,9 @@ body::before{content:"";display:block;height:3px;background:var(--acid);position
 .masthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img.mark{height:44px;width:auto;display:block}
-.brand img.word{height:36px;width:auto;display:block}
+.brand img.word{height:44px;width:auto;display:block} /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
 .byline{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);padding-left:14px;border-left:1px solid rgba(242,236,217,.3)}
-@media(max-width:560px){.brand img.mark{height:36px}.brand img.word{display:none}.byline{display:none}}
+@media(max-width:560px){.byline{display:none}} /* the wordmark, and the tagline in it, now stays on phones (10 Dec 2026) */
 
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--acid);margin-bottom:24px;display:inline-flex;align-items:center;gap:14px}
 .kicker::before,.kicker::after{content:"";width:32px;height:2px;background:var(--acid)}

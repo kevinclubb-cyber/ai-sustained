@@ -384,11 +384,13 @@ header{padding:26px 0;border-bottom:1px solid var(--cream-faint)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img.mark{height:44px;width:auto;display:block}
-.brand img.word{height:36px;width:auto;display:block}
+.brand img.word{height:44px;width:auto;display:block} /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
 .brand .by{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sage);letter-spacing:.05em}
+@media(max-width:799px){.brand .by{display:none}} /* below a small tablet the byline gives its room to the wordmark, so the links keep their line */
 nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .15s,border-color .15s}
 nav a:hover,nav a.on{color:var(--acid);border-bottom-color:var(--acid)}
+@media(max-width:419px){nav{gap:8px 14px}nav a{letter-spacing:.08em;white-space:nowrap}} /* four links on one line on a phone (10 Dec 2026) */
 
 /* Buttons (matches live /learn .btn + btnPulse) */
 @keyframes btnPulse{

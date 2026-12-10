@@ -444,7 +444,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
   }
   .topbar-logo img.wordmark {
-    height: 36px;
+    height: 44px;   /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
     width: auto;
     display: block;
     filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
@@ -459,10 +459,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding-left: 14px;
     border-left: 1px solid var(--paper-30);
   }
-  @media (max-width: 860px) {
-    .topbar-logo img.mark { height: 36px; }
-    .topbar-logo img.wordmark { display: none; }
-    .topbar-byline { display: none; }
+  @media (max-width: 1099px) {
+    .topbar-byline { display: none; }   /* the byline gives its room to the wordmark before any link has to wrap */
   }
   .topbar .brand { font-weight: 600; }
   .topbar-nav { display: flex; gap: 22px; }
@@ -475,18 +473,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .topbar-nav a:hover { color: var(--acid); border-bottom-color: var(--acid); }
   .topbar-nav a.active { color: var(--acid); }
   @media (max-width: 640px) {
-    .topbar-nav { gap: 14px; font-size: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .topbar-nav { gap: 14px; font-size: 10px; }
     .topbar-nav a.ext { display: none; }
   }
   /* Phones and small tablets: the header stays on screen while the page scrolls (29 Nov 2026).
      Near-solid ground rather than a backdrop blur, which can tear over the animated background on iPhone. */
+  /* Tagline readable on every screen (10 Dec 2026). The wordmark is never hidden now. Where the links no longer fit
+     beside it, the brand takes a row of its own and the links sit beneath. On the pinned header only the row of
+     links stays on screen: the negative top lets the brand row scroll away, so the pinned bar is slimmer than before. */
+  @media (max-width: 909px) {
+    .topbar { flex-wrap: wrap; row-gap: 10px; }
+    .topbar-left, .topbar-nav { flex: 0 0 100%; }
+    .topbar-nav { flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; align-items: center; }
+    .topbar-nav a { white-space: nowrap; }
+  }
   @media (max-width: 860px) {
-    .topbar { position: sticky; top: 0; z-index: 50; max-width: none; background: rgba(19, 48, 36, 0.97); box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.55); }
-    html { scroll-padding-top: var(--topbar-h, 72px); }   /* in-page jumps stop below the header */
+    .topbar { position: sticky; top: -64px; z-index: 50; max-width: none; background: rgba(19, 48, 36, 0.97); box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.55); }   /* 64 = 4 border + 14 padding + 44 brand + 10 gap, less 8 kept as air above the links */
+    html { scroll-padding-top: calc(var(--topbar-h, 116px) - 64px); }   /* in-page jumps stop below the pinned row of links */
   }
   @media (max-width: 640px) {
-    .topbar { padding: 10px 20px; }
-    .topbar-nav { flex-wrap: nowrap; gap: 12px; letter-spacing: 0.1em; }   /* one line, so the pinned header stays slim */
+    .topbar { padding: 10px 20px; top: -60px; }
+    html { scroll-padding-top: calc(var(--topbar-h, 108px) - 60px); }
+    .topbar-nav { gap: 12px; letter-spacing: 0.1em; }
+  }
+  @media (max-width: 379px) {
+    .topbar { padding-left: 16px; padding-right: 16px; }
+    .topbar-nav { gap: 9px; letter-spacing: 0.05em; }
+  }
+  @media (max-width: 339px) {
+    .topbar { padding-left: 14px; padding-right: 14px; }
+    .topbar-nav { gap: 7px; letter-spacing: 0.03em; }
   }
   /* ============ HERO ============ */
   .hero {
@@ -1478,7 +1494,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
       <span class="topbar-byline">by Kevin Clubb</span>
     </div>
-    <style>/* Six links do not fit a phone: About gives way to Watch (5 Dec 2026). */ @media (max-width: 480px) { .topbar-nav a[href="#about"] { display: none; } } /* Breaking joined the bar on 10 Dec 2026, so Ledger also steps aside on phones. */ .topbar-nav a.nav-breaking { background: var(--acid); color: var(--ink); padding: 4px 8px; border-bottom: 0; } .topbar-nav a.nav-breaking:hover { color: var(--ink); background: var(--acid-hi, #F4FF7A); } @media (max-width: 480px) { .topbar-nav a[href="/ledger/"] { display: none; } }</style>
+    <style>/* Six links do not fit a phone: About gives way to Watch (5 Dec 2026). */ @media (max-width: 480px) { .topbar-nav a[href="#about"] { display: none; } } /* Breaking joined the bar on 10 Dec 2026, so Ledger also steps aside on phones. */ .topbar-nav { align-items: center; } .topbar-nav a.nav-breaking { background: var(--acid); color: var(--ink); padding: 4px 8px; border-bottom: 0; } .topbar-nav a.nav-breaking:hover { color: var(--ink); background: var(--acid-hi, #F4FF7A); } @media (max-width: 480px) { .topbar-nav a[href="/ledger/"] { display: none; } }</style>
     <nav class="topbar-nav">
       <a href="/news/" class="nav-breaking">Breaking</a>
       <a href="#editorial" class="active">Editorial</a>
