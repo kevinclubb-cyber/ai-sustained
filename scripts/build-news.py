@@ -1083,7 +1083,8 @@ def index_page(stories):
             },
         ],
     }
-    image = image_for(stories[0]) if stories else HOST + "/og-card.png"
+    # the fixed picture (news/og.jpg) names no story, so long-kept previews such as a LinkedIn Featured card never go stale
+    image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else (image_for(stories[0]) if stories else HOST + "/og-card.png")
     cards = "\n".join(card(s, i, lead=(i == 0)) for i, s in enumerate(stories)) or '      <p class="empty">No stories yet.</p>'
     topics = {}
     for s in stories:
@@ -1266,6 +1267,79 @@ def image_key(s):
     return "|".join(["v3", s["title"], s["hero"], s["hero_label"], s["tone"], iso(s["published"])[:10]])
 
 
+INDEX_IMAGE_KEY = "index-v1"   # bump to redraw news/og.jpg
+
+
+def index_image(path):
+    """The fixed share picture for /news/ itself (news/og.jpg, 10 Dec 2026). It names no story, so a preview that a
+    site keeps for weeks (a LinkedIn Featured card, say) never shows an old headline. Same parts as a story picture:
+    BREAKING tiles, pastel ground, forest brand strip with the real logo files."""
+    try:
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    except ImportError:
+        return False
+
+    W, H = 1200, 630
+    FOREST, ACID = (27, 67, 50), (232, 255, 58)
+    fdir = os.path.join(HERE, "fonts")
+
+    def font(name, size):
+        return ImageFont.truetype(os.path.join(fdir, name), size)
+
+    def logo(p, height, floor=40):
+        im = Image.open(p).convert("RGBA")
+        im.putalpha(im.getchannel("A").point(lambda a: 0 if a < floor else a))
+        return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+
+    SS = 2
+    S = lambda v: int(v * SS)
+    # pastel ground: one soft field in each of the five tones, blurred together like the page's moving ground
+    ground = Image.new("RGB", (W * SS, H * SS), (247, 244, 233))
+    g = ImageDraw.Draw(ground)
+    for tn, box in (("sky", (-240, -280, 520, 360)), ("lilac", (760, -260, 1460, 300)), ("mint", (-200, 280, 560, 860)),
+                    ("peach", (480, 330, 1120, 840)), ("butter", (900, 200, 1520, 760))):
+        g.ellipse(tuple(S(v) for v in box), fill=RGB[tn][0])
+    img = ground.filter(ImageFilter.GaussianBlur(S(70)))
+    d = ImageDraw.Draw(img)
+    # dot field, top right (as on the story pictures)
+    edge = RGB["lilac"][2]
+    for y in range(0, 230, 22):
+        for x in range(0, 380, 22):
+            fade = max(0.0, 1 - ((380 - x) / 380 + y / 230) / 1.15)
+            if fade > 0.12:
+                r = 3.4 * fade
+                d.ellipse((S(W - 400 + x - r), S(140 + y - r), S(W - 400 + x + r), S(140 + y + r)), fill=edge)
+    # BREAKING tiles
+    tones = ["butter", "mint", "lilac", "peach", "sky", "butter", "mint", "lilac"]
+    tf = font("SpaceGrotesk-Bold.ttf", S(40))
+    x = 44
+    for ch, tn in zip("BREAKING", tones):
+        t_tone, t_hi, t_edge = RGB[tn]
+        d.rounded_rectangle((S(x), S(50), S(x + 62), S(112)), radius=S(17), fill=t_edge)
+        d.rounded_rectangle((S(x), S(42), S(x + 62), S(104)), radius=S(17), fill=t_tone, outline=tuple(int(c * 0.86) for c in t_edge), width=S(1.5))
+        d.text((S(x + 31), S(73)), ch, font=tf, fill=FOREST, anchor="mm")
+        x += 68
+    mono = font("JetBrainsMono-SemiBold.ttf", S(21))
+    d.text((S(W - 44), S(74)), "NEWEST FIRST", font=mono, fill=FOREST, anchor="rm")
+    # the index headline, as on the page: "AI news, the moment it lands."
+    d.text((S(48), S(150)), "AI news,", font=font("SpaceGrotesk-Bold.ttf", S(104)), fill=FOREST)
+    d.text((S(44), S(262)), "the moment it lands.", font=font("Fraunces-SemiBoldItalic.ttf", S(112)), fill=FOREST)
+    d.text((S(50), S(440)), "THE HEADLINE · THE ONE NUMBER · THE FACTS · THE SOURCES", font=font("JetBrainsMono-SemiBold.ttf", S(22)), fill=FOREST)
+    # brand strip with the real logo files
+    d.rectangle((0, S(H - 104), S(W), S(H)), fill=FOREST)
+    d.rectangle((0, S(H - 104), S(W), S(H - 98)), fill=ACID)
+    img = img.resize((W, H), Image.LANCZOS)
+    mark = logo("learn/logo_mark_white.png", 60)
+    word = logo("learn/wordmark_white.png", 38)
+    img.paste(mark, (44, H - 80), mark)
+    img.paste(word, (44 + mark.width + 16, H - 69), word)
+    d = ImageDraw.Draw(img)
+    d.text((W - 44, H - 49), "ai-sustained.com/news", font=font("JetBrainsMono-SemiBold.ttf", 22), fill=ACID, anchor="rm")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path, "JPEG", quality=88, optimize=True)
+    return True
+
+
 # ---------------------------------------------------------------- discovery
 def feed(stories):
     items = "\n".join(
@@ -1369,6 +1443,11 @@ def main():
     state_path = os.path.join(HERE, "og-state.json")
     state = json.loads(read(state_path)) if os.path.exists(state_path) else {}
     no_pillow = False
+    index_img = os.path.join(OUT, "og.jpg")
+    if state.get("_index") != INDEX_IMAGE_KEY or not os.path.exists(index_img):
+        if index_image(index_img):
+            state["_index"] = INDEX_IMAGE_KEY
+            changed.append(index_img)
     for s in stories:
         img = os.path.join(OUT, s["slug"], "og.jpg")
         if state.get(s["slug"]) != image_key(s) or not os.path.exists(img):
