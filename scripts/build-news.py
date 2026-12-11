@@ -1073,21 +1073,20 @@ def story_page(s, stories):
 
 
 def day_groups(stories):
-    """The cards under the headline story, under two dividers: the headline's own day, if more stories share it
+    """The cards under the headline story, under two dividers: the newest day in the list, with its date
     (scripts/news/news.js calls it Today or Yesterday when it is, by the UK calendar), and "Earlier" for the rest.
     One divider per day would leave rows with a single card on wide screens while most days carry one or two."""
     if len(stories) < 2:
         return ""
-    first = stories[0]["published"].astimezone(UK).date()
+    first = stories[1]["published"].astimezone(UK).date()
 
     def divider(key, label):
         return f'      <div class="day" data-day="{key}"><span class="tag"><i></i>{label}</span></div>'
 
-    out, earlier = [], False
+    out = [divider(first.isoformat(), f'<time datetime="{first.isoformat()}">{first.strftime("%A")} {first.day} {first.strftime("%b %Y")}</time>')]
+    earlier = False
     for i, s in enumerate(stories[1:], 1):
         day = s["published"].astimezone(UK).date()
-        if i == 1 and day == first:
-            out.append(divider(first.isoformat(), f'<time datetime="{first.isoformat()}">{first.strftime("%A")} {first.day} {first.strftime("%b %Y")}</time>'))
         if not earlier and day != first:
             out.append(divider("earlier", "Earlier"))
             earlier = True
