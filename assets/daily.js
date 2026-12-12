@@ -19,12 +19,13 @@
 */
 (function () {
   'use strict';
+  // Tab icons: two colours each. --t is the game's own pastel (set by the .gi-<game> class), --k the second colour.
   var ICON = {
-    penalty: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="var(--forest, #1B4332)"/></svg>',
-    oneshot: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
-    hundred: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1" fill="currentColor"/></svg>',
-    stoppress: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 9h10M7 13h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 15.5l5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-    outvoted: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3.2" fill="currentColor"/><circle cx="18" cy="7" r="3.2" fill="currentColor"/><circle cx="12" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
+    penalty: '<svg class="gi gi-penalty" viewBox="0 0 24 24" aria-hidden="true"><g class="gi-spin"><circle cx="12" cy="12" r="10" fill="var(--k,#F2ECD9)"/><path d="M12 7.4l4.4 3.2-1.7 5.1H9.3l-1.7-5.1z" fill="var(--t,currentColor)"/><path d="M12 2.2v5.2M21.3 9l-4.9 1.6M17.8 20l-3.1-4.3M6.2 20l3.1-4.3M2.7 9l4.9 1.6" stroke="var(--t,currentColor)" stroke-width="1.5" stroke-linecap="round"/></g></svg>',
+    oneshot: '<svg class="gi gi-oneshot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--k,#F2ECD9)" stroke-width="2.4" opacity=".4"/><path class="gi-arc" d="M12 3a9 9 0 1 1-8.6 6.4" pathLength="100" fill="none" stroke="var(--t,currentColor)" stroke-width="2.8" stroke-linecap="round"/><circle class="gi-dot" cx="12" cy="12" r="3" fill="var(--k,#F2ECD9)"/></svg>',
+    hundred: '<svg class="gi gi-hundred" viewBox="0 0 24 24" aria-hidden="true"><rect class="gi-b b1" x="3" y="13" width="4.6" height="8" rx="1.3" fill="var(--k,#F2ECD9)"/><rect class="gi-b b2" x="9.7" y="3" width="4.6" height="18" rx="1.3" fill="var(--t,currentColor)"/><rect class="gi-b b3" x="16.4" y="9" width="4.6" height="12" rx="1.3" fill="var(--k,#F2ECD9)"/></svg>',
+    stoppress: '<svg class="gi gi-stoppress" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="var(--k,#F2ECD9)"/><path d="M7 9.2h10M7 13.4h4.2" stroke="var(--i,#12241B)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path class="gi-strike" d="M12.6 16.6l6.2-6.2" pathLength="10" stroke="var(--t,currentColor)" stroke-width="3" stroke-linecap="round"/></svg>',
+    outvoted: '<svg class="gi gi-outvoted" viewBox="0 0 24 24" aria-hidden="true"><circle class="gi-v v1" cx="6" cy="7.4" r="3.4" fill="var(--k,#F2ECD9)"/><circle class="gi-v v2" cx="18" cy="7.4" r="3.4" fill="var(--k,#F2ECD9)"/><circle class="gi-v v3" cx="12" cy="17" r="4" fill="var(--t,currentColor)"/></svg>'
   };
   var GAMES = [
     { id: 'penalty', name: 'Penalty', short: 'Penalty', url: '/penalty/', play: 'switch_penalty', live: true,
@@ -109,12 +110,41 @@
 
   // ---------- styles this file needs, so every page gets the same ones ----------
   var css = [
-    '.games a .g-done{width:13px;height:13px;flex:none;margin-left:-2px}',
-    '.games a[data-status="progress"]::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85;flex:none}',
-    '.games.g-many{border-radius:20px}.games.g-many a{position:relative;flex:1 1 0;min-width:0;flex-direction:column;gap:6px;padding:10px 3px 9px;white-space:normal;text-align:center;line-height:1.25;letter-spacing:.08em;font-size:9.5px;border-radius:16px}',
-    '.games.g-many svg{display:block;width:16px;height:16px}.games.g-many a .g-done{position:absolute;top:5px;right:5px;margin:0;width:12px;height:12px}',
-    '.games.g-many a[data-status="progress"]::after{position:absolute;top:8px;right:8px}',
-    '@media (max-width:380px){.games.g-many a{font-size:8.5px;letter-spacing:.04em}}',
+    '.gi-penalty{--t:#7FD8AE}.gi-oneshot{--t:#BBA6FF}.gi-hundred{--t:#8CC8FF}.gi-stoppress{--t:#FFD25E}.gi-outvoted{--t:#FF9F87}',
+    '.gi .gi-spin,.gi .gi-b,.gi .gi-v,.gi .gi-dot{transform-box:fill-box;transform-origin:50% 50%}.gi .gi-b{transform-origin:50% 100%}',
+    // The switcher: one 3D key per game, each with its own pastel. No black shadows: every edge is a darker tint.
+    'nav.games.g3d{gap:7px;padding:7px 7px 11px;border-radius:20px;border:1px solid rgba(242,236,217,.12);background:rgba(10,15,12,.5);perspective:700px}',
+    'nav.games.g3d a{--t:#7FD8AE;--e:#3F9C74;position:relative;flex:1 1 0;min-width:0;flex-direction:column;gap:7px;padding:11px 4px 9px;border-radius:14px;white-space:normal;text-align:center;font-size:9.5px;line-height:1.25;letter-spacing:.09em;color:var(--paper,#F2ECD9);background:linear-gradient(180deg,#22392E,#182A21);box-shadow:0 4px 0 #0E1B15,inset 0 1px 0 rgba(242,236,217,.1),inset 0 0 0 1px rgba(242,236,217,.05);transform:translateY(0);transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,background .2s,color .2s;-webkit-tap-highlight-color:transparent;}','nav.games.g3d.g3d-first a{animation:g3d-in .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--n,0)*70ms)}',
+    'nav.games.g3d a[data-g="oneshot"]{--t:#BBA6FF;--e:#7C63D6}nav.games.g3d a[data-g="hundred"]{--t:#8CC8FF;--e:#4B93D1}nav.games.g3d a[data-g="stoppress"]{--t:#FFD25E;--e:#C99A1E}nav.games.g3d a[data-g="outvoted"]{--t:#FF9F87;--e:#D06A50}',
+    'nav.games.g3d a::before{content:"";position:absolute;left:14%;right:14%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--t);opacity:.55;transition:opacity .2s,left .2s,right .2s}',
+    'nav.games.g3d a .g-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--t) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}',
+    'nav.games.g3d svg.gi{display:block;width:18px;height:18px}',
+    'nav.games.g3d a:hover,nav.games.g3d a:focus-visible{color:var(--t);transform:translateY(-2px);box-shadow:0 6px 0 #0E1B15,0 10px 18px -8px var(--t),inset 0 1px 0 rgba(242,236,217,.14),inset 0 0 0 1px color-mix(in srgb,var(--t) 40%,transparent)}',
+    'nav.games.g3d a:hover::before,nav.games.g3d a:focus-visible::before{opacity:1;left:8%;right:8%}',
+    'nav.games.g3d a:hover .g-ic,nav.games.g3d a:focus-visible .g-ic{transform:translateY(-1px) rotate(-6deg) scale(1.08)}',
+    'nav.games.g3d a:active,nav.games.g3d a.g-press{transform:translateY(4px) rotateX(8deg);box-shadow:0 0 0 #0E1B15,inset 0 2px 5px rgba(10,15,12,.45);transition-duration:.05s}',
+    'nav.games.g3d a[aria-current="page"]{color:#12241B;background:linear-gradient(180deg,color-mix(in srgb,var(--t) 78%,#fff),var(--t));box-shadow:0 4px 0 var(--e),0 12px 22px -10px var(--t),inset 0 1px 0 rgba(255,255,255,.65)}',
+    'nav.games.g3d a[aria-current="page"]:hover,nav.games.g3d a[aria-current="page"]:focus-visible{color:#12241B;box-shadow:0 6px 0 var(--e),0 14px 24px -10px var(--t),inset 0 1px 0 rgba(255,255,255,.65)}',
+    'nav.games.g3d a[aria-current="page"]:active{box-shadow:0 0 0 var(--e),inset 0 2px 5px rgba(18,36,27,.3)}',
+    'nav.games.g3d a[aria-current="page"]::before{display:none}',
+    'nav.games.g3d a[aria-current="page"] .g-ic{background:#12241B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}',
+    'nav.games.g3d a:focus-visible{outline:2px solid var(--t);outline-offset:3px}',
+    'nav.games.g3d a .g-done{position:absolute;top:5px;right:5px;margin:0;width:13px;height:13px;color:var(--t)}nav.games.g3d a[aria-current="page"] .g-done{color:#12241B}',
+    'nav.games.g3d a[data-status="progress"]::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--t);animation:g3d-pulse 1.6s ease-in-out infinite}nav.games.g3d a[aria-current="page"][data-status="progress"]::after{background:#12241B}',
+    '@media (max-width:380px){nav.games.g3d{gap:5px;padding:6px 6px 10px}nav.games.g3d a{font-size:8.5px;letter-spacing:.04em}nav.games.g3d a .g-ic{width:27px;height:27px}}',
+    '@media (min-width:560px){nav.games.g3d{gap:9px}nav.games.g3d a{gap:8px;padding:13px 6px 12px;font-size:10.5px;letter-spacing:.12em}nav.games.g3d a .g-ic{width:34px;height:34px;border-radius:11px}nav.games.g3d svg.gi{width:20px;height:20px}}',
+    // Each icon moves in its own way: once when the key is hovered or focused, and gently on the current page.
+    '@keyframes g3d-in{from{opacity:0;transform:translateY(10px) rotateX(-35deg)}to{opacity:1;transform:none}}',
+    '@keyframes g3d-pulse{50%{transform:scale(1.5);opacity:.5}}',
+    '@keyframes gi-spin{to{transform:rotate(360deg)}}@keyframes gi-arc{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes gi-pop{40%{transform:scale(1.45)}}',
+    '@keyframes gi-bar{0%{transform:scaleY(.25)}60%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}@keyframes gi-strike{from{stroke-dashoffset:10}to{stroke-dashoffset:0}}@keyframes gi-vote{40%{transform:translateY(-3px)}}',
+    '.gi .gi-arc{stroke-dasharray:100;stroke-dashoffset:0}.gi .gi-strike{stroke-dasharray:10;stroke-dashoffset:0}',
+    'a:hover>.g-ic .gi-spin,a:focus-visible>.g-ic .gi-spin{animation:gi-spin .7s cubic-bezier(.3,.9,.4,1)}a[aria-current="page"]>.g-ic .gi-spin{animation:gi-spin 7s linear infinite}',
+    'a:hover>.g-ic .gi-arc,a:focus-visible>.g-ic .gi-arc{animation:gi-arc .7s ease-out}a:hover>.g-ic .gi-dot,a:focus-visible>.g-ic .gi-dot{animation:gi-pop .5s .45s}a[aria-current="page"]>.g-ic .gi-arc{animation:gi-arc 3.2s ease-in-out infinite alternate}',
+    'a:hover>.g-ic .gi-b,a:focus-visible>.g-ic .gi-b{animation:gi-bar .55s cubic-bezier(.3,1.5,.5,1) both}a[aria-current="page"]>.g-ic .gi-b{animation:gi-bar 2.6s cubic-bezier(.3,1.5,.5,1) infinite alternate}.gi .b2{animation-delay:.08s!important}.gi .b3{animation-delay:.16s!important}',
+    'a:hover>.g-ic .gi-strike,a:focus-visible>.g-ic .gi-strike{animation:gi-strike .45s ease-out}a[aria-current="page"]>.g-ic .gi-strike{animation:gi-strike 2.4s ease-in-out infinite alternate}',
+    'a:hover>.g-ic .gi-v,a:focus-visible>.g-ic .gi-v{animation:gi-vote .5s ease-out}a[aria-current="page"]>.g-ic .gi-v{animation:gi-vote 2.4s ease-in-out infinite}.gi .v2{animation-delay:.1s!important}.gi .v3{animation-delay:.2s!important}',
+    '@media (prefers-reduced-motion:reduce){nav.games.g3d a,nav.games.g3d a .g-ic,nav.games.g3d a::after,.gi *{animation:none!important;transition:none!important}}',
     '.d-story{display:block;width:100%;text-align:left;text-decoration:none;color:var(--paper,#F2ECD9);border:1px solid rgba(232,255,58,.5);border-radius:14px;padding:15px 16px 14px;background:linear-gradient(180deg,rgba(232,255,58,.1),rgba(232,255,58,.03));transition:border-color .2s,background .2s,transform .2s}',
     '.d-story:hover,.d-story:focus-visible{border-color:var(--acid,#E8FF3A);background:rgba(232,255,58,.14);outline:none;transform:translateY(-1px)}',
     '.d-story .ds-k{display:block;font:600 10px/1.3 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--acid,#E8FF3A)}',
@@ -155,11 +185,11 @@
     current = cur || current;
     var nav = document.querySelector('nav.games'); if (!nav) return;
     var gs = live();
-    nav.classList.toggle('g-many', gs.length > 3);
-    nav.innerHTML = gs.map(function (g) {
+    nav.classList.toggle('g3d-first', !nav.classList.contains('g3d')); nav.classList.add('g3d');
+    nav.innerHTML = gs.map(function (g, i) {
       var z = state(g.id), here = g.id === current;
-      return '<a href="' + g.url + '"' + (here ? ' aria-current="page"' : '') + ' data-play="' + g.play + '" data-status="' + z.status + '"' +
-        (z.status === 'done' ? ' title="Played today"' : '') + '>' + ICON[g.id] + '<span>' + esc(g.short) + (z.status === 'done' ? '<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (played today)</span>' : '') + '</span>' + (z.status === 'done' ? TICK : '') + '</a>';
+      return '<a href="' + g.url + '"' + (here ? ' aria-current="page"' : '') + ' data-g="' + g.id + '" style="--n:' + i + '" data-play="' + g.play + '" data-status="' + z.status + '"' +
+        (z.status === 'done' ? ' title="Played today"' : '') + '><span class="g-ic">' + ICON[g.id] + '</span><span>' + esc(g.short) + (z.status === 'done' ? '<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (played today)</span>' : '') + '</span>' + (z.status === 'done' ? TICK : '') + '</a>';
     }).join('');
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { track('select_content', { content_type: 'game', content_id: a.getAttribute('data-play').replace('switch_', '').replace('rmp', 'oneshot'), source: a.getAttribute('data-play'), transport_type: 'beacon' }); });
