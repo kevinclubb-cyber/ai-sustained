@@ -1,97 +1,97 @@
 {
-  "generated_at": "2026-12-11T23:17:58Z",
+  "generated_at": "2026-12-12T21:58:49Z",
   "window_hours": 24,
   "count": 10,
   "items": [
     {
       "rank": 1,
-      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-      "source": "The Verge",
-      "published_at": "2026-12-11T19:00:00Z",
-      "outlets": 2,
-      "score": 7.6
+      "title": "The AI ‘race’ is pushing Australia into dangerous territory. We must slow down before it’s too late | Peter Lewis",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/13/australia-ai-race-dangerous-slow-down",
+      "source": "The Guardian",
+      "published_at": "2026-12-12T19:00:44Z",
+      "outlets": 1,
+      "score": 6.6
     },
     {
       "rank": 2,
-      "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
-      "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+      "title": "Par for the course: Burnham swings into Miami to discuss priorities at G20",
+      "url": "https://www.theguardian.com/politics/2026/dec/12/andy-burnham-g20-donald-trump-ai",
       "source": "The Guardian",
-      "published_at": "2026-12-11T22:48:21Z",
+      "published_at": "2026-12-12T17:00:40Z",
       "outlets": 1,
-      "score": 6.9
+      "score": 6.3
     },
     {
       "rank": 3,
-      "title": "Jensen Huang was unsure if he had security clearance. How is that possible?",
-      "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-11T21:49:15Z",
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "source": "TechCrunch",
+      "published_at": "2026-12-12T20:50:56Z",
       "outlets": 1,
-      "score": 6.8
+      "score": 4.8
     },
     {
       "rank": 4,
-      "title": "AI risks need checking before tech is deployed, not after | Letters",
-      "url": "https://www.theguardian.com/technology/2026/dec/11/ai-risks-need-checking-before-tech-is-deployed-not-after",
-      "source": "The Guardian",
-      "published_at": "2026-12-11T17:23:54Z",
-      "outlets": 1,
-      "score": 6.1
-    },
-    {
-      "rank": 5,
-      "title": "Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems",
-      "url": "https://www.bbc.co.uk/news/articles/c6gm3dmwye4yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-11T16:21:44Z",
-      "outlets": 1,
-      "score": 6.0
-    },
-    {
-      "rank": 6,
-      "title": "Meta, Nvidia team up to juice PyTorch training performance for Muse",
-      "url": "https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245",
-      "source": "The Register",
-      "published_at": "2026-12-11T21:56:04Z",
-      "outlets": 1,
-      "score": 5.8
-    },
-    {
-      "rank": 7,
-      "title": "Crypto-wizards beg OpenAI and Anthropic for access to latest super-models",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228",
-      "source": "The Register",
-      "published_at": "2026-12-11T21:14:28Z",
-      "outlets": 1,
-      "score": 5.7
-    },
-    {
-      "rank": 8,
-      "title": "Google’s SynthID Detector is checking for C2PA metadata now",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
       "source": "The Verge",
-      "published_at": "2026-12-11T23:13:05Z",
-      "outlets": 1,
-      "score": 5.0
-    },
-    {
-      "rank": 9,
-      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-      "source": "TechCrunch",
-      "published_at": "2026-12-11T20:57:05Z",
+      "published_at": "2026-12-12T19:13:02Z",
       "outlets": 1,
       "score": 4.6
     },
     {
-      "rank": 10,
-      "title": "Midjourney is back with a major V9 update to its AI image generator",
-      "url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/",
+      "rank": 5,
+      "title": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts",
+      "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/",
       "source": "The Decoder",
-      "published_at": "2026-12-11T19:43:33Z",
+      "published_at": "2026-12-12T18:41:18Z",
       "outlets": 1,
       "score": 4.5
+    },
+    {
+      "rank": 6,
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "source": "TechCrunch",
+      "published_at": "2026-12-12T18:00:00Z",
+      "outlets": 1,
+      "score": 4.4
+    },
+    {
+      "rank": 7,
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "source": "The Verge",
+      "published_at": "2026-12-12T17:24:57Z",
+      "outlets": 1,
+      "score": 4.3
+    },
+    {
+      "rank": 8,
+      "title": "Britain's AI safety watchdog laid out its first playbook for frontier models",
+      "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/",
+      "source": "The Decoder",
+      "published_at": "2026-12-12T17:18:55Z",
+      "outlets": 1,
+      "score": 4.3
+    },
+    {
+      "rank": 9,
+      "title": "AI Security Risks Have Created a ‘Closing Window of Peril’",
+      "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
+      "source": "Wired",
+      "published_at": "2026-12-12T13:00:00Z",
+      "outlets": 1,
+      "score": 3.7
+    },
+    {
+      "rank": 10,
+      "title": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+      "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+      "source": "Wired",
+      "published_at": "2026-12-12T10:30:00Z",
+      "outlets": 1,
+      "score": 3.3
     }
   ]
 }
