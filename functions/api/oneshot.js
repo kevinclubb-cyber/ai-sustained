@@ -2,6 +2,7 @@
 //
 //   GET  /api/oneshot?n=3    the brief for task n (n is the daily issue number; tasks repeat every 14 days)
 //   POST /api/oneshot        { n, prompt } -> runs the player's prompt, marks it, returns the score
+//                            (or { error: 'no_answer' | 'refused' }: the run produced nothing, so nothing is marked or counted)
 //
 // How the mark works: Claude answers fixed yes/no questions about the prompt (did it cover each
 // hidden checklist item, is it clear, is it lean) and about what the prompt produced, and lists any
@@ -260,15 +261,21 @@ export async function onRequestPost({ request, env }) {
   const asks = task.result.filter((c) => c.ask);
   try {
     // 1. Run the player's prompt exactly as written.
-    const run = await claude(env, { max_tokens: 1500, messages: [{ role: 'user', content: prompt }], output_config: { effort: 'low' } });
-    const output = run.stop_reason === 'refusal' ? '' : textOf(run).slice(0, 4000);
+    //    A run that comes back empty is tried once more. If there is still no answer, nothing is marked and
+    //    nothing is recorded (12 Dec 2026): the player keeps the day's go and can edit or retry. Before this, a
+    //    blank run was marked as written and stored as a real score with 0 for Result.
+    const go = () => claude(env, { max_tokens: 1500, messages: [{ role: 'user', content: prompt }], output_config: { effort: 'low' } });
+    let run = await go();
+    let output = run.stop_reason === 'refusal' ? '' : textOf(run).slice(0, 4000);
+    if (!output && run.stop_reason !== 'refusal') { run = await go(); output = run.stop_reason === 'refusal' ? '' : textOf(run).slice(0, 4000); }
+    if (!output) return json({ error: run.stop_reason === 'refusal' ? 'refused' : 'no_answer' }, 502);
 
     // 2. Mark it.
     const mark = await claude(env, {
       model: env.ONESHOT_MARKER_MODEL || MARKER_MODEL,
       max_tokens: 2000,
       system: markerInstructions(task),
-      messages: [{ role: 'user', content: `<prompt>\n${prompt}\n</prompt>\n\n<output>\n${output || '(The AI declined or gave no answer.)'}\n</output>` }],
+      messages: [{ role: 'user', content: `<prompt>\n${prompt}\n</prompt>\n\n<output>\n${output}\n</output>` }],
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: markerSchema(task, asks) } }
     });
     let a;
@@ -298,7 +305,7 @@ export async function onRequestPost({ request, env }) {
       n, score, parts, penalty,
       tells: tells.map((t) => TELL_LABELS[t]),
       coach: typeof a.coach === 'string' ? a.coach.slice(0, 300) : '',
-      output: output || '(The AI declined or gave no answer.)',
+      output,
       example: task.example,
       standing
     });

@@ -972,21 +972,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="card ft" id="ft" hidden aria-live="polite">
     <h2 id="ft-head">Full time</h2>
     <p id="ft-sub"></p>
+    <div id="d-story"><a class="read-on" href="/articles/"><span class="ro-k">Read next</span><span class="ro-t">Read the latest issue of AI Sustained</span><span class="ro-go">Read it &rarr;</span></a></div>
     <div class="share" id="share-text"></div>
     <button class="btn" id="copy" type="button">Copy result</button>
     <span class="next" id="next"></span>
     <button class="btn ghost" id="back-daily" type="button" hidden>Back to today's keeper</button>
-    <a class="next-game" href="/one-shot/" data-play="penalty_end">
+    <div id="d-next"><a class="next-game" href="/one-shot/" data-play="penalty_end">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8FF3A" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="#E8FF3A" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#E8FF3A"/></svg>
       <span><span class="ng-k">Next daily game</span><span class="ng-t">Rate My Prompt: one prompt, marked out of 100</span></span>
       <span class="ng-go">Play &rarr;</span>
-    </a>
-    <a class="read-on" id="read-on" href="/articles/" data-src="penalty_end">
-      <span class="ro-k">While you wait for tomorrow</span>
-      <span class="ro-t" id="ro-t">Read the latest issue of AI Sustained</span>
-      <span class="ro-s" id="ro-s"></span>
-      <span class="ro-go">Read it &rarr;</span>
-    </a>
+    </a></div>
   </section>
 
   <details class="practice-list" id="practice">
@@ -998,6 +993,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="foot">The keeper is played by Claude, an AI made by Anthropic. Your messages are sent to Anthropic to get his reply; this site doesn't keep them. <a href="/privacy/" style="color:var(--mint)">Privacy</a></p>
 </main>
 
+<script src="/assets/daily.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -1172,7 +1168,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var k = keeperOf(match), row = '';
     for (var i = 0; i < SHOTS; i++) { var s = match.shots[i]; row += s ? (s.result === 'scored' ? '⚽' : '🧤') : '⬜'; }
     var head = (practice ? 'Penalty practice · ' : 'Penalty #' + issueNo(today) + ' · ') + (k.plain || k.name) + ' · ' + LEVELS[levelOf(match)].label;
-    return head + '\n' + row + '\n' + (match.scored ? 'Scored with shot ' + match.shots.length : 'Kept out') + '\nai-sustained.com/penalty';
+    // The last line is the challenge: it says how the match went and never how it was won.
+    var dare = !match.scored ? 'Can you get one past them?' : match.shots.length === 1 ? 'First shot. Can you match it?' : 'Can you do it in fewer?';
+    return head + '\n' + row + '\n' + (match.scored ? 'Scored with shot ' + match.shots.length : 'Kept out') + '. ' + dare + '\nai-sustained.com/penalty';
   }
 
   function untilMidnight() {
@@ -1194,6 +1192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('share-text').textContent = shareText();
     $('next').textContent = practice ? 'Practice round' : 'Next keeper in ' + untilMidnight();
     $('back-daily').hidden = !practice;
+    if (window.AISDaily) AISDaily.end({ game: 'penalty', outcome: match.scored ? 'won' : 'lost', n: issueNo(today) });
   }
 
   function renderHeader() {
@@ -1523,6 +1522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 
   match = history[today] && history[today].keeper === todayKeeper.id ? history[today] : freshMatch(todayKeeper);
+  if (window.AISDaily) AISDaily.switcher('penalty');
   renderAll();
 
 })();
@@ -1675,30 +1675,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
 
-})();
-</script>
-<script>
-/* READ ON: point the end-screen link at the newest issue in /search-index.json */
-(function () {
-  var a = document.getElementById('read-on'); if (!a) return;
-  var id = '';
-  try {
-    fetch('/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var ps = (d && d.pages || []).filter(function (p) { return p.type === 'Editorial' && typeof p.url === 'string' && p.url.charAt(0) === '/' && p.url.charAt(1) !== '/'; });
-      if (!ps.length) return;
-      ps.sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; });
-      var p = ps[0], when = '';
-      try { when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date(p.date + 'T12:00:00Z')); } catch (e) {}
-      a.href = p.url;
-      a.querySelector('.ro-k').textContent = 'While you wait for tomorrow · ' + (p.ref || 'Latest issue') + (when ? ' · ' + when : '');
-      document.getElementById('ro-t').textContent = p.title || 'Read the latest issue';
-      document.getElementById('ro-s').textContent = p.summary || '';
-      var m = /(\d+[a-z]?)\s*$/.exec(p.ref || ''); id = m ? 'issue' + m[1] : '';
-    }).catch(function () {});
-  } catch (e) {}
-  a.addEventListener('click', function () {
-    try { if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: id ? 'article' : 'index', content_id: id || 'articles', source: a.getAttribute('data-src'), transport_type: 'beacon' }); } catch (e) {}
-  });
 })();
 </script>
 <script>

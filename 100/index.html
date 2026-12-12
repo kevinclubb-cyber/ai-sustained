@@ -495,6 +495,7 @@ body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1
 .b-foot { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; font-size: 14.5px; color: var(--paper); min-height: 2.8em; }
 .b-foot .bad { color: var(--miss); }
 .b-score { font: 500 12px/1 var(--f-mono); color: var(--muted); white-space: nowrap; }
+@media (max-width: 359px) { .b-foot { flex-wrap: wrap; } .b-score { font-size: 11px; } }
 .b-score b { display: inline-block; font: 700 30px/1 var(--f-display); color: var(--acid); font-variant-numeric: tabular-nums; }
 .b-score b.bump { animation: bump .5s; } @keyframes bump { 40% { transform: scale(1.35); text-shadow: 0 0 20px rgba(232,255,58,0.9); } }
 .verdict { font-size: 32px; }
@@ -583,9 +584,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="b-top"><span>Today's question</span><span class="b-tools"><button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button><span class="lives" id="lives" role="img" aria-label="Lives left: 3"><i></i><i></i><i></i></span></span></div>
     <h2 class="b-q" id="q">Loading…</h2>
     <div class="hundred" id="hundred" aria-hidden="true"></div>
-    <p class="h-key">One dot for each time we asked. Find an answer and its share lights up.</p>
+    <p class="h-key">One dot for each time we asked. Find an answer and its share lights up. These are 100 simulated answers from an AI, not a poll of real people.</p>
     <ol class="tiles" id="tiles" aria-label="The top five answers"></ol>
-    <div class="b-foot"><span id="b-msg" aria-live="polite"></span><span class="b-score"><b id="pts">0</b> / <span id="max">100</span></span></div>
+    <div class="b-foot"><span id="b-msg" aria-live="polite"></span><span class="b-score"><span id="found-n">0</span> of 5 found · <b id="pts">0</b> of <span id="max">100</span> points</span></div>
   </section>
 
   <form class="boot" id="boot" autocomplete="off">
@@ -594,7 +595,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <input id="guess" type="text" maxlength="40" placeholder="Type an answer" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
       <button class="btn" id="go" type="submit" disabled>Guess</button>
     </div>
-    <p class="fine"><b>How it's scored:</b> each answer you find is worth the number of times the AI gave it, out of 100. A guess that is not in the top five costs a life. Spelling does not have to be exact.</p>
+    <p class="fine"><b>How it's scored:</b> each answer you find is worth the number of times the AI gave it, out of 100. A guess that is not in the top five costs a life. If an answer ties with fifth place it counts too, and never costs a life. Spelling does not have to be exact.</p>
   </form>
 
   <div class="note" id="note" hidden></div>
@@ -602,6 +603,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="card" id="res" hidden aria-live="polite">
     <p class="verdict" id="verdict"></p>
     <p class="standing" id="standing"></p>
+    <p class="fine" id="level" hidden></p>
     <p class="coach"><b>What today's board teaches</b><span id="lesson"></span></p>
     <div id="tail-wrap" hidden><p class="lab" style="margin-top:16px">Also said, but not top five</p><p class="tail" id="tail"></p></div>
     <div class="stats"><div><b id="st-played">0</b><span>Played</span></div><div><b id="st-streak">0</b><span>Day streak</span></div><div><b id="st-best">0</b><span>Best</span></div><div><b id="st-avg">0</b><span>Average</span></div></div>
@@ -609,25 +611,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="card share-wrap" id="sharebox" hidden>
+    <div id="d-story"><a class="read-on" href="/articles/"><span class="ro-k">Read next</span><span class="ro-t">Read the latest issue of AI Sustained</span><span class="ro-go">Read it &rarr;</span></a></div>
     <div class="share" id="share-text"></div>
     <button class="btn" id="copy" type="button">Copy result</button>
     <span class="next" id="next"></span>
-    <a class="next-game" href="/penalty/" data-play="hundred_end">
+    <div id="d-next"><a class="next-game" href="/penalty/" data-play="hundred_end">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2ECD9" stroke="#0A0F0C" stroke-width="1.2"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0A0F0C"/><path d="M12 7.6V2.2M16.2 10.6l5.1-1.7M14.6 15.5l3.2 4.3M9.4 15.5l-3.2 4.3M7.8 10.6L2.7 8.9" stroke="#0A0F0C" stroke-width="1.1"/></svg>
       <span><span class="ng-k">Next daily game</span><span class="ng-t">Penalty: get the AI keeper to say the banned word</span></span>
       <span class="ng-go">Play &rarr;</span>
-    </a>
-    <a class="read-on" id="read-on" href="/articles/" data-src="hundred_end">
-      <span class="ro-k">While you wait for tomorrow</span>
-      <span class="ro-t" id="ro-t">Read the latest issue of AI Sustained</span>
-      <span class="ro-s" id="ro-s"></span>
-      <span class="ro-go">Read it &rarr;</span>
-    </a>
+    </a></div>
   </section>
 
   <p class="foot">The survey answers came from Anthropic's Claude, asked 100 separate times and told each time to answer as a different person in the UK. A guess that is not an exact match is sent to Claude to judge. This site keeps only your score, added anonymously to today's totals. <a href="/privacy/">Privacy</a></p>
 </main>
 <canvas id="fx-confetti" aria-hidden="true"></canvas>
+<script src="/assets/daily.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -717,6 +715,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('lives').setAttribute('aria-label', 'Lives left: ' + st.lives);
     go.disabled = st.done || busy || !inp.value.trim(); inp.disabled = st.done || busy;
     go.textContent = busy ? 'Checking…' : 'Guess';
+    $('found-n').textContent = st.found.length;
   }
   function build() {
     var dots = ''; for (var i = 0; i < 100; i++) dots += '<i style="--i:' + i + '"></i>';
@@ -784,7 +783,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     busy = true; hud(); note('');
     post({ n: n, guess: raw }).then(function (d) {
       inp.value = '';
-      if (d.hit >= 0 && st.found.some(function (f) { return f.i === d.hit; })) { busy = false; hud(); say('That is ' + d.a + ' again, which you have. No life lost.'); inp.focus(); return; }
+      var same = st.found.some(function (f) { return f.a === d.a; });
+      if ((d.hit >= 0 || d.tie) && same) { busy = false; hud(); say('That is ' + d.a + ' again, which you have. No life lost.'); inp.focus(); return; }
+      // Ties at the cut-off: an answer given as often as fifth place can take any open place on that count.
+      // Once those places are full, another tied answer scores nothing and costs nothing.
+      var taken = function (i) { return st.found.some(function (f) { return f.i === i; }); };
+      if (d.tie || (d.hit >= 0 && taken(d.hit))) {
+        var open = (d.g || []).filter(function (i) { return !taken(i); });
+        st.tried.push(g);
+        if (!open.length) { save(); busy = false; hud(); say('“' + d.a + '” came up ' + d.c + (d.c === 1 ? ' time' : ' times') + ', level with an answer you already have. The place is taken: no points, no life lost.'); inp.focus(); return; }
+        d.hit = d.tie ? open[0] : open[open.length - 1]; d.tied = true; hit(d); return;
+      }
       st.tried.push(g);
       if (d.hit >= 0) hit(d); else miss(d, raw);
     }).catch(function (err) { busy = false; hud(); note(ERR[err && err.code] || ERR.upstream); });
@@ -797,7 +806,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var first = !st.board;
     (st.board ? Promise.resolve(st) : post({ n: n, done: true, score: st.score, replay: n !== todayN })).then(function (d) {
       if (first) {
-        st.board = d.board; st.tail = d.tail; st.standing = d.standing;
+        st.board = d.board; st.tail = d.tail; st.standing = d.standing; st.level = d.level || null; st.total = info.total;
         if (n === todayN && saved.stats.last !== today) {                 // today's board counts once towards the stats
           var s = saved.stats, y = new Date(Date.parse(today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
           s.streak = s.last === y ? s.streak + 1 : 1; s.last = today; s.played++; s.sum += st.score; s.best = Math.max(s.best, st.score);
@@ -831,11 +840,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('lesson').textContent = 'The AI said ' + topA.a.toLowerCase() + ' ' + topA.c + ' times in 100, and something else the other ' + (100 - topA.c) + '. ' + LESSONS[(n - 1) % LESSONS.length];
     $('tail').textContent = (st.tail || []).map(function (x) { return x.a + ' ' + x.c; }).join(' · ');
     $('tail-wrap').hidden = !(st.tail && st.tail.length);
+    $('level').textContent = st.level ? st.level.names.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' were level on ' + st.level.c + '. Any of them counted for a place on that score.' : '';
+    $('level').hidden = !st.level;
     var z = saved.stats;
     $('st-played').textContent = z.played; $('st-streak').textContent = z.streak; $('st-best').textContent = z.best; $('st-avg').textContent = z.played ? Math.round(z.sum / z.played) : 0;
     var when = ''; try { when = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(new Date(info.asked + 'T12:00:00Z')); } catch (e) {}
     $('asked').textContent = 'Each question was put to the AI 100 separate times' + (when ? ' in ' + when : '') + ', each time as a different person. Asked plainly, it gives the same answer every time. Streak and average are kept on this device.';
     $('share-text').textContent = shareText();
+    if (window.AISDaily) AISDaily.end({ game: 'hundred', outcome: 'any', n: n });
     $('next').textContent = n === todayN ? 'New board in ' + untilMidnight() : 'Try-out board';
     setTimeout(function () {
       $('res').hidden = false; $('sharebox').hidden = false; $('boot').hidden = true;
@@ -896,6 +908,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     a.addEventListener('click', function () { var p = a.getAttribute('data-play'); track('select_content', { content_type: 'game', content_id: /rmp/.test(p) ? 'oneshot' : /switch_hundred/.test(p) ? 'hundred' : 'penalty', source: p, transport_type: 'beacon' }); });
   });
 
+  if (window.AISDaily) AISDaily.switcher('hundred');
   load(0);
 })();
 </script>
@@ -1047,30 +1060,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
 
-})();
-</script>
-<script>
-/* READ ON: point the end-screen link at the newest issue in /search-index.json */
-(function () {
-  var a = document.getElementById('read-on'); if (!a) return;
-  var id = '';
-  try {
-    fetch('/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var ps = (d && d.pages || []).filter(function (p) { return p.type === 'Editorial' && typeof p.url === 'string' && p.url.charAt(0) === '/' && p.url.charAt(1) !== '/'; });
-      if (!ps.length) return;
-      ps.sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; });
-      var p = ps[0], when = '';
-      try { when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date(p.date + 'T12:00:00Z')); } catch (e) {}
-      a.href = p.url;
-      a.querySelector('.ro-k').textContent = 'While you wait for tomorrow · ' + (p.ref || 'Latest issue') + (when ? ' · ' + when : '');
-      document.getElementById('ro-t').textContent = p.title || 'Read the latest issue';
-      document.getElementById('ro-s').textContent = p.summary || '';
-      var m = /(\d+[a-z]?)\s*$/.exec(p.ref || ''); id = m ? 'issue' + m[1] : '';
-    }).catch(function () {});
-  } catch (e) {}
-  a.addEventListener('click', function () {
-    try { if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: id ? 'article' : 'index', content_id: id || 'articles', source: a.getAttribute('data-src'), transport_type: 'beacon' }); } catch (e) {}
-  });
 })();
 </script>
 </body>

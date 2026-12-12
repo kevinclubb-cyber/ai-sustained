@@ -1,7 +1,8 @@
 // Asked 100 Times: a daily guessing board. Cloudflare Pages Function at /api/hundred.
 //
 //   GET  /api/hundred?n=3            the question for board n (n is the daily number; boards repeat when they run out)
-//   POST /api/hundred { n, guess }   is this guess one of the top five answers?  -> { hit, a, c } or { hit: -1, said }
+//   POST /api/hundred { n, guess }   is this guess one of the top five answers?  -> { hit, a, c } or { hit: -1, said },
+//                                    or { hit: -1, tie: true, a, c, g } for an answer level with fifth place (see Ties below)
 //   POST /api/hundred { n, done: true, score }   the round is over -> the full board, the also-rans, and today's standing
 //
 // Where the AI is:
@@ -2403,6 +2404,14 @@ const boardToday = () => Math.max(1, Math.round((Date.parse(ukDay() + 'T12:00:00
 const surveyFor = (n) => SURVEYS[(((n - 1) % SURVEYS.length) + SURVEYS.length) % SURVEYS.length];
 const total = (s) => s.top.reduce((t, x) => t + x.n, 0);
 
+// Ties at the cut-off (12 Dec 2026). If an answer outside the top five was given exactly as often as fifth place,
+// it is just as right: the order between them is an accident of counting. Any answer on that count can fill one of
+// the places the top five holds at that count. The page keeps track of which places are filled; a tied answer after
+// they are all filled scores nothing and costs nothing. The most a round can score is unchanged: the top five counts.
+const cut = (s) => s.top[s.top.length - 1].n;
+const level = (s) => (s.tail || []).filter((x) => x.n === cut(s));            // also-rans level with fifth place
+const places = (s) => s.top.map((x, i) => (x.n === cut(s) ? i : -1)).filter((i) => i >= 0);
+
 // One spelling for comparing: lower case, no accents or punctuation, no leading "a/an/the", no plural s.
 export const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
   .replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -2503,15 +2512,18 @@ export async function onRequestPost({ request, env }) {
   if (body && body.done) {
     const score = Math.max(0, Math.min(total(s), Math.floor(Number(body.score)) || 0));
     const standing = await rank(env, n, score, !body.replay && n === boardToday());
-    return json({ n, board: s.top.map((x) => ({ a: x.a, c: x.n })), tail: (s.tail || []).slice(0, TAIL_SHOWN).map((x) => ({ a: x.a, c: x.n })), standing });
+    return json({ n, board: s.top.map((x) => ({ a: x.a, c: x.n })), tail: (s.tail || []).slice(0, TAIL_SHOWN).map((x) => ({ a: x.a, c: x.n })), level: level(s).length ? { c: cut(s), names: s.top.filter((x) => x.n === cut(s)).concat(level(s)).map((x) => x.a) } : null, standing });
   }
 
   const guess = typeof (body && body.guess) === 'string' ? body.guess.trim().slice(0, MAX_GUESS) : '';
   const g = norm(guess);
   if (!g) return json({ error: 'bad_request' }, 400);
 
-  const hit = (i) => json({ n, hit: i, a: s.top[i].a, c: s.top[i].n });
-  const miss = (t) => json({ n, hit: -1, said: t ? t.n : 0, a: t ? t.a : '' });
+  const tie = level(s).length > 0;
+  const hit = (i) => json({ n, hit: i, a: s.top[i].a, c: s.top[i].n, ...(tie && s.top[i].n === cut(s) ? { g: places(s) } : {}) });
+  const miss = (t) => (t && t.n === cut(s)
+    ? json({ n, hit: -1, tie: true, a: t.a, c: t.n, g: places(s) })
+    : json({ n, hit: -1, said: t ? t.n : 0, a: t ? t.a : '' }));
 
   // 1. Exact answers and their listed spellings, checked in code.
   const i = s.top.findIndex((x) => means(x, g));

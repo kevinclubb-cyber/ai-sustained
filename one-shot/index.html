@@ -723,25 +723,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="card share-wrap" id="sharebox" hidden>
+    <div id="d-story"><a class="read-on" href="/articles/"><span class="ro-k">Read next</span><span class="ro-t">Read the latest issue of AI Sustained</span><span class="ro-go">Read it &rarr;</span></a></div>
     <div class="share" id="share-text"></div>
     <button class="btn" id="copy" type="button">Copy result</button>
     <span class="next" id="next"></span>
-    <a class="next-game" href="/100/" data-play="rmp_end">
+    <div id="d-next"><a class="next-game" href="/100/" data-play="rmp_end">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="#A9C5B4"/><rect x="10" y="3" width="4" height="18" rx="1" fill="#E8FF3A"/><rect x="17" y="9" width="4" height="12" rx="1" fill="#A9C5B4"/></svg>
       <span><span class="ng-k">Next daily game</span><span class="ng-t">Asked 100 Times: guess the AI's top five answers</span></span>
       <span class="ng-go">Play &rarr;</span>
-    </a>
-    <a class="read-on" id="read-on" href="/articles/" data-src="oneshot_end">
-      <span class="ro-k">While you wait for tomorrow</span>
-      <span class="ro-t" id="ro-t">Read the latest issue of AI Sustained</span>
-      <span class="ro-s" id="ro-s"></span>
-      <span class="ro-go">Read it &rarr;</span>
-    </a>
+    </a></div>
   </section>
 
   <p class="foot">Your prompt is sent to Anthropic's Claude to run it and mark it. This site keeps only your score, added anonymously to today's totals. <a href="/privacy/">Privacy</a></p>
 </main>
 
+<script src="/assets/daily.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -785,9 +781,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('t-title').textContent = 'Loading…'; $('t-brief').textContent = '';
     fetch('/api/oneshot?n=' + n).then(function (r) { return r.json(); }).then(function (t) {
       $('t-title').textContent = t.title; $('t-brief').textContent = t.brief;
-      var done = saved[key()];
+      var done = saved[key()], back = '';
+      if (done && done.output === NO_ANSWER) { back = done.prompt || ''; delete saved[key()]; write(saved); done = null; }
       $('boot').hidden = !!done;
-      if (done) show(done, false); else { $('prompt').value = ''; renderBoot(); if (demoMine) demoReset(); }
+      if (done) show(done, false);
+      else {
+        $('prompt').value = back || draftGet(); renderBoot(); if (demoMine) demoReset();
+        if (back) note('Your last run produced no answer, so that mark has been set aside. Your prompt is back in the box: run it again, or edit it first.');
+      }
     }).catch(function () { $('t-title').textContent = 'Could not load the task'; note('Check your connection and reload the page.'); });
   }
 
@@ -795,8 +796,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     limit: "That's the most goes one visitor can have today. Come back tomorrow.",
     busy: 'The AI is busy right now. Try again in a minute; this go did not count.',
     not_configured: 'Rate My Prompt is not switched on yet.',
-    upstream: 'Something went wrong marking that. Try again; this go did not count.'
+    upstream: 'Something went wrong marking that. Try again; this go did not count.',
+    no_answer: 'The AI gave no answer that time, so nothing was marked. Your prompt is still here: press the button to run it again. This go did not count.',
+    refused: 'The AI declined to answer that prompt, so nothing was marked. Edit it and try again. This go did not count.'
   };
+  // A run with no answer is never a score. Results saved before 12 Dec 2026 could hold one (Result 0, with a
+  // placeholder where the answer should be): those are set aside, and the player gets the go back with their prompt.
+  var NO_ANSWER = '(The AI declined or gave no answer.)';
+  function draftKey() { return 'oneshot:draft:' + key(); }
+  function draftGet() { try { return sessionStorage.getItem(draftKey()) || ''; } catch (e) { return ''; } }
+  function draftSet(v) { try { if (v) sessionStorage.setItem(draftKey(), v); else sessionStorage.removeItem(draftKey()); } catch (e) {} }
   var STAGES = ['Running your prompt…', 'Reading the answer…', 'Marking against the brief…', 'Adding it up…'];
 
   $('boot').addEventListener('submit', function (e) {
@@ -812,7 +821,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     fetch('/api/oneshot', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ n: n, prompt: prompt, replay: n !== todayN }) })
       .then(function (r) { return r.json().catch(function () { return { error: 'upstream' }; }).then(function (d) { if (!r.ok || d.error) throw { code: d.error || 'upstream' }; return d; }); })
       .then(function (d) {
-        d.prompt = prompt; saved[key()] = d; write(saved);
+        if (!d.output || d.output === NO_ANSWER || typeof d.score !== 'number') throw { code: 'no_answer' };
+        d.prompt = prompt; saved[key()] = d; write(saved); draftSet('');
         $('boot').hidden = true;
         show(d, true);
         track('oneshot_score', { task: ((n - 1) % TASKS) + 1, score: d.score, today: n === todayN });
@@ -820,7 +830,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       .catch(function (err) { note(ERR[err && err.code] || ERR.upstream); demoReset(); })
       .then(function () { clearInterval(tick); w.hidden = true; busy = false; renderBoot(); });
   });
-  $('prompt').addEventListener('input', renderBoot);
+  $('prompt').addEventListener('input', function () { renderBoot(); draftSet($('prompt').value); });
 
   function verdict(s) {
     if (s >= 90) return 'Pin <em>sharp</em>.';
@@ -864,6 +874,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   demoLoop();
 
+  if (window.AISDaily) AISDaily.switcher('oneshot');
   // The game switcher and end-screen link go to GA4 like the home page tiles.
   document.querySelectorAll('[data-play]').forEach(function (a) {
     a.addEventListener('click', function () { track('select_content', { content_type: 'game', content_id: /penalty|rmp_end/.test(a.getAttribute('data-play')) ? 'penalty' : 'oneshot', source: a.getAttribute('data-play'), transport_type: 'beacon' }); });
@@ -907,6 +918,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else { var t0 = performance.now(); (function step(t) { var p = Math.min(1, (t - t0) / 1100); num.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0); }
 
     $('share-text').textContent = shareText(d);
+    // The story is matched to the round: a strong prompt, a gap in the brief or the result, or a style problem.
+    var weak = d.parts.slice().sort(function (a, b) { return a.got / a.of - b.got / b.of; })[0];
+    if (window.AISDaily) AISDaily.end({ game: 'oneshot', outcome: d.score >= 75 ? 'high' : (d.tells && d.tells.length) || /Clarity|Economy/.test(weak.name) ? 'style' : 'brief', n: n });
     $('next').textContent = n === todayN ? 'New task in ' + untilMidnight() : 'Prototype try-out';
     if (animate) res.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
     if (animate) stardustMarked(d.score);
@@ -1097,30 +1111,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
 
-})();
-</script>
-<script>
-/* READ ON: point the end-screen link at the newest issue in /search-index.json */
-(function () {
-  var a = document.getElementById('read-on'); if (!a) return;
-  var id = '';
-  try {
-    fetch('/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var ps = (d && d.pages || []).filter(function (p) { return p.type === 'Editorial' && typeof p.url === 'string' && p.url.charAt(0) === '/' && p.url.charAt(1) !== '/'; });
-      if (!ps.length) return;
-      ps.sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; });
-      var p = ps[0], when = '';
-      try { when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date(p.date + 'T12:00:00Z')); } catch (e) {}
-      a.href = p.url;
-      a.querySelector('.ro-k').textContent = 'While you wait for tomorrow · ' + (p.ref || 'Latest issue') + (when ? ' · ' + when : '');
-      document.getElementById('ro-t').textContent = p.title || 'Read the latest issue';
-      document.getElementById('ro-s').textContent = p.summary || '';
-      var m = /(\d+[a-z]?)\s*$/.exec(p.ref || ''); id = m ? 'issue' + m[1] : '';
-    }).catch(function () {});
-  } catch (e) {}
-  a.addEventListener('click', function () {
-    try { if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: id ? 'article' : 'index', content_id: id || 'articles', source: a.getAttribute('data-src'), transport_type: 'beacon' }); } catch (e) {}
-  });
 })();
 </script>
 <script>
