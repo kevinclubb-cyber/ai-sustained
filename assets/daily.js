@@ -259,10 +259,13 @@
     var ms = mailState();
     if (ms.in || (ms.no && Date.now() - ms.no < 30 * 864e5)) return;
     var f = document.createElement('form'); f.id = 'd-mail'; f.className = 'd-mail'; f.noValidate = true;
-    f.innerHTML = '<span class="dm-k">By email</span><label for="dm-e">Get the next issue in your inbox.</label>' +
+    f.innerHTML = '<span class="dm-k">By email</span><label for="dm-e"></label>' +
       '<div class="dm-row"><input type="email" id="dm-e" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required><button type="submit" class="dm-go">Email me</button></div>' +
       '<p class="dm-st" role="status" aria-live="polite"></p>' +
-      '<p class="dm-s">One email when a new issue is published. By signing up you agree to receive AI Sustained emails; unsubscribe any time. <a href="/privacy/">Privacy note</a>. <button type="button" class="dm-x">No thanks</button></p>';
+      '<p class="dm-s"><span class="dm-what"></span> By signing up you agree to receive AI Sustained emails; unsubscribe any time. <a href="/privacy/">Privacy note</a>. <button type="button" class="dm-x">No thanks</button></p>';
+    var gm = game(opt.game), gname = gm ? gm.name : 'the daily games';
+    f.querySelector('label').textContent = 'Get a daily ' + gname + ' reminder, and each new issue.';
+    f.querySelector('.dm-what').textContent = 'One short email a day when the new ' + (gm ? gm.name + ' round' : 'games') + ' is up, plus one when a new issue is published.';
     after.parentNode.insertBefore(f, after.nextSibling);
     var stEl = f.querySelector('.dm-st'), go = f.querySelector('.dm-go'), inp = f.querySelector('input');
     function say(t, bad) { stEl.className = 'dm-st' + (bad ? ' err' : ''); stEl.textContent = t; }
@@ -278,7 +281,7 @@
         .then(function (r) {
           if (!r.ok) throw 0;
           mailSet({ in: Date.now() });
-          f.innerHTML = '<span class="dm-k">By email</span><p class="dm-st">You are in. Check your inbox to confirm.</p>';
+          f.innerHTML = '<span class="dm-k">By email</span><p class="dm-st"></p>'; f.querySelector('.dm-st').textContent = 'You are in for the daily ' + gname + ' reminder and new issues. Check your inbox to confirm.';
           track('generate_lead', { source: 'daily_' + opt.game });
         })
         .catch(function () { go.disabled = false; say('That did not go through. Please try again.', true); });
