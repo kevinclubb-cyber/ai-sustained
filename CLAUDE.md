@@ -138,6 +138,7 @@ Article and case study pages move readers on with two **generated** blocks, both
 - Films carry burned-in captions; the page also carries a transcript and a sourced table of every figure.
 - The player sends `video_start`, `video_progress` (25, 50, 75) and `video_complete` to GA4.
 - The home page links here from the top bar only.
+- **Wide (16:9) films (added 12 Dec 2026, film 002 `who-checks-the-next-version`).** Cloned from film 001's page. A second CSS block (marker comment "WATCH, wide films (16:9) and the hub's lead card") sits in both the film page and the hub: `.w-stage--wide` for the 16:9 player, `.w-bigplay` (the large play key, hidden until the script runs, gone once the film plays), `.w-asks` and `.w-qs` for the film's three asks and questions, and `.w-card--wide` for the newest film's lead card on `/watch/` (poster picture, play badge, New tag). The web MP4 is a two-pass H.264 encode at about 2.5 Mbps (22.3 MiB for 70 seconds at 1920x1080); CRF 23 came out at 48 MB, over the cap. Move the New tag and the wide card to the next film when one is added, and turn this one into a normal card.
 
 ## Known pre-existing breakage
 

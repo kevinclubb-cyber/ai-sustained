@@ -905,6 +905,19 @@ html:not(.js) .mini{display:none}
    reader presses Play motion (html.motion-on). */
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important}
 html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
+/* Watch the film (12 Dec 2026): a story that touches a film on /watch/ links it here, with the film's own poster */
+.film-card{display:grid;gap:18px;margin-top:16px;text-decoration:none;color:inherit}
+.film-pic{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--forest-deep);box-shadow:0 7px 0 var(--edge),0 26px 30px -16px rgba(27,67,50,.45);transform:rotate(-1.2deg);transition:transform .5s var(--ease)}
+.film-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);box-shadow:0 0 0 8px rgba(232,255,58,.28),0 14px 26px -8px rgba(140,160,30,.6);transition:transform .3s var(--ease)}
+.film-play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--forest)}
+.film-meta{display:block;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.film-t{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(25px,4.4vw,36px);line-height:1.08;letter-spacing:-.028em;color:var(--forest);margin:8px 0 10px;text-wrap:balance;overflow-wrap:break-word}
+.film-d{display:block;font-size:16.5px;line-height:1.5;color:var(--text);max-width:36em}
+.film-go{margin-top:18px}
+@media(hover:hover){.film-card:hover .film-pic{transform:rotate(0deg) scale(1.015)}.film-card:hover .film-play{transform:scale(1.08)}.film-card:hover .film-go{--d:10px}.film-card:hover .film-go::before{left:130%}}
+@media(min-width:720px){.film-card.has-pic{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}}
+
 @media(prefers-reduced-motion:reduce){
   html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html:not(.motion-on) .rv{opacity:1;transform:none}
@@ -1018,7 +1031,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
     <section class="sofar" aria-labelledby="sofar-h" data-car data-rv>
       <div class="sec-h"><h2 class="kick" id="sofar-h"><i></i>The attacks so far</h2></div>
-      <ol class="track belt" data-track tabindex="0" aria-label="Timeline, 7 events">
+      <ol class="track belt" data-track tabindex="0" aria-label="Timeline, 8 events">
         <li class="ev" style="--i:0"><span class="when">28 Nov 2026</span><p>The UK’s Department for Work and Pensions confirms a cyber attack. AP later lists it among recent attacks that appeared to involve AI tools.</p><a class="b3d sm alt" href="/news/dwp-confirms-cyber-attack/">Read it</a></li>
         <li class="ev" style="--i:1"><span class="when">4 Dec 2026</span><p>The attacks on US state unemployment systems begin, according to a state official who spoke to AP.</p></li>
         <li class="ev" style="--i:2"><span class="when">8 Dec 2026</span><p>Texas’s unemployment benefits portal and four other systems have been offline for days under an “emergency maintenance” notice, BleepingComputer reports.</p></li>
@@ -1026,6 +1039,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li class="ev" style="--i:4"><span class="when">9 Dec 2026</span><p>IT vendor CGI takes systems offline over suspicious activity on its servers. Illinois says pay for state employees and retirees is delayed, and Arizona and Colorado have the same outage.</p></li>
         <li class="ev here" style="--i:5"><span class="when">10 Dec 2026</span><p>AP reports the Labor Department inspector general’s statement: the attacks are being investigated through a “whole-of-government response”.</p><span class="you">You are here</span></li>
         <li class="ev" style="--i:6"><span class="when">10 Dec 2026</span><p>Iowa’s payment system is offline too, and Illinois, Iowa, Arizona and Colorado all warn that state paychecks could be late. Whether AI played any part in the payroll outage is not confirmed.</p></li>
+        <li class="ev" style="--i:7"><span class="when">11 Dec 2026</span><p>A UK security firm, Infrawatch, says Chinese-speaking hackers used an AI tool to breach more than 80 US government websites in hours.</p><a class="b3d sm alt" href="/news/ai-hackers-breach-80-us-government-websites/">Read it</a></li>
       </ol>
       <div class="ctl">
         <button type="button" class="b3d sm alt" data-prev>Earlier</button>
@@ -1083,8 +1097,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="more" aria-labelledby="more-h" data-rv>
     <div class="sec-h"><h2 class="kick" id="more-h"><i></i>More breaking</h2></div>
     <div class="cards">
+      <a class="card tilt t-lilac" href="/news/ai-hackers-breach-80-us-government-websites/" data-topic="Cyber security" data-pub="2026-12-12T00:09:00Z" data-at="2026-12-12T00:09:00Z">
+        <div class="card-top" data-fx="caustics" data-fx-seed="13" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.38">80</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-12T00:09:00Z">12 Dec 2026, 00:09 GMT</time></div>
+          <h3>Chinese-speaking hackers used AI to breach 80 US government websites in hours</h3>
+          <p class="card-impact"><b>What it means:</b> Infrawatch says one person with an AI tool can now do in hours what used to take a team of skilled hackers days or weeks.</p>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
       <a class="card tilt t-mint" href="/news/dwp-confirms-cyber-attack/" data-topic="Cyber security" data-pub="2026-11-28T17:00:00Z" data-at="2026-11-28T17:00:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="2" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:0;--em:3.38">Offline</span></div>
+        <div class="card-top" data-fx="contours" data-fx-seed="2" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:1;--em:3.38">Offline</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag uk" style="--i:2"><i></i>UK</span><time datetime="2026-11-28T17:00:00Z">28 Nov 2026, 17:00 GMT</time></div>
           <h3>DWP confirms cyber attack as Universal Credit and pension services go offline</h3>
@@ -1092,21 +1115,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
-      <a class="card tilt t-sky" href="/news/huang-hearing-counterintelligence-catastrophe/" data-topic="Nvidia" data-pub="2026-12-11T12:44:00Z" data-at="2026-12-11T12:44:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="10" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:1;--em:0.61">3</span></div>
+      <a class="card tilt t-mint" href="/news/anthropic-raises-catastrophic-ai-risk-rating/" data-topic="Anthropic" data-pub="2026-12-11T23:09:00Z" data-at="2026-12-11T23:09:00Z">
+        <div class="card-top" data-fx="threads" data-fx-seed="12" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:2;--em:4.82">Uncertain</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T12:44:00Z">11 Dec 2026, 12:44 GMT</time></div>
-          <h3>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</h3>
-          <p class="card-impact"><b>What it means:</b> Nvidia will keep ownership of servers it supplies to regional cloud providers, a shift Gartner says could touch $5 billion to $7 billion of a quarter’s revenue.</p>
-          <span class="go" aria-hidden="true">Read</span>
-        </div>
-      </a>
-      <a class="card tilt t-peach" href="/news/dow-falls-1587-points-ai-funding-fears-fed/" data-topic="Markets" data-pub="2026-12-10T22:11:00Z" data-at="2026-12-10T22:11:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="9" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l num--tail" style="--i:2;--em:2.57">1,587</span></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T22:11:00Z">10 Dec 2026, 22:11 GMT</time></div>
-          <h3>The Dow plunges 1,587 points as AI funding fears meet the Fed</h3>
-          <p class="card-impact"><b>What it means:</b> The worry has moved to who pays for AI. Nvidia itself warns its data centre partners are struggling to raise money.</p>
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T23:09:00Z">11 Dec 2026, 23:09 GMT</time></div>
+          <h3>Anthropic raises its own “catastrophic” AI risk rating</h3>
+          <p class="card-impact"><b>What it means:</b> The company behind Claude is slowing down by choice: no new frontier model in training before January, and more staff moving onto safety work.</p>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>

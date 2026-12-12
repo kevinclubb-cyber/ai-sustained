@@ -75,6 +75,9 @@ timeline:
       story: ai-attacks-unemployment-systems-17-states
     - date: "10 Dec 2026"
       text: "Iowa's payment system is offline too, and Illinois, Iowa, Arizona and Colorado all warn that state paychecks could be late. Whether AI played any part in the payroll outage is not confirmed."
+    - date: "11 Dec 2026"
+      text: "A UK security firm, Infrawatch, says Chinese-speaking hackers used an AI tool to breach more than 80 US government websites in hours."
+      story: ai-hackers-breach-80-us-government-websites
 board:
   title: "The unemployment sites AP found offline"
   down_label: "Offline"

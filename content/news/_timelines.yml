@@ -26,3 +26,16 @@ nvidia-huang:
     - date: "10 Dec 2026"
       text: "Nearly three hours in a classified House Intelligence hearing, his third appearance before Congress this month. Jim Himes calls it \"a counterintelligence catastrophe\"."
       story: huang-hearing-counterintelligence-catastrophe
+anthropic:
+  title: "Anthropic: the story so far"
+  events:
+    - date: "Aug 2026"
+      text: "Anthropic's Risk Report rates the catastrophic risks from misalignment and from AI doing AI research as \"low\"."
+    - date: "18 Nov 2026"
+      text: "Anthropic prices its IPO at $83 a share. The shares start trading on Nasdaq the next day, as ANT."
+      story: anthropic-ipo-83-dollars-a-share
+    - date: "30 Nov 2026"
+      text: "Dario Amodei says pretraining of the next model is delayed by at least six weeks, from November to January, and over 100 more staff are moving to safety and security work."
+    - date: "10 Dec 2026"
+      text: "Two risk updates: misalignment risk \"low\" but rising, and the risk from AI doing AI research \"uncertain\". Model 7 is the cause."
+      story: anthropic-raises-catastrophic-ai-risk-rating

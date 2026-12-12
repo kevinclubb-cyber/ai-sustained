@@ -428,6 +428,14 @@ def load():
         if image and not os.path.isfile(os.path.join(MEDIA, image)):
             print(f"  image file not found: {os.path.join(MEDIA, image)}", file=sys.stderr)
             image = ""
+        film = fm.get("film") if isinstance(fm.get("film"), dict) else {}
+        film = {k: str(film.get(k) or "").strip() for k in ("url", "title", "text", "poster", "length")}
+        if film["url"] and not os.path.isfile(os.path.join(film["url"].strip("/"), "index.html")):
+            print(f"  note: {name}: film page not found: {film['url']}", file=sys.stderr)
+            film["url"] = ""
+        if film["poster"] and not os.path.isfile(film["poster"].lstrip("/")):
+            print(f"  note: {name}: film poster not found: {film['poster']}", file=sys.stderr)
+            film["poster"] = ""
         hero = str(fm.get("hero") or "").strip()
         impact = str(fm.get("impact") or "").strip()
         if not impact:
@@ -456,6 +464,7 @@ def load():
                 "sources": sources,
                 "updates": updates,
                 "related": str(fm.get("related") or "").strip(),
+                "film": film if film["url"] and film["title"] else None,
                 "why": str(fm.get("why") or "").strip(),
                 "next": strs(fm.get("next")),
                 "explain": [
@@ -943,6 +952,24 @@ def story_page(s, stories):
       <p><span class="hl">{inline(first)}</span> {inline(rest)}</p>
     </section>"""
 
+    film = ""
+    if s["film"]:
+        f = s["film"]
+        pic = (
+            f'<span class="film-pic"><img src="{esc(f["poster"])}" alt="" width="1920" height="1080" loading="lazy" decoding="async"><i class="film-play" aria-hidden="true"></i></span>'
+            if f["poster"]
+            else ""
+        )
+        meta = f'<span class="film-meta">{show(f["length"])}</span>' if f["length"] else ""
+        text = f'<span class="film-d">{inline(f["text"])}</span>' if f["text"] else ""
+        film = f"""<section class="panel film" aria-labelledby="film-h" data-rv>
+      {kick("film-h", "Watch the film")}
+      <a class="film-card{' has-pic' if pic else ''}" href="{esc(f["url"])}">
+        {pic}
+        <span class="film-txt">{meta}<span class="film-t">{show(f["title"])}</span>{text}<span class="b3d film-go">Play the film</span></span>
+      </a>
+    </section>"""
+
     explain = ""
     if s["explain"]:
         cards = "\n".join(
@@ -1056,6 +1083,7 @@ def story_page(s, stories):
     {updates}
     {figure(s)}
     {why}
+    {film}
     {explain}
     {sofar}
     {watch}

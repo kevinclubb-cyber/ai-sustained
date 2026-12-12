@@ -43,7 +43,7 @@ explain:
   - term: "Regional cloud provider"
     meaning: "As NPR describes them, companies outside the US that put chips into data centre computers. Huang's new rule: \"A cloud provider cannot resell systems it does not own.\""
 next:
-  - "How Nvidia trades on Friday, after its 5.5% fall on Thursday. Wall Street opens at 9:30am Eastern, 14:30 UK."
+  - "How Nvidia's shares trade when Wall Street reopens on Monday 14 December, after Thursday's 5.5% fall. Trading opens at 9:30am Eastern, 14:30 UK."
   - "17 December, when Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee."
   - "Three bipartisan measures to restrict AI chip sales further, now in the draft defence authorisation bill that lawmakers hope to pass before the end of the year."
   - "The investigations. Nvidia's filing says the SEC, the Justice and Commerce Departments and several states are looking into related matters."

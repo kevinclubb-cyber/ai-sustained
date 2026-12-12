@@ -9,6 +9,7 @@ impact: "A private valuation turns public. From the first trade, anyone can see 
 status: settled
 single_source: false
 topic: "Anthropic"
+timeline: anthropic
 facts:
   - "Anthropic priced its IPO at $83 a share."
   - "That is above the $70 to $78 range floated the week before."

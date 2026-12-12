@@ -901,12 +901,25 @@ html:not(.js) .mini{display:none}
    reader presses Play motion (html.motion-on). */
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important}
 html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
+/* Watch the film (12 Dec 2026): a story that touches a film on /watch/ links it here, with the film's own poster */
+.film-card{display:grid;gap:18px;margin-top:16px;text-decoration:none;color:inherit}
+.film-pic{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--forest-deep);box-shadow:0 7px 0 var(--edge),0 26px 30px -16px rgba(27,67,50,.45);transform:rotate(-1.2deg);transition:transform .5s var(--ease)}
+.film-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);box-shadow:0 0 0 8px rgba(232,255,58,.28),0 14px 26px -8px rgba(140,160,30,.6);transition:transform .3s var(--ease)}
+.film-play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--forest)}
+.film-meta{display:block;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.film-t{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(25px,4.4vw,36px);line-height:1.08;letter-spacing:-.028em;color:var(--forest);margin:8px 0 10px;text-wrap:balance;overflow-wrap:break-word}
+.film-d{display:block;font-size:16.5px;line-height:1.5;color:var(--text);max-width:36em}
+.film-go{margin-top:18px}
+@media(hover:hover){.film-card:hover .film-pic{transform:rotate(0deg) scale(1.015)}.film-card:hover .film-play{transform:scale(1.08)}.film-card:hover .film-go{--d:10px}.film-card:hover .film-go::before{left:130%}}
+@media(min-width:720px){.film-card.has-pic{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}}
+
 @media(prefers-reduced-motion:reduce){
   html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html:not(.motion-on) .rv{opacity:1;transform:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://ai-sustained.com/news/", "name": "Breaking AI news", "description": "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.", "url": "https://ai-sustained.com/news/", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com/"}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ai-sustained.com/news/huang-hearing-counterintelligence-catastrophe/", "name": "Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”"}, {"@type": "ListItem", "position": 2, "url": "https://ai-sustained.com/news/dow-falls-1587-points-ai-funding-fears-fed/", "name": "The Dow plunges 1,587 points as AI funding fears meet the Fed"}, {"@type": "ListItem", "position": 3, "url": "https://ai-sustained.com/news/ai-attacks-unemployment-systems-17-states/", "name": "AI attacks hit unemployment systems in at least 17 US states"}, {"@type": "ListItem", "position": 4, "url": "https://ai-sustained.com/news/congress-ai-encryption-hearing-not-if-but-when/", "name": "Congress opens “Not If, But When” hearing on AI and encryption"}, {"@type": "ListItem", "position": 5, "url": "https://ai-sustained.com/news/nvidia-huang-1-dollar-salary/", "name": "Nvidia cuts Jensen Huang’s salary to $1 a year"}, {"@type": "ListItem", "position": 6, "url": "https://ai-sustained.com/news/microsoft-ai-slipping-beyond-our-control/", "name": "Microsoft warns AI is “slipping beyond our control”"}, {"@type": "ListItem", "position": 7, "url": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "name": "Jensen Huang said “I do not recall” 138 times under oath"}, {"@type": "ListItem", "position": 8, "url": "https://ai-sustained.com/news/huang-senate-nvidia-chips-smuggled-china/", "name": "Jensen Huang tells senators Nvidia chips are being smuggled into China"}, {"@type": "ListItem", "position": 9, "url": "https://ai-sustained.com/news/dwp-confirms-cyber-attack/", "name": "DWP confirms cyber attack as Universal Credit and pension services go offline"}, {"@type": "ListItem", "position": 10, "url": "https://ai-sustained.com/news/anthropic-ipo-83-dollars-a-share/", "name": "Anthropic prices its IPO at $83 a share"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Breaking", "item": "https://ai-sustained.com/news/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://ai-sustained.com/news/", "name": "Breaking AI news", "description": "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.", "url": "https://ai-sustained.com/news/", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com/"}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ai-sustained.com/news/ai-hackers-breach-80-us-government-websites/", "name": "Chinese-speaking hackers used AI to breach 80 US government websites in hours"}, {"@type": "ListItem", "position": 2, "url": "https://ai-sustained.com/news/anthropic-raises-catastrophic-ai-risk-rating/", "name": "Anthropic raises its own “catastrophic” AI risk rating"}, {"@type": "ListItem", "position": 3, "url": "https://ai-sustained.com/news/newsom-orders-emergency-shutoff-plan-rogue-ai/", "name": "Gavin Newsom orders an emergency shutoff plan for rogue AI"}, {"@type": "ListItem", "position": 4, "url": "https://ai-sustained.com/news/huang-hearing-counterintelligence-catastrophe/", "name": "Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”"}, {"@type": "ListItem", "position": 5, "url": "https://ai-sustained.com/news/dow-falls-1587-points-ai-funding-fears-fed/", "name": "The Dow plunges 1,587 points as AI funding fears meet the Fed"}, {"@type": "ListItem", "position": 6, "url": "https://ai-sustained.com/news/ai-attacks-unemployment-systems-17-states/", "name": "AI attacks hit unemployment systems in at least 17 US states"}, {"@type": "ListItem", "position": 7, "url": "https://ai-sustained.com/news/congress-ai-encryption-hearing-not-if-but-when/", "name": "Congress opens “Not If, But When” hearing on AI and encryption"}, {"@type": "ListItem", "position": 8, "url": "https://ai-sustained.com/news/nvidia-huang-1-dollar-salary/", "name": "Nvidia cuts Jensen Huang’s salary to $1 a year"}, {"@type": "ListItem", "position": 9, "url": "https://ai-sustained.com/news/microsoft-ai-slipping-beyond-our-control/", "name": "Microsoft warns AI is “slipping beyond our control”"}, {"@type": "ListItem", "position": 10, "url": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "name": "Jensen Huang said “I do not recall” 138 times under oath"}, {"@type": "ListItem", "position": 11, "url": "https://ai-sustained.com/news/huang-senate-nvidia-chips-smuggled-china/", "name": "Jensen Huang tells senators Nvidia chips are being smuggled into China"}, {"@type": "ListItem", "position": 12, "url": "https://ai-sustained.com/news/dwp-confirms-cyber-attack/", "name": "DWP confirms cyber attack as Universal Credit and pension services go offline"}, {"@type": "ListItem", "position": 13, "url": "https://ai-sustained.com/news/anthropic-ipo-83-dollars-a-share/", "name": "Anthropic prices its IPO at $83 a share"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Breaking", "item": "https://ai-sustained.com/news/"}]}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -948,22 +961,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <g><rect x="0" y="236.6" width="1200" height="33.4" fill="#f0f1f0"/><rect x="681" y="238" width="26" height="30" fill="#e6e7e7"/><rect x="686.2" y="238" width="15.6" height="22" fill="#e6e7e7"/><rect x="922" y="238" width="20" height="30" fill="#e6e7e7"/><rect x="926" y="238" width="12" height="22" fill="#e6e7e7"/><rect x="870" y="238" width="40" height="30" fill="#e9e9e9"/><rect x="878" y="238" width="24" height="22" fill="#e9e9e9"/><rect x="643.5" y="238" width="13" height="30" fill="#eeeeee"/><rect x="646.1" y="238" width="7.8" height="22" fill="#eeeeee"/><rect x="135.5" y="238" width="9" height="30" fill="#e9e9e9"/><rect x="137.3" y="238" width="5.4" height="22" fill="#e9e9e9"/><rect x="328" y="238" width="8" height="30" fill="#ebecec"/><rect x="329.6" y="238" width="4.8" height="22" fill="#ebecec"/><rect x="739" y="238" width="22" height="30" fill="#eeeeee"/><rect x="743.4" y="238" width="13.2" height="22" fill="#eeeeee"/><rect x="1167" y="238" width="8" height="30" fill="#eeeeee"/><rect x="1168.6" y="238" width="4.8" height="22" fill="#eeeeee"/><rect x="636" y="238" width="8" height="30" fill="#eeeeee"/><rect x="637.6" y="238" width="4.8" height="22" fill="#eeeeee"/><path d="M854.2 244.3h22.5M1043.6 245.6h20.1M1049 251.1h44.9M284 257.6h43.1M358.6 250.2h42M1071.4 256.2h33.8M317.9 242.2h33.5M767.9 257.1h33.2M73.1 253.3h19.2M124.6 260.4h45.2M197.7 245.6h38.1M373.3 263h25.9M126.3 249.9h48.3M606.1 240.2h15.9M1196.2 240h29.8M921.4 257.2h49.3M793.3 254.2h28.2M868.8 241.4h32.6M772.7 258.2h20.9M93.9 255.3h50.8M309.9 240.1h25.9M785.5 262.5h24.7M241.4 257.8h31.2M956 247.2h20.6M329.7 246.2h21.2M454.7 243.7h18M134.7 244.7h30.9M276.5 256.9h35.2M1172.9 253.9h53M1133.4 241.6h34.8M230.3 243.9h27.8M367.5 245.3h25.9M644.7 252.2h16.7M259.4 248.9h45.7M149 242.2h22.3M987.4 244.4h14M724.1 264.6h54.2M614.1 244.6h19.7M644.9 258.9h28.6M10.3 245.9h16.1M1199.3 253.6h50.2M410 246.5h34.5M948 250.6h22M1129 247.7h23.5M530.9 256.5h36.9M1165.7 261.3h43.6M315.1 266.7h36M401.2 246.9h45.9M1020.5 242.3h32.9M579.7 254.3h48.9M1117.2 240.2h21.5M-10 244.1h36.9M994.1 240.2h17.7M730.9 266.2h67.6M402.2 240.5h39.1M357.2 240.4h21.3M809.1 250.4h28.4M393 247.3h26.2M1064.1 256.6h39.2M1160.2 245.1h22M885.6 256.9h37.7M384.6 245h35.6M1103.2 265.8h41.5M551 255h26.4M733.6 261.6h33.2M822.3 242.1h12.6M46.5 259.4h55.4M43.8 240.8h36.7M552.5 255.8h26.3M175.7 257.7h55.6M921.3 259.4h59.8M1062.7 265.9h20.7M137.4 246.9h27.5M990.1 262h44.1M61.3 246.2h34.8M495.6 246h14.5M173.8 261.1h27M144.8 249.7h28.1M614.7 263.5h19.7M845.5 251.3h48M1187.9 255.9h46.6M927.1 252.8h50.8M220.7 263.5h61.5M904.5 252.1h41M638.1 242.4h12.8M244.8 251.3h17.2" stroke="#b6b7b6" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M231 249 263 249 259 253.4 234 253.4Z" fill="#6c6f6d"/><rect x="237" y="244.4" width="19" height="4.8" fill="#848786"/><rect x="242" y="241.4" width="8" height="3.2" fill="#767977"/><path d="M230 254.6h-30M226 257h-42" stroke="#b6b7b6" stroke-width="1" stroke-linecap="round" fill="none"/></g>
 </svg>
     <div class="stage-in">
-      <div class="tags"><span class="tag live" style="--i:0"><i></i>Latest 11 Dec 2026</span><span class="tag" style="--i:1"><i></i>10 stories</span></div>
+      <div class="tags"><span class="tag live" style="--i:0"><i></i>Latest 12 Dec 2026</span><span class="tag" style="--i:1"><i></i>13 stories</span></div>
       <span class="tiles big" data-chime aria-hidden="true"><span class="tkey t-butter" style="--i:0"><span class="tile">B</span></span><span class="tkey t-mint" style="--i:1"><span class="tile">R</span></span><span class="tkey t-lilac" style="--i:2"><span class="tile">E</span></span><span class="tkey t-peach" style="--i:3"><span class="tile">A</span></span><span class="tkey t-sky" style="--i:4"><span class="tile">K</span></span><span class="tkey t-butter" style="--i:5"><span class="tile">I</span></span><span class="tkey t-mint" style="--i:6"><span class="tile">N</span></span><span class="tkey t-lilac" style="--i:7"><span class="tile">G</span></span></span>
       <h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>
       <p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>
       <button type="button" class="motion" data-motion hidden aria-label="Pause motion" title="Pause motion"><i aria-hidden="true"></i></button>
     </div>
   </header>
-  <div class="marq" aria-hidden="true"><div class="tape-run"><span>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</span><span>The Dow plunges 1,587 points as AI funding fears meet the Fed</span><span>AI attacks hit unemployment systems in at least 17 US states</span><span>Congress opens “Not If, But When” hearing on AI and encryption</span><span>Nvidia cuts Jensen Huang’s salary to $1 a year</span><span>Microsoft warns AI is “slipping beyond our control”</span><span>Jensen Huang said “I do not recall” 138 times under oath</span><span>Jensen Huang tells senators Nvidia chips are being smuggled into China</span><span>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</span><span>The Dow plunges 1,587 points as AI funding fears meet the Fed</span><span>AI attacks hit unemployment systems in at least 17 US states</span><span>Congress opens “Not If, But When” hearing on AI and encryption</span><span>Nvidia cuts Jensen Huang’s salary to $1 a year</span><span>Microsoft warns AI is “slipping beyond our control”</span><span>Jensen Huang said “I do not recall” 138 times under oath</span><span>Jensen Huang tells senators Nvidia chips are being smuggled into China</span></div></div>
+  <div class="marq" aria-hidden="true"><div class="tape-run"><span>Chinese-speaking hackers used AI to breach 80 US government websites in hours</span><span>Anthropic raises its own “catastrophic” AI risk rating</span><span>Gavin Newsom orders an emergency shutoff plan for rogue AI</span><span>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</span><span>The Dow plunges 1,587 points as AI funding fears meet the Fed</span><span>AI attacks hit unemployment systems in at least 17 US states</span><span>Congress opens “Not If, But When” hearing on AI and encryption</span><span>Nvidia cuts Jensen Huang’s salary to $1 a year</span><span>Chinese-speaking hackers used AI to breach 80 US government websites in hours</span><span>Anthropic raises its own “catastrophic” AI risk rating</span><span>Gavin Newsom orders an emergency shutoff plan for rogue AI</span><span>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</span><span>The Dow plunges 1,587 points as AI funding fears meet the Fed</span><span>AI attacks hit unemployment systems in at least 17 US states</span><span>Congress opens “Not If, But When” hearing on AI and encryption</span><span>Nvidia cuts Jensen Huang’s salary to $1 a year</span></div></div>
   <div class="lead-wrap">
-      <a class="card tilt t-sky card--lead" href="/news/huang-hearing-counterintelligence-catastrophe/" data-topic="Nvidia" data-pub="2026-12-11T12:44:00Z" data-at="2026-12-11T12:44:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="10" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:0.61">3</span></div>
+      <a class="card tilt t-lilac card--lead" href="/news/ai-hackers-breach-80-us-government-websites/" data-topic="Cyber security" data-pub="2026-12-12T00:09:00Z" data-at="2026-12-12T00:09:00Z">
+        <div class="card-top" data-fx="caustics" data-fx-seed="13" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:0;--em:1.38">80</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T12:44:00Z">11 Dec 2026, 12:44 GMT</time></div>
-          <h2>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</h2>
-          <p class="card-deck">After Jensen Huang’s nearly three-hour classified hearing, Jim Himes, the top Democrat on House Intelligence, called the saga “a counterintelligence catastrophe”.</p>
-          <p class="card-impact"><b>What it means:</b> Nvidia will keep ownership of servers it supplies to regional cloud providers, a shift Gartner says could touch $5 billion to $7 billion of a quarter’s revenue.</p>
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-12T00:09:00Z">12 Dec 2026, 00:09 GMT</time></div>
+          <h2>Chinese-speaking hackers used AI to breach 80 US government websites in hours</h2>
+          <p class="card-deck">Infrawatch, a UK security firm, says Chinese-speaking hackers used an AI tool to break into more than 80 US government websites in a matter of hours.</p>
+          <p class="card-impact"><b>What it means:</b> Infrawatch says one person with an AI tool can now do in hours what used to take a team of skilled hackers days or weeks.</p>
           <span class="b3d" aria-hidden="true">Read the story</span>
         </div>
       </a>
@@ -973,9 +986,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="since-note" data-since-note role="status"></p>
     <div class="track chips" role="group" aria-label="Filter by topic" style="--w:156px"><button type="button" class="b3d sm" data-filter="*" aria-current="true">All</button><button type="button" class="b3d sm mint" data-filter="Nvidia" aria-current="false">Nvidia</button><button type="button" class="b3d sm lilac" data-filter="AI safety" aria-current="false">AI safety</button><button type="button" class="b3d sm peach" data-filter="Cyber security" aria-current="false">Cyber security</button><button type="button" class="b3d sm sky" data-filter="Anthropic" aria-current="false">Anthropic</button><button type="button" class="b3d sm butter" data-filter="Markets" aria-current="false">Markets</button></div>
     <div class="cards" data-grid>
-      <div class="day" data-day="2026-12-10"><span class="tag"><i></i><time datetime="2026-12-10">Thursday 10 Dec 2026</time></span></div>
+      <div class="day" data-day="2026-12-11"><span class="tag"><i></i><time datetime="2026-12-11">Friday 11 Dec 2026</time></span></div>
+      <a class="card tilt t-mint" href="/news/anthropic-raises-catastrophic-ai-risk-rating/" data-topic="Anthropic" data-pub="2026-12-11T23:09:00Z" data-at="2026-12-11T23:09:00Z">
+        <div class="card-top" data-fx="threads" data-fx-seed="12" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:1;--em:4.82">Uncertain</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T23:09:00Z">11 Dec 2026, 23:09 GMT</time></div>
+          <h3>Anthropic raises its own “catastrophic” AI risk rating</h3>
+          <p class="card-impact"><b>What it means:</b> The company behind Claude is slowing down by choice: no new frontier model in training before January, and more staff moving onto safety work.</p>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <a class="card tilt t-butter" href="/news/newsom-orders-emergency-shutoff-plan-rogue-ai/" data-topic="AI safety" data-pub="2026-12-11T19:09:00Z" data-at="2026-12-11T19:09:00Z">
+        <div class="card-top" data-fx="silk" data-fx-seed="11" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:2;--em:3.7">Shutoff</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T19:09:00Z">11 Dec 2026, 19:09 GMT</time></div>
+          <h3>Gavin Newsom orders an emergency shutoff plan for rogue AI</h3>
+          <p class="card-impact"><b>What it means:</b> California is writing down how it would switch off a rogue AI, and what labs building self-improving AI may have to tell the state, before any law requires it.</p>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <a class="card tilt t-sky" href="/news/huang-hearing-counterintelligence-catastrophe/" data-topic="Nvidia" data-pub="2026-12-11T12:44:00Z" data-at="2026-12-11T12:44:00Z">
+        <div class="card-top" data-fx="contours" data-fx-seed="10" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:3;--em:0.61">3</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T12:44:00Z">11 Dec 2026, 12:44 GMT</time></div>
+          <h3>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</h3>
+          <p class="card-impact"><b>What it means:</b> Nvidia will keep ownership of servers it supplies to regional cloud providers, a shift Gartner says could touch $5 billion to $7 billion of a quarter’s revenue.</p>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
+      <div class="day" data-day="earlier"><span class="tag"><i></i>Earlier</span></div>
       <a class="card tilt t-peach" href="/news/dow-falls-1587-points-ai-funding-fears-fed/" data-topic="Markets" data-pub="2026-12-10T22:11:00Z" data-at="2026-12-10T22:11:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="9" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l num--tail" style="--i:1;--em:2.57">1,587</span></div>
+        <div class="card-top" data-fx="caustics" data-fx-seed="9" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l num--tail" style="--i:4;--em:2.57">1,587</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T22:11:00Z">10 Dec 2026, 22:11 GMT</time></div>
           <h3>The Dow plunges 1,587 points as AI funding fears meet the Fed</h3>
@@ -984,7 +1025,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-lilac" href="/news/ai-attacks-unemployment-systems-17-states/" data-topic="Cyber security" data-pub="2026-12-10T16:57:00Z" data-at="2026-12-10T20:35:00Z">
-        <div class="card-top" data-fx="threads" data-fx-seed="8" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:1.03">17</span></div>
+        <div class="card-top" data-fx="threads" data-fx-seed="8" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:5;--em:1.03">17</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T16:57:00Z">10 Dec 2026, 16:57 GMT</time></div>
           <h3>AI attacks hit unemployment systems in at least 17 US states</h3>
@@ -993,7 +1034,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-mint" href="/news/congress-ai-encryption-hearing-not-if-but-when/" data-topic="AI safety" data-pub="2026-12-10T15:15:00Z" data-at="2026-12-10T15:15:00Z">
-        <div class="card-top" data-fx="silk" data-fx-seed="7" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:3;--em:4.59">But when</span></div>
+        <div class="card-top" data-fx="silk" data-fx-seed="7" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:6;--em:4.59">But when</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T15:15:00Z">10 Dec 2026, 15:15 GMT</time></div>
           <h3>Congress opens “Not If, But When” hearing on AI and encryption</h3>
@@ -1002,7 +1043,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-butter" href="/news/nvidia-huang-1-dollar-salary/" data-topic="Nvidia" data-pub="2026-12-10T00:40:00Z" data-at="2026-12-10T00:40:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="6" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:4;--em:1.09">$1</span></div>
+        <div class="card-top" data-fx="contours" data-fx-seed="6" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:7;--em:1.09">$1</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T00:40:00Z">10 Dec 2026, 00:40 GMT</time></div>
           <h3>Nvidia cuts Jensen Huang’s salary to $1 a year</h3>
@@ -1010,9 +1051,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
-      <div class="day" data-day="earlier"><span class="tag"><i></i>Earlier</span></div>
       <a class="card tilt t-sky" href="/news/microsoft-ai-slipping-beyond-our-control/" data-topic="AI safety" data-pub="2026-12-08T18:00:00Z" data-at="2026-12-08T18:00:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:5;--em:4.18">65 pages</span></div>
+        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:8;--em:4.18">65 pages</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-08T18:00:00Z">8 Dec 2026, 18:00 GMT</time></div>
           <h3>Microsoft warns AI is “slipping beyond our control”</h3>
@@ -1021,7 +1061,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-peach" href="/news/huang-i-do-not-recall-138-times/" data-topic="Nvidia" data-pub="2026-12-05T00:50:00Z" data-at="2026-12-05T00:50:00Z">
-        <div class="card-top" data-fx="threads" data-fx-seed="4" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:6;--em:1.73">138</span></div>
+        <div class="card-top" data-fx="threads" data-fx-seed="4" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:9;--em:1.73">138</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-05T00:50:00Z">5 Dec 2026, 00:50 GMT</time></div>
           <h3>Jensen Huang said “I do not recall” 138 times under oath</h3>
@@ -1030,7 +1070,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-lilac" href="/news/huang-senate-nvidia-chips-smuggled-china/" data-topic="Nvidia" data-pub="2026-12-03T17:00:00Z" data-at="2026-12-03T17:00:00Z">
-        <div class="card-top" data-fx="silk" data-fx-seed="3" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:7;--em:4.83">Smuggled</span></div>
+        <div class="card-top" data-fx="silk" data-fx-seed="3" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:10;--em:4.83">Smuggled</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-12-03T17:00:00Z">3 Dec 2026, 17:00 GMT</time></div>
           <h3>Jensen Huang tells senators Nvidia chips are being smuggled into China</h3>
@@ -1039,7 +1079,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-mint" href="/news/dwp-confirms-cyber-attack/" data-topic="Cyber security" data-pub="2026-11-28T17:00:00Z" data-at="2026-11-28T17:00:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="2" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:8;--em:3.38">Offline</span></div>
+        <div class="card-top" data-fx="contours" data-fx-seed="2" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:11;--em:3.38">Offline</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag uk" style="--i:2"><i></i>UK</span><time datetime="2026-11-28T17:00:00Z">28 Nov 2026, 17:00 GMT</time></div>
           <h3>DWP confirms cyber attack as Universal Credit and pension services go offline</h3>
@@ -1048,7 +1088,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
       <a class="card tilt t-butter" href="/news/anthropic-ipo-83-dollars-a-share/" data-topic="Anthropic" data-pub="2026-11-18T22:30:00Z" data-at="2026-11-18T22:30:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="1" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:9;--em:1.85">$83</span></div>
+        <div class="card-top" data-fx="caustics" data-fx-seed="1" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:12;--em:1.85">$83</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-settled" style="--i:1"><i></i>Settled</span><time datetime="2026-11-18T22:30:00Z">18 Nov 2026, 22:30 GMT</time></div>
           <h3>Anthropic prices its IPO at $83 a share</h3>

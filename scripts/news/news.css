@@ -541,6 +541,19 @@ html:not(.js) .mini{display:none}
    reader presses Play motion (html.motion-on). */
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important}
 html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
+/* Watch the film (12 Dec 2026): a story that touches a film on /watch/ links it here, with the film's own poster */
+.film-card{display:grid;gap:18px;margin-top:16px;text-decoration:none;color:inherit}
+.film-pic{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--forest-deep);box-shadow:0 7px 0 var(--edge),0 26px 30px -16px rgba(27,67,50,.45);transform:rotate(-1.2deg);transition:transform .5s var(--ease)}
+.film-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);box-shadow:0 0 0 8px rgba(232,255,58,.28),0 14px 26px -8px rgba(140,160,30,.6);transition:transform .3s var(--ease)}
+.film-play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--forest)}
+.film-meta{display:block;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.film-t{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(25px,4.4vw,36px);line-height:1.08;letter-spacing:-.028em;color:var(--forest);margin:8px 0 10px;text-wrap:balance;overflow-wrap:break-word}
+.film-d{display:block;font-size:16.5px;line-height:1.5;color:var(--text);max-width:36em}
+.film-go{margin-top:18px}
+@media(hover:hover){.film-card:hover .film-pic{transform:rotate(0deg) scale(1.015)}.film-card:hover .film-play{transform:scale(1.08)}.film-card:hover .film-go{--d:10px}.film-card:hover .film-go::before{left:130%}}
+@media(min-width:720px){.film-card.has-pic{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}}
+
 @media(prefers-reduced-motion:reduce){
   html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html:not(.motion-on) .rv{opacity:1;transform:none}

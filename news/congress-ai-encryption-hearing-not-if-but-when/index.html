@@ -905,6 +905,19 @@ html:not(.js) .mini{display:none}
    reader presses Play motion (html.motion-on). */
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-play-state:paused!important}
 html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
+/* Watch the film (12 Dec 2026): a story that touches a film on /watch/ links it here, with the film's own poster */
+.film-card{display:grid;gap:18px;margin-top:16px;text-decoration:none;color:inherit}
+.film-pic{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--forest-deep);box-shadow:0 7px 0 var(--edge),0 26px 30px -16px rgba(27,67,50,.45);transform:rotate(-1.2deg);transition:transform .5s var(--ease)}
+.film-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);box-shadow:0 0 0 8px rgba(232,255,58,.28),0 14px 26px -8px rgba(140,160,30,.6);transition:transform .3s var(--ease)}
+.film-play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--forest)}
+.film-meta{display:block;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.film-t{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(25px,4.4vw,36px);line-height:1.08;letter-spacing:-.028em;color:var(--forest);margin:8px 0 10px;text-wrap:balance;overflow-wrap:break-word}
+.film-d{display:block;font-size:16.5px;line-height:1.5;color:var(--text);max-width:36em}
+.film-go{margin-top:18px}
+@media(hover:hover){.film-card:hover .film-pic{transform:rotate(0deg) scale(1.015)}.film-card:hover .film-play{transform:scale(1.08)}.film-card:hover .film-go{--d:10px}.film-card:hover .film-go::before{left:130%}}
+@media(min-width:720px){.film-card.has-pic{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}}
+
 @media(prefers-reduced-motion:reduce){
   html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html:not(.motion-on) .rv{opacity:1;transform:none}
@@ -1073,8 +1086,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="more" aria-labelledby="more-h" data-rv>
     <div class="sec-h"><h2 class="kick" id="more-h"><i></i>More breaking</h2></div>
     <div class="cards">
+      <a class="card tilt t-butter" href="/news/newsom-orders-emergency-shutoff-plan-rogue-ai/" data-topic="AI safety" data-pub="2026-12-11T19:09:00Z" data-at="2026-12-11T19:09:00Z">
+        <div class="card-top" data-fx="silk" data-fx-seed="11" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:0;--em:3.7">Shutoff</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T19:09:00Z">11 Dec 2026, 19:09 GMT</time></div>
+          <h3>Gavin Newsom orders an emergency shutoff plan for rogue AI</h3>
+          <p class="card-impact"><b>What it means:</b> California is writing down how it would switch off a rogue AI, and what labs building self-improving AI may have to tell the state, before any law requires it.</p>
+          <span class="go" aria-hidden="true">Read</span>
+        </div>
+      </a>
       <a class="card tilt t-sky" href="/news/microsoft-ai-slipping-beyond-our-control/" data-topic="AI safety" data-pub="2026-12-08T18:00:00Z" data-at="2026-12-08T18:00:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:0;--em:4.18">65 pages</span></div>
+        <div class="card-top" data-fx="caustics" data-fx-seed="5" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:1;--em:4.18">65 pages</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-08T18:00:00Z">8 Dec 2026, 18:00 GMT</time></div>
           <h3>Microsoft warns AI is “slipping beyond our control”</h3>
@@ -1082,21 +1104,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>
-      <a class="card tilt t-sky" href="/news/huang-hearing-counterintelligence-catastrophe/" data-topic="Nvidia" data-pub="2026-12-11T12:44:00Z" data-at="2026-12-11T12:44:00Z">
-        <div class="card-top" data-fx="contours" data-fx-seed="10" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:1;--em:0.61">3</span></div>
+      <a class="card tilt t-lilac" href="/news/ai-hackers-breach-80-us-government-websites/" data-topic="Cyber security" data-pub="2026-12-12T00:09:00Z" data-at="2026-12-12T00:09:00Z">
+        <div class="card-top" data-fx="caustics" data-fx-seed="13" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:1.38">80</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-11T12:44:00Z">11 Dec 2026, 12:44 GMT</time></div>
-          <h3>Top US lawmaker calls the Huang saga a “counterintelligence catastrophe”</h3>
-          <p class="card-impact"><b>What it means:</b> Nvidia will keep ownership of servers it supplies to regional cloud providers, a shift Gartner says could touch $5 billion to $7 billion of a quarter’s revenue.</p>
-          <span class="go" aria-hidden="true">Read</span>
-        </div>
-      </a>
-      <a class="card tilt t-peach" href="/news/dow-falls-1587-points-ai-funding-fears-fed/" data-topic="Markets" data-pub="2026-12-10T22:11:00Z" data-at="2026-12-10T22:11:00Z">
-        <div class="card-top" data-fx="caustics" data-fx-seed="9" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l num--tail" style="--i:2;--em:2.57">1,587</span></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-10T22:11:00Z">10 Dec 2026, 22:11 GMT</time></div>
-          <h3>The Dow plunges 1,587 points as AI funding fears meet the Fed</h3>
-          <p class="card-impact"><b>What it means:</b> The worry has moved to who pays for AI. Nvidia itself warns its data centre partners are struggling to raise money.</p>
+          <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>Developing</span><time datetime="2026-12-12T00:09:00Z">12 Dec 2026, 00:09 GMT</time></div>
+          <h3>Chinese-speaking hackers used AI to breach 80 US government websites in hours</h3>
+          <p class="card-impact"><b>What it means:</b> Infrawatch says one person with an AI tool can now do in hours what used to take a team of skilled hackers days or weeks.</p>
           <span class="go" aria-hidden="true">Read</span>
         </div>
       </a>

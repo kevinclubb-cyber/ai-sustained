@@ -331,7 +331,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch: AI explained in short films | AI Sustained</title>
-<meta name="description" content="Short films from AI Sustained. Sourced numbers, plain English, captions on screen. Start with who got the users and who sold the chips.">
+<meta name="description" content="Short films from AI Sustained, with captions on screen and sources on the page. Newest: who checks the next version of AI?">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ai-sustained.com/watch/">
 <meta name="author" content="Kevin Clubb">
@@ -467,6 +467,51 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 820px) { .w-stage { grid-template-columns: 1fr; gap: 28px; } .w-player { max-width: 380px; margin: 0 auto; width: 100%; } .w-meta { text-align: center; } }
   @media (max-width: 520px) { .w-card { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; } .w-card img { width: 96px; } }
   @media (prefers-reduced-motion: reduce) { .w-card { transition: none; } .w-card:hover { transform: none; } }
+  /* ---- WATCH, wide films (16:9) and the hub's lead card (added 12 Dec 2026) ---- */
+  .w-stage--wide { display: block; margin: 8px 0 26px; animation: wRise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .w-stage--wide .w-player { max-width: none; aspect-ratio: 16 / 9; border-radius: 18px; border-color: rgba(232,255,58,0.28);
+    box-shadow: 0 34px 90px rgba(0,0,0,0.55), 0 0 0 6px rgba(10,15,12,0.55), 0 0 70px rgba(232,255,58,0.12); }
+  .w-stage--wide .w-player video { object-fit: contain; }
+  .w-stage--wide .w-meta { text-align: left; }
+  .w-bigplay { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%;
+    border: 2px solid var(--acid); background: rgba(10,15,12,0.55); cursor: pointer; z-index: 2; padding: 0;
+    box-shadow: 0 0 0 10px rgba(232,255,58,0.10), 0 0 46px rgba(232,255,58,0.35); transition: transform .18s, background .18s;
+    animation: wPulse 2.6s ease-out infinite; }
+  .w-bigplay::after { content: ""; position: absolute; left: 36px; top: 27px; border-style: solid; border-width: 19px 0 19px 30px;
+    border-color: transparent transparent transparent var(--acid); }
+  .w-bigplay:hover { transform: scale(1.06); background: rgba(10,15,12,0.75); }
+  .w-bigplay:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+  .w-player.is-on .w-bigplay { display: none; }
+  .w-take--wide { margin: 4px 0 26px; max-width: 820px; }
+  .w-asks { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .w-asks li { margin: 0; padding: 22px 22px 24px; border: 1px solid var(--paper-18); border-radius: 14px;
+    background: linear-gradient(160deg, rgba(232,255,58,0.07), rgba(10,15,12,0.45) 55%); }
+  .w-asks li::before { content: none; }
+  .w-asks b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--acid); margin-bottom: 12px; }
+  .w-asks strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 21px; line-height: 1.22; color: var(--paper); }
+  .w-asks span { display: block; margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--paper-60); }
+  .w-qs { margin: 0 0 34px; padding: 24px 28px; border-left: 3px solid var(--acid); border-radius: 4px;
+    background: linear-gradient(90deg, rgba(232,255,58,0.07), rgba(10,15,12,0) 75%); }
+  .w-qs p { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: clamp(25px, 3.4vw, 36px); line-height: 1.22; margin: 0; color: var(--paper); }
+  .w-qs p.hi { color: var(--acid); }
+  .w-card.w-card--wide { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; padding: 18px; margin-bottom: 18px; border-color: rgba(232,255,58,0.35); }
+  .w-card--wide .w-pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ink); }
+  .w-card--wide .w-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .w-card--wide .w-play { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+    border: 2px solid var(--acid); background: rgba(10,15,12,0.55); box-shadow: 0 0 34px rgba(232,255,58,0.35); transition: transform .18s; }
+  .w-card--wide .w-play::after { content: ""; position: absolute; left: 24px; top: 18px; border-style: solid; border-width: 12px 0 12px 19px;
+    border-color: transparent transparent transparent var(--acid); }
+  .w-card--wide:hover .w-play { transform: scale(1.08); }
+  .w-card .new { position: absolute; top: 12px; right: 12px; padding: 5px 10px 4px; border-radius: 5px; background: var(--acid); color: var(--ink);
+    font: 600 11px/1.2 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+  .w-more { margin-top: 34px; }
+  @keyframes wRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes wPulse { 0% { box-shadow: 0 0 0 0 rgba(232,255,58,0.30), 0 0 46px rgba(232,255,58,0.35); }
+    70% { box-shadow: 0 0 0 18px rgba(232,255,58,0), 0 0 46px rgba(232,255,58,0.35); } 100% { box-shadow: 0 0 0 0 rgba(232,255,58,0), 0 0 46px rgba(232,255,58,0.35); } }
+  @media (max-width: 820px) { .w-asks { grid-template-columns: 1fr; } .w-stage--wide .w-meta { text-align: left; } }
+  @media (max-width: 720px) { .w-card.w-card--wide { grid-template-columns: 1fr; gap: 16px; padding: 14px; } .w-card--wide .w-pic img { width: 100%; } }
+  @media (max-width: 520px) { .w-bigplay { width: 70px; height: 70px; margin: -35px 0 0 -35px; } .w-bigplay::after { left: 27px; top: 20px; border-width: 15px 0 15px 23px; } }
+  @media (prefers-reduced-motion: reduce) { .w-stage--wide, .w-bigplay { animation: none; } .w-bigplay, .w-card--wide .w-play { transition: none; } }
 
 </style>
 <!-- ais-ticker-head:start -->
@@ -475,19 +520,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ais-ticker-head:end -->
 <link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
 <meta property="og:title" content="Watch: AI explained in short films | AI Sustained">
-<meta property="og:description" content="Short films from AI Sustained. Sourced numbers, plain English, captions on screen. Start with who got the users and who sold the chips.">
+<meta property="og:description" content="Short films from AI Sustained, with captions on screen and sources on the page. Newest: who checks the next version of AI?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-sustained.com/watch/">
-<meta property="og:image" content="https://ai-sustained.com/watch/who-got-the-users/og.jpg">
+<meta property="og:image" content="https://ai-sustained.com/watch/who-checks-the-next-version/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="AI Sustained">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Watch: AI explained in short films | AI Sustained">
-<meta name="twitter:description" content="Short films from AI Sustained. Sourced numbers, plain English, captions on screen. Start with who got the users and who sold the chips.">
-<meta name="twitter:image" content="https://ai-sustained.com/watch/who-got-the-users/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Watch", "url": "https://ai-sustained.com/watch/", "description": "Short films from AI Sustained. Sourced numbers, plain English, captions on screen. Start with who got the users and who sold the chips.", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com/"}, "author": {"@type": "Person", "name": "Kevin Clubb"}}</script>
+<meta name="twitter:description" content="Short films from AI Sustained, with captions on screen and sources on the page. Newest: who checks the next version of AI?">
+<meta name="twitter:image" content="https://ai-sustained.com/watch/who-checks-the-next-version/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Watch", "url": "https://ai-sustained.com/watch/", "description": "Short films from AI Sustained, with captions on screen and sources on the page. Newest: who checks the next version of AI?", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com/"}, "author": {"@type": "Person", "name": "Kevin Clubb"}}</script>
 </head>
 <body>
 <!-- Background: aurora. Decorative; the page reads the same without it. -->
@@ -530,6 +575,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="kicker">Watch</div>
   <h1>AI, in <em>three minutes.</em></h1>
   <div class="updated">Short films · Sourced numbers · Captions on screen</div>
+  <a class="w-card w-card--wide" href="/watch/who-checks-the-next-version/">
+    <span class="w-pic"><img src="/watch/who-checks-the-next-version/poster.webp" width="1920" height="1080" alt="Closing frame of the film: the words Who checks the next version? beneath a glowing green eye."><i class="w-play" aria-hidden="true"></i><b class="new">New</b></span>
+    <span>
+      <span class="k">Film 002 · 12 Dec 2026 · 1 min 10</span>
+      <span class="t" style="display:block">Who checks <em>the next version?</em></span>
+      <p>A near-future scenario: AI that helps build the next AI. Before we hand over more power, three things to demand.</p>
+    </span>
+  </a>
   <a class="w-card" href="/watch/who-got-the-users/">
     <img src="/watch/who-got-the-users/poster.webp" width="1080" height="1920" alt="Opening frame of the film: the words Who got the users above a computer chip lit in acid green.">
     <span>
