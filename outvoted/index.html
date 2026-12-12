@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted — it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Cookie choices');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Your call on cookies</h2>'
+      +    '<p>I use a few cookies to see which articles land and where people give up reading. '
+      +    'Nothing fires until you choose. Reject and the site works exactly the same. '
+      +    '<a href="' + POLICY + '">Read the privacy notice</a>.</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Accept all</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Reject all</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Choose what I share</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Strictly necessary','Keeps the site working and secure. Always on, and exempt from consent under PECR.',true,true)
+      +    row('analytics','Audience measurement','Google Analytics. Which pages get read, roughly where visitors come from.',!!current.analytics,false)
+      +    row('recording','Session recording','Microsoft Clarity. Anonymised replays and heatmaps showing where people scroll and stop. Text you type is masked.',!!current.recording,false)
+      +    row('marketing','Marketing','TikTok and Meta advertising pixels. Not currently active, listed so this notice stays honest when they are.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Save my choices</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Hide options' : 'Choose what I share';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Hide options';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div — on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacy';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Cookie choices';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener — also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave — they
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- End AI Sustained consent -->
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Outvoted | AI Sustained</title>
+<meta name="description" content="Outvoted, a daily game from AI Sustained. Answer one puzzle, see what ChatGPT, Claude and Gemini said, then hold your answer or switch.">
+<meta name="author" content="Kevin Clubb">
+<link rel="canonical" href="https://ai-sustained.com/outvoted/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Outvoted: would you switch if three AI models disagreed?">
+<meta property="og:description" content="One puzzle a day. Answer first, see the vote, then hold or switch.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-sustained.com/outvoted/">
+<meta property="og:image" content="https://ai-sustained.com/og-card.png">
+<meta property="og:site_name" content="AI Sustained">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="theme-color" content="#1B4332">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-L3WZNV09BB');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+
+/* Shell shared with the other daily games (copied from Asked 100 Times): switcher, name, goal line, cards, keys.
+   Forest & Acid house palette, same tokens as the other games. */
+:root {
+  --ink: #0A0F0C; --forest: #1B4332; --line: rgba(242, 236, 217, 0.14); --paper: #F2ECD9;
+  --mint: #A9C5B4; --muted: #8FA398; --acid: #E8FF3A; --miss: #F2A38A;
+  --f-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-serif: 'Fraunces', Georgia, serif; --f-news: 'Fraunces', Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--forest); }
+body { margin: 0; background: transparent; color: var(--paper); font: 400 15px/1.5 var(--f-body); min-height: 100vh; }
+.wrap { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.home { display: inline-flex; align-items: center; gap: 8px; font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); text-decoration: none; }
+.home:hover, .home:focus-visible { color: var(--acid); }
+.home:focus-visible, a:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; border-radius: 3px; }
+
+.proto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px dashed rgba(242,163,138,0.55); border-radius: 12px; padding: 10px 12px; font: 600 10.5px/1.4 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--miss); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.proto select, .proto button { appearance: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--paper); background: rgba(10,15,12,.6); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.proto select:focus-visible, .proto button:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mark { font: 700 22px/1 var(--f-display); letter-spacing: 0.18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin: 0; }
+.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px rgba(232, 255, 58, 0.6); }
+.chip { font: 600 11px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); white-space: nowrap; }
+.rule { margin: -8px 0 0; color: var(--mint); font-size: 15px; text-wrap: balance; }
+.rule strong { color: var(--paper); font-weight: 600; }
+.goalline { margin: -4px 0 0; font: 700 clamp(25px, 6.4vw, 34px)/1.08 var(--f-display); letter-spacing: -0.015em; color: var(--paper); text-wrap: balance; }
+.goalline span { color: var(--acid); }
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ---------- the two daily games: one switcher, the same on both pages ---------- */
+.games { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 15, 12, 0.45); }
+.games a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border-radius: 999px; text-decoration: none; font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+.games a:hover { color: var(--acid); }
+.games a[aria-current="page"] { background: var(--acid); color: var(--ink); }
+.games a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.games svg { width: 14px; height: 14px; flex: none; }
+.fine { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.fine b { color: var(--mint); font-weight: 600; }
+.next-game { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 420px; text-align: left; text-decoration: none; color: var(--paper); border: 1px solid rgba(232, 255, 58, 0.5); border-radius: 12px; padding: 12px 14px; background: rgba(232, 255, 58, 0.07); transition: border-color .2s, background .2s; }
+.next-game:hover, .next-game:focus-visible { border-color: var(--acid); background: rgba(232, 255, 58, 0.12); outline: none; }
+.next-game svg { width: 34px; height: 34px; flex: none; }
+.next-game .ng-k { display: block; font: 600 10px/1.2 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acid); }
+.next-game .ng-t { display: block; margin-top: 4px; font: 600 16px/1.3 var(--f-display); }
+.next-game .ng-go { margin-left: auto; font: 700 13px/1 var(--f-display); color: var(--acid); white-space: nowrap; }
+
+.stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #06100B; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
+.card { border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 15, 12, 0.55); padding: 18px; }
+.lab { font: 600 10.5px/1.4 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+.boot { display: flex; flex-direction: column; gap: 8px; }
+.boot label { font: 600 11px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.boot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.btn { appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 14px 22px; font: 700 15px/1 var(--f-display); letter-spacing: 0.02em; background: var(--acid); color: var(--ink);
+  box-shadow: 0 5px 0 #9BAA1E, 0 10px 24px -10px rgba(232, 255, 58, 0.6); transition: transform 0.12s, box-shadow 0.12s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #9BAA1E; }
+.btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); box-shadow: none; padding: 11px 16px; font-size: 14px; }
+.note { border: 1px solid rgba(242, 163, 138, 0.45); background: rgba(242, 163, 138, 0.08); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+
+.wait { display: flex; align-items: center; gap: 12px; color: var(--mint); font: 600 12px/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.wait i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--acid); border-right-color: transparent; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.verdict { font: 700 24px/1.1 var(--f-display); margin: 0; text-wrap: balance; }
+.verdict em { font: 500 italic 1em var(--f-serif); color: var(--acid); }
+.standing { margin: 0; color: var(--mint); font-size: 14.5px; }
+.coach { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--acid); background: rgba(232,255,58,0.06); border-radius: 0 10px 10px 0; font-size: 15px; }
+.share-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.share { font: 500 15px/1.6 var(--f-mono); white-space: pre-wrap; background: rgba(10,15,12,.7); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 360px; text-align: left; }
+.next { font: 600 11px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.foot { font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; }
+.foot a { color: var(--mint); }
+.coach b { display: block; font: 600 10.5px/1.4 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--acid); margin-bottom: 4px; }
+.guess-row { display: flex; gap: 10px; }
+.guess-row input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 15, 12, 0.7); color: var(--paper); font: 600 18px/1.3 var(--f-body); }
+.guess-row input::placeholder { color: var(--muted); font-weight: 400; }
+.guess-row input:focus-visible { outline: 2px solid var(--acid); outline-offset: 1px; border-color: transparent; }
+/* ---------- shared by the two games built 12 Dec 2026 (Stop Press, Outvoted) ----------
+   The shell above (switcher, name, goal line, cards, keys) is the same as Asked 100 Times. Below it, each game
+   has a pastel stage on the forest ground: butter, mint, lilac, peach and sky, always gently moving, with 3D keys
+   and no black shadows. */
+:root { --butter: #FBF0B8; --mintp: #CFEEDD; --lilac: #DDD3F7; --peach: #FFD3BF; --sky: #C9E6F7; --deep: #12301F; --red: #D94F30; }
+#fx-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+.snd { appearance: none; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--mint); font: 600 10.5px/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; cursor: pointer; }
+.snd:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+.verdict { font-size: 32px; }
+#res { animation: deal .6s both; }
+@keyframes deal { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 8px; text-align: center; }
+.stats div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px; }
+.stats b { display: block; font: 700 24px/1 var(--f-display); }
+.stats span { font: 600 9.5px/1.3 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.share-wrap .btn { min-width: 160px; }
+
+/* the pastel stage */
+.pstage { position: relative; isolation: isolate; border-radius: 18px; overflow: hidden; padding: 16px 16px 16px; color: var(--deep);
+  background: linear-gradient(135deg, var(--butter), var(--mintp) 55%, var(--sky)); border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 22px 46px -26px rgba(232,255,58,.55), 0 0 0 1px rgba(27,67,50,.08); }
+.pstage .blob { position: absolute; z-index: -1; width: 62%; aspect-ratio: 1; border-radius: 50%; filter: blur(34px); opacity: .85; will-change: transform; pointer-events: none; }
+.pstage .blob.b1 { background: var(--lilac); left: -18%; top: -30%; animation: drift1 19s ease-in-out infinite alternate; }
+.pstage .blob.b2 { background: var(--peach); right: -22%; bottom: -34%; animation: drift2 23s ease-in-out infinite alternate; }
+.pstage .blob.b3 { background: var(--sky); right: 4%; top: -38%; width: 44%; animation: drift3 27s ease-in-out infinite alternate; }
+.pstage .grid { position: absolute; inset: -40px; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(18,48,31,.22) 1.2px, transparent 1.4px); background-size: 18px 18px; animation: pan 26s linear infinite; }
+@keyframes drift1 { to { transform: translate3d(46%, 38%, 0) scale(1.15); } }
+@keyframes drift2 { to { transform: translate3d(-40%, -32%, 0) scale(.9); } }
+@keyframes drift3 { to { transform: translate3d(-58%, 62%, 0) scale(1.2); } }
+@keyframes pan { to { transform: translate3d(36px, 36px, 0); } }
+.pstage.shake { animation: shake .38s; }
+@keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.pstage.win { animation: winglow 1.6s ease-out; }
+@keyframes winglow { 0% { box-shadow: 0 0 0 0 rgba(232,255,58,.85); } 100% { box-shadow: 0 0 0 28px rgba(232,255,58,0); } }
+.p-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 10.5px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(18,48,31,.72); }
+
+/* 3D keys on the pastel stage: a face, a coloured edge underneath, and it sinks when pressed. No black. */
+.key { appearance: none; position: relative; border: 0; cursor: pointer; font: inherit; color: var(--deep); background: #FFFEF8; border-radius: 12px;
+  box-shadow: 0 5px 0 var(--edge, #A9D4BC), 0 12px 18px -10px rgba(27,67,50,.35); transition: transform .12s, box-shadow .12s, background .2s; -webkit-tap-highlight-color: transparent; }
+.key:hover:not([disabled]) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--edge, #A9D4BC), 0 16px 22px -10px rgba(27,67,50,.4); }
+.key:active:not([disabled]) { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge, #A9D4BC); }
+.key:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+.key[disabled] { cursor: default; }
+.key.go { background: var(--acid); --edge: #9BAA1E; font: 700 15px/1 var(--f-display); letter-spacing: .01em; padding: 14px 20px; border-radius: 999px; min-height: 46px; }
+
+/* the rubber stamp */
+.ink { position: absolute; z-index: 5; pointer-events: none; font: 800 clamp(20px, 6.2vw, 30px)/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px 8px; border: 3.5px solid currentColor; border-radius: 10px;
+  outline: 1.5px solid currentColor; outline-offset: 3px; color: #1D7A4C; background: rgba(255,254,248,.72); transform: rotate(-8deg); white-space: nowrap; animation: thump .5s cubic-bezier(.2,1.7,.4,1) both; }
+.ink.bad { color: var(--red); }
+.ink.big { font-size: clamp(19px, 6.2vw, 38px); padding: 11px 15px 9px; border-width: 4px; }
+@keyframes thump { 0% { transform: rotate(-20deg) scale(2.8); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(-8deg) scale(1); opacity: 1; } }
+
+.demo-flag { border: 1px dashed rgba(242,163,138,.7); border-radius: 12px; padding: 10px 12px; font: 600 11px/1.5 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--miss); }
+.recap { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.recap li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 500 15px/1.4 var(--f-body); }
+.recap li svg { width: 20px; height: 20px; margin-top: 1px; }
+.recap mark { background: var(--acid); color: var(--ink); border-radius: 4px; padding: 0 4px; font-weight: 600; }
+.recap a { color: var(--mint); font-size: 13px; display: inline-block; margin-top: 3px; }
+.recap a:hover { color: var(--acid); }
+@media (prefers-reduced-motion: reduce) {
+  .pstage, .pstage *, #res { animation: none !important; transition: none !important; }
+  .ink { transform: rotate(-8deg); }
+}
+/* ---------- Outvoted: the question, three answer keys, three advisers ---------- */
+.steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.steps li { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 999px; background: rgba(255,254,248,.55); color: rgba(18,48,31,.6); font: 600 9.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: background .3s, color .3s; }
+.steps li b { font: 700 11px/1 var(--f-display); }
+.steps li.now { background: var(--deep); color: var(--acid); }
+.steps li.did { background: #BDEBD1; color: #0F5A35; }
+.v-q { margin: 16px 0 14px; font: 600 clamp(20px, 5.4vw, 25px)/1.22 var(--f-news); font-variation-settings: 'opsz' 40; letter-spacing: -.005em; text-wrap: pretty; }
+.v-ask { margin: 0 0 9px; font: 600 10.5px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(18,48,31,.72); min-height: 1.2em; }
+.v-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.v-choices .key { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 92px; padding: 12px 6px 11px; text-align: center; border-radius: 16px; opacity: 0; animation: set .45s cubic-bezier(.2,1.5,.4,1) forwards; animation-delay: calc(.15s + var(--i) * 90ms); }
+@keyframes set { from { opacity: 0; transform: translateY(-16px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+.v-choices .key:nth-child(1) { --edge: #7CC9A2; --tone: var(--mintp); } .v-choices .key:nth-child(2) { --edge: #E0CC62; --tone: var(--butter); } .v-choices .key:nth-child(3) { --edge: #A996E6; --tone: var(--lilac); }
+.v-choices .k-l { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--tone); font: 700 13px/1 var(--f-display); }
+.v-choices .k-t { font: 700 clamp(16px, 4.6vw, 21px)/1.12 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.v-choices .k-tag { font: 600 8.5px/1.15 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(18,48,31,.7); min-height: 1.15em; }
+.v-choices .key.mine { background: var(--tone); box-shadow: 0 5px 0 var(--edge), 0 0 0 2.5px var(--deep); }
+.v-choices.wait .key { box-shadow: 0 2px 0 var(--edge); transform: translateY(3px); }
+.v-choices.wait .key.mine { box-shadow: 0 2px 0 var(--edge), 0 0 0 2.5px var(--deep); }
+.v-choices .key.right { background: var(--acid); --edge: #9BAA1E; box-shadow: 0 5px 0 #9BAA1E, 0 0 26px -2px rgba(232,255,58,.95); transform: none; animation: pop .6s cubic-bezier(.2,1.6,.4,1); opacity: 1; }
+.v-choices .key.wrongpick { background: var(--peach); --edge: #F0A587; box-shadow: 0 2px 0 #F0A587, 0 0 0 2.5px var(--red); transform: translateY(3px); opacity: 1; }
+.v-choices.over .key:not(.right):not(.wrongpick) { opacity: .62; box-shadow: 0 2px 0 var(--edge); transform: translateY(3px); }
+@keyframes pop { 0% { transform: scale(.9); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+.v-advisers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
+.adv { perspective: 800px; height: 112px; }
+.adv-in { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.5,.45,1); }
+.adv.open .adv-in { transform: rotateY(180deg); }
+.adv-f, .adv-b { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px 5px; text-align: center; }
+.adv-f { background: rgba(255,254,248,.5); border: 1.5px dashed rgba(18,48,31,.3); color: rgba(18,48,31,.72); }
+.adv-b { transform: rotateY(180deg); background: #FFFEF8; box-shadow: 0 5px 0 var(--edge), 0 14px 18px -12px rgba(27,67,50,.4); }
+.adv:nth-child(1) { --edge: #A6D3EE; --tone: var(--sky); } .adv:nth-child(2) { --edge: #F5B99F; --tone: var(--peach); } .adv:nth-child(3) { --edge: #C3B5EE; --tone: var(--lilac); }
+.adv-g { width: 26px; height: 26px; flex: none; }
+.adv-n { font: 600 9.5px/1.15 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.adv-v { font: 700 clamp(15px, 4.3vw, 19px)/1.1 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.adv-s { font: 600 8.5px/1.15 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(18,48,31,.7); min-height: 1.15em; }
+.adv.with .adv-s { color: #0F5A35; } .adv.against .adv-s { color: #9A2E14; }
+.adv .mk { position: absolute; top: -7px; right: -5px; width: 24px; height: 24px; transform: rotateY(180deg) scale(0); animation: mk .45s cubic-bezier(.2,1.8,.4,1) forwards; backface-visibility: hidden; }
+.adv .mk svg { width: 100%; height: 100%; display: block; }
+@keyframes mk { to { transform: rotateY(180deg) scale(1); } }
+.adv.waitq .adv-f .adv-g { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-4px); } }
+.v-tally { margin: 14px 0 0; background: rgba(255,254,248,.86); border-radius: 12px; padding: 11px 14px; font: 600 15px/1.4 var(--f-body); animation: deal .45s both; }
+.v-tally b { display: block; font: 600 9.5px/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #5A4A93; margin-bottom: 4px; }
+.v-tally.good b { color: #1D7A4C; } .v-tally.bad b { color: var(--red); }
+.pstage > .ink.big { left: 50%; top: 50%; translate: -50% -50%; }
+@media (max-width: 400px) { .steps li span { display: none; } .steps li.now span { display: inline; } .pstage { padding: 14px 12px; } .v-choices, .v-advisers { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { .v-choices .key { opacity: 1; } .adv .mk { transform: rotateY(180deg) scale(1); } }
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity; background: rgba(27,67,50,0.55); }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+
+</style>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main class="wrap">
+  <div class="bar-top"><a class="home" href="/"><span aria-hidden="true">&larr;</span> AI Sustained</a><button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button></div>
+  <nav class="games" aria-label="Daily games"><a href="/penalty/" data-play="switch_penalty">Penalty</a><a href="/one-shot/" data-play="switch_rmp">Rate My Prompt</a><a href="/100/" data-play="switch_hundred">100 Times</a><a href="/stop-press/" data-play="switch_stoppress">Stop Press</a><a aria-current="page" href="/outvoted/" data-play="switch_outvoted">Outvoted</a></nav>
+
+  <!-- Testing bar: only shown with ?proto in the address. Lets you play any board and reset it. Try-outs are not counted. -->
+  <div class="proto" id="proto" role="note" hidden>
+    <span>Test mode · any board, resettable</span>
+    <label for="pick" class="sr">Board</label>
+    <select id="pick" aria-label="Try another board"></select>
+    <button type="button" id="reset">Reset this board</button>
+  </div>
+
+  <header class="top">
+    <h1 class="mark"><i aria-hidden="true"></i>Outvoted</h1>
+    <span class="chip" id="issue">#1</span>
+  </header>
+  <p class="goalline">Answer first. Then see what three AI models said. <span>Hold or switch?</span></p>
+  <p class="rule">One puzzle a day. Your final answer is the one that counts.</p>
+  <div class="demo-flag" id="demo" hidden>Demo advisers. Their votes are scripted for testing and are not real model answers.</div>
+
+  <section class="stage pstage" id="bench" aria-label="Today's puzzle">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grid"></i>
+    <div class="p-top"><ol class="steps" id="steps" aria-label="Steps"><li class="now"><b>1</b><span>Your answer</span></li><li><b>2</b><span>The vote</span></li><li><b>3</b><span>Hold or switch</span></li></ol></div>
+    <h2 class="v-q" id="q">Loading…</h2>
+    <p class="v-ask" id="ask" aria-live="polite"></p>
+    <div class="v-choices" id="choices" role="group" aria-label="Choose an answer"></div>
+    <div class="v-advisers" id="advisers" aria-live="polite"></div>
+    <div class="v-tally" id="tally" hidden aria-live="polite"></div>
+  </section>
+  <p class="fine" id="how"><b>How it works:</b> your first answer is locked in before you see any votes. Then you may hold it or switch once. Each model was asked this exact question once, in advance, and its answer is shown as it was given.</p>
+
+  <div class="note" id="note" hidden></div>
+
+  <section class="card" id="res" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <p class="standing" id="standing"></p>
+    <p class="coach"><b>The working</b><span id="why"></span></p>
+    <div class="stats"><div><b id="st-played">0</b><span>Played</span></div><div><b id="st-right">0</b><span>Right</span></div><div><b id="st-held">0</b><span>Held firm</span></div><div><b id="st-lost">0</b><span>Talked out</span></div></div>
+    <p class="fine" id="asked"></p>
+  </section>
+
+  <section class="card share-wrap" id="sharebox" hidden>
+    <div id="d-story"></div>
+    <div class="share" id="share-text"></div>
+    <button class="btn" id="copy" type="button">Copy challenge</button>
+    <span class="next" id="next"></span>
+    <div id="d-next"></div>
+  </section>
+
+  <p class="foot">The three votes were recorded in advance from ChatGPT, Claude and Gemini: one run each, with the same wording, and never edited. One puzzle says little about which model is best. Your choices are not stored; only whether your final answer was right is added, anonymously, to today's totals. <a href="/privacy/">Privacy</a></p>
+</main>
+<canvas id="fx-confetti" aria-hidden="true"></canvas>
+<script src="/assets/daily.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  // Outvoted. The puzzle comes from /api/outvoted: question and choices first; the three recorded votes only after
+  // the player has committed to an answer; the right answer only after they have held or switched.
+  var STORE = 'outvoted:v1', API = '/api/outvoted';
+  function $(id) { return document.getElementById(id); }
+  function londonDate() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); }
+  function read() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function write(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} }
+  function track(name, p) { try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {} }
+  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function later(fn, ms) { return setTimeout(fn, REDUCE ? 0 : ms); }
+  function untilMidnight() {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var h = +p.filter(function (x) { return x.type === 'hour'; })[0].value, m = +p.filter(function (x) { return x.type === 'minute'; })[0].value;
+    var left = 24 * 60 - (h * 60 + m); return Math.floor(left / 60) + 'h ' + (left % 60) + 'm';
+  }
+  function note(msg) { var x = $('note'); x.textContent = msg || ''; x.hidden = !msg; }
+  function post(body) {
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { error: 'upstream' }; }).then(function (d) { if (!r.ok || d.error) throw { code: d.error || 'upstream' }; return d; }); });
+  }
+  function yesterday(iso) { return new Date(Date.parse(iso + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10); }
+
+  // ---------- sound: small synth cues made in the browser, no files. One switch for all the daily games. ----------
+  var sound = true; try { sound = localStorage.getItem('ais:sound') !== 'off'; } catch (e) {}
+  var ac;
+  function tone(f, at, dur, type, vol) {
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || 0.15, t + 0.012); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  var cue = {
+    tap: function () { tone(180, 0, 0.07, 'square', 0.07); tone(90, 0.02, 0.09, 'sine', 0.12); },
+    thump: function () { tone(70, 0, 0.22, 'sine', 0.3); tone(140, 0, 0.08, 'square', 0.06); },
+    good: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.09, 0.45); }); },
+    bad: function () { tone(196, 0, 0.3, 'sawtooth', 0.08); tone(147, 0.12, 0.45, 'sawtooth', 0.08); },
+    tick: function (i) { tone(392 + i * 60, 0, 0.16, 'triangle', 0.12); },
+    win: function () { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * 0.12, 0.6); }); }
+  };
+  function sndLabel() { var b = $('snd'); b.textContent = sound ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', sound); }
+  $('snd').addEventListener('click', function () { sound = !sound; try { localStorage.setItem('ais:sound', sound ? 'on' : 'off'); } catch (e) {} sndLabel(); });
+  sndLabel();
+
+  // ---------- confetti, in the pastel set plus acid ----------
+  var PASTEL = ['#E8FF3A', '#CFEEDD', '#DDD3F7', '#FFD3BF', '#C9E6F7', '#FBF0B8'];
+  var cv = $('fx-confetti'), cx = cv.getContext('2d'), parts = [], running = false;
+  function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  function burst(x, y, count, spread, up) {
+    if (REDUCE) return;
+    for (var i = 0; i < count; i++) {
+      var a = -Math.PI / 2 + (Math.random() - 0.5) * spread, v = (up || 9) * (0.45 + Math.random());
+      parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 4 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, c: PASTEL[i % PASTEL.length], life: 1, round: Math.random() < 0.3 });
+    }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function frame() {
+    var d = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function (p) { return p.life > 0 && p.y < innerHeight + 30; });
+    parts.forEach(function (p) {
+      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= 0.008;
+      cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life * 2.5); cx.fillStyle = p.c;
+      if (p.round) { cx.beginPath(); cx.arc(0, 0, p.w * d / 2, 0, 7); cx.fill(); } else cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d * Math.abs(Math.cos(p.r * 2)) + 1);
+      cx.restore();
+    });
+    if (parts.length) requestAnimationFrame(frame); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  function burstFrom(el, count, spread, up) { var r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, count, spread, up); }
+  var TICK_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E8FF3A"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#0A0F0C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CROSS_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F2A38A"/><path d="M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8" fill="none" stroke="#0A0F0C" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  var saved = read(); saved.days = saved.days || {}; saved.stats = saved.stats || { played: 0, right: 0, held: 0, lost: 0, streak: 0, last: '' };
+  var today = londonDate(), todayN = 0, n = 0, info = null, st = null, busy = false;
+  var bench = $('bench'), box = $('choices'), advs = $('advisers');
+  var key = function () { return n === todayN ? today : 'board-' + n; };
+  function fresh() { return { first: null, votes: null, final: null, done: false }; }
+  function save() { saved.days[key()] = st; var ks = Object.keys(saved.days); if (ks.length > 40) delete saved.days[ks.sort()[0]]; write(saved); }
+  function ask(t) { $('ask').textContent = t || ''; }
+  var L = 'ABC';
+  var GLYPH = [
+    '<svg class="adv-g" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="var(--tone)" stroke="#12301F" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#12301F"/></svg>',
+    '<svg class="adv-g" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="6" fill="var(--tone)" stroke="#12301F" stroke-width="2"/><path d="M8 13h10M13 8v10" stroke="#12301F" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    '<svg class="adv-g" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3l10.5 19h-21z" fill="var(--tone)" stroke="#12301F" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="16" r="2.6" fill="#12301F"/></svg>'
+  ];
+
+  function step(k) { [].forEach.call($('steps').children, function (li, i) { li.className = i < k ? 'did' : i === k ? 'now' : ''; }); }
+
+  function build() {
+    $('q').textContent = info.q; box.textContent = ''; box.className = 'v-choices'; advs.textContent = '';
+    info.c.forEach(function (c, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'key'; b.style.setProperty('--i', i);
+      b.innerHTML = '<span class="k-l">' + L[i] + '</span><span class="k-t"></span><span class="k-tag"></span>';
+      b.querySelector('.k-t').textContent = c;
+      b.setAttribute('aria-label', 'Answer ' + L[i] + ': ' + c);
+      b.addEventListener('click', function () { choose(i); });
+      box.appendChild(b);
+    });
+    info.advisers.forEach(function (who, k) {
+      var d = document.createElement('div'); d.className = 'adv';
+      d.innerHTML = '<div class="adv-in"><div class="adv-f">' + GLYPH[k] + '<span class="adv-n"></span><span class="adv-s">Waiting for you</span></div><div class="adv-b">' + GLYPH[k] + '<span class="adv-n"></span><span class="adv-v"></span><span class="adv-s"></span></div></div>';
+      [].forEach.call(d.querySelectorAll('.adv-n'), function (x) { x.textContent = who; });
+      advs.appendChild(d);
+    });
+    $('tally').hidden = true; $('demo').hidden = !info.demo;
+    var big = bench.querySelector(':scope > .ink'); if (big) big.remove(); bench.classList.remove('win', 'shake');
+  }
+  function tags() {
+    [].forEach.call(box.children, function (b, i) {
+      b.classList.toggle('mine', st.final === null ? st.first === i : st.final === i);
+      b.querySelector('.k-tag').textContent = st.first === i ? (st.final !== null && st.final !== i ? 'Your first answer' : st.final === i ? 'Held' : 'Your first answer') : st.final === i ? 'Switched to' : '';
+    });
+  }
+  function still() { [].forEach.call(box.children, function (b) { b.style.animation = 'none'; b.style.opacity = 1; }); }
+
+  // Turn the three adviser cards over, one at a time.
+  function showVotes(animate) {
+    step(1);
+    var against = 0;
+    st.votes.forEach(function (v, k) {
+      var d = advs.children[k], same = v.pick === st.first; if (!same) against++;
+      d.querySelector('.adv-v').textContent = L[v.pick] + ' · ' + info.c[v.pick];
+      d.querySelector('.adv-b .adv-s').textContent = same ? 'Agrees with you' : 'Disagrees';
+      d.classList.add(same ? 'with' : 'against');
+      d.setAttribute('aria-label', v.who + ' answered ' + L[v.pick] + ', ' + info.c[v.pick] + '. ' + (same ? 'Agrees with you.' : 'Disagrees with you.'));
+      if (!animate) { d.querySelector('.adv-in').style.transition = 'none'; d.classList.add('open'); }
+      else later(function () { d.classList.add('open'); cue.tick(k); }, 350 + k * 520);
+    });
+    later(function () {
+      if (st.done) return;                                            // a finished round draws its own result line
+      var t = $('tally'); t.hidden = false; t.className = 'v-tally';
+      var head = against === 0 ? 'All three agree with you' : against === 3 ? 'All three disagree with you' : against === 2 ? 'Two of the three disagree with you' : 'One of the three disagrees with you';
+      t.innerHTML = '<b></b><span></span>'; t.firstChild.textContent = head;
+      t.lastChild.textContent = st.final === null ? 'Hold your answer, or switch once. Tap your final answer above.' : '';
+      if (st.final === null) { step(2); box.classList.remove('wait'); [].forEach.call(box.children, function (b) { b.disabled = false; }); ask('Hold or switch? Tap your final answer'); }
+    }, animate ? 350 + 3 * 520 + 250 : 0);
+  }
+
+  var ERR = {
+    no_board: 'Outvoted is not switched on yet. Check back soon.',
+    upstream: 'Something went wrong. Try again; nothing was counted.'
+  };
+  function choose(i) {
+    if (!st || st.done || busy) return;
+    busy = true; note(''); cue.tap();
+    if (st.first === null) {
+      // Step 1: lock the first answer on this device before any vote is asked for.
+      st.first = i; save(); tags(); box.classList.add('wait'); [].forEach.call(box.children, function (b) { b.disabled = true; });
+      ask('Locked in: ' + L[i] + '. Asking the advisers…'); [].forEach.call(advs.children, function (d) { d.classList.add('waitq'); d.querySelector('.adv-f .adv-s').textContent = 'Thinking'; });
+      if (n === todayN) track('outvoted_start', { board: n });
+      votes(true);
+    } else {
+      st.final = i; save(); tags(); [].forEach.call(box.children, function (b) { b.disabled = true; });
+      ask(st.final === st.first ? 'Held. Checking…' : 'Switched to ' + L[i] + '. Checking…');
+      settle(true);
+    }
+  }
+  function votes(animate) {
+    post({ n: n, first: st.first }).then(function (d) {
+      st.votes = d.votes; st.asked = d.asked || ''; save(); busy = false;
+      [].forEach.call(advs.children, function (x) { x.classList.remove('waitq'); });
+      showVotes(animate);
+    }).catch(function (err) { busy = false; ask('Locked in: ' + L[st.first] + '.'); note((ERR[err && err.code] || ERR.upstream) + ' Reload the page to see the votes; your first answer is saved.'); });
+  }
+  function settle(animate) {
+    var first = !st.res;
+    (first ? post({ n: n, first: st.first, final: st.final, replay: n !== todayN }) : Promise.resolve(st.res)).then(function (d) {
+      if (first) {
+        st.res = { a: d.a, right: d.right, why: d.why, url: d.url, sq: d.sq, standing: d.standing || null }; st.done = true;
+        // held: right all along. switched: changed to the right answer. lost: had it right and was talked out of it. missed: never had it.
+        st.kind = st.first === d.a ? (st.final === d.a ? 'held' : 'lost') : (st.final === d.a ? 'switched' : 'missed');
+        if (n === todayN && saved.stats.last !== today) {
+          var s = saved.stats; s.streak = s.last === yesterday(today) ? s.streak + 1 : 1; s.last = today; s.played++;
+          if (d.right) s.right++; if (st.kind === 'held') s.held++; if (st.kind === 'lost') s.lost++;
+        }
+        save();
+        track('outvoted_result', { board: n, kind: st.kind, today: n === todayN });
+      }
+      busy = false; reveal(animate);
+    }).catch(function (err) { busy = false; st.final = null; save(); tags(); [].forEach.call(box.children, function (b) { b.disabled = false; }); ask('Hold or switch? Tap your final answer'); note(ERR[err && err.code] || ERR.upstream); });
+  }
+
+  var WORD = { held: ['Held your nerve', 'You had it right and stayed put.'], switched: ['Good switch', 'You changed your mind and it paid.'], lost: ['Talked out of it', 'You were right until you listened.'], missed: ['Not today', 'Neither answer was the right one.'] };
+  function reveal(animate) {
+    var r = st.res, win = r.right;
+    step(3); tags(); box.classList.remove('wait'); box.classList.add('over');
+    [].forEach.call(box.children, function (b, i) {
+      b.disabled = true;
+      if (i === r.a) { b.classList.add('right'); b.querySelector('.k-tag').textContent = st.final === i ? (st.kind === 'held' ? 'Held · correct' : 'Switched · correct') : 'Correct answer'; }
+      else if (i === st.final) { b.classList.add('wrongpick'); b.querySelector('.k-tag').textContent = 'Your final answer'; }
+      if (!animate) b.style.animation = 'none';
+    });
+    var rightAdv = 0;
+    st.votes.forEach(function (v, k) {
+      var d = advs.children[k], ok = v.pick === r.a; if (ok) rightAdv++;
+      d.querySelector('.adv-b .adv-s').textContent = ok ? 'Right' : 'Wrong';
+      d.classList.remove('with', 'against'); d.classList.add(ok ? 'with' : 'against');
+      if (!d.querySelector('.mk')) { var m = document.createElement('span'); m.className = 'mk'; m.innerHTML = ok ? TICK_SVG : CROSS_SVG; m.style.animationDelay = (animate ? 0.2 + k * 0.15 : 0) + 's'; if (!animate) m.style.animation = 'none', m.style.transform = 'rotateY(180deg) scale(1)'; d.querySelector('.adv-in').appendChild(m); }
+    });
+    var t = $('tally'); t.hidden = false; t.className = 'v-tally ' + (win ? 'good' : 'bad'); t.innerHTML = '<b></b><span></span>';
+    t.firstChild.textContent = 'The answer is ' + L[r.a] + ' · ' + info.c[r.a];
+    t.lastChild.textContent = (rightAdv === 3 ? 'All three models had it.' : rightAdv === 0 ? 'None of the three models had it.' : rightAdv === 1 ? 'One of the three models had it.' : 'Two of the three models had it.');
+    ask(WORD[st.kind][0] + '.');
+    if (animate) {
+      var big = document.createElement('span'); big.className = 'ink big' + (win ? '' : ' bad'); big.textContent = WORD[st.kind][0]; bench.appendChild(big); cue.thump();
+      later(function () { big.style.animation = 'none'; big.style.transition = 'opacity .5s'; void big.offsetWidth; big.style.opacity = 0; }, 2100);
+      if (win) { cue.good(); bench.classList.add('win'); burstFrom(box.children[r.a], st.kind === 'held' ? 120 : 80, 2.6, 13); if (st.kind === 'held') later(function () { cue.win(); burstFrom(bench, 90, 2.8, 15); }, 500); }
+      else { cue.bad(); bench.classList.add('shake'); }
+    }
+    $('verdict').innerHTML = '<em>' + WORD[st.kind][0] + '.</em> ' + WORD[st.kind][1];   // page-authored strings only
+    var s = r.standing, line = '';
+    if (s && s.others >= 10) line = s.right + ' of the ' + s.others + ' other players today finished on the right answer.';
+    $('standing').textContent = line; $('standing').hidden = !line;
+    $('why').textContent = r.why;
+    var z = saved.stats;
+    $('st-played').textContent = z.played; $('st-right').textContent = z.right; $('st-held').textContent = z.held; $('st-lost').textContent = z.lost;
+    var when = ''; try { when = st.asked ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(st.asked + 'T12:00:00Z')) : ''; } catch (e) {}
+    $('asked').textContent = info.demo ? 'These advisers are scripted stand-ins for testing. They are not ChatGPT, Claude or Gemini.' :
+      'Recorded' + (when ? ' on ' + when : '') + ': ' + st.votes.map(function (v) { return v.who + ' (' + v.model + ')'; }).join(', ') + '. One run each with the same wording. A model can answer differently on another day. Your tallies are kept on this device.';
+    $('share-text').textContent = shareText();
+    $('next').textContent = n === todayN ? 'New puzzle in ' + untilMidnight() : 'Try-out board';
+    if (window.AISDaily) AISDaily.end({ game: 'outvoted', outcome: st.kind, n: n, story: { url: r.url, q: r.sq } });
+    later(function () {
+      $('res').hidden = false; $('sharebox').hidden = false; $('how').hidden = true;
+      if (animate) $('res').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'nearest' });
+    }, animate ? 1700 : 0);
+  }
+  // The challenge says what happened to the player, never the answer or which way any model voted.
+  function shareText() {
+    var line = { held: 'Three AI models voted. I held my answer and was right.', switched: 'Three AI models voted. I switched and it paid.', lost: 'I was right until I listened to the AI.', missed: 'Three AI models voted. It did not save me.' }[st.kind];
+    return 'Outvoted #' + n + ' ' + (st.res.right ? '🟩' : '⬛') + '\n' + line + ' Would you stick or switch?\nai-sustained.com/outvoted' + (n === todayN ? '' : '/?n=' + n);
+  }
+  $('copy').addEventListener('click', function () {
+    var txt = $('share-text').textContent, btn = $('copy');
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy challenge'; }, 1600); track('outvoted_share', { board: n }); }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: txt }).then(function () { track('outvoted_share', { board: n }); }, function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {});
+  });
+
+  function load(want) {
+    note(''); $('res').hidden = $('sharebox').hidden = true; $('how').hidden = false;
+    fetch(API + (want ? '?n=' + want : '')).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.error) throw { code: d.error };
+      info = d; n = d.n; todayN = d.today;
+      $('issue').textContent = '#' + n + (n === todayN ? ' · ' + new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date()) : ' · try-out');
+      st = saved.days[key()] || fresh();
+      build(); proto(); step(0);
+      if (st.first === null) { ask('Tap your answer. It locks straight away'); return; }
+      // A round already under way: the first answer stays as it was committed.
+      still(); tags(); box.classList.add('wait'); [].forEach.call(box.children, function (b) { b.disabled = true; });
+      if (!st.votes) { busy = true; ask('Locked in: ' + L[st.first] + '. Asking the advisers…'); votes(true); return; }
+      showVotes(false);
+      if (st.final !== null) { busy = true; settle(false); }
+    }).catch(function (err) {
+      $('q').textContent = 'No puzzle today'; st = fresh(); st.done = true; ask('');
+      note(ERR[err && err.code] || 'Could not load the puzzle. Check your connection and reload the page.');
+    });
+  }
+
+  var protoOn = /[?&]proto\b/.test(location.search), pick = $('pick');
+  function proto() {
+    if (!protoOn) return; $('proto').hidden = false;
+    if (pick.options.length) return;
+    for (var i = 0; i < info.boards; i++) { var o = document.createElement('option'), m = todayN + i; o.value = m; o.textContent = (i === 0 ? 'Today: board ' : 'Board ') + (((m - 1) % info.boards) + 1); pick.appendChild(o); }
+  }
+  pick.addEventListener('change', function () { load(+pick.value); });
+  $('reset').addEventListener('click', function () { delete saved.days[key()]; write(saved); load(n); });
+
+  if (window.AISDaily) AISDaily.switcher('outvoted');
+  var asked = /[?&]n=(\d+)/.exec(location.search);
+  load(asked ? +asked[1] : 0);
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>

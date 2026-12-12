@@ -22,7 +22,9 @@
   var ICON = {
     penalty: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="var(--forest, #1B4332)"/></svg>',
     oneshot: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.35"/><path d="M12 3a9 9 0 0 1 8.6 11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
-    hundred: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1" fill="currentColor"/></svg>'
+    hundred: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1" fill="currentColor"/></svg>',
+    stoppress: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 9h10M7 13h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.5 15.5l5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    outvoted: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3.2" fill="currentColor"/><circle cx="18" cy="7" r="3.2" fill="currentColor"/><circle cx="12" cy="17" r="3.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
   };
   var GAMES = [
     { id: 'penalty', name: 'Penalty', short: 'Penalty', url: '/penalty/', play: 'switch_penalty', live: true,
@@ -30,7 +32,13 @@
     { id: 'oneshot', name: 'Rate My Prompt', short: 'Rate My Prompt', url: '/one-shot/', play: 'switch_rmp', live: true,
       pitch: 'One prompt, marked out of 100' },
     { id: 'hundred', name: 'Asked 100 Times', short: '100 Times', url: '/100/', play: 'switch_hundred', live: true,
-      pitch: "Guess the AI's top five answers" }
+      pitch: "Guess the AI's top five answers" },
+    { id: 'stoppress', name: 'Stop Press', short: 'Stop Press', url: '/stop-press/', play: 'switch_stoppress', live: true,
+      pitch: 'Three headlines, one wrong word in each' },
+    // Outvoted stays off until scripts/outvoted-run.mjs has recorded the three models' answers (see the notes in
+    // functions/api/outvoted.js). Then change false to true here: that is the only switch.
+    { id: 'outvoted', name: 'Outvoted', short: 'Outvoted', url: '/outvoted/', play: 'switch_outvoted', live: false,
+      pitch: 'Would you switch if the AI disagreed?' }
   ];
 
   function today() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); }
@@ -57,6 +65,19 @@
       if (m.done || m.lives <= 0 || (m.found || []).length === 5) return { status: 'done', line: 'You scored ' + sc, score: sc };
       if ((m.found || []).length || m.lives < 3) return { status: 'progress', line: (m.found || []).length + ' of 5 found, ' + s(m.lives, 'life', 'lives') + ' left' };
       return null;
+    },
+    stoppress: function (d) {
+      var m = (read('stoppress:v1').days || {})[d];
+      if (!m || !(m.picks || []).length) return null;
+      if (m.done || m.picks.length >= 3) return { status: 'done', line: 'You caught ' + m.score + ' of 3', score: m.score + '/3' };
+      return { status: 'progress', line: m.picks.length + ' of 3 drafts checked' };
+    },
+    outvoted: function (d) {
+      var m = (read('outvoted:v1').days || {})[d];
+      if (!m || m.first === null || m.first === undefined) return null;
+      var W = { held: 'Held and right', switched: 'Switched and right', lost: 'Talked out of it', missed: 'Not today' };
+      if (m.done && m.res) return { status: 'done', line: W[m.kind] || 'Played', score: m.res.right ? 'right' : 'wrong' };
+      return { status: 'progress', line: 'First answer locked in' };
     }
   };
   function live() { return GAMES.filter(function (g) { return g.live; }); }
@@ -90,8 +111,10 @@
   var css = [
     '.games a .g-done{width:13px;height:13px;flex:none;margin-left:-2px}',
     '.games a[data-status="progress"]::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85;flex:none}',
-    '.games.g-many{flex-wrap:wrap;border-radius:18px}.games.g-many a{flex:1 1 30%;min-height:36px}',
-    '@media (max-width:560px){.games.g-many a{flex-direction:column;gap:5px;padding:9px 4px 8px;white-space:normal;text-align:center;line-height:1.25;letter-spacing:.1em;font-size:9.5px;border-radius:14px}.games.g-many a .g-done{margin:0;position:absolute;top:5px;right:6px}.games.g-many a{position:relative}}',
+    '.games.g-many{border-radius:20px}.games.g-many a{position:relative;flex:1 1 0;min-width:0;flex-direction:column;gap:6px;padding:10px 3px 9px;white-space:normal;text-align:center;line-height:1.25;letter-spacing:.08em;font-size:9.5px;border-radius:16px}',
+    '.games.g-many svg{display:block;width:16px;height:16px}.games.g-many a .g-done{position:absolute;top:5px;right:5px;margin:0;width:12px;height:12px}',
+    '.games.g-many a[data-status="progress"]::after{position:absolute;top:8px;right:8px}',
+    '@media (max-width:380px){.games.g-many a{font-size:8.5px;letter-spacing:.04em}}',
     '.d-story{display:block;width:100%;text-align:left;text-decoration:none;color:var(--paper,#F2ECD9);border:1px solid rgba(232,255,58,.5);border-radius:14px;padding:15px 16px 14px;background:linear-gradient(180deg,rgba(232,255,58,.1),rgba(232,255,58,.03));transition:border-color .2s,background .2s,transform .2s}',
     '.d-story:hover,.d-story:focus-visible{border-color:var(--acid,#E8FF3A);background:rgba(232,255,58,.14);outline:none;transform:translateY(-1px)}',
     '.d-story .ds-k{display:block;font:600 10px/1.3 var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--acid,#E8FF3A)}',
@@ -159,6 +182,7 @@
     penalty: { won: ['/articles/A-British-Prompt/', '/articles/ai-curious/'], lost: ['/articles/ai-made-simple/', '/articles/ai-curious/'] },
     oneshot: { high: ['/case-studies/teach-it-once/', '/articles/A-British-Prompt/'], brief: ['/articles/ai-made-simple/', '/articles/ai-curious/'], style: ['/articles/A-British-Prompt/', '/articles/slop-or-supper/'] },
     hundred: { any: ['/articles/ai-before-the-gp/', '/articles/ai-made-simple/'] }
+    // Stop Press and Outvoted name their own story for each round, from the function that serves them.
   };
   var index = null;
   function pages() {
@@ -263,7 +287,16 @@
     next(opt.nextMount || document.getElementById('d-next'), opt.game);
     switcher();
   }
+  function cards() {
+    var n = 0, grid = null;
+    document.querySelectorAll('[data-daily-card]').forEach(function (c) {
+      var g = game(c.getAttribute('data-daily-card')), on = !!(g && g.live);
+      c.hidden = !on; if (on) n++; grid = c.parentNode;
+    });
+    if (grid) grid.setAttribute('data-n', n);
+  }
+  cards();
   onChange(function () { switcher(); if (ended) next(ended.nextMount || document.getElementById('d-next'), ended.game); });
 
-  window.AISDaily = { today: today, state: state, games: live, game: game, switcher: switcher, end: end, onChange: onChange, untilMidnight: untilMidnight, _games: GAMES, _read: READ, _icon: ICON, _stories: STORIES, _q: Q };
+  window.AISDaily = { cards: cards, today: today, state: state, games: live, game: game, switcher: switcher, end: end, onChange: onChange, untilMidnight: untilMidnight, _games: GAMES, _read: READ, _icon: ICON, _stories: STORIES, _q: Q };
 })();
