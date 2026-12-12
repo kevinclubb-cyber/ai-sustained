@@ -464,6 +464,9 @@ def load():
                 "sources": sources,
                 "updates": updates,
                 "related": str(fm.get("related") or "").strip(),
+                "first_reported": str(fm.get("first_reported") or "").strip(),
+                "card_deck": str(fm.get("card_deck") or "").strip(),
+                "more": strs(fm.get("more")),
                 "film": film if film["url"] and film["title"] else None,
                 "why": str(fm.get("why") or "").strip(),
                 "next": strs(fm.get("next")),
@@ -677,6 +680,9 @@ AUTHOR = {"@type": "Person", "name": "Kevin Clubb", "url": "https://kevinclubb.c
 # ------------------------------------------------------------ story sections
 def stage(s):
     times = f'<time datetime="{iso(s["published"])}">Published {uk_time(s["published"])}</time>'
+    if s["first_reported"]:
+        # who broke the story and when, for a story first reported elsewhere (first_reported:, 12 Dec 2026)
+        times += f'<span class="first">{show(s["first_reported"])}</span>'
     if s["updated"]:
         times += f'<time class="upd" datetime="{iso(s["updated"])}">Last updated {uk_time(s["updated"])}</time>'
     topic = f'<span class="tag" style="--i:3"><i></i>{show(s["topic"])}</span>' if s["topic"] else ""
@@ -872,7 +878,8 @@ def share_row(s):
 
 def card(s, i=0, lead=False):
     h = "h2" if lead else "h3"
-    deck = f'<p class="card-deck">{show(s["deck"])}</p>' if lead and s["deck"] else ""
+    card_deck = s["card_deck"] or s["deck"]
+    deck = f'<p class="card-deck">{show(card_deck)}</p>' if lead and card_deck else ""
     impact = f'<p class="card-impact"><b>{show(CFG["impact_label"])}:</b> {show(s["impact"])}</p>' if s["impact"] else ""
     go = '<span class="b3d" aria-hidden="true">Read the story</span>' if lead else '<span class="go" aria-hidden="true">Read</span>'
     # data-pub and data-at (the last change) let "Remember my place" mark what is new since a reader's last visit
@@ -1048,7 +1055,15 @@ def story_page(s, stories):
     story_right = hear(s, "story") or f'<span class="sec-n">{s["read"]} min read</span>'
 
     others = [o for o in stories if o is not s]
-    others = ([o for o in others if s["topic"] and o["topic"] == s["topic"]] + [o for o in others if not s["topic"] or o["topic"] != s["topic"]])[:3]
+    others = [o for o in others if s["topic"] and o["topic"] == s["topic"]] + [o for o in others if not s["topic"] or o["topic"] != s["topic"]]
+    if s["more"]:
+        by_slug = {o["slug"]: o for o in others}
+        for x in s["more"]:
+            if x not in by_slug:
+                print(f"  note: {s['file']}: more: no story with the slug {x}", file=sys.stderr)
+        picked = [by_slug[x] for x in s["more"] if x in by_slug]
+        others = picked + [o for o in others if o not in picked]
+    others = others[:3]
     more = ""
     if others:
         more = (
