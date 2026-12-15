@@ -937,9 +937,44 @@ html:not(.js) .mini{display:none}
 @keyframes passCall{0%,100%{transform:none}22%{transform:rotate(-1.1deg) scale(1.012)}55%{transform:rotate(.8deg) scale(1.012)}}
 .pass-off .pass,.pass-off .pass-tag,.pass[hidden],.pass-tag[hidden]{display:none}
 /* the pointer in the hero: a label like its neighbours, butter so it reads as the pass, and it is a link */
-a.pass-tag{text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#FDFADC,var(--butter));border-color:rgba(133,122,31,.38);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55);transition:filter .15s}
+a.pass-tag{position:relative;text-decoration:none;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#FDFADC,var(--butter));border-color:rgba(133,122,31,.38);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55);transition:filter .15s}
 a.pass-tag:hover{filter:brightness(1.05) saturate(1.15)}
 a.pass-tag svg{flex:none;color:var(--butter-d)}
+/* The hop (Kevin, 15 Dec 2026: "jump up off the page, perhaps enlarge a little bit, and drop back down into the
+   floating mode"). One loop of 7s: it floats with its neighbours, crouches, jumps and swells, lands with a squash,
+   and a ring of butter light spreads from it as it settles. A shine crosses it at the top of the jump. The jump is
+   16px because the label can sit in the stage's first row, 20px under an edge that crops. The first jump comes
+   about a second and a half after the page opens. A pointer over it holds it still so it is easy to press. */
+.tags a.pass-tag{animation:passHop 7s ease-in-out -3.4s infinite;transform-origin:50% 100%;will-change:transform}
+@keyframes passHop{
+  0%,100%{transform:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55),0 0 0 0 rgba(232,255,58,0)}
+  28%{transform:translateY(-10px) rotate(4deg)}
+  56%{transform:none;animation-timing-function:ease-out}
+  61%{transform:translateY(2px) scale(1.07,.86);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  70%{transform:translateY(-16px) scale(1.16) rotate(-4deg);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 24px 20px -10px rgba(140,130,40,.5),0 0 0 0 rgba(232,255,58,0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  78%{transform:translateY(1px) scale(1.12,.88);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 8px 12px -8px rgba(140,130,40,.55),0 0 0 0 rgba(232,255,58,.85)}
+  84%{transform:translateY(-4px) scale(.98,1.05)}
+  90%{transform:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55),0 0 0 13px rgba(232,255,58,0)}
+}
+a.pass-tag::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);pointer-events:none;animation:passTagShine 7s linear -3.4s infinite}
+@keyframes passTagShine{0%,62%{left:-70%}80%,100%{left:140%}}
+@media(hover:hover){.tags a.pass-tag:hover,.tags a.pass-tag:hover::after{animation-play-state:paused}}
+.tags a.pass-tag:focus-visible{animation:none}
+/* The landing (Kevin, 15 Dec 2026: "treat it like they've been disturbed by something being dropped into the
+   sky, into that pool"). Where the fluid pattern runs, the ripple is the pattern itself: news.js drops the label
+   into it (AISFluid.drop) and the rings spread through the moving colours, right across the stage. Nothing is
+   drawn on top there. Only where there is no WebGL do these two soft rings stand in, in the stage's own tone. */
+.pass-hop{position:relative;display:inline-flex;flex:none}
+.pass-hop[hidden],.pass-off .pass-hop{display:none}
+.pass-splash{position:absolute;left:50%;bottom:-3px;width:0;height:0;pointer-events:none}
+.fx-on .pass-splash{display:none}
+.pass-splash b{position:absolute;left:0;top:0;width:520px;height:384px;margin:-192px 0 0 -260px;border-radius:50%;border:2px solid var(--tone-d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 0 0 3px rgba(255,255,255,.4);opacity:0;transform:scale(.05);animation:passRipple 7s linear -3.4s infinite}
+.pass-splash b+b{animation-name:passRipple2}
+@keyframes passRipple{0%,78%{opacity:0;transform:scale(.05)}80%{opacity:.34}100%{opacity:0;transform:scale(1)}}
+@keyframes passRipple2{0%,82%{opacity:0;transform:scale(.05)}84%{opacity:.22}100%{opacity:0;transform:scale(.72)}}
+html.motion-off .tags a.pass-tag,html.motion-off a.pass-tag::after{animation:none!important}
+html.motion-off .pass-splash{display:none}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .pass-splash{display:none}}
 @media(max-width:619px){
   .pass{--sh:50px}
   .pass-in{grid-template-columns:minmax(0,1fr);
@@ -1011,7 +1046,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="stage t-lilac" data-par data-fx="contours" data-fx-seed="18">
       <i class="pat pat-stripes" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:3"><i></i>AI safety</span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:4"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Free pass</a></div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:3"><i></i>AI safety</span><span class="pass-hop"><span class="pass-splash" aria-hidden="true"><b></b><b></b></span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:4"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Free pass</a></span></div>
         <div class="times"><time datetime="2026-12-15T13:00:00Z">Published 15 Dec 2026, 13:00 GMT</time></div>
         <div class="splash">
           <div class="numwrap"><i class="burst" aria-hidden="true"></i><span class="num num--s" data-count style="--i:0;--em:4.54">6 months</span><p class="num-label">until “an AI catastrophe in one form or another”, says Finland’s president</p></div>
@@ -1175,7 +1210,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    threads (fine bending filaments) and marble (pastel liquid folds).
    Kept gentle on purpose: fixed composition, no zooms or flashes, 30 frames a second at most, a capped
    drawing size, paused when off screen, in a hidden tab, when the reader presses Pause motion, and still
-   by default for readers who ask their device for less motion. */
+   by default for readers who ask their device for less motion.
+   One surface can also take a drop (AISFluid.drop): rings spread through its pattern like water, then settle. */
 (function (w, d) {
   'use strict';
   if (w.AISFluid) return;   // loaded once, even where the page script is run again
@@ -1185,6 +1221,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var MAX_PIXELS = 560000;   // drawing size cap for one surface
   var MAX_DPR = 1.5;
   var FRAME_MS = 1000 / 30;
+  var DROP_LIFE = 7;         // seconds a drop's rings last
 
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
@@ -1205,6 +1242,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     'uniform float G;',         // how far the strong area reaches (0 = everywhere)
     'uniform float K;',         // strength left outside that reach
     'uniform vec3 C0,C1,C2,C3,C4;',
+    'uniform vec3 D;',          // a drop in the pool: where it fell (drawing pixels from the top left) and its age in seconds; age below 0 = none
+    'uniform float Q;',         // drawing pixels for one CSS pixel
     'float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
     'vec2 hash2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}',
     'vec2 grad(vec2 i){float t=6.2831853*hash(i);return vec2(cos(t),sin(t));}',
@@ -1218,8 +1257,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* strength falls away from the focus point, so text areas stay calm */
     'float reach(vec2 st){if(G<=0.)return 1.;float q=distance(st*vec2(R.x/R.y,1.),F*vec2(R.x/R.y,1.));return mix(K,1.,1.-smoothstep(G*.35,G,q));}',
     'vec3 pattern(vec2 p,vec2 st,vec2 c1);',
-    'void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 st=fc/R;vec2 p=fc/Z+vec2(S*7.31,S*3.17);',
+    /* The drop. Rings travel out from where it fell at 150 CSS pixels a second, long waves in front and shorter
+       ones behind as on real water, each ring losing height as it widens and as the pool settles. The pattern is
+       looked up a few pixels along the slope of the water (refraction), and the slope facing the light is
+       brightened while the far side is shaded, so the page's own colours bend and glint: nothing is drawn on top. */
+    'void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float lit=0.;',
+    ' if(D.z>=0.){vec2 dv=(fc-D.xy)/Q;dv.y*=1.35;float r=length(dv)+.001;float t=D.z;float front=150.*t;',
+    '  float back=front-r;',                                                   // how far behind the leading ring this pixel is
+    '  float env=smoothstep(-26.,14.,back)*exp(-max(back,0.)/(210.+70.*t));',  // nothing ahead of the front, a fading train behind it
+    '  env*=exp(-t/5.2)*(1.-smoothstep(5.4,7.,t))/sqrt(1.+r/320.);',            // the pool settles; wide rings are lower
+    '  env*=smoothstep(0.,16.,r);',                                            // calm right under the thing that fell
+    '  float k=6.2831853/(46.+r*.04+back*.05);',                               // wavelength: about 46 px, longer far out
+    '  float slope=cos(k*back)*env;',
+    '  vec2 dir=dv/r;fc+=dir*slope*17.*Q;',
+    '  lit=slope*dot(dir,vec2(-.55,-.83))+.35*slope*slope;}',
+    ' vec2 st=fc/R;vec2 p=fc/Z+vec2(S*7.31,S*3.17);',
     ' vec3 col=pattern(p,st,vec2(cos(P),sin(P)));',
+    ' col=col*(1.-.34*max(-lit,0.))+(1.-col)*.95*max(lit,0.);',
     ' float n=hash(gl_FragCoord.xy+S);',                       // still grain: takes the band edge off soft blends
     ' gl_FragColor=vec4(col+(n-.5)*.012,1.);}'
   ].join('\n');
@@ -1392,7 +1446,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     gl.deleteShader(v); gl.deleteShader(f);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { var m2 = gl.getProgramInfoLog(prog); gl.deleteProgram(prog); throw new Error(m2 || 'link'); }
     var u = {};
-    ['R', 'P', 'S', 'Z', 'A', 'F', 'G', 'K', 'C0', 'C1', 'C2', 'C3', 'C4'].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
+    ['R', 'P', 'S', 'Z', 'A', 'F', 'G', 'K', 'D', 'Q', 'C0', 'C1', 'C2', 'C3', 'C4'].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
     return { prog: prog, u: u };
   }
 
@@ -1409,7 +1463,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return gl;
   }
 
-  function draw(gl, p, o, width, height, ratio, phase) {
+  function draw(gl, p, o, width, height, ratio, phase, drop) {
     gl.viewport(0, 0, width, height);
     gl.useProgram(p.prog);
     gl.uniform2f(p.u.R, width, height);
@@ -1420,6 +1474,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     gl.uniform2f(p.u.F, o.focus[0], o.focus[1]);
     gl.uniform1f(p.u.G, o.reach);
     gl.uniform1f(p.u.K, o.calm);
+    gl.uniform1f(p.u.Q, ratio);
+    if (drop) gl.uniform3f(p.u.D, drop.x * ratio, drop.y * ratio, drop.age); else gl.uniform3f(p.u.D, 0, 0, -1);
     for (var i = 0; i < 5; i++) gl.uniform3f(p.u['C' + i], o.colours[i][0], o.colours[i][1], o.colours[i][2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -1493,7 +1549,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var s = size(this.el, this.scale);
     if (this.canvas.width !== s.w || this.canvas.height !== s.h) { this.canvas.width = s.w; this.canvas.height = s.h; }
     else if (!force && !this.raf) return;
-    draw(this.gl, this.p, this.o, s.w, s.h, s.ratio, (this.t / CYCLE) * TAU);
+    var drop = null;
+    if (this.dropAt) {
+      var age = ((w.performance && performance.now ? performance.now() : Date.now()) - this.dropAt) / 1000;
+      if (age >= 0 && age < DROP_LIFE) drop = { x: this.dropX, y: this.dropY, age: age }; else this.dropAt = 0;
+    }
+    draw(this.gl, this.p, this.o, s.w, s.h, s.ratio, (this.t / CYCLE) * TAU, drop);
+  };
+  /* Something lands in this surface at x, y (CSS pixels from its top left). Only while it is moving. */
+  Surface.prototype.drop = function (x, y) {
+    if (!this.raf) return false;
+    this.dropX = x; this.dropY = y; this.dropAt = w.performance && performance.now ? performance.now() : Date.now();
+    return true;
   };
   Surface.prototype.wake = function () {
     var self = this;
@@ -1662,6 +1729,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       userPaused = !!on;
       if (!on) allowed = true;   // pressing Play is the reader's own choice, also with reduced motion set
       wakeAll();
+    },
+    /* Drop something into the surface drawn on el, at a point given in viewport coordinates. The rings spread
+       through the pattern itself. Returns false where there is nothing to disturb (no WebGL, paused, off screen). */
+    drop: function (el, clientX, clientY) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].el === el && list[i].drop) { var r = el.getBoundingClientRect(); return list[i].drop(clientX - r.left, clientY - r.top); }
+      }
+      return false;
     },
     paused: function () { return userPaused || !allowed; },
     count: function () { return list.length; },
@@ -2366,6 +2441,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   (function () {
     var box = $('[data-pass]'), tag = $('[data-pass-go]');
     if (!box) return;
+    var tagBox = tag && (tag.closest('.pass-hop') || tag);   /* the label and its splash, hidden together */
     var HS = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/148698319/fb5e2a95-a0e8-44c1-9529-571631ff2843';
     var form = $('[data-pass-form]', box), inp = $('input', form), go = $('button', form), st = $('[data-pass-status]', box), src = box.getAttribute('data-pass-source') || 'news';
     function keep(v) { try { localStorage.setItem('ais:mail', JSON.stringify(v)); } catch (e) {} }
@@ -2379,8 +2455,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (x) { inp.focus(); } }, still() ? 0 : 650);
       track('select_content', { content_type: 'news_cta', content_id: 'pass_tag' });
     });
+    /* The landing. The label's hop is a CSS loop (passHop, 7s); at 78% of it the label meets the ground, and the
+       moving pattern behind it takes a drop there (AISFluid.drop), so the rings always start under the label
+       whatever the loop has been through (a pointer holding it, a tab hidden). The label's own clock is read
+       once a frame, only while its stage is on screen. Without WebGL there is nothing to disturb and nothing runs. */
+    (function () {
+      var stage = tag && tag.closest('.stage'), hop = tagBox;
+      if (!stage || !fluid || !fluid.drop || !tag.getAnimations || !('IntersectionObserver' in window)) return;
+      var LOOP = 7000, LAND = 0.78 * LOOP, seen = false, raf = 0, was = -1;
+      function clock() {
+        var as = tag.getAnimations(), i, a;
+        for (i = 0; i < as.length; i++) { a = as[i]; if (a.animationName === 'passHop' && a.currentTime != null) { var t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null; return t && t.progress != null ? t.progress * LOOP : -1; } }
+        return -1;
+      }
+      function tick() {
+        raf = seen && !d.hidden ? requestAnimationFrame(tick) : 0;
+        var now = clock();
+        if (now >= 0 && was >= 0 && was < LAND && now >= LAND && now - was < 400 && !hop.hidden) {
+          var r = hop.getBoundingClientRect();
+          fluid.drop(stage, r.left + r.width / 2, r.bottom - 2);
+        }
+        was = now;
+      }
+      function wake() { if (seen && !d.hidden && !raf) { was = -1; raf = requestAnimationFrame(tick); } }
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; wake(); }).observe(stage);
+      d.addEventListener('visibilitychange', wake);
+    })();
+
     $('[data-pass-no]', box).addEventListener('click', function () {
-      keep({ no: Date.now() }); box.hidden = true; if (tag) tag.hidden = true; root.classList.add('pass-off');
+      keep({ no: Date.now() }); box.hidden = true; if (tagBox) tagBox.hidden = true; root.classList.add('pass-off');
       track('news_pass_dismiss', { source: src });
     });
     form.addEventListener('submit', function (e) {
@@ -2393,7 +2496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         context: { pageUri: location.href, pageName: d.title } }) })
         .then(function (r) {
           if (!r.ok) throw 0;
-          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tag) tag.hidden = true;
+          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tagBox) tagBox.hidden = true;
           track('generate_lead', { source: src });
         })
         .catch(function () { go.disabled = false; say('fail', true); });
