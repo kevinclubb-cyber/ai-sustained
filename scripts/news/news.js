@@ -704,6 +704,33 @@
       setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (x) { inp.focus(); } }, still() ? 0 : 650);
       track('select_content', { content_type: 'news_cta', content_id: 'pass_tag' });
     });
+    /* The landing. The label's hop is a CSS loop (passHop, 7s); at 78% of it the label meets the ground, and the
+       moving pattern behind it takes a drop there (AISFluid.drop), so the rings always start under the label
+       whatever the loop has been through (a pointer holding it, a tab hidden). The label's own clock is read
+       once a frame, only while its stage is on screen. Without WebGL there is nothing to disturb and nothing runs. */
+    (function () {
+      var stage = tag && tag.closest('.stage'), hop = tagBox;
+      if (!stage || !fluid || !fluid.drop || !tag.getAnimations || !('IntersectionObserver' in window)) return;
+      var LOOP = 7000, LAND = 0.78 * LOOP, seen = false, raf = 0, was = -1;
+      function clock() {
+        var as = tag.getAnimations(), i, a;
+        for (i = 0; i < as.length; i++) { a = as[i]; if (a.animationName === 'passHop' && a.currentTime != null) { var t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null; return t && t.progress != null ? t.progress * LOOP : -1; } }
+        return -1;
+      }
+      function tick() {
+        raf = seen && !d.hidden ? requestAnimationFrame(tick) : 0;
+        var now = clock();
+        if (now >= 0 && was >= 0 && was < LAND && now >= LAND && now - was < 400 && !hop.hidden) {
+          var r = hop.getBoundingClientRect();
+          fluid.drop(stage, r.left + r.width / 2, r.bottom - 2);
+        }
+        was = now;
+      }
+      function wake() { if (seen && !d.hidden && !raf) { was = -1; raf = requestAnimationFrame(tick); } }
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; wake(); }).observe(stage);
+      d.addEventListener('visibilitychange', wake);
+    })();
+
     $('[data-pass-no]', box).addEventListener('click', function () {
       keep({ no: Date.now() }); box.hidden = true; if (tagBox) tagBox.hidden = true; root.classList.add('pass-off');
       track('news_pass_dismiss', { source: src });

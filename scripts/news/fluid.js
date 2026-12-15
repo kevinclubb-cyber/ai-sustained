@@ -5,7 +5,8 @@
    threads (fine bending filaments) and marble (pastel liquid folds).
    Kept gentle on purpose: fixed composition, no zooms or flashes, 30 frames a second at most, a capped
    drawing size, paused when off screen, in a hidden tab, when the reader presses Pause motion, and still
-   by default for readers who ask their device for less motion. */
+   by default for readers who ask their device for less motion.
+   One surface can also take a drop (AISFluid.drop): rings spread through its pattern like water, then settle. */
 (function (w, d) {
   'use strict';
   if (w.AISFluid) return;   // loaded once, even where the page script is run again
@@ -15,6 +16,7 @@
   var MAX_PIXELS = 560000;   // drawing size cap for one surface
   var MAX_DPR = 1.5;
   var FRAME_MS = 1000 / 30;
+  var DROP_LIFE = 7;         // seconds a drop's rings last
 
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
@@ -35,6 +37,8 @@
     'uniform float G;',         // how far the strong area reaches (0 = everywhere)
     'uniform float K;',         // strength left outside that reach
     'uniform vec3 C0,C1,C2,C3,C4;',
+    'uniform vec3 D;',          // a drop in the pool: where it fell (drawing pixels from the top left) and its age in seconds; age below 0 = none
+    'uniform float Q;',         // drawing pixels for one CSS pixel
     'float hash(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
     'vec2 hash2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}',
     'vec2 grad(vec2 i){float t=6.2831853*hash(i);return vec2(cos(t),sin(t));}',
@@ -48,8 +52,23 @@
     /* strength falls away from the focus point, so text areas stay calm */
     'float reach(vec2 st){if(G<=0.)return 1.;float q=distance(st*vec2(R.x/R.y,1.),F*vec2(R.x/R.y,1.));return mix(K,1.,1.-smoothstep(G*.35,G,q));}',
     'vec3 pattern(vec2 p,vec2 st,vec2 c1);',
-    'void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 st=fc/R;vec2 p=fc/Z+vec2(S*7.31,S*3.17);',
+    /* The drop. Rings travel out from where it fell at 150 CSS pixels a second, long waves in front and shorter
+       ones behind as on real water, each ring losing height as it widens and as the pool settles. The pattern is
+       looked up a few pixels along the slope of the water (refraction), and the slope facing the light is
+       brightened while the far side is shaded, so the page's own colours bend and glint: nothing is drawn on top. */
+    'void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float lit=0.;',
+    ' if(D.z>=0.){vec2 dv=(fc-D.xy)/Q;dv.y*=1.35;float r=length(dv)+.001;float t=D.z;float front=150.*t;',
+    '  float back=front-r;',                                                   // how far behind the leading ring this pixel is
+    '  float env=smoothstep(-26.,14.,back)*exp(-max(back,0.)/(210.+70.*t));',  // nothing ahead of the front, a fading train behind it
+    '  env*=exp(-t/5.2)*(1.-smoothstep(5.4,7.,t))/sqrt(1.+r/320.);',            // the pool settles; wide rings are lower
+    '  env*=smoothstep(0.,16.,r);',                                            // calm right under the thing that fell
+    '  float k=6.2831853/(46.+r*.04+back*.05);',                               // wavelength: about 46 px, longer far out
+    '  float slope=cos(k*back)*env;',
+    '  vec2 dir=dv/r;fc+=dir*slope*17.*Q;',
+    '  lit=slope*dot(dir,vec2(-.55,-.83))+.35*slope*slope;}',
+    ' vec2 st=fc/R;vec2 p=fc/Z+vec2(S*7.31,S*3.17);',
     ' vec3 col=pattern(p,st,vec2(cos(P),sin(P)));',
+    ' col=col*(1.-.34*max(-lit,0.))+(1.-col)*.95*max(lit,0.);',
     ' float n=hash(gl_FragCoord.xy+S);',                       // still grain: takes the band edge off soft blends
     ' gl_FragColor=vec4(col+(n-.5)*.012,1.);}'
   ].join('\n');
@@ -222,7 +241,7 @@
     gl.deleteShader(v); gl.deleteShader(f);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { var m2 = gl.getProgramInfoLog(prog); gl.deleteProgram(prog); throw new Error(m2 || 'link'); }
     var u = {};
-    ['R', 'P', 'S', 'Z', 'A', 'F', 'G', 'K', 'C0', 'C1', 'C2', 'C3', 'C4'].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
+    ['R', 'P', 'S', 'Z', 'A', 'F', 'G', 'K', 'D', 'Q', 'C0', 'C1', 'C2', 'C3', 'C4'].forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
     return { prog: prog, u: u };
   }
 
@@ -239,7 +258,7 @@
     return gl;
   }
 
-  function draw(gl, p, o, width, height, ratio, phase) {
+  function draw(gl, p, o, width, height, ratio, phase, drop) {
     gl.viewport(0, 0, width, height);
     gl.useProgram(p.prog);
     gl.uniform2f(p.u.R, width, height);
@@ -250,6 +269,8 @@
     gl.uniform2f(p.u.F, o.focus[0], o.focus[1]);
     gl.uniform1f(p.u.G, o.reach);
     gl.uniform1f(p.u.K, o.calm);
+    gl.uniform1f(p.u.Q, ratio);
+    if (drop) gl.uniform3f(p.u.D, drop.x * ratio, drop.y * ratio, drop.age); else gl.uniform3f(p.u.D, 0, 0, -1);
     for (var i = 0; i < 5; i++) gl.uniform3f(p.u['C' + i], o.colours[i][0], o.colours[i][1], o.colours[i][2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -323,7 +344,18 @@
     var s = size(this.el, this.scale);
     if (this.canvas.width !== s.w || this.canvas.height !== s.h) { this.canvas.width = s.w; this.canvas.height = s.h; }
     else if (!force && !this.raf) return;
-    draw(this.gl, this.p, this.o, s.w, s.h, s.ratio, (this.t / CYCLE) * TAU);
+    var drop = null;
+    if (this.dropAt) {
+      var age = ((w.performance && performance.now ? performance.now() : Date.now()) - this.dropAt) / 1000;
+      if (age >= 0 && age < DROP_LIFE) drop = { x: this.dropX, y: this.dropY, age: age }; else this.dropAt = 0;
+    }
+    draw(this.gl, this.p, this.o, s.w, s.h, s.ratio, (this.t / CYCLE) * TAU, drop);
+  };
+  /* Something lands in this surface at x, y (CSS pixels from its top left). Only while it is moving. */
+  Surface.prototype.drop = function (x, y) {
+    if (!this.raf) return false;
+    this.dropX = x; this.dropY = y; this.dropAt = w.performance && performance.now ? performance.now() : Date.now();
+    return true;
   };
   Surface.prototype.wake = function () {
     var self = this;
@@ -492,6 +524,14 @@
       userPaused = !!on;
       if (!on) allowed = true;   // pressing Play is the reader's own choice, also with reduced motion set
       wakeAll();
+    },
+    /* Drop something into the surface drawn on el, at a point given in viewport coordinates. The rings spread
+       through the pattern itself. Returns false where there is nothing to disturb (no WebGL, paused, off screen). */
+    drop: function (el, clientX, clientY) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].el === el && list[i].drop) { var r = el.getBoundingClientRect(); return list[i].drop(clientX - r.left, clientY - r.top); }
+      }
+      return false;
     },
     paused: function () { return userPaused || !allowed; },
     count: function () { return list.length; },

@@ -596,27 +596,18 @@ a.pass-tag::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:50
 @keyframes passTagShine{0%,62%{left:-70%}80%,100%{left:140%}}
 @media(hover:hover){.tags a.pass-tag:hover,.tags a.pass-tag:hover::after{animation-play-state:paused}}
 .tags a.pass-tag:focus-visible{animation:none}
-/* The splash (Kevin, 15 Dec 2026: "a little splash disruption on the background"). The label lands at 78% of the
-   loop. Two flat ripples spread over the ground from under it, and seven drops are thrown up and fall back. All of
-   it sits behind the label in a wrapper that does not move, runs on the label's own clock, and is not there at all
-   when motion is paused or reduced. Drops rise 48px at most from the label's foot, so none leaves the stage. */
+/* The landing (Kevin, 15 Dec 2026: "treat it like they've been disturbed by something being dropped into the
+   sky, into that pool"). Where the fluid pattern runs, the ripple is the pattern itself: news.js drops the label
+   into it (AISFluid.drop) and the rings spread through the moving colours, right across the stage. Nothing is
+   drawn on top there. Only where there is no WebGL do these two soft rings stand in, in the stage's own tone. */
 .pass-hop{position:relative;display:inline-flex;flex:none}
 .pass-hop[hidden],.pass-off .pass-hop{display:none}
 .pass-splash{position:absolute;left:50%;bottom:-3px;width:0;height:0;pointer-events:none}
-.pass-splash b{position:absolute;left:0;top:0;width:184px;height:42px;margin:-21px 0 0 -92px;border-radius:50%;border:3px solid rgba(45,106,79,.5);box-shadow:0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 2px rgba(255,255,255,.75),inset 0 0 16px rgba(232,255,58,.75);opacity:0;transform:scale(.2);animation:passRipple 7s linear -3.4s infinite}
+.fx-on .pass-splash{display:none}
+.pass-splash b{position:absolute;left:0;top:0;width:520px;height:384px;margin:-192px 0 0 -260px;border-radius:50%;border:2px solid var(--tone-d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 0 0 3px rgba(255,255,255,.4);opacity:0;transform:scale(.05);animation:passRipple 7s linear -3.4s infinite}
 .pass-splash b+b{animation-name:passRipple2}
-@keyframes passRipple{0%,77.5%{opacity:0;transform:scale(.2)}79%{opacity:.95}92%,100%{opacity:0;transform:scale(1.25)}}
-@keyframes passRipple2{0%,80.5%{opacity:0;transform:scale(.15)}82.5%{opacity:.7}97%,100%{opacity:0;transform:scale(1.7)}}
-.pass-splash i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--c);box-shadow:inset 0 -2px 0 rgba(27,67,50,.22),0 0 0 1.5px rgba(27,67,50,.38),0 3px 5px -1px rgba(27,67,50,.3);opacity:0;animation:passDrop 7s linear -3.4s infinite}
-@keyframes passDrop{
-  0%,77.9%{opacity:0;transform:translate(0,0) scale(.4)}
-  78%{opacity:1;transform:translate(0,0) scale(.4);animation-timing-function:cubic-bezier(.15,.7,.4,1)}
-  85%{opacity:1;transform:translate(calc(var(--x)*.72),calc(var(--y)*-1)) scale(1);animation-timing-function:cubic-bezier(.6,0,.9,.6)}
-  91.5%{opacity:.85;transform:translate(var(--x),4px) scale(.7)}
-  92.5%,100%{opacity:0;transform:translate(var(--x),6px) scale(.3)}
-}
-@media(hover:hover){.pass-hop:hover .pass-splash *{animation-play-state:paused}}
-.pass-hop:focus-within .pass-splash{display:none}
+@keyframes passRipple{0%,78%{opacity:0;transform:scale(.05)}80%{opacity:.34}100%{opacity:0;transform:scale(1)}}
+@keyframes passRipple2{0%,82%{opacity:0;transform:scale(.05)}84%{opacity:.22}100%{opacity:0;transform:scale(.72)}}
 html.motion-off .tags a.pass-tag,html.motion-off a.pass-tag::after{animation:none!important}
 html.motion-off .pass-splash{display:none}
 @media(prefers-reduced-motion:reduce){html:not(.motion-on) .pass-splash{display:none}}
