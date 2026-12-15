@@ -357,7 +357,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="article:modified_time" content="2026-12-14T19:35:00Z">
 <meta property="article:author" content="Kevin Clubb">
 <meta property="article:section" content="Breaking">
-<script>(function(e){e.className+=' js';try{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back'}catch(x){}})(document.documentElement)</script>
+<script>(function(e){e.className+=' js';try{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back';var m=JSON.parse(localStorage.getItem('ais:mail')||'{}')||{};if(m['in']||(m.no&&Date.now()-m.no<2592e6))e.className+=' pass-off'}catch(x){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -900,6 +900,60 @@ html:not(.js) .mini{display:none}
   .legend{grid-template-columns:1fr}
 }
 @media(max-width:480px){.cta .b3d{width:100%;max-width:320px}}
+/* Reader's pass (15 Dec 2026): the one email sign-up on the Breaking pages, drawn as a ticket with a stub.
+   Quiet on purpose: half the height of a panel, butter not acid, one key. A small label in the hero points at it.
+   The notches are cut with a mask, so the moving ground shows through; the shadow sits on the wrapper for that reason. */
+.pass{--sw:132px;--n:13px;scroll-margin-top:96px;filter:drop-shadow(0 7px 0 var(--edge)) drop-shadow(0 22px 20px rgba(140,130,40,.26))}
+.pass-in{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--tone-hi),var(--tone));
+  -webkit-mask-image:radial-gradient(circle var(--n) at var(--sw) 0,transparent 97%,#000),radial-gradient(circle var(--n) at var(--sw) 100%,transparent 97%,#000);-webkit-mask-composite:source-in;
+  mask-image:radial-gradient(circle var(--n) at var(--sw) 0,transparent 97%,#000),radial-gradient(circle var(--n) at var(--sw) 100%,transparent 97%,#000);mask-composite:intersect}
+.pass-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 8px;text-align:center;color:var(--forest);background:linear-gradient(170deg,var(--acid-hi),var(--acid) 70%);overflow:hidden}
+.pass-stub::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-18deg);animation:passShine 6s ease-in-out infinite}
+@keyframes passShine{0%,62%{left:-80%}100%{left:150%}}
+.pass-big{font-family:var(--fr);font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.03em;transform:rotate(-5deg)}
+.pass-small{font-family:var(--jb);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.pass-tiny{font-family:var(--jb);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding-top:7px;border-top:1.5px dashed rgba(27,67,50,.4);opacity:.75}
+.pass-main{padding:18px 22px 16px 24px;border-left:2px dashed rgba(133,122,31,.5);min-width:0}
+.pass h2{font-family:var(--fr);font-style:italic;font-weight:500;font-size:clamp(20px,3.3vw,26px);line-height:1.15;color:var(--forest);text-wrap:balance}
+.pass-p{margin:6px 0 0;font-size:15.5px;line-height:1.45}
+.pass-perks{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0;font-size:13.5px;font-weight:600;color:var(--forest)}
+.pass-perks li{display:inline-flex;align-items:center;gap:7px}
+.pass-perks li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--mint-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 8.3l2.5 2.4 4.9-5.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pass-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:12px 0 0;padding-bottom:9px}
+.pass-form input{flex:1 1 200px;min-width:0;height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);background:#FFFDF6;color:var(--text);font-family:var(--in);font-size:16px;box-shadow:inset 0 2px 5px rgba(133,122,31,.16)}
+.pass-form input::placeholder{color:var(--muted);opacity:.75}
+.pass-form input:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.pass-nojs{margin:12px 0 0;padding-bottom:9px}
+.js .pass-nojs,html:not(.js) .pass-form,html:not(.js) .pass-x{display:none}
+.pass-st{margin:2px 0 0;font-size:14.5px;font-weight:600;color:var(--forest)}
+.pass-st:empty{display:none}
+.pass-st.err{color:var(--peach-d)}
+.pass-s{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pass-s a,.pass-x{color:inherit;text-underline-offset:2px}
+.pass-x{appearance:none;background:none;border:0;padding:0;margin:0 0 0 4px;font:inherit;text-decoration:underline;cursor:pointer}
+.pass.is-in .pass-form,.pass.is-in .pass-s,.pass.is-in .pass-perks{display:none}
+.pass.is-in .pass-st{font-size:16.5px;margin-top:10px}
+.pass.is-called .pass-in{animation:passCall 1s var(--ease) 1}
+@keyframes passCall{0%,100%{transform:none}22%{transform:rotate(-1.1deg) scale(1.012)}55%{transform:rotate(.8deg) scale(1.012)}}
+.pass-off .pass,.pass-off .pass-tag,.pass[hidden],.pass-tag[hidden]{display:none}
+/* the pointer in the hero: a label like its neighbours, butter so it reads as the pass, and it is a link */
+a.pass-tag{text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#FDFADC,var(--butter));border-color:rgba(133,122,31,.38);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55);transition:filter .15s}
+a.pass-tag:hover{filter:brightness(1.05) saturate(1.15)}
+a.pass-tag svg{flex:none;color:var(--butter-d)}
+@media(max-width:619px){
+  .pass{--sh:50px}
+  .pass-in{grid-template-columns:minmax(0,1fr);
+    -webkit-mask-image:radial-gradient(circle var(--n) at 0 var(--sh),transparent 97%,#000),radial-gradient(circle var(--n) at 100% var(--sh),transparent 97%,#000);
+    mask-image:radial-gradient(circle var(--n) at 0 var(--sh),transparent 97%,#000),radial-gradient(circle var(--n) at 100% var(--sh),transparent 97%,#000)}
+  .pass-stub{flex-direction:row;gap:12px;height:var(--sh);padding:0 22px}
+  .pass-big{font-size:27px;transform:rotate(-4deg)}
+  .pass-tiny{padding:0 0 0 12px;border-top:0;border-left:1.5px dashed rgba(27,67,50,.4)}
+  .pass-main{border-left:0;border-top:2px dashed rgba(133,122,31,.5);padding:15px 18px 14px}
+  .pass-form .b3d{width:100%}
+  .pass-perks{font-size:12.5px;gap:5px 12px}
+  .pass-p{font-size:15px}
+}
+@media(max-width:359px){.pass-tiny{display:none}}
 /* Pause motion key: everything that moves by itself holds where it is; entrances jump to their end so nothing
    is left half shown. With reduced motion set on the device the page starts still, and stays so until the
    reader presses Play motion (html.motion-on). */
@@ -957,7 +1011,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="stage t-mint" data-par data-fx="caustics" data-fx-seed="17">
       <i class="pat pat-rings" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:3"><i></i>China AI</span></div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span><span class="tag s-developing" style="--i:1"><i></i>Developing</span><span class="tag" style="--i:3"><i></i>China AI</span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:4"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Free pass</a></div>
         <div class="times"><time datetime="2026-12-14T19:35:00Z">Published 14 Dec 2026, 19:35 GMT</time></div>
         <div class="splash">
           <div class="numwrap"><i class="burst" aria-hidden="true"></i><span class="num num--s" data-count style="--i:0;--em:3.37">Unsaid</span><p class="num-label">which Nvidia chips DeepSeek used, and how it got them</p></div>
@@ -1013,6 +1067,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sec-h"><h2 class="kick" id="why-h"><i></i>Why it matters</h2></div>
       <p><span class="hl">Washington is in the middle of a scandal over Nvidia chips allegedly reaching China.</span> Now China’s best-known AI lab has named Nvidia as part of its training, without saying which chips or where they came from, and given the result away free. Huawei’s own chips did part of the training too. By DeepSeek’s own scores, the model still sits behind the best US models.</p>
     </section>
+    <aside class="pass t-butter" id="pass" aria-labelledby="pass-h" data-rv data-pass data-pass-source="news" data-pass-bad="That does not look like an email address." data-pass-sending="Sending…" data-pass-done="Pass issued. Check your inbox to confirm." data-pass-fail="That did not go through. Please try again.">
+  <div class="pass-in">
+    <div class="pass-stub" aria-hidden="true"><span class="pass-big">Free</span><span class="pass-small">Reader’s pass</span><span class="pass-tiny">Admit one</span></div>
+    <div class="pass-main">
+      <h2 id="pass-h">The long read behind the headlines, sent to you.</h2>
+      <p class="pass-p">An email when a new editorial or case study is published.</p>
+      <ul class="pass-perks"><li>Free to join</li><li>Sent when a piece is published</li><li>Leave any time</li></ul>
+      <form class="pass-form" data-pass-form novalidate>
+        <label class="vh" for="pass-e">Your email address</label>
+        <input type="email" id="pass-e" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        <button type="submit" class="b3d">Get my pass</button>
+      </form>
+      <p class="pass-nojs"><a class="b3d" href="/?src=news#subscribe" data-cta="pass_home">Sign up on the home page</a></p>
+      <p class="pass-st" role="status" aria-live="polite" data-pass-status></p>
+      <p class="pass-s">By signing up you agree to receive AI Sustained emails; unsubscribe any time. <a href="/privacy/">Privacy note</a>. <button type="button" class="pass-x" data-pass-no>No thanks</button></p>
+    </div>
+  </div>
+</aside>
     <section class="explain" aria-labelledby="exp-h" data-rv>
       <div class="sec-h"><h2 class="kick" id="exp-h"><i></i>Jargon buster</h2></div>
       <div class="flips cyc">
@@ -2292,6 +2364,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       clearTimeout(sleep);
       if (ctx && ctx.close) { try { ctx.close(); } catch (e) {} }
       ctx = null;
+    });
+  })();
+
+  /* Reader's pass: the email box. Same HubSpot form as the home page's subscribe box, marked with where it came
+     from. The address is never kept in the browser: only that this device signed up, or said no thanks (ais:mail,
+     the key the daily games use, so nobody is asked twice). The early script in the head hides the pass before
+     first paint for those readers. */
+  (function () {
+    var box = $('[data-pass]'), tag = $('[data-pass-go]');
+    if (!box) return;
+    var HS = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/148698319/fb5e2a95-a0e8-44c1-9529-571631ff2843';
+    var form = $('[data-pass-form]', box), inp = $('input', form), go = $('button', form), st = $('[data-pass-status]', box), src = box.getAttribute('data-pass-source') || 'news';
+    function keep(v) { try { localStorage.setItem('ais:mail', JSON.stringify(v)); } catch (e) {} }
+    function say(k, bad) { st.className = 'pass-st' + (bad ? ' err' : ''); st.textContent = k ? box.getAttribute('data-pass-' + k) : ''; }
+    function still() { return root.classList.contains('motion-off') || (matchMedia('(prefers-reduced-motion: reduce)').matches && !root.classList.contains('motion-on')); }
+    if (tag) tag.addEventListener('click', function (e) {
+      e.preventDefault();
+      box.classList.remove('rv');
+      box.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' });
+      box.classList.remove('is-called'); void box.offsetWidth; box.classList.add('is-called');
+      setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (x) { inp.focus(); } }, still() ? 0 : 650);
+      track('select_content', { content_type: 'news_cta', content_id: 'pass_tag' });
+    });
+    $('[data-pass-no]', box).addEventListener('click', function () {
+      keep({ no: Date.now() }); box.hidden = true; if (tag) tag.hidden = true; root.classList.add('pass-off');
+      track('news_pass_dismiss', { source: src });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = inp.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say('bad', true); inp.focus(); return; }
+      go.disabled = true; say('sending');
+      fetch(HS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        fields: [{ objectTypeId: '0-1', name: 'email', value: v }, { objectTypeId: '0-1', name: 'ai_lead_source', value: src }],
+        context: { pageUri: location.href, pageName: d.title } }) })
+        .then(function (r) {
+          if (!r.ok) throw 0;
+          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tag) tag.hidden = true;
+          track('generate_lead', { source: src });
+        })
+        .catch(function () { go.disabled = false; say('fail', true); });
     });
   })();
 
