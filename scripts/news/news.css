@@ -573,9 +573,30 @@ html:not(.js) .mini{display:none}
 @keyframes passCall{0%,100%{transform:none}22%{transform:rotate(-1.1deg) scale(1.012)}55%{transform:rotate(.8deg) scale(1.012)}}
 .pass-off .pass,.pass-off .pass-tag,.pass[hidden],.pass-tag[hidden]{display:none}
 /* the pointer in the hero: a label like its neighbours, butter so it reads as the pass, and it is a link */
-a.pass-tag{text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#FDFADC,var(--butter));border-color:rgba(133,122,31,.38);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55);transition:filter .15s}
+a.pass-tag{position:relative;text-decoration:none;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#FDFADC,var(--butter));border-color:rgba(133,122,31,.38);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55);transition:filter .15s}
 a.pass-tag:hover{filter:brightness(1.05) saturate(1.15)}
 a.pass-tag svg{flex:none;color:var(--butter-d)}
+/* The hop (Kevin, 15 Dec 2026: "jump up off the page, perhaps enlarge a little bit, and drop back down into the
+   floating mode"). One loop of 7s: it floats with its neighbours, crouches, jumps and swells, lands with a squash,
+   and a ring of butter light spreads from it as it settles. A shine crosses it at the top of the jump. The jump is
+   16px because the label can sit in the stage's first row, 20px under an edge that crops. The first jump comes
+   about a second and a half after the page opens. A pointer over it holds it still so it is easy to press. */
+.tags a.pass-tag{animation:passHop 7s ease-in-out -3.4s infinite;transform-origin:50% 100%;will-change:transform}
+@keyframes passHop{
+  0%,100%{transform:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55),0 0 0 0 rgba(232,255,58,0)}
+  28%{transform:translateY(-10px) rotate(4deg)}
+  56%{transform:none;animation-timing-function:ease-out}
+  61%{transform:translateY(2px) scale(1.07,.86);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  70%{transform:translateY(-16px) scale(1.16) rotate(-4deg);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 24px 20px -10px rgba(140,130,40,.5),0 0 0 0 rgba(232,255,58,0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  78%{transform:translateY(1px) scale(1.12,.88);box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 8px 12px -8px rgba(140,130,40,.55),0 0 0 0 rgba(232,255,58,.85)}
+  84%{transform:translateY(-4px) scale(.98,1.05)}
+  90%{transform:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #CFC56A,0 10px 14px -8px rgba(140,130,40,.55),0 0 0 13px rgba(232,255,58,0)}
+}
+a.pass-tag::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);pointer-events:none;animation:passTagShine 7s linear -3.4s infinite}
+@keyframes passTagShine{0%,62%{left:-70%}80%,100%{left:140%}}
+@media(hover:hover){.tags a.pass-tag:hover,.tags a.pass-tag:hover::after{animation-play-state:paused}}
+.tags a.pass-tag:focus-visible{animation:none}
+html.motion-off .tags a.pass-tag,html.motion-off a.pass-tag::after{animation:none!important}
 @media(max-width:619px){
   .pass{--sh:50px}
   .pass-in{grid-template-columns:minmax(0,1fr);
