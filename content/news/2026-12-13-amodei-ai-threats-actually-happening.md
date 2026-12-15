@@ -27,6 +27,10 @@ sources:
     url: "https://abc7news.com/story/anthropic-ceo-san-francisco-native-dario-amodei-named-times-2026-person-year/20142185/"
   - name: "The Boston Globe: the biggest IPO on record"
     url: "https://www.bostonglobe.com/2026/11/19/business/anthropic-sells-813-billion-worth-shares-worlds-largest-ipo/"
+  - name: "The Next Web: Amodei tells 60 Minutes 'we don't know how' AI models work"
+    url: "https://thenextweb.com/news/dario-amodei-60-minutes-dont-know-how-ai-speed-limit"
+  - name: "Yahoo Tech: 9 takeaways from the 60 Minutes interview"
+    url: "https://tech.yahoo.com/ai/claude/articles/9-takeaways-anthropic-ceo-dario-002716118.html"
   - name: "Dario Amodei: We Must Pace the Frontier, Part 2"
     url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
 why: "Amodei isn't a bystander. In the space of a month he has been named TIME's Person of the Year, taken Anthropic through the largest IPO in history and delayed training his next model by at least six weeks. When the person building the technology says the risks he feared are arriving, that is worth hearing in his own words."
@@ -40,7 +44,6 @@ explain:
   - term: "IPO"
     meaning: "Initial public offering: the first time a company sells its shares to the public on a stock exchange."
 next:
-  - "The full 60 Minutes interview airs on 13 December at 7pm ET/PT on CBS and Paramount+ (midnight UK)."
   - "Anthropic has said pretraining of its next model is due in January, and could slip further if it isn't satisfied with safety progress."
 timeline: anthropic
 image:
@@ -50,6 +53,8 @@ audio:
 tone: lilac
 pattern: contours
 updates:
+  - at: 2026-12-14T09:00:00Z
+    text: "The full interview aired on 13 December. Amodei admitted nobody fully knows how these models work: \"We don't know how they work, right? It's a little bit more like growing a plant than it is like designing a bridge.\" He wants a government-set speed limit on AI that helps build the next AI: \"We need a speed limit on it so that humans can see what's happening.\" Asked about a 10% chance AI wipes out humanity within a decade, he said his own estimate is much lower."
 related: ""
 quote: {text: "These things did occur to me, but even I myself am maybe a little surprised that they're actually happening.", by: "Dario Amodei, Anthropic CEO", context: "Speaking to 60 Minutes correspondent Ross Douthat about the AI threats he first worried about a decade ago"}
 ---
