@@ -683,6 +683,47 @@
     });
   })();
 
+  /* Reader's pass: the email box. Same HubSpot form as the home page's subscribe box, marked with where it came
+     from. The address is never kept in the browser: only that this device signed up, or said no thanks (ais:mail,
+     the key the daily games use, so nobody is asked twice). The early script in the head hides the pass before
+     first paint for those readers. */
+  (function () {
+    var box = $('[data-pass]'), tag = $('[data-pass-go]');
+    if (!box) return;
+    var HS = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/148698319/fb5e2a95-a0e8-44c1-9529-571631ff2843';
+    var form = $('[data-pass-form]', box), inp = $('input', form), go = $('button', form), st = $('[data-pass-status]', box), src = box.getAttribute('data-pass-source') || 'news';
+    function keep(v) { try { localStorage.setItem('ais:mail', JSON.stringify(v)); } catch (e) {} }
+    function say(k, bad) { st.className = 'pass-st' + (bad ? ' err' : ''); st.textContent = k ? box.getAttribute('data-pass-' + k) : ''; }
+    function still() { return root.classList.contains('motion-off') || (matchMedia('(prefers-reduced-motion: reduce)').matches && !root.classList.contains('motion-on')); }
+    if (tag) tag.addEventListener('click', function (e) {
+      e.preventDefault();
+      box.classList.remove('rv');
+      box.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' });
+      box.classList.remove('is-called'); void box.offsetWidth; box.classList.add('is-called');
+      setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (x) { inp.focus(); } }, still() ? 0 : 650);
+      track('select_content', { content_type: 'news_cta', content_id: 'pass_tag' });
+    });
+    $('[data-pass-no]', box).addEventListener('click', function () {
+      keep({ no: Date.now() }); box.hidden = true; if (tag) tag.hidden = true; root.classList.add('pass-off');
+      track('news_pass_dismiss', { source: src });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = inp.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say('bad', true); inp.focus(); return; }
+      go.disabled = true; say('sending');
+      fetch(HS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        fields: [{ objectTypeId: '0-1', name: 'email', value: v }, { objectTypeId: '0-1', name: 'ai_lead_source', value: src }],
+        context: { pageUri: location.href, pageName: d.title } }) })
+        .then(function (r) {
+          if (!r.ok) throw 0;
+          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tag) tag.hidden = true;
+          track('generate_lead', { source: src });
+        })
+        .catch(function () { go.disabled = false; say('fail', true); });
+    });
+  })();
+
   /* which call to action was pressed (existing analytics only) */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cta]');

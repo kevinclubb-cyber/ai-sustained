@@ -7,6 +7,22 @@
   "cta_secondary_url": "/articles/",
   "cta_feed_text": "Prefer a feed reader?",
   "cta_feed_label": "Add the news feed",
+  "pass": {
+    "tag": "Free pass",
+    "stub_big": "Free",
+    "stub_small": "Reader's pass",
+    "stub_tiny": "Admit one",
+    "heading": "The long read behind the headlines, sent to you.",
+    "text": "An email when a new editorial or case study is published.",
+    "perks": [
+      "Free to join",
+      "Sent when a piece is published",
+      "Leave any time"
+    ],
+    "button": "Get my pass",
+    "done": "Pass issued. Check your inbox to confirm.",
+    "source": "news"
+  },
   "impact_label": "What it means",
   "since": {
     "remember": "Remember my place",

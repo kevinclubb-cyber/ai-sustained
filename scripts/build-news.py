@@ -70,6 +70,19 @@ CFG["since"] = {**{
     "count_one": "1 new since last visit", "count_many": "{n} new since last visit", "count_none": "You're up to date",
     "line": "Your last visit",
 }, **(CFG.get("since") or {})}
+CFG["pass"] = {**{
+    "tag": "Free pass", "stub_big": "Free", "stub_small": "Reader's pass", "stub_tiny": "Admit one",
+    "heading": "The long read behind the headlines, sent to you.",
+    "text": "An email when a new editorial or case study is published.",
+    "perks": ["Free to join", "Sent when a piece is published", "Leave any time"],
+    "label": "Your email address", "placeholder": "you@example.com", "button": "Get my pass",
+    "small": "By signing up you agree to receive AI Sustained emails; unsubscribe any time.",
+    "privacy": "Privacy note", "no": "No thanks",
+    "nojs_label": "Sign up on the home page", "nojs_url": "/?src=news#subscribe",
+    "bad": "That does not look like an email address.", "sending": "Sending…",
+    "done": "Pass issued. Check your inbox to confirm.", "fail": "That did not go through. Please try again.",
+    "source": "news",
+}, **(CFG.get("pass") or {})}
 with open(os.path.join(HERE, "hero-widths.json"), encoding="utf-8") as f:
     HERO_W = json.load(f)["widths"]
 TAILS = set("gjpqyµýþÿ,;§¸Çç_¡/@\\¿()Q[]{}|¦")
@@ -582,6 +595,43 @@ def cta_block():
 </section>"""
 
 
+TICKET = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>'
+
+
+def pass_tag(i=4):
+    """The small label in the hero that points at the reader's pass (the email box) further down."""
+    return f'<a class="tag pass-tag" href="#pass" data-pass-go style="--i:{i}">{TICKET}{show(CFG["pass"]["tag"])}</a>'
+
+
+def pass_block():
+    """The reader's pass: the one email sign-up on the Breaking pages (Kevin, 15 Dec 2026).
+
+    A ticket, not a panel: a stub that says what it costs (nothing) and a short form. It posts to the same
+    HubSpot form as the home page's subscribe box, marked with where it came from (pass.source in config.json).
+    With scripts off the form is replaced by a link to the home page's box. Every word is in config.json.
+    """
+    P = CFG["pass"]
+    perks = "".join(f"<li>{show(x)}</li>" for x in P["perks"])
+    return f"""<aside class="pass t-butter" id="pass" aria-labelledby="pass-h" data-rv data-pass data-pass-source="{esc(P['source'])}" data-pass-bad="{esc(P['bad'])}" data-pass-sending="{esc(P['sending'])}" data-pass-done="{esc(P['done'])}" data-pass-fail="{esc(P['fail'])}">
+  <div class="pass-in">
+    <div class="pass-stub" aria-hidden="true"><span class="pass-big">{show(P['stub_big'])}</span><span class="pass-small">{show(P['stub_small'])}</span><span class="pass-tiny">{show(P['stub_tiny'])}</span></div>
+    <div class="pass-main">
+      <h2 id="pass-h">{show(P['heading'])}</h2>
+      <p class="pass-p">{show(P['text'])}</p>
+      <ul class="pass-perks">{perks}</ul>
+      <form class="pass-form" data-pass-form novalidate>
+        <label class="vh" for="pass-e">{show(P['label'])}</label>
+        <input type="email" id="pass-e" name="email" placeholder="{esc(P['placeholder'])}" autocomplete="email" inputmode="email" required>
+        <button type="submit" class="b3d">{show(P['button'])}</button>
+      </form>
+      <p class="pass-nojs"><a class="b3d" href="{esc(P['nojs_url'])}" data-cta="pass_home">{show(P['nojs_label'])}</a></p>
+      <p class="pass-st" role="status" aria-live="polite" data-pass-status></p>
+      <p class="pass-s">{show(P['small'])} <a href="/privacy/">{show(P['privacy'])}</a>. <button type="button" class="pass-x" data-pass-no>{show(P['no'])}</button></p>
+    </div>
+  </div>
+</aside>"""
+
+
 def status_tag(s):
     return f'<span class="tag s-{s["status"]}" style="--i:1"><i></i>{STATUS[s["status"]]}</span>'
 
@@ -654,7 +704,7 @@ def head(title, desc, url, image, og_type, ld, extra=""):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
-{extra}<script>(function(e){{e.className+=' js';try{{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back'}}catch(x){{}}}})(document.documentElement)</script>
+{extra}<script>(function(e){{e.className+=' js';try{{if(localStorage.getItem('ais_motion')==='off')e.className+=' motion-off';if(localStorage.getItem('ais_news_last_visit'))e.className+=' news-back';var m=JSON.parse(localStorage.getItem('ais:mail')||'{{}}')||{{}};if(m['in']||(m.no&&Date.now()-m.no<2592e6))e.className+=' pass-off'}}catch(x){{}}}})(document.documentElement)</script>
 {FONTS}
 <style>
 {CSS}</style>
@@ -697,7 +747,7 @@ def stage(s):
     return f"""<header class="stage t-{s['tone']}" data-par data-fx="{s['fx']}" data-fx-seed="{s['seed']}">
       <i class="pat pat-{s['pat']}" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{uk_tag(s)}{topic}</div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{uk_tag(s)}{topic}{pass_tag()}</div>
         <div class="times">{times}</div>
         <div class="{cls}">
           {numwrap}
@@ -1098,6 +1148,7 @@ def story_page(s, stories):
     {updates}
     {figure(s)}
     {why}
+    {pass_block()}
     {film}
     {explain}
     {sofar}
@@ -1214,7 +1265,7 @@ def index_page(stories):
     <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
     {SKYLINE}
     <div class="stage-in">
-      <div class="tags">{latest}{count}</div>
+      <div class="tags">{latest}{count}{pass_tag(2)}</div>
       {tiles("big", chime=True)}
       <h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>
       <p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>
@@ -1233,6 +1284,7 @@ def index_page(stories):
 {cards}
     </div>
   </section>
+  {pass_block()}
   {cta_block()}
 </main>
 """ + FOOTER.format(year=stories[0]["published"].year if stories else datetime.date.today().year) + SCRIPTS
