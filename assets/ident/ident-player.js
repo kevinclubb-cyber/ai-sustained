@@ -25,6 +25,7 @@
     film: BASE + 'film/',                 // the WebGL film (film/index.html)
     sound: BASE + 'ident-sound.m4a',      // the mix, 8.000 s
     video: BASE + 'ident-720.mp4',        // fallback film with sound
+    count: '/api/ident',                  // one anonymous tick per play (functions/api/ident.js)
     maxRes: 1440,                         // tallest buffer the live film may draw (lines)
     dur: 8,
     deep: '#06100c',                      // the film's opening ground
@@ -40,6 +41,24 @@
   }
   function reducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function coarse() { return !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); }
+  /* ---------- the count (added 15 Dec 2026) ----------
+     One anonymous tick per play to /api/ident, which keeps a running total (see functions/api/ident.js).
+     Owner switch: open any page that loads this file with ?ident-owner=on once, and that browser's plays
+     are never sent (?ident-owner=off undoes it). Automated browsers are never counted. */
+  var OWNER_KEY = 'ais_ident_owner';
+  try {
+    var ow = /[?&]ident-owner=(on|off)\b/.exec(location.search);
+    if (ow) { if (ow[1] === 'on') localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); }
+  } catch (e) {}
+  function count() {
+    if (!state || state.source === 'dev' || navigator.webdriver) return;
+    try { if (localStorage.getItem(OWNER_KEY) === '1') return; } catch (e) {}
+    try {
+      fetch(CFG.count, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ source: state.source, mode: state.mode }) }).catch(function () {});
+    } catch (e) {}
+  }
+
   function track(name, extra) {
     if (typeof gtag !== 'function' || !state) return;
     var p = { source: state.source, mode: state.mode }; for (var k in extra) p[k] = extra[k];
@@ -99,7 +118,7 @@
     document.addEventListener('keydown', onKey, true);
     try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
 
-    track('ident_play');
+    track('ident_play'); count();
     if (mode === 'video') startVideo(); else startFilm();
     return true;
   }
