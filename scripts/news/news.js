@@ -690,6 +690,7 @@
   (function () {
     var box = $('[data-pass]'), tag = $('[data-pass-go]');
     if (!box) return;
+    var tagBox = tag && (tag.closest('.pass-hop') || tag);   /* the label and its splash, hidden together */
     var HS = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/148698319/fb5e2a95-a0e8-44c1-9529-571631ff2843';
     var form = $('[data-pass-form]', box), inp = $('input', form), go = $('button', form), st = $('[data-pass-status]', box), src = box.getAttribute('data-pass-source') || 'news';
     function keep(v) { try { localStorage.setItem('ais:mail', JSON.stringify(v)); } catch (e) {} }
@@ -704,7 +705,7 @@
       track('select_content', { content_type: 'news_cta', content_id: 'pass_tag' });
     });
     $('[data-pass-no]', box).addEventListener('click', function () {
-      keep({ no: Date.now() }); box.hidden = true; if (tag) tag.hidden = true; root.classList.add('pass-off');
+      keep({ no: Date.now() }); box.hidden = true; if (tagBox) tagBox.hidden = true; root.classList.add('pass-off');
       track('news_pass_dismiss', { source: src });
     });
     form.addEventListener('submit', function (e) {
@@ -717,7 +718,7 @@
         context: { pageUri: location.href, pageName: d.title } }) })
         .then(function (r) {
           if (!r.ok) throw 0;
-          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tag) tag.hidden = true;
+          keep({ in: Date.now() }); box.classList.add('is-in'); say('done'); if (tagBox) tagBox.hidden = true;
           track('generate_lead', { source: src });
         })
         .catch(function () { go.disabled = false; say('fail', true); });

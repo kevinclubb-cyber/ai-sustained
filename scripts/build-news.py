@@ -600,7 +600,12 @@ TICKET = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><pa
 
 def pass_tag(i=4):
     """The small label in the hero that points at the reader's pass (the email box) further down."""
-    return f'<a class="tag pass-tag" href="#pass" data-pass-go style="--i:{i}">{TICKET}{show(CFG["pass"]["tag"])}</a>'
+    # the label hops (passHop in news.css); the splash behind it is drawn by .pass-splash: two ripples and seven drops
+    drops = "".join(f'<i style="--x:{x}px;--y:{y}px;--s:{sz}px;--c:{c}"></i>' for x, y, sz, c in [
+        (-58, 26, 9, "var(--acid)"), (-36, 44, 7, "#fff"), (-15, 34, 11, "var(--butter)"), (4, 48, 8, "var(--sky)"),
+        (24, 36, 10, "var(--acid)"), (44, 44, 7, "#fff"), (64, 24, 9, "var(--peach)")])
+    return (f'<span class="pass-hop"><span class="pass-splash" aria-hidden="true"><b></b><b></b>{drops}</span>'
+            f'<a class="tag pass-tag" href="#pass" data-pass-go style="--i:{i}">{TICKET}{show(CFG["pass"]["tag"])}</a></span>')
 
 
 def pass_block():
