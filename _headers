@@ -11,3 +11,6 @@
 
 /assets/*
   Cache-Control: public, max-age=3600
+
+/assets/ident/*
+  X-Robots-Tag: noindex

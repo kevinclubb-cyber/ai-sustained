@@ -566,6 +566,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-weight: 500;
     color: var(--acid);
   }
+  /* ============ IDENT DOOR 1: the full stop (style). See CLAUDE.md, "Ident doors". ============ */
+  .ident-keep { white-space: nowrap; }                      /* "morning" and its full stop stay on one line */
+  .ident-dot {
+    all: unset; display: inline-block; position: relative; cursor: pointer;
+    /* it sits inside the <em>, so restate the headline's own face and colour (not the italic lime of "Monday morning") */
+    font-family: 'Space Grotesk', sans-serif; font-style: normal; font-weight: 700; color: var(--paper);
+    -webkit-tap-highlight-color: transparent; transform-origin: 50% 85%;
+  }
+  .ident-dot::after { content: ''; position: absolute; inset: -0.30em -0.22em -0.12em; }   /* a fair target for a thumb */
+  .ident-dot:hover, .ident-dot:focus-visible, .ident-dot.is-found { color: var(--acid); }
+  .ident-dot:focus-visible { outline: 2px solid var(--acid); outline-offset: 0.10em; border-radius: 3px; }
+  /* the film's own opening: three small jumps, the last one stretched, then a squash */
+  @keyframes ident-twitch {
+    0%   { transform: translateX(.035em); }
+    14%  { transform: none; }
+    33%  { transform: translate(-.05em, -.012em); }
+    47%  { transform: none; }
+    67%  { transform: translateX(.08em) scaleX(1.3); }
+    81%  { transform: translateX(-.06em) scaleX(.82); }
+    100% { transform: none; }
+  }
+  .ident-dot.is-twitch { animation: ident-twitch .24s step-end 1; }
+  /* on click: turns lime and tears off to the right, as the film begins */
+  @keyframes ident-tear { 0% { transform: none; opacity: 1; } 100% { transform: translateX(55vw) scaleX(7); opacity: 0; } }
+  .ident-dot.is-tear { color: var(--acid); animation: ident-tear .26s cubic-bezier(.55,0,1,.55) forwards; }
+  @media (prefers-reduced-motion: reduce) { .ident-dot.is-twitch, .ident-dot.is-tear { animation: none; } }
+  /* ============ /IDENT DOOR 1 (style) ============ */
   .hero .deck {
     font-family: 'Fraunces', serif;
     font-style: italic;
@@ -1518,7 +1545,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero" id="main" tabindex="-1">
     <div class="hero-content">
       <div class="hero-kicker">Editorial&nbsp;·&nbsp;Case&nbsp;studies&nbsp;· Written&nbsp;in&nbsp;the&nbsp;UK</div>
-      <h1>AI that survives <em>Monday morning</em>.</h1>
+      <h1>AI that survives <em>Monday <span class="ident-keep">morning<button type="button" class="ident-dot" aria-label="Full stop. Press it to play the AI Sustained film, eight seconds, with sound.">.</button></span></em></h1>
       <p class="deck">The AI stories that matter, and what they mean for work, business and school in the UK. Plain English from <strong>someone who builds with it every&nbsp;day</strong>, with the case studies as receipts.</p>
       <div class="hero-lanes">
         <a class="btn-key quiz-key w264" id="quiz-cta" href="/learn/score/"><span class="base"></span><span class="face">Take the Quiz</span></a>
@@ -3006,6 +3033,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     color: #F2ECD9; line-height: 1.25; margin-bottom: 4px;
   }
   .ss-root .ss-hit .ss-sum { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #D8F3DC; line-height: 1.45; }
+  /* IDENT DOOR 2: the "tornado" result is a button, so give it the look of the link results */
+  .ss-root .ss-hit.ss-ident {
+    -webkit-appearance: none; appearance: none; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  }
+  .ss-root .ss-hit.ss-ident:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 2px; }
   .ss-root .ss-empty {
     font-family: 'Fraunces', serif; font-style: italic; font-size: 16px;
     color: rgba(242,236,217,0.75); padding: 22px 6px; text-align: center;
@@ -3070,6 +3102,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
+<!-- IDENT: the film player both doors use. Before any interaction this is the only file fetched from /assets/ident/. -->
+<script src="/assets/ident/ident-player.js"></script>
 <script>
 (function () {
   var idx = null, sel = -1, hits = [];
@@ -3111,7 +3145,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return sc;
   }
 
+  /* ---- IDENT DOOR 2: type "tornado" to find the film. See CLAUDE.md, "Ident doors". ---- */
+  function identHit() {
+    return '<button type="button" class="ss-hit ss-ident sel" data-ident>' +
+      '<div class="ss-chip">Weather &middot; 8 seconds</div>' +
+      '<div class="ss-title">There is a tornado in the logo.</div>' +
+      '<div class="ss-sum">Press Enter to let it out. It makes a noise.</div></button>';
+  }
+  function identPlay() {                    /* called only from a click or the Enter key, so sound is allowed */
+    ssClose(); input.value = ''; run('');
+    if (!AISIdent.open({ source: 'search', returnFocus: root.querySelector('.ss-fab') })) {
+      ssOpen();
+      resultsEl.innerHTML = '<div class="ss-empty">Your device has asked for less motion, so the storm stays in its box.</div>';
+    }
+  }
+  resultsEl.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ident]')) identPlay(); });
+  /* ---- IDENT DOOR 2: end ---- */
+
   function run(q) {
+    /* ---- IDENT DOOR 2 ---- */
+    if ((q || '').trim().toLowerCase() === 'tornado' && window.AISIdent) { sel = -1; hits = []; resultsEl.innerHTML = identHit(); AISIdent.preload(); return; }
     if (!idx) return;
     sel = -1;
     q = (q || '').trim().toLowerCase();
@@ -3154,6 +3207,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return;
     }
     if (e.key === 'Escape') { ssClose(); return; }
+    /* ---- IDENT DOOR 2: Enter on the tornado result plays it (goes before the normal Enter handling) ---- */
+    if (e.key === 'Enter' && resultsEl.querySelector('[data-ident]')) { e.preventDefault(); identPlay(); return; }
     var items = resultsEl.querySelectorAll('.ss-hit');
     if (!items.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -3168,6 +3223,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <!-- ============ /SITE SEARCH ============ -->
+
+<!-- ============ IDENT DOOR 1: the full stop in the headline (script). Needs ident-player.js, loaded in the search block above. ============ -->
+<script>
+(function () {
+  var dot = document.querySelector('.ident-dot');
+  if (!dot || !window.AISIdent) return;
+  var still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  function twitch() {
+    if (still.matches || document.hidden || AISIdent.isOpen()) return;
+    dot.classList.remove('is-twitch'); void dot.offsetWidth; dot.classList.add('is-twitch');
+  }
+  dot.addEventListener('animationend', function (e) { if (e.animationName === 'ident-twitch') dot.classList.remove('is-twitch'); });
+  (function again(wait) { setTimeout(function () { twitch(); again(16000 + Math.random() * 8000); }, wait); })(16000 + Math.random() * 8000);   /* about every 20 s */
+
+  ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) {
+    dot.addEventListener(ev, function () { AISIdent.preload(); }, { once: true, passive: true });   /* nothing is fetched before this */
+  });
+
+  dot.addEventListener('click', function () {
+    if (AISIdent.open({ source: 'full_stop', returnFocus: dot })) { dot.classList.remove('is-twitch'); dot.classList.add('is-tear'); return; }
+    dot.classList.add('is-found');          /* reduced motion: no film, just a wink */
+    setTimeout(function () { dot.classList.remove('is-found'); }, 900);
+  });
+  document.addEventListener('ais-ident:end', function () { dot.classList.remove('is-tear'); });
+})();
+</script>
+<!-- ============ /IDENT DOOR 1 (script) ============ -->
 
 <!-- ============ CATALOGUE SCRIPT: spotlight, quick jumps, topic chips, click tracking ============
      Runs before the house-buttons script below, so every .btn-key it creates is bound there. -->

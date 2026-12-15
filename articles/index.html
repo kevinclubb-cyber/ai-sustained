@@ -1032,6 +1032,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     color: #F2ECD9; line-height: 1.25; margin-bottom: 4px;
   }
   .ss-root .ss-hit .ss-sum { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #D8F3DC; line-height: 1.45; }
+  /* IDENT DOOR 2: the "tornado" result is a button, so give it the look of the link results */
+  .ss-root .ss-hit.ss-ident {
+    -webkit-appearance: none; appearance: none; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  }
+  .ss-root .ss-hit.ss-ident:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 2px; }
   .ss-root .ss-empty {
     font-family: 'Fraunces', serif; font-style: italic; font-size: 16px;
     color: rgba(242,236,217,0.75); padding: 22px 6px; text-align: center;
@@ -1068,6 +1073,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
+<!-- IDENT: the film player both doors use. Before any interaction this is the only file fetched from /assets/ident/. -->
+<script src="/assets/ident/ident-player.js"></script>
 <script>
 (function () {
   var idx = null, sel = -1, hits = [];
@@ -1109,7 +1116,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return sc;
   }
 
+  /* ---- IDENT DOOR 2: type "tornado" to find the film. See CLAUDE.md, "Ident doors". ---- */
+  function identHit() {
+    return '<button type="button" class="ss-hit ss-ident sel" data-ident>' +
+      '<div class="ss-chip">Weather &middot; 8 seconds</div>' +
+      '<div class="ss-title">There is a tornado in the logo.</div>' +
+      '<div class="ss-sum">Press Enter to let it out. It makes a noise.</div></button>';
+  }
+  function identPlay() {                    /* called only from a click or the Enter key, so sound is allowed */
+    ssClose(); input.value = ''; run('');
+    if (!AISIdent.open({ source: 'search', returnFocus: root.querySelector('.ss-fab') })) {
+      ssOpen();
+      resultsEl.innerHTML = '<div class="ss-empty">Your device has asked for less motion, so the storm stays in its box.</div>';
+    }
+  }
+  resultsEl.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ident]')) identPlay(); });
+  /* ---- IDENT DOOR 2: end ---- */
+
   function run(q) {
+    /* ---- IDENT DOOR 2 ---- */
+    if ((q || '').trim().toLowerCase() === 'tornado' && window.AISIdent) { sel = -1; hits = []; resultsEl.innerHTML = identHit(); AISIdent.preload(); return; }
     if (!idx) return;
     sel = -1;
     q = (q || '').trim().toLowerCase();
@@ -1152,6 +1178,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return;
     }
     if (e.key === 'Escape') { ssClose(); return; }
+    /* ---- IDENT DOOR 2: Enter on the tornado result plays it (goes before the normal Enter handling) ---- */
+    if (e.key === 'Enter' && resultsEl.querySelector('[data-ident]')) { e.preventDefault(); identPlay(); return; }
     var items = resultsEl.querySelectorAll('.ss-hit');
     if (!items.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
