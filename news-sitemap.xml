@@ -1,14 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://ai-sustained.com/news/amodei-ai-threats-actually-happening/</loc>
+    <loc>https://ai-sustained.com/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/</loc>
     <news:news>
       <news:publication>
         <news:name>AI Sustained</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T08:33:00Z</news:publication_date>
-      <news:title>Anthropic’s Dario Amodei says the AI threats he feared are “actually happening”</news:title>
+      <news:publication_date>2026-12-15T16:50:00Z</news:publication_date>
+      <news:title>Nvidia halts China shipments of chips it is allowed to sell there, Reuters reports</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/finland-s-president-tells-the-g20-an-ai-catastrophe/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T13:00:00Z</news:publication_date>
+      <news:title>Finland’s president tells the G20 an “AI catastrophe” is coming within six months</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T19:35:00Z</news:publication_date>
+      <news:title>DeepSeek trains its new AI on Nvidia and Huawei chips, and won’t say how</news:title>
     </news:news>
   </url>
 </urlset>
