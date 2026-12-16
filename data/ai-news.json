@@ -1,97 +1,97 @@
 {
-  "generated_at": "2026-12-16T02:12:58Z",
+  "generated_at": "2026-12-16T17:03:13Z",
   "window_hours": 24,
   "count": 10,
   "items": [
     {
       "rank": 1,
-      "title": "Dangerous AI incident could be weeks away, warns PM",
-      "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-15T13:21:46Z",
-      "outlets": 2,
-      "score": 8.1
-    },
-    {
-      "rank": 2,
       "title": "Google opens background Computer Use to free Gemini Mac users",
       "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/",
       "source": "The Decoder",
       "published_at": "2026-12-15T19:20:13Z",
+      "outlets": 3,
+      "score": 8.9
+    },
+    {
+      "rank": 2,
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "source": "TechCrunch",
+      "published_at": "2026-12-16T14:00:00Z",
       "outlets": 2,
-      "score": 7.3
+      "score": 7.8
     },
     {
       "rank": 3,
-      "title": "Watch: Trying out South Korea's free official AI chatbot",
-      "url": "https://www.bbc.co.uk/news/videos/cwe9klvvydxyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-15T23:08:57Z",
+      "title": "They were laid off in the AI boom. But they’re still betting on tech",
+      "url": "https://www.theguardian.com/technology/2026/dec/16/ai-boom-laid-off-tech-workers",
+      "source": "The Guardian",
+      "published_at": "2026-12-16T17:00:49Z",
       "outlets": 1,
-      "score": 6.5
+      "score": 7.0
     },
     {
       "rank": 4,
-      "title": "Nvidia halts shipments of four US-compliant AI chips to China",
-      "url": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/",
-      "source": "The Decoder",
-      "published_at": "2026-12-15T12:10:55Z",
-      "outlets": 2,
-      "score": 6.3
+      "title": "Four states sue US and Chinese AI giants in demand for safety oversight",
+      "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+      "source": "The Guardian",
+      "published_at": "2026-12-16T15:25:57Z",
+      "outlets": 1,
+      "score": 6.8
     },
     {
       "rank": 5,
-      "title": "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
-      "url": "https://www.theguardian.com/technology/2026/dec/15/donald-trump-andy-burnham-ai-global-safety-agreement",
-      "source": "The Guardian",
-      "published_at": "2026-12-15T21:42:25Z",
+      "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "published_at": "2026-12-16T14:46:00Z",
       "outlets": 1,
-      "score": 6.3
+      "score": 6.7
     },
     {
       "rank": 6,
-      "title": "Ella Baron on Trump and Xi’s meeting at the G20 summit – cartoon",
-      "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/15/ella-baron-donald-trump-xi-jinping-meeting-g20-cartoon",
-      "source": "The Guardian",
-      "published_at": "2026-12-15T18:17:10Z",
+      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "published_at": "2026-12-16T14:30:12Z",
+      "outlets": 1,
+      "score": 6.6
+    },
+    {
+      "rank": 7,
+      "title": "Gimlet Labs serves up Nvidia GPUs on Cerebras' dinner-plate-sized chips for super-fast inference",
+      "url": "https://www.theregister.com/systems/2026/12/16/gimlet-labs-serves-up-nvidia-gpus-on-cerebras-dinner-plate-sized-chips-for-super-fast-inference/5316845",
+      "source": "The Register",
+      "published_at": "2026-12-16T16:00:00Z",
       "outlets": 1,
       "score": 5.8
     },
     {
-      "rank": 7,
-      "title": "OpenAI floats a technique that makes exploits become more effective as they run",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880",
-      "source": "The Register",
-      "published_at": "2026-12-16T00:27:41Z",
-      "outlets": 1,
-      "score": 5.7
-    },
-    {
       "rank": 8,
-      "title": "I spy with my little AI",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838",
-      "source": "The Register",
-      "published_at": "2026-12-15T21:08:31Z",
+      "title": "OpenAI thinks AI agents need to get simpler",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+      "source": "The Verge",
+      "published_at": "2026-12-16T16:33:19Z",
       "outlets": 1,
-      "score": 5.2
+      "score": 4.9
     },
     {
       "rank": 9,
-      "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
-      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-      "source": "TechCrunch",
-      "published_at": "2026-12-15T23:48:41Z",
+      "title": "OpenAI warns AI could erode human agency and calls for slower progress to preserve understanding",
+      "url": "https://the-decoder.com/openai-warns-ai-could-erode-human-agency-and-calls-for-slower-progress-to-preserve-understanding/",
+      "source": "The Decoder",
+      "published_at": "2026-12-16T16:19:42Z",
       "outlets": 1,
-      "score": 4.6
+      "score": 4.9
     },
     {
       "rank": 10,
-      "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-      "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-      "source": "TechCrunch",
-      "published_at": "2026-12-15T23:35:00Z",
+      "title": "Airbus's all-hands bug alarms go off 65 times as AI flaw finding goes into overdrive",
+      "url": "https://www.theregister.com/cyber-crime/2026/12/16/airbuss-all-hands-bug-alarms-go-off-65-times-as-ai-flaw-finding-goes-into-overdrive/5316379",
+      "source": "The Register",
+      "published_at": "2026-12-16T09:35:00Z",
       "outlets": 1,
-      "score": 4.6
+      "score": 4.9
     }
   ]
 }
