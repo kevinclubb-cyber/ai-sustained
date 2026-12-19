@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- AI Sustained cookie consent + Google Consent Mode v2 (must precede GTM/GA4) -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted: it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Opciones de cookies');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Las cookies, tú decides</h2>'
+      +    '<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '
+      +    'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '
+      +    '<a href="' + POLICY + '">Lee el aviso de privacidad</a> (en inglés).</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Aceptar todas</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Rechazar todas</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Elegir qué comparto</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.',true,true)
+      +    row('analytics','Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.',!!current.analytics,false)
+      +    row('recording','Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.',!!current.recording,false)
+      +    row('marketing','Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Guardar mis opciones</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Ocultar opciones';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div: on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacidad';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Opciones de cookies';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener, also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave. They
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+
+<!-- Google Analytics — site-wide ID, leave as-is -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+
+<title>Grok 4.7 está hecho para la idea de tu servilleta. | AI Sustained</title>
+<meta name="description" content="Grok 4.7 se puede probar gratis y trabaja solo durante horas. Lo que un fontanero, una tendera y el responsable de un servicio informático podrían construir con él, y por qué.">
+<meta name="keywords" content="Grok 4.7, SpaceXAI, xAI, vibe coding, small business AI, build an app without coding, Grok Build, GitHub Copilot, Claude Fable 5.1, GPT-6 Astra, Claude Opus 5.5, AI for plumbers, heat pump sizing, Boiler Upgrade Scheme, AI Made Simple, AI Sustained">
+<meta name="author" content="Kevin Clubb">
+<link rel="canonical" href="https://ai-sustained.com/es/articles/grok-4-7-idea-on-a-napkin/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/articles/grok-4-7-idea-on-a-napkin/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/">
+<!-- /ais-i18n -->
+<meta property="og:title" content="Grok 4.7 está hecho para la idea de tu servilleta.">
+<meta property="og:description" content="Grok 4.7 se puede probar gratis y trabaja solo durante horas. Lo que un fontanero, una tendera y el responsable de un servicio informático podrían construir con él, y por qué.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-sustained.com/es/articles/grok-4-7-idea-on-a-napkin/">
+<meta property="og:image" content="https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok 4.7 está hecho para la idea de tu servilleta.">
+<meta name="twitter:description" content="Grok 4.7 se puede probar gratis y trabaja solo durante horas. Lo que un fontanero, una tendera y el responsable de un servicio informático podrían construir con él, y por qué.">
+<meta name="twitter:image" content="https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Grok 4.7 is built for the idea on your napkin.",
+  "author": { "@type": "Person", "name": "Kevin Clubb", "url": "https://www.linkedin.com/in/kevin-clubb" },
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-09-23",
+  "url": "https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/",
+  "description": "Grok 4.7 is free to try and works on its own for hours. What a plumber, a shopkeeper and an IT desk manager could build with it, and why.",
+  "keywords": "Grok 4.7, SpaceXAI, xAI, vibe coding, small business AI, build an app without coding, Grok Build, GitHub Copilot, Claude Fable 5.1, GPT-6 Astra, Claude Opus 5.5, AI for plumbers, heat pump sizing, Boiler Upgrade Scheme, AI Made Simple, AI Sustained",
+  "image": "https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.jpg",
+  "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/",
+  "publisher": { "@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com", "logo": { "@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png" } },
+  "mainEntityOfPage": "https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332;
+    --ink: #0A0F0C;
+    --ink-soft: #2A3530;
+    --paper: #F2ECD9;
+    --paper-2: #E8E1CB;
+    --acid: #E8FF3A;
+    --coral: #FF5A3C;
+    --moss: #2D6A4F;
+    --sage: #74C69D;
+    --mint: #D8F3DC;
+    --muted: #8FA398;
+    --rule: rgba(242,236,217,0.16);
+    --rule-soft: rgba(242,236,217,0.09);
+    --panel: rgba(242,236,217,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--forest);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    border-top: 3px solid var(--acid);
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 28px 48px; }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    padding: 14px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-left, .masthead-right { display: flex; gap: 18px; align-items: baseline; }
+  .wordmark { color: var(--acid); font-weight: 600; }
+
+  /* ============ HERO (centred) ============ */
+  .hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+  }
+  .kicker::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--acid);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(46px, 7vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin: 0 auto 26px;
+    max-width: 14ch;
+  }
+  .hero h1 .accent { font-style: italic; color: var(--acid); }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--paper-2);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .deck .accent { color: var(--acid); font-weight: 500; }
+
+  /* ============ HERO FIGURE (cover art) ============ */
+  .hero-figure { margin: 44px 0 10px; }
+  .hero-figure img {
+    width: 100%; height: auto; display: block;
+    border-top: 3px solid var(--acid);
+    border-radius: 4px;
+  }
+  .hero-figure figcaption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px;
+  }
+
+  /* ============ STAT GRID ============ */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 44px 0 48px;
+  }
+  .stat-box {
+    background: var(--panel);
+    padding: 22px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    border-bottom: 3px solid var(--acid);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px; font-weight: 600;
+    color: var(--acid); line-height: 1; display: block;
+  }
+  .stat-value .unit { font-size: 14px; font-weight: 500; color: var(--sage); margin-left: 3px; }
+  .stat-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; font-family: 'Inter', sans-serif; }
+
+  /* ============ BODY CONTENT ============ */
+  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: none; margin: 48px 0; }
+  .content p { margin-bottom: 20px; }
+  .content p strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
+  .content p em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
+  .content a { color: var(--acid); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 33px; line-height: 1.15;
+    color: var(--paper); margin: 52px 0 20px; letter-spacing: -0.01em;
+  }
+  .content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 19px; color: var(--paper); margin: 32px 0 10px;
+  }
+  .content ul, .content ol { margin: 16px 0 24px 24px; }
+  .content li { margin-bottom: 10px; }
+  .content li::marker { color: var(--acid); }
+
+  .inline-highlight { color: var(--acid); font-weight: 500; }
+
+  /* ============ PULL QUOTE ============ */
+  .pull-quote {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 30px; line-height: 1.3; color: var(--paper);
+    margin: 60px auto; padding: 40px 0;
+    border-top: 1px solid var(--acid); border-bottom: 1px solid var(--acid);
+    text-align: center; max-width: 720px; letter-spacing: -0.01em;
+  }
+  .pull-quote::before {
+    content: '"'; display: block; font-size: 56px; color: var(--acid);
+    line-height: 0.5; margin-bottom: 14px; font-family: 'Fraunces', serif;
+  }
+
+  /* ============ TACTICAL TAKEAWAY (ink panel — signature) ============ */
+  .takeaway {
+    background: var(--ink); color: var(--paper);
+    padding: 44px 40px; border-radius: 4px; margin: 72px 0 48px;
+    position: relative; overflow: hidden;
+  }
+  .takeaway::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--acid);
+    border-radius: 50%; opacity: 0.14;
+  }
+  .takeaway-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .takeaway-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .takeaway h2 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
+    font-size: 32px; line-height: 1.22; color: var(--paper);
+    margin-bottom: 26px; position: relative; z-index: 1; letter-spacing: -0.01em;
+  }
+  .takeaway h2 em { color: var(--acid); font-style: italic; }
+  .takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; z-index: 1; }
+  .takeaway-point { border-top: 1px solid rgba(232,255,58,0.4); padding-top: 14px; }
+  .takeaway-point-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 8px;
+  }
+  .takeaway-point-text {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 16px; line-height: 1.45; color: var(--paper-2);
+  }
+  .takeaway-point-text strong { color: var(--paper); font-weight: 600; font-style: normal; font-family: 'Space Grotesk', sans-serif; }
+
+  /* ============ TOC ============ */
+  .toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 22px 26px; margin: 32px 0 48px; }
+  .toc-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 6px 0; font-family: 'Inter', sans-serif; font-size: 15px; }
+  .toc a { color: var(--paper); text-decoration: none; border-bottom: 1px solid transparent; }
+  .toc a:hover { border-bottom-color: var(--acid); color: var(--acid); }
+  .toc .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acid); margin-right: 10px; }
+
+  /* ============ SUBSCRIBE SLAB ============ */
+  /* The one deliberate acid fill in the page. It works because nothing else does it. */
+  .cta-slab {
+    background: var(--acid); color: var(--ink);
+    border-radius: 4px; padding: 44px 40px; margin: 64px 0 8px;
+    position: relative; overflow: hidden;
+  }
+  .cta-slab::before {
+    content: ''; position: absolute; bottom: -70px; left: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--ink);
+    border-radius: 50%; opacity: 0.08;
+  }
+  .cta-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.72; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .cta-slab h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 32px; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 14px; position: relative; z-index: 1;
+  }
+  .cta-slab h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+  .cta-slab p {
+    font-size: 16px; line-height: 1.6; color: var(--ink); opacity: 0.84;
+    max-width: 540px; margin-bottom: 26px; position: relative; z-index: 1;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border-radius: 3px;
+    border: 1.5px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-btn span { transition: transform 0.15s ease; }
+  .cta-btn:hover { background: rgba(10,15,12,0.08); transform: translateY(-2px); }
+  .cta-btn:hover span { transform: translateX(4px); }
+  .cta-btn.primary { background: var(--ink); color: var(--acid); animation: ctaPulse 2.6s ease-out infinite; }
+  .cta-btn.primary:hover { background: #000; box-shadow: 0 10px 28px rgba(10,15,12,0.35); }
+  @keyframes ctaPulse {
+    0% { box-shadow: 0 0 0 0 rgba(10,15,12,0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(10,15,12,0); }
+    100% { box-shadow: 0 0 0 0 rgba(10,15,12,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn.primary { animation: none; }
+    .cta-btn:hover, .cta-btn:hover span { transform: none; }
+  }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: 36px 0 24px; border-top: 1px solid var(--rule); margin-top: 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .footer-left { flex: 1; min-width: 280px; }
+  .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
+  .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule, rgba(242,236,217,0.14)); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted, #8FA398); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper, #F2ECD9); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid, #E8FF3A); font-size: 14px; line-height: 1; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid, #E8FF3A); }
+  .sources-n { color: var(--muted, #8FA398); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted, #8FA398); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid, #E8FF3A); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
+
+  .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
+  .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .hashtag-list { font-size: 12px; line-height: 1.75; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .hashtag-list span { font-weight: 500; }
+
+  .colophon { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--acid); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .colophon .wordmark { color: var(--acid); font-weight: 600; }
+
+  /* ============ AI SLIDER (optional) ============ */
+  .depth {
+    background: var(--ink);
+    border: 2px solid var(--acid);
+    border-radius: 6px;
+    padding: 26px 28px 22px;
+    margin: 44px 0 48px;
+    position: relative;
+    overflow: hidden;
+    animation: depthGlow 3.2s ease-in-out infinite alternate;
+  }
+  .depth::before {
+    content: ''; position: absolute; top: -46px; right: -46px;
+    width: 170px; height: 170px; border: 30px solid var(--acid);
+    border-radius: 50%; opacity: 0.12; pointer-events: none;
+  }
+  @keyframes depthGlow {
+    from { box-shadow: 0 10px 30px rgba(10,15,12,0.3); }
+    to   { box-shadow: 0 10px 30px rgba(10,15,12,0.3), 0 0 30px 2px rgba(232,255,58,0.22); }
+  }
+  .depth-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--acid); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .depth-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .depth-sub {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 15px; color: var(--paper-2); margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .ticks {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .tick {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 12px 8px; border-radius: 4px;
+    border: 2px solid rgba(232,255,58,0.35);
+    background: transparent; color: var(--paper-2);
+    cursor: pointer; text-align: center; width: 100%;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .tick:hover { border-color: var(--acid); color: var(--acid); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(232,255,58,0.18); }
+  .tick[aria-pressed="true"] {
+    background: var(--acid); color: var(--ink);
+    border-color: var(--acid);
+    box-shadow: 0 8px 24px rgba(232,255,58,0.3);
+  }
+  .tick:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+  @media (max-width: 720px) {
+    .ticks { grid-template-columns: repeat(2, 1fr); }
+    .depth { padding: 22px 20px 18px; }
+  }
+  .depth-range {
+    width: 100%; margin: 16px 0 12px;
+    -webkit-appearance: none; appearance: none;
+    height: 3px; background: rgba(232,255,58,0.25); cursor: pointer;
+    position: relative; z-index: 1; border-radius: 2px;
+  }
+  .depth-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--acid); border: none; cursor: pointer;
+    box-shadow: 0 0 12px rgba(232,255,58,0.5);
+  }
+  .depth-range::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--acid); border: none; cursor: pointer;
+    box-shadow: 0 0 12px rgba(232,255,58,0.5);
+  }
+  .depth-range:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+  .reading-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); position: relative; z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .depth { animation: none; }
+    .tick:hover { transform: none; }
+  }
+  #reading { transition: opacity 0.19s ease; }
+  #reading.swapping { opacity: 0; }
+
+  /* ============ BACK NAV ============ */
+  .backnav {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    text-decoration: none; display: inline-block; padding: 10px 0 4px;
+  }
+  .backnav:hover { color: var(--acid); }
+
+  /* ============ DISCLOSURE STRIP ============ */
+  .disclosure {
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--panel);
+    padding: 12px 18px; margin: 28px auto 0; max-width: 620px;
+    display: flex; gap: 14px; align-items: baseline; justify-content: center;
+    flex-wrap: wrap; text-align: left;
+  }
+  .disclosure-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid);
+  }
+  .disclosure p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
+
+  /* ============ FEATURED QUOTE (acid marker sweep) ============ */
+  /* For quoted people. The .pull-quote stays for the house voice, so the two
+     never read as the same device. */
+  .fquote {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--acid);
+    border-radius: 4px;
+    padding: 28px 30px 24px;
+    margin: 44px 0;
+  }
+  .fquote p {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 25px; line-height: 1.36; color: var(--paper);
+    margin: 0 0 16px; letter-spacing: -0.01em;
+  }
+  .fquote .sweep {
+    background-image: linear-gradient(rgba(232,255,58,0.92), rgba(232,255,58,0.92));
+    background-repeat: no-repeat;
+    background-position: 0 0.06em;
+    background-size: 0% 92%;
+    transition: background-size 0.75s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease 0.35s;
+    padding: 0 3px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .fquote .sweep.lit { background-size: 100% 92%; color: var(--ink); }
+  .fquote cite {
+    font-family: 'JetBrains Mono', monospace; font-style: normal;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--sage); display: block;
+    padding-top: 12px; border-top: 1px solid var(--rule-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fquote .sweep { transition: none; background-size: 100% 92%; color: var(--ink); }
+  }
+
+  /* Attribution line under a house pull-quote, as Issue 019 does it. */
+  .pull-quote cite {
+    display: block; margin-top: 18px;
+    font-family: 'JetBrains Mono', monospace; font-style: normal;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ============ WHAT THE ROOM IS SAYING ============ */
+  .room { margin: 64px 0 8px; }
+  .room-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .room-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .room h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px;
+    line-height: 1.15; color: var(--paper); margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .room-sub { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .room-card {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--muted);
+    border-radius: 4px; padding: 20px 22px; text-decoration: none; display: block;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .room-card:hover { transform: translateY(-2px); background: rgba(242,236,217,0.07); }
+  .room-card.pos { border-left-color: var(--sage); }
+  .room-card.neg { border-left-color: var(--coral); }
+  .room-card.neu { border-left-color: var(--muted); }
+  .room-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted);
+  }
+  .room-card.pos .room-tag { color: var(--sage); }
+  .room-card.neg .room-tag { color: var(--coral); }
+  .room-quote { font-size: 16px; line-height: 1.5; color: var(--paper); margin: 0 0 12px; }
+  .room-src {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5;
+    letter-spacing: 0.06em; color: var(--muted); display: block;
+  }
+
+  /* ============ PAST, PRESENT, NEXT ============ */
+  .ppn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 0; }
+  .ppn-col { border-top: 2px solid var(--acid); padding-top: 14px; }
+  .ppn-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
+  }
+  .ppn-col p { font-size: 15px; line-height: 1.6; color: var(--paper-2); margin: 0; }
+  .ppn-col a { color: var(--acid); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ============ ARGUE ABOUT THIS AT LUNCH ============ */
+  .debate {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--acid);
+    border-radius: 4px;
+    padding: 36px 34px 30px;
+    margin: 60px 0 8px;
+  }
+  .debate-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .debate-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .debate h2 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
+    font-size: 27px; line-height: 1.25; color: var(--paper);
+    margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .debate ol { list-style: none; margin: 0; padding: 0; }
+  .debate-item { border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 22px; }
+  .debate-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
+  }
+  .debate-claim {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 19px; line-height: 1.45; color: var(--paper); margin: 0 0 10px;
+  }
+  .debate-claim em { color: var(--acid); font-style: italic; }
+  .debate-counter {
+    font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6;
+    color: var(--muted); margin: 0;
+  }
+  .debate-counter span {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage);
+    margin-right: 10px;
+  }
+
+  /* ============ FOOTER LINK ROW ============ */
+  .footer-links {
+    margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--acid); }
+
+  @media (max-width: 720px) {
+    .debate { padding: 26px 22px 22px; }
+    .debate h2 { font-size: 22px; }
+    .fquote { padding: 22px 20px 18px; }
+    .fquote p { font-size: 20px; }
+    .ppn { grid-template-columns: 1fr; }
+    .room h2 { font-size: 24px; }
+  }
+
+  @media (max-width: 720px) {
+    .takeaway-grid { grid-template-columns: 1fr; gap: 18px; }
+    .takeaway { padding: 32px 26px; }
+    .pull-quote { font-size: 22px; padding: 28px 0; }
+    .hero h1 { font-size: 44px; }
+    .deck { font-size: 19px; }
+    .cta-slab { padding: 32px 26px; }
+    .cta-slab h2 { font-size: 26px; }
+    .cta-btn { width: 100%; justify-content: space-between; }
+  }
+
+  @media print {
+    @page { size: A3; margin: 14mm; }
+    body { background: var(--forest); padding: 0; }
+    .page { max-width: none; padding: 0; }
+    .stat-box, .takeaway-point, .pull-quote, .takeaway, .cta-slab { page-break-inside: avoid; break-inside: avoid; }
+  }
+
+  /* Sources block carries links this week; without this they fall through to
+     browser-default blue, which is the trap documented in CLAUDE.md. */
+  .sources a { color: var(--sage, #74C69D); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
+  .sources a:hover { color: var(--acid, #E8FF3A); border-bottom-color: var(--acid, #E8FF3A); }
+
+  /* ============ CROSS-REFERENCE LINKS (issue 021) ============ */
+  /* Internal links to other AI Sustained work carry a mono badge so they read
+     as "more of this site", not as another citation heading off-platform. */
+  .content a.xref, .ppn-col a.xref {
+    color: var(--acid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,255,58,0.45);
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .content a.xref::before, .ppn-col a.xref::before {
+    content: 'AIS';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--ink); background: var(--acid);
+    padding: 2px 5px; border-radius: 2px; margin-right: 7px;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .content a.xref:hover, .ppn-col a.xref:hover { color: var(--paper); border-bottom-color: var(--paper); }
+
+  /* ============ WORKSHEET (issue 021) ============ */
+  .worksheet { margin: 34px 0 28px; border: 1px solid var(--rule); border-top: 3px solid var(--acid); border-radius: 4px; background: var(--panel); overflow: hidden; }
+  .worksheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 22px 12px; border-bottom: 1px solid var(--rule); }
+  .worksheet-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .worksheet-flag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
+  .worksheet table { width: 100%; border-collapse: collapse; }
+  .worksheet th, .worksheet td { text-align: left; vertical-align: top; padding: 12px 22px; border-bottom: 1px solid var(--rule-soft); font-size: 14.5px; line-height: 1.5; }
+  .worksheet tr:last-child th, .worksheet tr:last-child td { border-bottom: none; }
+  .worksheet th { width: 34%; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); padding-top: 14px; }
+  .worksheet td { color: var(--paper-2); font-family: 'Inter', sans-serif; }
+  .worksheet td .num { font-family: 'JetBrains Mono', monospace; color: var(--acid); font-weight: 600; font-size: 13.5px; }
+  .worksheet tr.decision th { color: var(--acid); }
+  .worksheet tr.decision td { color: var(--paper); font-weight: 500; }
+  .worksheet-foot { padding: 12px 22px 14px; font-size: 12px; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--rule-soft); }
+
+  @media (max-width: 720px) {
+    .worksheet th { width: 42%; }
+    .worksheet th, .worksheet td { padding: 10px 14px; font-size: 13.5px; }
+    .worksheet-head { padding: 14px 14px 10px; flex-direction: column; gap: 6px; }
+    .worksheet-foot { padding: 12px 14px 14px; }
+  }
+
+  @media print {
+    .worksheet, .debate-item, .room-card { page-break-inside: avoid; break-inside: avoid; }
+  }
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity;
+    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 424px), rgba(27,67,50,0) calc(50% + 580px)); }
+  @media (max-width: 1000px) { .fx__veil { background: rgba(27,67,50,0.80); } }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+<!-- ais-head:start -->
+<link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
+<meta property="og:site_name" content="AI Sustained">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://ai-sustained.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Grok 4.7 is built for the idea on your napkin.", "item": "https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/"}]}</script>
+<!-- ais-head:end -->
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
+<script src="/assets/js/news-ticker.js?v=4" defer></script>
+<!-- ais-ticker-head:end -->
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}</style>
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
+</head>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<article class="page">
+
+  <a class="backnav" href="/es/">&#8592; Todos los artículos</a>
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="wordmark">AI Sustained.</span>
+      <span>Número 022</span>
+    </div>
+    <div class="masthead-right">
+      <span>23 SEPT 2026</span>
+      <span>IA sin complicaciones</span>
+    <!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no"><a class="lang-opt" href="/articles/grok-4-7-idea-on-a-napkin/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English"><i class="lang-flag lang-flag--gb" aria-hidden="true" translate="no"></i>EN</a><span class="lang-opt is-on" aria-current="true" lang="es" translate="no"><i class="lang-flag lang-flag--es" aria-hidden="true" translate="no"></i>ES</span></span><!-- /ais-lang -->
+    </div>
+  </header>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--page" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
+<!-- ais-ai:start -->
+<aside class="ais-ai" role="note" aria-label="Uso de la IA">
+<style>.ais-ai{box-sizing:border-box;width:calc(100% - 32px);max-width:1100px;margin:14px auto 6px;padding:12px 16px 12px 14px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}.ais-ai *{box-sizing:border-box}.ais-ai p{margin:0;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#F2ECD9}.ais-ai-k{display:inline-block;margin-right:8px;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}.ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45);white-space:nowrap}.ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:640px){.ais-ai{width:calc(100% - 24px);margin:10px auto 4px}.ais-ai p{font-size:13px}}@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}</style>
+<p><span class="ais-ai-k">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href="/es/ai-disclosure/">Cómo usamos la IA</a></p>
+</aside>
+<!-- ais-ai:end -->
+
+  <section class="hero">
+    <div class="kicker">AI Made Simple &middot; Lanzamiento de modelo</div>
+    <h1>Grok 4.7 está hecho para <span class="accent">la idea de tu servilleta</span>.</h1>
+    <p class="deck">El nuevo modelo de SpaceXAI no es el mejor que puedes comprar. Se puede probar gratis, trabaja solo durante horas y, en dos cosas, <span class="accent">la ingeniería y el papeleo</span>, gana a los caros.</p>
+    <div class="disclosure">
+      <span class="disclosure-label">Transparencia</span>
+      <p>Escrito por Claude Opus 5. Selección, verificación y edición de Kevin Clubb.</p>
+    </div>
+  </section>
+
+  <figure class="hero-figure">
+    <img src="/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp" width="1920" height="1071"
+         alt="Una servilleta de papel sobre una mesa oscura, con el boceto a lápiz de una casa, una cajita y flechas entre ambas. Un trozo de lápiz descansa sobre la servilleta. Al lado, una taza de té, las llaves de una furgoneta y un metro plegado, iluminados por el resplandor verde ácido de la pantalla de un móvil boca arriba.">
+    <figcaption>Portada &middot; AI Sustained</figcaption>
+  </figure>
+
+  <section class="stat-grid" aria-label="Cifras principales">
+    <div class="stat-box">
+      <div class="stat-label">Lo que cuesta probarlo</div>
+      <span class="stat-value">Gratis</span>
+      <div class="stat-note">En Grok Build, la herramienta de SpaceXAI para construir cosas. Tarifa de pago: 2 dólares de entrada y 6 de salida por millón de tokens.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Prueba de ingeniería</div>
+      <span class="stat-value">64,0<span class="unit">&nbsp;%</span></span>
+      <div class="stat-note">EEBench, en la tabla de la propia SpaceXAI. Claude Fable 5.1 sacó un 56,4 %. El único sitio donde Grok 4.7 va claramente por delante.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Llegó al día siguiente</div>
+      <span class="stat-value">$4/$20</span>
+      <div class="stat-note">Claude Opus 5.5, el martes, con notas al nivel de Fable. Lo de «el más barato de la mesa principal» duró un día.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Tasa de invención</div>
+      <span class="stat-value">29<span class="unit">&nbsp;%</span></span>
+      <div class="stat-note">Cuando no sabe algo, esa es la frecuencia con la que se inventa una respuesta. GPT-6 Astra: 51 %. Medido de forma independiente.</div>
+    </div>
+  </section>
+
+  <section class="depth" aria-label="Nivel de lectura">
+    <div class="depth-label">Nivel de lectura</div>
+    <p class="depth-sub">¿Hasta dónde quieres profundizar? Elige un nivel y el artículo se reescribe solo.</p>
+    <div class="ticks" role="group" aria-label="Elige el nivel de lectura">
+      <button class="tick" type="button" aria-pressed="false">Como si tuviera 5 años</button>
+      <button class="tick" type="button" aria-pressed="true">Curioso</button>
+      <button class="tick" type="button" aria-pressed="false">Profesional</button>
+      <button class="tick" type="button" aria-pressed="false">Experto</button>
+    </div>
+    <input id="depth-range" class="depth-range" type="range"
+           min="0" max="3" step="1" value="1" aria-label="Nivel de lectura">
+    <div class="reading-meta" id="reading-meta">Curioso &middot; &asymp;1.530 palabras en el original &middot; 8 min</div>
+  </section>
+
+  <div id="reading">
+
+    <nav class="toc" aria-label="Índice">
+      <div class="toc-label">En este número</div>
+      <ol>
+        <li><span class="toc-num">01</span><a href="#people">Tres personas que no son programadoras</a></li>
+        <li><span class="toc-num">02</span><a href="#landed">Qué ha llegado, y cómo ha caído</a></li>
+        <li><span class="toc-num">03</span><a href="#average">No es el mejor de media. Es el mejor en dos cosas</a></li>
+        <li><span class="toc-num">04</span><a href="#build">Lo que Graham podría construir de verdad</a></li>
+        <li><span class="toc-num">05</span><a href="#before">Antes de empezar</a></li>
+        <li><span class="toc-num">06</span><a href="#room">Directo de las fuentes</a></li>
+        <li><span class="toc-num">07</span><a href="#next">Pasado, presente, futuro</a></li>
+      </ol>
+    </nav>
+
+    <section class="content" id="section-1">
+
+      <h2 id="people">Tres personas que no son programadoras.</h2>
+
+      <p><strong>Bryan</strong> lleva un servicio de soporte informático y le han pedido que meta cuarenta teléfonos de sobremesa nuevos y una docena de puntos wifi en un armario de comunicaciones que nadie ha mirado bien desde que se instaló. <strong>Graham</strong> es fontanero con furgoneta propia, y por primera vez los clientes le llaman para pedirle presupuestos de bombas de calor. <strong>Miriam</strong> tiene una tienda pequeña y, sobre la mesa, una renovación del contrato de alquiler que no acaba de entender.</p>
+
+      <p>Ninguno de los tres sabe programar. Los tres han pensado lo mismo este año: <em>tengo una idea para el negocio, pero tendría que pagar a alguien para que me la construya.</em> El lunes llegó una nueva respuesta a esa idea. Este número trata de si merece la pena y, sobre todo, de por qué elegirían este modelo en lugar de los mejores.</p>
+
+      <h2 id="landed">Qué ha llegado, y cómo ha caído.</h2>
+
+      <p>La empresa es <strong>SpaceXAI</strong>. En eso se convirtió xAI, el laboratorio de IA de Elon Musk, después de que <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">SpaceX lo comprara en febrero</a>, así que los cohetes, Starlink y los modelos Grok están ahora bajo un mismo techo. El producto es <strong>Grok 4.7</strong>, <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">lanzado el 21 de septiembre</a> como su modelo principal para programar y para el trabajo de oficina.</p>
+
+      <p>Sin jerga: describes un trabajo en lenguaje llano, el modelo se va, a veces durante horas, escribe el software, lo ejecuta, detecta sus propios errores, los corrige y vuelve con algo que puedes usar. Eso es todo lo que la empresa dice que hay de nuevo esta vez.</p>
+
+      <figure class="fquote">
+        <p>Trabaja más tiempo en tareas difíciles, <span class="sweep">comprueba su propio trabajo con más cuidado</span>.</p>
+        <cite>SpaceXAI &middot; Introducing Grok 4.7 &middot; 21 sept 2026 &middot; lo que afirma el propio proveedor</cite>
+      </figure>
+
+      <p>También lee mucho de una vez: <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">500.000 tokens</a>, unas 375.000 palabras, así que el informe completo de una casa, las normas aplicables y el código pueden estar delante de él a la vez.</p>
+
+      <p>Puedes probarlo gratis en <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">Grok Build</a>, la herramienta de SpaceXAI para construir cosas. Y si en tu trabajo ya tenéis <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Copilot</a>, Bryan, esta semana también va a aparecer ahí.</p>
+
+      <p>Dos días después, la acogida es tibia. El <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">hilo de Hacker News</a> sobre el lanzamiento pasa de los 500 comentarios y el tono es de <a href="https://daily.dev/posts/grok-4-7-lands-at-6-output-while-matching-opus-class-performance-1kukjbdbw" target="_blank" rel="noopener">decepción</a>: el lanzamiento se retrasó unas dos semanas, Musk dijo en X que un paso del entrenamiento había salido mal, y llegó el día antes de que Anthropic sacara <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">Claude Opus 5.5</a>, que rinde al nivel de Fable por 4 dólares de entrada y 20 de salida, con los GPT-6 Sol y Luna de OpenAI, más baratos, llegando esa misma tarde. Lo de que Grok era «el más barato de la mesa principal» duró un día.</p>
+
+      <p>La queja que más se repite entre quienes lo están usando de verdad no va de las notas. Va de los modales.</p>
+
+      <figure class="fquote">
+        <p>A menudo parece inventarse términos y descripciones para las cosas en su cadena de razonamiento y luego <span class="sweep">usa esos términos en su respuesta dando por hecho que entiendes de qué habla</span>.</p>
+        <cite>imron &middot; hilo del lanzamiento en Hacker News &middot; visto el 23 sept 2026</cite>
+      </figure>
+
+      <p>Conviene saberlo antes de empezar, y tiene fácil arreglo: dile, en el encargo, que escriba para alguien que no trabaja en software. Cuando se lo piden, lo hace bien.</p>
+
+      <p>Lee los mismos hilos fijándote en lo que la gente hace y no en lo que opina, y aparece un patrón que importa para nuestros tres. Nadie está sustituyendo su modelo principal por Grok. Muchos lo están añadiendo: como el segundo revisor que encuentra los fallos que a los otros se les escapan, como el modelo que va al grano en la investigación jurídica, como el que escribe en lenguaje llano. Ese es todo el argumento de este número, y lo hicieron unos desconocidos antes de que yo llegara.</p>
+
+      <h2 id="average">No es el mejor de media. Es el mejor en dos cosas.</h2>
+
+      <p>En las pruebas independientes, <a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">Artificial Analysis</a> es claro sobre dónde queda este modelo.</p>
+
+      <figure class="fquote">
+        <p>Grok 4.7 obtiene 46 en el Artificial Analysis Intelligence Index, lo que lleva a SpaceXAI <span class="sweep">al grupo de los 4 mejores laboratorios de IA</span>.</p>
+        <cite>Artificial Analysis &middot; Benchmarking Grok 4.7 &middot; pruebas independientes</cite>
+      </figure>
+
+      <p>Entre los cuatro primeros es el resumen honesto, y cuarto es el puesto honesto: por detrás de Claude Fable 5.1, GPT-6 Astra y Claude Opus 5, y eso era antes del martes, cuando <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">Opus 5.5 se puso en cabeza de la misma tabla con 58</a>. Fable y Astra cobran unas <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">cinco veces más</a>; Opus 5.5, unas dos veces más. Si el precio fuera la única razón para elegir Grok, este sería un artículo corto y ya anticuado.</p>
+
+      <p>No es la única razón. En la <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">tabla comparativa de la propia SpaceXAI</a> hay dos filas en las que Grok 4.7 gana claramente a Fable. <strong>Ingeniería con física dentro</strong> (circuitos, potencia, calor, señal): <span class="inline-highlight">64,0 %</span> frente al 56,4 % de Fable, sin que Astra se presentara. Y <strong>papeleo legal</strong>, leído y comparado por el modelo trabajando solo: <span class="inline-highlight">19,6 %</span> frente al 6,7 % de Fable. Todos los modelos son malos en lo segundo; Grok es tres veces menos malo.</p>
+
+      <p>Esas dos cifras son del propio proveedor, así que trátalas como una afirmación y no como un hallazgo hasta que alguien independiente haga las mismas pruebas. Dos cifras que sí son independientes apuntan en la misma dirección: en documentos terminados Grok puntúa por encima de Astra, y cuando no sabe algo se inventa una respuesta <a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">el 29 % de las veces</a> frente al 51 % de Astra, lo que importa muchísimo cuando el documento es un contrato. Opus 5.5 y el nuevo Sol no estaban en la tabla de SpaceXAI; Anthropic dice que Opus 5.5 rinde al nivel de Fable en casi todo, así que da por supuesta una diferencia parecida hasta que alguien haga las pruebas.</p>
+
+      <p>Donde es claramente peor: trabajos de programación muy largos y enrevesados que un profesional tendría que terminar de todos modos, y Opus 5.5 acaba de ensanchar esa diferencia. Bryan, Graham y Miriam no hacen eso.</p>
+
+      <blockquote class="pull-quote">Elige el modelo que mejor resuelve tu problema, no el mejor de media.
+        <cite>Todo el argumento, en una frase</cite>
+      </blockquote>
+
+      <h2 id="build">Lo que Graham podría construir de verdad.</h2>
+
+      <p>Llamémoslo el <strong>Comprobador de Bombas de Calor</strong>. Graham introduce una casa: la superficie, más o menos cuándo se construyó, qué aislamiento tiene, los radiadores, la caldera actual y el número del fusible general que hay junto al contador. Vuelven tres cosas. Una cifra de pérdida de calor para el día más frío para el que debería diseñarse la casa. Un tamaño de bomba de calor, con un veredicto sobre si los radiadores actuales aguantarán a una temperatura de impulsión más baja o hay que cambiarlos. Y la pregunta que pilla a los instaladores: ¿puede con ello el suministro eléctrico de la casa, hay que avisar antes a la distribuidora, y está la acometida compartida con el vecino?</p>
+
+      <p>Esa última parte es ingeniería eléctrica. La primera es el mismo tipo de física, con los números sujetos por la realidad. Es el único terreno en el que Grok 4.7 gana a Fable en las pruebas, y termina en un documento acabado, que es su otro punto fuerte. Es la descripción de algo que se podría construir, no un caso práctico; el modelo salió el lunes.</p>
+
+      <p>Por qué les importa a los clientes de Graham: el <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Boiler Upgrade Scheme</a>, la ayuda pública británica para cambiar la caldera, paga 7.500 libras de una bomba de calor (9.000 para las casas con gasóleo o GLP hasta marzo de 2027), pero solo a través de un instalador con certificación MCS, y MCS quiere un cálculo de pérdida de calor habitación por habitación detrás de cada instalación. Graham no sustituye ese cálculo. Llega a la primera visita sabiendo ya si el trabajo es viable, y da el presupuesto en el momento en lugar de una semana después.</p>
+
+      <p>Las otras dos servilletas pasan la misma prueba. <strong>Miriam</strong> sube el contrato antiguo y la propuesta del casero, y recibe qué ha cambiado, qué cláusulas duelen (revisión de la renta, cláusula de rescisión, quién arregla el tejado) y una lista de preguntas para su abogado, que lo sigue leyendo. El papeleo legal es la segunda ventaja de Grok, y su costumbre de decir «no lo sé» en lugar de adivinar es justo lo que quieres cerca de un contrato. <strong>Bryan</strong> le da la lista de equipos del armario y recibe el presupuesto de potencia para los teléfonos y puntos wifi nuevos, cuánto dura la batería de respaldo, cuánto se calentará la sala y un plan de canales wifi. Ingeniería eléctrica otra vez.</p>
+
+      <p>Nada de esto es nuevo como idea. El <a class="xref" href="/articles/vibe-coding-capability/" hreflang="en">Número 004</a> defendió que si puedes describirlo, puedes construirlo. Lo que cambió el lunes no es el describir. Es que la descripción cae ahora en un modelo que resulta ser el mejor de su clase en el tipo de cuenta que hace Graham.</p>
+
+      <blockquote class="pull-quote">La idea de la servilleta nunca fue lo difícil. Lo difícil era que alguien la construyera.
+        <cite>Número 022 &middot; 23 de septiembre de 2026</cite>
+      </blockquote>
+
+      <h2 id="before">Antes de empezar.</h2>
+
+      <p>Tres cosas, y luego ve y pruébalo.</p>
+
+      <ul>
+        <li><strong>Deja fuera los datos reales de clientes mientras construyes.</strong> SpaceXAI es una empresa estadounidense; lee sus <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">condiciones de tratamiento de datos</a> antes de que nombres y direcciones reales se le acerquen. Construye con casas inventadas. Pasa a las reales cuando funcione en tus propios equipos.</li>
+        <li><strong>Revisa su trabajo como el de un aprendiz nuevo.</strong> Un 29 % no es cero. Prueba el comprobador con una casa de la que Graham ya sabe la respuesta. El instalador certificado firma el cálculo, el abogado lee el contrato de Miriam y un electricista mira el armario de Bryan antes de encender nada.</li>
+        <li><strong>Conoce el lastre.</strong> Grok, el chatbot, fue <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">prohibido temporalmente en tres países en enero</a> por imágenes sexualizadas. Eso es el chatbot, no la herramienta que usarías, pero si te molesta a ti o a tus clientes, es una razón legítima para elegir otro modelo.</li>
+      </ul>
+
+      <p>Bryan, Graham, Miriam: lo que ibais a pagar para que os construyeran se tarda ahora más o menos lo mismo que pedir tres presupuestos, y por una vez la opción barata es también la mejor en vuestro trabajo concreto. Escribid bien la idea, pegadla y mirad qué vuelve.</p>
+
+    </section>
+
+  </div>
+
+  <section class="room" aria-label="Directo de las fuentes">
+    <div class="room-label">Directo de las fuentes</div>
+    <h2 id="room">Seis citas, dos fuentes.</h2>
+    <p class="room-sub">Sin comentarios. Cada tarjeta es una cita literal, traducida del inglés, de los evaluadores independientes o de una persona con nombre que usa el modelo, y enlaza a ella. Donde una cita está acortada, el corte está marcado.</p>
+    <div class="room-grid">
+      <a class="room-card pos" href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">
+        <div class="room-tag">Lenguaje llano &middot; Por qué encaja con este público</div>
+        <p class="room-quote">«Lo que más me gusta de los nuevos Grok es cómo hablan en lenguaje llano».</p>
+        <span class="room-src">moojacob &middot; hilo del lanzamiento en Hacker News</span>
+      </a>
+      <a class="room-card pos" href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">
+        <div class="room-tag">Trabajar solo &middot; Qué aspecto tiene</div>
+        <p class="room-quote">«el gran maestro absoluto de las llamadas a herramientas en paralelo, que lanza cuatro o cinco a la vez de forma habitual».</p>
+        <span class="room-src">octoberfranklin &middot; hilo del lanzamiento en Hacker News</span>
+      </a>
+      <a class="room-card neg" href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">
+        <div class="room-tag">La discrepancia &middot; Alguien que lo probó y se fue</div>
+        <p class="room-quote">«4.7 es sin duda más lento y más caro &hellip; para mí todavía no llega»</p>
+        <span class="room-src">mchusma &middot; Hacker News, comparándolo con Sol y Opus</span>
+      </a>
+      <a class="room-card neu" href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">
+        <div class="room-tag">Construir cosas &middot; La nota que más se movió</div>
+        <p class="room-quote">«Grok Build con Grok 4.7 (xhigh) obtiene 56 en el Artificial Analysis Coding Agent Index, 9 puntos más que Grok 4.6 (xhigh)».</p>
+        <span class="room-src">Artificial Analysis &middot; Benchmarking Grok 4.7</span>
+      </a>
+      <a class="room-card pos" href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">
+        <div class="room-tag">Adivinar &middot; La cifra que importa cerca de un contrato</div>
+        <p class="room-quote">«Grok 4.7 (xhigh) tiene una tasa de alucinación en AA-Omniscience más baja que Grok 4.6 (high): 29 % frente a 34 %».</p>
+        <span class="room-src">Artificial Analysis &middot; Benchmarking Grok 4.7</span>
+      </a>
+      <a class="room-card neg" href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">
+        <div class="room-tag">La pega &middot; Por qué la tarifa barata no es la factura</div>
+        <p class="room-quote">«Las mejoras de Grok 4.7 vienen con un mayor uso de tokens &hellip; 81.000 tokens de salida por tarea del Intelligence Index, frente a 36.000 de Grok 4.6»</p>
+        <span class="room-src">Artificial Analysis &middot; Benchmarking Grok 4.7</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="room" aria-label="Pasado, presente, futuro">
+    <div class="room-label">Pasado, presente, futuro</div>
+    <h2 id="next">Cómo llegó hasta aquí este número.</h2>
+    <div class="ppn">
+    <div class="ppn-col">
+      <div class="ppn-label">Pasado</div>
+      <p>El <a class="xref" href="/articles/vibe-coding-capability/" hreflang="en">Número 004</a> defendió que si puedes describirlo, puedes construirlo, cuando eso suponía pagar por el mejor modelo del mercado. El <a class="xref" href="/articles/ai-made-simple/" hreflang="en">Número 013</a> es el punto de partida para quien aún no ha escrito nada en uno de estos.</p>
+    </div>
+    <div class="ppn-col">
+      <div class="ppn-label">Presente</div>
+      <p>21 de septiembre: Grok 4.7, gratis para probar, cuarto en la tabla independiente, primero en dos pruebas comunicadas por el proveedor que resultan ser justo las cuentas que necesita un profesional de un oficio. 22 de septiembre: Opus 5.5 y dos nuevos modelos GPT-6 se llevan el argumento del precio y dejan en pie el de la física.</p>
+    </div>
+    <div class="ppn-col">
+      <div class="ppn-label">Futuro</div>
+      <p>Atento a ejecuciones independientes de EEBench y de la prueba jurídica. Si las dos cifras del proveedor aguantan cuando las prueba otro, el argumento de este número aguanta con ellas. Si se encogen, también se encoge la razón para elegir este modelo frente a un rival más barato por tarea.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="debate" aria-label="Puntos para discutir">
+    <div class="debate-label">Discútelo en la comida</div>
+    <h2 id="argue">Tres preguntas. No estoy seguro de mis propias respuestas.</h2>
+    <ol>
+      <li class="debate-item">
+        <div class="debate-num">01 &middot; Cifras del proveedor</div>
+        <p class="debate-claim">Todo el «por qué este modelo» descansa en dos notas que SpaceXAI publicó sobre sí misma. <em>¿Basta eso para recomendárselo a un fontanero?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Basta para probarlo gratis y contrastarlo con una casa de la que sabes la respuesta. No bastaría para firmar un contrato. El plan gratuito es lo que hace aceptable una prueba tan débil, y eso no es poco.</p>
+      </li>
+      <li class="debate-item">
+        <div class="debate-num">02 &middot; El segundo modelo</div>
+        <p class="debate-claim">Todos los que lo valoran bien lo usan junto a otra cosa. <em>¿Es «el mejor para tu problema» solo una forma educada de decir que ahora necesitas dos suscripciones?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Para Graham, no: construye una vez, en un plan gratuito, y luego usa una herramienta que cuesta céntimos. Para un equipo que publica software todos los días, sí, y ya pagaba dos.</p>
+      </li>
+      <li class="debate-item">
+        <div class="debate-num">03 &middot; Quién carga con el riesgo</div>
+        <p class="debate-claim">Graham da un presupuesto en el momento con un número que ha producido un modelo. <em>Cuando esté mal, ¿de quién es el problema?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Suyo, y precisamente por eso la inspección MCS se sigue haciendo y el resultado va marcado como orientativo. La herramienta no está para sustituir al certificado. Está para que deje de conducir hasta trabajos que nunca iban a salir.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="takeaway" aria-label="Conclusión práctica para directivos">
+    <div class="takeaway-label">Conclusión práctica</div>
+    <h2>No necesitas el mejor modelo de media. Necesitas <em>el mejor para tu problema</em>.</h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">01 &middot; IDEA</div>
+        <div class="takeaway-point-text">Elige un trabajo que llevas tiempo queriendo arreglar. Escríbelo como un encargo a un profesional: <strong>qué, para quién y cómo se ve terminado</strong>. Pégalo en Grok Build.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">02 &middot; ENCAJE</div>
+        <div class="takeaway-point-text">Si el trabajo lleva <strong>física o papeleo</strong>, Grok 4.7 tiene un argumento real frente a los modelos caros. Si es un trabajo de programación largo y difícil, no lo tiene, y el Opus 5.5 del martes ensanchó esa diferencia.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">03 &middot; COMPROBACIÓN</div>
+        <div class="takeaway-point-text">Construye con clientes inventados y deja la firma final en manos humanas: <strong>el instalador, el abogado, el electricista</strong>. Lee adónde van los datos; SpaceXAI es una empresa estadounidense.</div>
+      </div>
+    </div>
+  </section>
+<!-- ais-next:start -->
+<aside class="ais-next" aria-label="Sigue leyendo">
+<style>.ais-next{box-sizing:border-box;clear:both;margin:36px 0 30px;text-align:left}.ais-next *{box-sizing:border-box}.ais-next a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center;padding:22px 24px;border-radius:8px;background:#143326;border:1px solid rgba(242,236,217,.18);border-left:4px solid #E8FF3A;color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-next a:hover,.ais-next a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-next a:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-next-k{grid-column:1;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E8FF3A}.ais-next-t{grid-column:1;font:600 22px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-next-s{grid-column:1;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-next-go{grid-column:2;grid-row:1/span 3;font:600 28px/1 'Space Grotesk',system-ui,sans-serif;color:#E8FF3A;transition:transform .15s}.ais-next a:hover .ais-next-go,.ais-next a:focus-visible .ais-next-go{transform:translateX(4px)}@media(max-width:640px){.ais-next{margin:28px 0 24px}.ais-next a{padding:18px 18px 18px 16px;column-gap:12px}.ais-next-t{font-size:19px}.ais-next-go{font-size:22px}}@media(prefers-reduced-motion:reduce){.ais-next a,.ais-next-go{transition:none}.ais-next a:hover,.ais-next a:focus-visible,.ais-next a:hover .ais-next-go{transform:none}}</style>
+  <a href="/es/articles/copilot-home-code-autopilot/" data-ais-src="next_key" data-ais-id="issue023" data-ais-type="article" data-ais-pos="1"><span class="ais-next-k">Sigue leyendo &middot; Número 023 &middot; 16 min de lectura</span><span class="ais-next-t">Microsoft ha rehecho Copilot. No el que odias.</span><span class="ais-next-s">Hay cinco cosas que se llaman Copilot; Microsoft ha rehecho la de pago para el trabajo sobre los modelos de Claude y ChatGPT, como una licencia de 23,10 libras más un contador de consumo. Cuál tienes y cuánto cuesta.</span><span class="ais-next-go" aria-hidden="true">&rarr;</span></a>
+</aside>
+<!-- ais-next:end -->
+
+  <section class="cta-slab" aria-label="Leer más y suscribirse">
+    <div class="cta-kicker">Leer más &middot; Suscríbete</div>
+    <h2>Un número a la semana, y <em>las cuentas que hay debajo</em>.</h2>
+    <p>Sin muro de pago y sin venderte nada. Si la servilleta es la parte útil de este número, los dos de abajo son donde empezó el argumento: la tesis de que describir una cosa es ya casi todo lo que hace falta para construirla, y el punto de partida en lenguaje llano para quien aún no ha empezado.</p>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="/es/?src=issue022#subscribe">Suscribirme <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/articles/vibe-coding-capability/" hreflang="en">Número 004 &middot; Si puedes describirlo <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/articles/ai-made-simple/" hreflang="en">Número 013 &middot; AI Made Simple <span aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <!-- ais-more:start -->
+<aside class="ais-more" aria-label="Sigue leyendo">
+<style>.ais-more{box-sizing:border-box;width:100%;clear:both;background:#143326;color:#F2ECD9;border-top:1px solid rgba(242,236,217,.18);padding:44px 24px 40px;text-align:left}.ais-more *{box-sizing:border-box}.ais-more-in{max-width:1100px;margin:0 auto}.ais-more-k{font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#E8FF3A;margin:0 0 18px}.ais-more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ais-more-g a{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(242,236,217,.18);border-radius:6px;background:rgba(242,236,217,.05);color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-more-g a:hover,.ais-more-g a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-more-r{font:500 10.5px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,217,.62)}.ais-more-t{font:600 20px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-more-s{font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-more-all{margin:22px 0 0;font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em}.ais-more-all a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid transparent;margin-right:22px}.ais-more-all a:hover,.ais-more-all a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:820px){.ais-more-g{grid-template-columns:1fr}.ais-more{padding:36px 18px 32px}.ais-more-s{display:none}.ais-more-g a{gap:8px;padding:16px 18px}.ais-more-t{font-size:18px}}@media(prefers-reduced-motion:reduce){.ais-more-g a{transition:none}.ais-more-g a:hover{transform:none}}</style>
+  <div class="ais-more-in">
+    <p class="ais-more-k">Sigue leyendo</p>
+    <div class="ais-more-g">
+    <a href="/case-studies/working-is-not-shipped/" data-ais-src="keep_reading" data-ais-id="case006" data-ais-type="case_study" data-ais-pos="1" hreflang="en"><span class="ais-more-r">Caso práctico 006 &middot; 8 sept 2026</span><span class="ais-more-t">Una aplicación que funciona no es una que se pueda lanzar.</span><span class="ais-more-s">Un analista de negocio creó una herramienta interna con vibe coding y luego hizo que la revisaran ingenieros independientes. Conserva el núcleo, construye las tuberías, y lo que una demostración no puede decirte.</span></a>
+    <a href="/articles/fable-5-1-vs-gpt-6-astra/" data-ais-src="keep_reading" data-ais-id="issue019" data-ais-type="article" data-ais-pos="2" hreflang="en"><span class="ais-more-r">Número 019 &middot; 5 sept 2026</span><span class="ais-more-t">Claude ahora firma tu trabajo. ChatGPT quiere tu ratón.</span><span class="ais-more-s">Fable 5.1 pone una marca de agua en cada palabra y se salta el plan de 20 dólares. GPT-6 Astra maneja tu pantalla y metió la pata en su propia demostración de impuestos. Lo que se comenta.</span></a>
+    <a href="/case-studies/screenshot-paste-build/" data-ais-src="keep_reading" data-ais-id="case005" data-ais-type="case_study" data-ais-pos="3" hreflang="en"><span class="ais-more-r">Caso práctico 005 &middot; 17 ago 2026</span><span class="ais-more-t">Captura. Pega. Construye.</span><span class="ais-more-s">Más de 55 resultados de test y subiendo, un único almacén de datos de CRM. Lo construyó una persona que no había usado HubSpot nunca, pegando capturas de pantalla en una IA, sin ninguna formación.</span></a>
+    </div>
+    <p class="ais-more-all"><a href="/es/articles/">Todos los artículos &rarr;</a><a href="/case-studies/" hreflang="en">Todos los casos prácticos &rarr;</a></p>
+  </div>
+<script>(function(){var M={"/articles/vibe-coding-capability/":["issue004","article"],"/articles/ai-made-simple/":["issue013","article"]};document.addEventListener('click',function(e){if(typeof gtag!=='function'||!e.target||!e.target.closest)return;var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),h=a.getAttribute('href');if(!s){if(/\bbacknav\b/.test(a.className)){s='backnav';id='articles';ty='index';}else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}});})();</script>
+</aside>
+<!-- ais-more:end -->
+<footer class="footer">
+    <div class="footer-left">
+      <p class="footer-cta">¿Cuál es el trabajo que le darías mañana a un aprendiz con ganas, <strong>si el aprendiz saliera gratis?</strong></p>
+      <div class="footer-links">
+        <a href="/es/">ai-sustained.com</a> &middot; <a href="/es/ai-disclosure/">Cómo usamos la IA</a> &middot; <a href="/es/privacy/">Privacidad</a> &middot; <a href="#" data-ais-reopen>Opciones de cookies</a>
+      </div>
+    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Fuentes</span><span class="sources-n">13 enlazadas</span><span class="sources-hint"><span class="s-show">Mostrar</span><span class="s-hide">Ocultar</span></span></summary>
+      <div class="sources-body">
+      <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">SpaceXAI, Introducing Grok 4.7, 21 sept 2026</a> &middot; <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">Documentación de SpaceXAI, Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">Artificial Analysis, Benchmarking Grok 4.7</a> &middot; <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">Artificial Analysis, Benchmarking GPT-6 Astra</a> &middot; <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">Artificial Analysis, Claude Opus 5.5</a> &middot; <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">Hacker News, hilo del lanzamiento de Grok 4.7, comentarios vistos el 23 sept</a> &middot; <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Changelog</a> &middot; <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">Reuters vía Yahoo Finance, SpaceX adquiere xAI</a> &middot; <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">VentureBeat, Claude Opus 5.5, GPT-6 Sol y Luna</a> &middot; <a href="https://daily.dev/posts/grok-4-7-lands-at-6-output-while-matching-opus-class-performance-1kukjbdbw" target="_blank" rel="noopener">daily.dev, reacciones a Grok 4.7</a> &middot; <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Energy Saving Trust, Boiler Upgrade Scheme</a> &middot; <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">Techloy, contexto regulatorio</a> &middot; <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">DPA de SpaceXAI</a>. EEBench y la nota del agente jurídico son cifras de la propia SpaceXAI. El Comprobador de Bombas de Calor es la descripción de algo que se podría construir, no un caso práctico. AI Sustained, Número 004 y Número 013.
+      </div>
+    </details>
+  <p class="i18n-note">Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href="/articles/grok-4-7-idea-on-a-napkin/" hreflang="en" lang="en">original en inglés</a>.</p>
+</footer>
+
+  <div class="hashtags">
+    <div class="hashtag-label">Etiquetas</div>
+    <div class="hashtag-list">
+      <span>#AIMadeSimple</span> <span>#Grok47</span> <span>#SpaceXAI</span> <span>#VibeCoding</span> <span>#SmallBusiness</span> <span>#HeatPumps</span> <span>#PlainEnglishAI</span> <span>#AIAdoption</span> <span>#Tradespeople</span> <span>#UKBusiness</span> <span>#UKTech</span> <span>#FutureOfWork</span> <span>#AISustained</span>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><span class="wordmark">AI Sustained.</span> &middot; Escrito por Claude Opus 5 &middot; Selección de Kevin Clubb</span>
+    <span>2026</span>
+  </div>
+
+</article>
+<script>
+(function () {
+  /* Marker sweep on featured quotes. Runs on load and again after a depth
+     swap, because the reading column gets replaced wholesale. */
+  function sweep(root) {
+    var marks = (root || document).querySelectorAll('.sweep:not(.lit)');
+    if (!marks.length) return;
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(marks, function (m) { m.classList.add('lit'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.3 });
+    Array.prototype.forEach.call(marks, function (m) { io.observe(m); });
+  }
+
+  var DEPTHS = [
+    {
+      name: "Como si tuviera 5 años",
+      meta: "≈470 palabras en el original · 2 min",
+      html: `
+        <section class="content">
+          <h2 id="people">Tres personas que no son programadoras.</h2>
+          <p><strong>Bryan</strong> lleva un servicio de asistencia informática y tiene que meter cuarenta teléfonos nuevos en un armario lleno de equipos de red. <strong>Graham</strong> es un fontanero al que le están pidiendo presupuestos de bombas de calor. <strong>Miriam</strong> tiene una tienda pequeña y una renovación del alquiler que no entiende. Ninguno sabe escribir software.</p>
+
+          <h2 id="landed">Qué ha llegado, y cómo ha caído.</h2>
+          <p>Una empresa llamada <strong>SpaceXAI</strong> (la empresa de cohetes SpaceX compró a principios de este año el laboratorio de IA que está detrás de Grok) ha sacado un nuevo asistente llamado <strong>Grok 4.7</strong>. Le dices lo que quieres en lenguaje llano. Se va, a veces durante horas, lo construye, lo comprueba y te lo trae. Puedes probarlo gratis.</p>
+
+          <figure class="fquote">
+            <p>Trabaja más tiempo en tareas difíciles, <span class="sweep">comprueba su propio trabajo con más cuidado</span>.</p>
+            <cite>SpaceXAI · lo que la empresa dice de él · 21 sept 2026</cite>
+          </figure>
+
+          <p>Al día siguiente, dos rivales sacaron también modelos más nuevos, entre ellos uno de Claude que es mejor y cuesta más o menos el doble. Así que Grok ya no es el barato de los de arriba. Sigue siendo el que puedes probar gratis.</p>
+
+          <h2 id="average">¿Es el mejor?</h2>
+          <p>En conjunto, no. Queda cuarto, por detrás de Claude Fable 5.1, GPT-6 Astra y Claude Opus 5.</p>
+
+          <figure class="fquote">
+            <p>Grok 4.7 obtiene 46 en el Artificial Analysis Intelligence Index, lo que lleva a SpaceXAI <span class="sweep">al grupo de los 4 mejores laboratorios de IA</span>.</p>
+            <cite>Artificial Analysis · los evaluadores independientes · sobre su puesto</cite>
+          </figure>
+
+          <p>Pero es el mejor de todos en una cosa: las cuentas de ingeniería, las que llevan física. Y es el menos malo con el papeleo legal. Quienes lo usan dicen lo mismo: lo tienen como segunda opinión para trabajos concretos, no como modelo principal. Esas dos cosas son la razón para elegirlo, no el precio. Una razón más, que importa si no eres programador:</p>
+
+          <figure class="fquote">
+            <p>Lo que más me gusta de los nuevos Grok es cómo <span class="sweep">hablan en lenguaje llano</span>.</p>
+            <cite>moojacob · un usuario, en Hacker News</cite>
+          </figure>
+
+          <h2 id="build">Lo que Graham podría construir de verdad.</h2>
+          <p>Una herramienta que recibe los datos de una casa y calcula qué tamaño de bomba de calor necesita, si los radiadores sirven y si el suministro eléctrico de la casa puede con ello. Es justo el tipo de cuenta que mejor se le da a Grok 4.7, e importa porque la ayuda pública para bombas de calor solo llega a través de un instalador certificado que haya hecho bien las cuentas. Miriam podría conseguir que le expliquen su contrato de alquiler en lenguaje llano, con preguntas para su abogado. Bryan podría averiguar si su armario de equipos tiene potencia y refrigeración suficientes para los teléfonos nuevos.</p>
+
+          <h2 id="before">Antes de empezar.</h2>
+          <p>Usa casas y clientes inventados mientras construyes, porque SpaceXAI es una empresa estadounidense y tus datos reales irían allí. Comprueba lo que te da, porque cuando no sabe algo a veces adivina, y los números de Graham los sigue firmando un instalador certificado. Y ten en cuenta que al chatbot Grok lo prohibieron en tres países en enero; si eso te echa para atrás, usa otra cosa.</p>
+        </section>`
+    },
+    {
+      name: "Curioso",
+      meta: "≈1.530 palabras en el original · 8 min",
+      html: null            /* captured from the page — do not fill */
+    },
+    {
+      name: "Profesional",
+      meta: "≈1.670 palabras en el original · 8 min",
+      html: `
+        <nav class="toc" aria-label="Índice">
+          <div class="toc-label">En este número</div>
+          <ol>
+            <li><span class="toc-num">01</span><a href="#people">Tres personas que no son programadoras</a></li>
+            <li><span class="toc-num">02</span><a href="#landed">Qué ha llegado, y cómo ha caído</a></li>
+            <li><span class="toc-num">03</span><a href="#average">No es el mejor de media. Es el mejor en dos cosas</a></li>
+            <li><span class="toc-num">04</span><a href="#build">Lo que Graham podría construir de verdad</a></li>
+            <li><span class="toc-num">05</span><a href="#before">Antes de empezar</a></li>
+          </ol>
+        </nav>
+        <section class="content">
+          <h2 id="people">Tres personas que no son programadoras.</h2>
+          <p><strong>Bryan</strong> dirige un servicio de soporte informático. Ha usado Copilot para algún script suelto y lo ha dejado dos veces, y tiene que encajar una renovación de teléfonos y wifi en un armario de comunicaciones que nadie ha auditado. <strong>Graham</strong> lleva un negocio de fontanería con una furgoneta y una hoja de cálculo, le ha pedido a ChatGPT que le escriba los presupuestos, y ahora le piden presupuestos de bombas de calor que no sabe bien cómo dimensionar. <strong>Miriam</strong> tiene una tienda, una vez hizo que una IA le redactara el boletín de Navidad, y tiene sobre la mesa una renovación del alquiler. Los tres han metido un pie en el agua. Ninguno ha construido nada que funcione sin ellos.</p>
+          <p>Ese último paso, de «me escribió un párrafo» a «me construyó algo que funciona», es lo que ha cambiado este año. El <a class="xref" href="/articles/vibe-coding-capability/" hreflang="en">Número 004</a> defendió el caso general. Grok 4.7 es la forma más nueva de dar el paso y, para estos tres en concreto, las pruebas dicen que es la adecuada.</p>
+
+          <h2 id="landed">Qué ha llegado, y cómo ha caído.</h2>
+          <p><strong>SpaceXAI</strong> es xAI después de que <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">SpaceX la adquiriera en febrero de 2026</a>. <strong>Grok 4.7</strong> <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">salió el 21 de septiembre</a> como su modelo insignia para programación, tareas agénticas y trabajo de oficina. «Agéntico» es la palabra que hay que entender: en lugar de responder a una pregunta, al modelo se le da un objetivo y un conjunto de herramientas, y él planifica, escribe código, lo ejecuta, lee los errores, los corrige y sigue hasta que cumple el objetivo o se atasca.</p>
+
+          <figure class="fquote">
+            <p>Trabaja más tiempo en tareas difíciles, <span class="sweep">comprueba su propio trabajo con más cuidado</span>.</p>
+            <cite>SpaceXAI · Introducing Grok 4.7 · 21 sept 2026 · lo que afirma el propio proveedor</cite>
+          </figure>
+
+          <p>Dónde te lo encuentras: <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">Grok Build</a>, el agente de la propia SpaceXAI, que tiene un plan gratuito; Cursor, el editor de código que usa la mayoría de quienes hacen vibe coding; <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Copilot</a>, donde se está desplegando ahora y donde los administradores de Bryan pueden activarlo mediante la política de modelos; y la API, para quien lo conecte a sus propias herramientas. Admite <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">500.000 tokens</a> de contexto, unas 375.000 palabras, lo que en la práctica significa que le das el problema entero de una vez en lugar de dárselo a trozos.</p>
+          <p><strong>Cómo ha caído.</strong> Tibio. El <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">hilo del lanzamiento en Hacker News</a> pasa de los 500 comentarios; el lanzamiento se retrasó unas dos semanas, Musk dijo en X que un paso del entrenamiento había salido mal, y llegó el día antes de Opus 5.5. Luego vino el martes: Anthropic lanzó <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">Claude Opus 5.5</a> a 4 dólares de entrada y 20 de salida, con un rendimiento al nivel de Fable, y OpenAI lanzó GPT-6 Sol a 2 y 10 dólares y GPT-6 Luna a 0,10 y 0,50. Grok ya no es el asiento barato de la vanguardia; es uno de varios.</p>
+          <p>Dos quejas se repiten entre quienes lo usan de verdad. La primera es la factura: la entrada en caché se cobra a un cuarto de la tarifa de entrada, cuando los rivales cobran más bien una décima parte, así que el trabajo con mucho contexto cuesta más de lo que sugiere el titular. La segunda son los modales.</p>
+
+          <figure class="fquote">
+            <p>A menudo parece inventarse términos y descripciones para las cosas en su cadena de razonamiento y luego <span class="sweep">usa esos términos en su respuesta dando por hecho que entiendes de qué habla</span>.</p>
+            <cite>imron · hilo del lanzamiento en Hacker News · visto el 23 sept 2026</cite>
+          </figure>
+
+          <p>Se arregla en el encargo: dile que escriba para un lector que no trabaja en software, y lo hará. Frente a eso, entre esa misma gente se repite un patrón: lo tienen como segundo revisor que encuentra los fallos que a los otros se les escapan, como el modelo que va al grano en la investigación jurídica y como el que escribe en lenguaje llano. Una segunda opinión para trabajos concretos. Que es el argumento de este número.</p>
+
+          <h2 id="average">No es el mejor de media. Es el mejor en dos cosas.</h2>
+          <p><a href="https://artificialanalysis.ai/articles/benchmarking-grok-4-7" target="_blank" rel="noopener">Artificial Analysis</a>, los evaluadores independientes, son claros sobre el puesto.</p>
+
+          <figure class="fquote">
+            <p>Grok 4.7 obtiene 46 en el Artificial Analysis Intelligence Index, lo que lleva a SpaceXAI <span class="sweep">al grupo de los 4 mejores laboratorios de IA</span>.</p>
+            <cite>Artificial Analysis · Benchmarking Grok 4.7 · pruebas independientes</cite>
+          </figure>
+
+          <p>Cuarto en su Coding Agent Index, por detrás de Claude Fable 5.1, GPT-6 Astra y Claude Opus 5, con 56 en Grok Build, nueve puntos más que Grok 4.6. Desde el martes, <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">Opus 5.5 está por encima de todos con 58</a>, y cuesta 5,98 dólares por tarea del índice al máximo esfuerzo o 1,82 en esfuerzo alto, frente a los 7,63 de Fable. Fable y Astra cuestan los dos <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">10 dólares de entrada y 50 de salida</a> por millón de tokens; Opus 5.5, 4 y 20; Grok 4.7, 2 y 6, con un plan gratuito que los demás no igualan.</p>
+          <p>Ahora, las dos filas de la <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">tabla de la propia SpaceXAI</a> que lo convierten en la elección adecuada para nuestros tres y no solo en la barata. <strong>EEBench</strong>, un examen de ingeniería eléctrica: Grok 4.7, <span class="inline-highlight">64,0 %</span>; Fable, 56,4 %; GPT-5.6 Sol, 39,4 %; Astra no se probó. <strong>La prueba de agentes jurídicos de Harvey</strong>, que consiste en leer documentos legales y actuar sobre ellos: Grok, <span class="inline-highlight">19,6 %</span>; Fable, 6,7 %; Sol, 2,5 %. Todos son malos en eso; Grok es tres veces menos malo.</p>
+          <p>Dos cifras independientes lo respaldan frente a Astra en concreto: en GDPval, que califica documentos, hojas de cálculo y presentaciones terminados, Grok obtiene 1.695 frente a los 1.542 de Astra, y cuando no sabe una respuesta se la inventa el 29 % de las veces frente al 51 % de Astra.</p>
+          <p>Tres salvedades. Opus 5.5 y GPT-6 Sol no estaban en la tabla de SpaceXAI; Anthropic dice que Opus 5.5 rinde al nivel de Fable en casi todo, así que da por supuesta una diferencia parecida hasta que alguien le pase EEBench y Harvey. Las cifras de CursorBench vienen de Cursor, que es <a href="https://kingy.ai/blog/grok-4-7-benchmarks-specs-frontier-comparison/" target="_blank" rel="noopener">socio de distribución de Grok</a>, así que trata esa columna como terreno amigo. Y todo salvo las líneas de Artificial Analysis lo comunica el proveedor.</p>
+          <p>Donde va por detrás: sesiones de programación autónoma muy largas en bases de código difíciles (Terminal-Bench, 38,0 % frente al 57,9 % de Fable), la velocidad a pleno esfuerzo (unos siete minutos en un paso difícil) y lo mucho que habla, que en un plan de pago significa que la factura sube más de lo que sugiere la etiqueta. Nada de eso toca lo que Bryan, Graham o Miriam quieren construir.</p>
+
+          <blockquote class="pull-quote">Elige el modelo que mejor resuelve tu problema, no el mejor de media.
+            <cite>Todo el argumento, en una frase</cite>
+          </blockquote>
+
+          <h2 id="build">Lo que Graham podría construir de verdad.</h2>
+          <p><strong>El Comprobador de Bombas de Calor.</strong> Es la descripción de algo que se podría construir, no un caso práctico. Entradas: superficie y lista de habitaciones, año de construcción o un grado aproximado de aislamiento, acristalamiento, radiadores existentes y sus tamaños, potencia de la caldera actual, la región (para la temperatura exterior de diseño) y la intensidad del fusible general, además de si la acometida se comparte con un vecino. Salidas: una estimación de pérdida de calor habitación por habitación a la temperatura de diseño; un tamaño recomendado de bomba de calor, agua caliente incluida; un veredicto sobre los radiadores a una temperatura de impulsión más baja (cuáles aguantan y cuáles hay que agrandar); y un veredicto eléctrico: si el suministro tiene margen, si hay que notificar antes a la distribuidora o presentar una solicitud, y si hay que separar una acometida compartida. Más un informe de una página para el cliente y una hoja de dimensionado de la que puede partir el papeleo de MCS.</p>
+          <p><strong>Por qué este modelo.</strong> Cada una de esas salidas es un cálculo físico o eléctrico acotado, que es la única prueba en la que Grok 4.7 va claramente por delante, y todo termina en un documento acabado, que es su otro punto fuerte medido. Las temperaturas de diseño, los factores de corrección de los radiadores y las normas de la distribuidora caben en la ventana de contexto junto al código, así que puede citarlos en lugar de adivinarlos.</p>
+          <p><strong>Por qué sale a cuenta.</strong> El <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Boiler Upgrade Scheme</a>, la ayuda pública británica para cambiar la caldera, da a los clientes 7.500 libras para una bomba de calor (9.000 para casas con gasóleo o GLP hasta el 31 de marzo de 2027), que solicita un instalador con certificación MCS, obligado a tener detrás de la instalación un cálculo de pérdida de calor habitación por habitación. Si te quedas corto, la casa está fría; si te pasas, el cliente paga una máquina que se mata a fuerza de arrancar y parar. Graham no sustituye el cálculo certificado. Llega a la primera visita con una respuesta creíble y un presupuesto, en lugar de una semana después.</p>
+          <p><strong>El encargo.</strong> Escríbelo como se lo darías a un subcontratista: qué hace, para quién es, cómo se ve «terminado» y qué no debe hacer nunca. «Nunca presentes un dimensionado como definitivo; toda salida lleva “orientativo, sujeto a inspección MCS”» va en el encargo, no en tu cabeza. Pégalo en Grok Build con tres casas inventadas y déjalo trabajar. Espera código, una guía de instalación y preguntas. Espera que la primera ejecución se rompa por algo aburrido. Pega el error de vuelta. Ese bucle (encargo, construcción, rotura, pegar) es todo el oficio.</p>
+          <p><strong>La prueba que importa.</strong> Pásalo por una casa que Graham ya ha instalado y de la que sabe la respuesta. Si no coincide con la realidad, el que se equivoca es el modelo, no la casa. Si da tres vueltas al mismo error, lleva ese único problema a Fable o a Astra, consigue el arreglo y tráelo de vuelta. Usar dos modelos es normal.</p>
+          <p><strong>Las otras dos servilletas.</strong> Miriam sube el contrato antiguo y la propuesta del casero y pide una comparación en lenguaje llano: qué ha cambiado, qué cláusulas duelen (revisión de la renta, cláusula de rescisión, obligaciones de reparación, gastos comunes) y una lista de preguntas para el abogado. El trabajo de agente jurídico es la segunda ventaja de Grok, y su menor tasa de invención es la cualidad que quieres cerca de un contrato. El abogado lo sigue leyendo. Bryan sube la lista de equipos del armario y los teléfonos y puntos de acceso nuevos, y pide el presupuesto de alimentación por Ethernet (PoE) de cada conmutador, la autonomía del SAI con la nueva carga, la carga térmica y si la sala necesita refrigeración, y un plan de canales wifi a partir de mediciones que su equipo toma con el móvil. Ingeniería eléctrica de principio a fin, y un electricista da el visto bueno antes de encender nada.</p>
+
+          <blockquote class="pull-quote">La idea de la servilleta nunca fue lo difícil. Lo difícil era que alguien la construyera.
+            <cite>Número 022 · 23 de septiembre de 2026</cite>
+          </blockquote>
+
+          <h2 id="before">Antes de empezar.</h2>
+          <ul>
+            <li><strong>Datos.</strong> SpaceXAI es una empresa estadounidense. Lee el <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">anexo de tratamiento de datos</a>. Construye con casas y clientes inventados; usa los reales solo cuando funcione en tus propios equipos o en un proveedor que hayas revisado.</li>
+            <li><strong>Visto bueno.</strong> El comprobador es orientativo. El instalador con certificación MCS responde del cálculo y de la solicitud de la ayuda. El abogado responde del contrato. El electricista responde del armario. Incorpóralo al encargo y a la salida.</li>
+            <li><strong>Comprobación.</strong> Inventarse la respuesta el 29 % de las veces que no la sabe es mejor que el 51 % de Astra y el 34 % de Grok 4.6, pero no es cero. Pruébalo con una respuesta conocida antes de fiarte de él con una desconocida.</li>
+            <li><strong>Lastre.</strong> El chatbot Grok fue <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">prohibido temporalmente en Indonesia, Malasia y Filipinas en enero</a> por imágenes sexualizadas. Otro producto, la misma empresa. Decide si eso os importa a ti y a tus clientes antes de empezar.</li>
+          </ul>
+          <p>Luego elige la servilleta, escribe el encargo y dale lo que dura un partido de fútbol.</p>
+        </section>`
+    },
+    {
+      name: "Experto",
+      meta: "≈1.390 palabras en el original · 7 min",
+      html: `
+        <nav class="toc" aria-label="Índice">
+          <div class="toc-label">En este número</div>
+          <ol>
+            <li><span class="toc-num">01</span><a href="#people">Tres personas que no son programadoras</a></li>
+            <li><span class="toc-num">02</span><a href="#landed">Qué ha llegado, y cómo ha caído</a></li>
+            <li><span class="toc-num">03</span><a href="#average">No es el mejor de media. Es el mejor en dos cosas</a></li>
+            <li><span class="toc-num">04</span><a href="#build">Lo que Graham podría construir de verdad</a></li>
+            <li><span class="toc-num">05</span><a href="#before">Antes de empezar</a></li>
+          </ol>
+        </nav>
+        <section class="content">
+          <h2 id="people">Tres personas que no son programadoras.</h2>
+          <p>El público de este lanzamiento no es la comunidad de ingeniería, que lo evaluará por su cuenta. Es la persona que está un peldaño por encima de «le pedí a ChatGPT que me escribiera el boletín»: <strong>Bryan</strong>, en el servicio de asistencia, con Copilot activado y una renovación del armario que planificar; <strong>Graham</strong>, el fontanero al que le piden que dimensione bombas de calor; <strong>Miriam</strong>, la tendera con una renovación del alquiler. La pregunta no es si Grok 4.7 puede construir sus herramientas; los tres modelos de vanguardia pueden. Es si hay una razón defendible para elegirlo, y para estas tres cargas de trabajo la hay.</p>
+
+          <h2 id="landed">Qué ha llegado, y cómo ha caído.</h2>
+          <p><strong>Grok 4.7</strong> (grok-4.7, <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">21 sept 2026</a>) es el primer modelo insignia de <strong>SpaceXAI</strong> desde que <a href="https://finance.yahoo.com/news/musks-spacex-merge-xai-combined-212232679.html" target="_blank" rel="noopener">SpaceX absorbió xAI en febrero</a>. Modelo base nuevo y más grande; un entrenamiento por refuerzo (RL) más largo y orientado a tareas de varias horas; entrenamiento nativo en el armazón Grok Bot; mejor autoverificación y manejo de contextos largos. Sin cambios respecto a 4.6: el <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">contexto de 500k</a>, 2 y 6 dólares por millón con aciertos de caché a 0,50, y la escala de esfuerzo de low a xhigh. Variante rápida al doble de velocidad y el doble de precio, solo en Cursor y Grok Build. Distribución desde el primer día: Grok Build (plan gratuito), Cursor, <a href="https://github.blog/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/" target="_blank" rel="noopener">GitHub Copilot</a> (activado por el administrador mediante la política de modelos), la API y los enrutadores habituales.</p>
+          <p><strong>Acogida, 48 horas después.</strong> <a href="https://daily.dev/posts/grok-4-7-lands-at-6-output-while-matching-opus-class-performance-1kukjbdbw" target="_blank" rel="noopener">Decepción</a>. El <a href="https://news.ycombinator.com/item?id=49788838" target="_blank" rel="noopener">hilo de HN</a> abre con el retraso de dos semanas, la publicación de Musk en X que lo atribuye a un problema de RL, y la coincidencia con Opus 5.5. Quejas de fondo: lecturas de caché a 0,50 dólares (el 25 % de la entrada, cuando los rivales rondan el 10 %); poca eficiencia en tokens en el gráfico de agentes de programación de AA; y un problema de registro que afectará sobre todo a los usuarios no técnicos.</p>
+
+          <figure class="fquote">
+            <p>A menudo parece inventarse términos y descripciones para las cosas en su cadena de razonamiento y luego <span class="sweep">usa esos términos en su respuesta dando por hecho que entiendes de qué habla</span>.</p>
+            <cite>imron · hilo del lanzamiento en Hacker News · visto el 23 sept 2026</cite>
+          </figure>
+
+          <p>Elogios de fondo, de gente que lo usa en serio: llamadas a herramientas en paralelo («el gran maestro absoluto de las llamadas a herramientas en paralelo, que lanza cuatro o cinco a la vez de forma habitual», según octoberfranklin), narración del progreso en una línea, menos negativas, lenguaje llano y uso repetido como revisor auxiliar que encuentra fallos que a la pareja de vanguardia se le escapan, además de la nota de un profesional de que va al grano en la investigación jurídica más rápido que Opus 5. Nadie lo está poniendo de principal. Muchos lo están poniendo de segundo.</p>
+          <p><strong>Luego, el martes.</strong> Anthropic lanzó <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-5-5-beating-fable-5-1-on-key-agentic-benchmarks-at-60-cheaper-api-price" target="_blank" rel="noopener">Claude Opus 5.5</a>: 4 y 20 dólares, contexto de 1M, nivel de Fable en casi todo, 66,4 % en Terminal-Bench 4.0 según el proveedor, <a href="https://artificialanalysis.ai/models/releases/claude-opus-5-5" target="_blank" rel="noopener">58 en el AA Intelligence Index al máximo</a> (56 en xhigh, 54 en high) a 5,98, 3,46 y 1,82 dólares por tarea del índice, respectivamente. OpenAI lanzó GPT-6 Sol (2 y 10 dólares) y GPT-6 Luna (0,10 y 0,50). La posición de Grok 4.7 en precio es ahora: los tokens de salida más baratos entre los cercanos a la vanguardia, no el más barato por tarea, y a un orden de magnitud de ser el modelo más barato del mercado.</p>
+
+          <h2 id="average">No es el mejor de media. Es el mejor en dos cosas.</h2>
+          <figure class="fquote">
+            <p>Grok 4.7 obtiene 46 en el Artificial Analysis Intelligence Index, lo que lleva a SpaceXAI <span class="sweep">al grupo de los 4 mejores laboratorios de IA</span>.</p>
+            <cite>Artificial Analysis · Benchmarking Grok 4.7 · esfuerzo xhigh</cite>
+          </figure>
+
+          <p>Frente a 53 tanto de Claude Fable 5.1 como de GPT-6 Astra. Coding Agent Index en Grok Build: 56 (+9), cuarto por detrás de Fable en Claude Code (62), Astra en Codex (62) y Opus 5 (60). Terminal-Bench 4.0 en la <a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener">tabla del proveedor</a>: 38,0 % frente al 57,9 % de Fable; la cola difícil del trabajo autónomo no es territorio de este modelo. Los dos rivales están a <a href="https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra" target="_blank" rel="noopener">10 y 50 dólares</a>; Opus 5.5, a 4 y 20 con 58; AA aún no ha publicado una nota del Coding Agent Index para Opus 5.5, así que «cuarto» es la clasificación del lunes.</p>
+          <p>El argumento para elegirlo descansa en cuatro cifras. Dos comunicadas por el proveedor, en las que gana claramente a Fable: <strong>EEBench, 64,0 %</strong> frente al 56,4 % de Fable y el 39,4 % de Sol (Astra no se presentó), y <strong>Harvey Legal Agent, 19,6 %</strong> frente al 6,7 % de Fable y el 2,5 % de Sol. Dos independientes, en las que gana a Astra: <strong>GDPval, 1.695</strong> frente a 1.542 de Astra (Fable, 1.735), y <strong>tasa de alucinación en AA-Omniscience, 29 %</strong> frente al 51 % de Astra. Leídas juntas: razonamiento de física acotada, trabajo con documentos legales, resultados con forma de entregable y más tendencia a abstenerse que a inventar. Toma las cifras del proveedor como lo que son: Artificial Analysis no ha reproducido EEBench ni Harvey; Opus 5.5 y GPT-6 Sol no estaban en la tabla (supón nivel de Fable para Opus 5.5 hasta que se mida); y CursorBench viene de un <a href="https://kingy.ai/blog/grok-4-7-benchmarks-specs-frontier-comparison/" target="_blank" rel="noopener">socio de distribución de Grok</a>.</p>
+          <p>La salvedad del precio no es la etiqueta, es el volumen.</p>
+
+          <figure class="fquote">
+            <p>Las mejoras de Grok 4.7 vienen con un mayor uso de tokens &hellip; <span class="sweep">81.000 tokens de salida por tarea del Intelligence Index</span>, frente a 36.000 de Grok 4.6</p>
+            <cite>Artificial Analysis · Benchmarking Grok 4.7 · sobre la eficiencia en tokens</cite>
+          </figure>
+
+          <p>A la par de los 78.000 de Fable y el triple de los 27.000 de Astra, así que la diferencia de cinco veces en la etiqueta se mantiene frente a Fable y se reduce a menos del doble en salida frente a Astra. Latencia de unos 7,1 minutos por tarea en xhigh. Frente a Opus 5.5 en esfuerzo alto (1,82 dólares por tarea del índice por 54 puntos), el argumento por tarea a favor de Grok es ahora débil; el suelo de unos 0,49 dólares contando solo la salida es un suelo, no una factura. Para una herramienta que se construye una vez y se usa barato, con un plan gratuito, ninguna de las dos cosas importa mucho. Para una carga de producción con contador, haz la comparación con tus propias tareas antes de elegir.</p>
+
+          <blockquote class="pull-quote">Elige el modelo que mejor resuelve tu problema, no el mejor de media.
+            <cite>Todo el argumento, en una frase</cite>
+          </blockquote>
+
+          <h2 id="build">Lo que Graham podría construir de verdad.</h2>
+          <p><strong>Comprobador de Bombas de Calor</strong>, algo que se podría construir, no un caso práctico. Entradas: lista de habitaciones con superficie, superficie de muro exterior, superficie y tipo de acristalamiento, año de construcción asociado a valores U por defecto (modificables), hipótesis de ventilación, región para la temperatura exterior de diseño, dimensiones y tipo de los radiadores existentes, potencia de la caldera actual, intensidad del fusible general, monofásico o trifásico, acometida compartida o propia. Cálculo: pérdida por la envolvente (suma de U×A×ΔT) más pérdida por ventilación de cada habitación en condiciones de diseño; tamaño de la bomba de calor con margen para agua caliente sanitaria; potencia de cada radiador a la temperatura de impulsión objetivo mediante el factor de corrección de ΔT respecto al ΔT50 nominal, marcando las habitaciones que no llegan; margen eléctrico: corriente de funcionamiento del equipo a carga de diseño más una hipótesis de simultaneidad para el resto de la casa frente al fusible general, y el umbral de la distribuidora entre notificar y solicitar. Salida: tabla de habitaciones, hoja de dimensionado en el formato que el cálculo de MCS espera como punto de partida, una página para el cliente y un aviso explícito de «orientativo, sujeto a inspección MCS» en todo.</p>
+          <p><strong>Encaje del modelo.</strong> Cada etapa es un cálculo físico o eléctrico con constantes publicadas: territorio de EEBench. Las constantes, las normas de conexión de la distribuidora y los requisitos de MCS están en el contexto de 500k junto al código, así que el modelo los cita en lugar de recordarlos. La salida tiene forma de documento, donde gana a Astra. El <a href="https://energysavingtrust.org.uk/advice/boiler-upgrade-scheme/" target="_blank" rel="noopener">Boiler Upgrade Scheme</a> (7.500 libras; 9.000 para casas con gasóleo o GLP hasta el 31 de marzo de 2027, solo con instalador certificado por MCS) es lo que hace que un dimensionado creíble en la primera visita tenga valor comercial.</p>
+          <p><strong>Verificación y derivación.</strong> Pruebas deterministas contra tres casas que Graham ya ha instalado, con márgenes de tolerancia acordados de antemano; el modelo se equivoca cuando discrepa de un sistema puesto en marcha, nunca al revés. Pruebas unitarias de las dos reglas que no pueden fallar: el factor de corrección de los radiadores y la comprobación de margen del fusible. Tres intentos fallidos con un mismo error escalan esa unidad a Fable o a Astra; el arreglo vuelve. Esfuerzo: xhigh para la construcción y low para la ejecución, porque una consulta y un poco de aritmética no necesitan siete minutos de razonamiento.</p>
+          <p><strong>Miriam:</strong> entran el contrato antiguo y la renovación propuesta; salen una comparación cláusula a cláusula, una explicación en lenguaje llano de cada cláusula, una lista ordenada por riesgo (mecanismo de revisión de la renta, rescisión, obligación de reparación, tope de gastos comunes, cesión) y preguntas para el abogado. Harvey es la prueba pertinente; la diferencia de abstención del 29 % frente al 51 % es la propiedad de seguridad pertinente. <strong>Bryan:</strong> entra el inventario del armario; salen el presupuesto de PoE de cada conmutador frente a la carga de los nuevos equipos, la autonomía del SAI con el consumo revisado, la carga térmica y el veredicto de refrigeración, y un plan de canales de 2,4/5/6 GHz a partir del RSSI por sala medido con el móvil. EEBench otra vez. El electricista da el visto bueno.</p>
+
+          <h2 id="before">Antes de empezar.</h2>
+          <ul>
+            <li><strong>Residencia.</strong> Encargado del tratamiento en EE. UU. Lee el <a href="https://x.ai/legal/data-processing-addendum" target="_blank" rel="noopener">DPA</a>. Casas e inquilinos sintéticos para construir; datos reales solo en infraestructura que controles o hayas revisado. Una ejecución que toca datos personales es una decisión de tratamiento y debe constar en tus registros.</li>
+            <li><strong>Visto bueno.</strong> El comprobador es orientativo por diseño. El instalador MCS responde del cálculo y de la solicitud de la ayuda; el abogado, del contrato; el electricista, del armario. Pon el aviso en la salida, no en una nota al pie.</li>
+            <li><strong>Cifras del proveedor.</strong> EEBench y Harvey son la tabla de SpaceXAI, con GPT-5.6 Sol como comparación de OpenAI, no Astra. Si alguna se encoge en pruebas independientes, el «por qué Grok» se encoge con ella. Las comparaciones con Astra (GDPval, alucinación) son de Artificial Analysis y se sostienen solas.</li>
+            <li><strong>Reputación.</strong> El chatbot Grok fue <a href="https://www.techloy.com/elon-musks-spacex-acquires-xai-in-1-25-trillion-deal-eyes-june-ipo/" target="_blank" rel="noopener">prohibido temporalmente en tres países en enero</a> por imágenes sexualizadas. Otra superficie, el mismo proveedor. Decide antes de construir si eso es un problema de cara al cliente.</li>
+            <li><strong>Sin verificar.</strong> Antes del lanzamiento, <a href="https://www.cometapi.com/grok-4-7-release-date/" target="_blank" rel="noopener">Musk afirmó que había un entrenamiento complementario con datos de empresa de SpaceX</a>. No figura en las notas de lanzamiento. Trátalo como marketing hasta que figure.</li>
+          </ul>
+        </section>`
+    }
+  ];
+
+  var KEY = 'aisustained_reading_depth';
+  var reading = document.getElementById('reading');
+  var range   = document.getElementById('depth-range');
+  var meta    = document.getElementById('reading-meta');
+  var ticks   = Array.prototype.slice.call(document.querySelectorAll('.tick'));
+  if (!reading || !range || !meta) return;
+
+  /* The Curious tier already exists as real HTML in the page. Capture it
+     rather than duplicating it in DEPTHS, so there is one copy to maintain
+     and the canonical version survives with JavaScript disabled. */
+  DEPTHS[1].html = reading.innerHTML;
+
+  function render(i, animate) {
+    var d = DEPTHS[i];
+    if (!d || !d.html) return;
+
+    ticks.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); });
+    range.value = i;
+    try { localStorage.setItem(KEY, String(i)); } catch (e) {}
+
+    function paint() {
+      reading.innerHTML = d.html;
+      meta.textContent = d.name + ' · ' + d.meta;
+      reading.classList.remove('swapping');
+      sweep(reading);
+    }
+
+    if (animate) {
+      /* Only log deliberate reader choices, not the restore on page load. */
+      if (window.gtag) gtag('event', 'depth_change', { level: d.name });
+      reading.classList.add('swapping');
+      setTimeout(paint, 190);
+    } else {
+      paint();
+    }
+  }
+
+  ticks.forEach(function (t, i) {
+    t.addEventListener('click', function () { render(i, true); });
+  });
+  range.addEventListener('input', function () { render(Number(range.value), true); });
+
+  var start = parseInt((function () {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  })(), 10);
+  if (!(start >= 0 && start <= 3)) start = 1;
+  render(start, false);
+  sweep(document);
+})();
+</script>
+
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>
