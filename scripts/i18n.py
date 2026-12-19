@@ -85,12 +85,34 @@ class Scan(HTMLParser):
                 pass
     def handle_data(self, data):
         if self.skip or not self.stack: return
+        if re.fullmatch(r"\s*(?:__[A-Z0-9_]+__\s*)+", data): return   # a slot the page's own script fills, not words
         if re.search(r"[^\W\d_]", data):
             self.stack[-1][2] = True
     def handle_entityref(self, name): pass
     def handle_charref(self, name): pass
 
-def units_of(src):
+SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>", re.S | re.I)
+LITERAL = re.compile(r"`((?:[^`\\]|\\.)*)`", re.S)
+
+def script_html(src):
+    """HTML that a page keeps in JavaScript template literals (an article's other reading depths):
+    the (start, end) of each. Only literals that are markup from end to end and take no ${...} values."""
+    for m in SCRIPT.finditer(src):
+        for t in LITERAL.finditer(m.group(1)):
+            body = t.group(1)
+            if re.match(r"\s*<[a-z]", body) and re.search(r">\s*$", body) and "${" not in body \
+               and re.search(r"<(p|h[1-6]|section|li|blockquote|figure)\b", body):
+                yield m.start(1) + t.start(1), m.start(1) + t.end(1)
+
+def units_of(src, deep=False):
+    """The page's translation units. deep (a catalogue's "script_html": true) adds the text of markup held in scripts."""
+    out = _units(src)
+    if deep:
+        for a, b in script_html(src):
+            out += [(a + s, a + e, k) for s, e, k in _units(src[a:b])]
+    return sorted(out)
+
+def _units(src):
     raw = Scan(src).units
     text = sorted([u for u in raw if u[2] == "text"], key=lambda u: (u[0], -u[1]))
     keep = []; last_end = -1
@@ -118,18 +140,20 @@ def extract(lang, page):
     src = open(os.path.join(ROOT, page), encoding="utf-8").read()
     p = cat_path(lang, page)
     old = json.load(open(p)) if os.path.exists(p) else {"script": []}
+    deep = bool(old.get("script_html"))
     tm = load_tm(lang); seen = set(); units = []
     title = re.search(r"<title>(.*?)</title>", src, re.S)
     found = [("title", title.group(1))] if title else []
-    found += [(k, src[s:e]) for s, e, k in units_of(src)]
+    found += [(k, src[s:e]) for s, e, k in units_of(src, deep)]
     for kind, text in found:
         i = uid(kind, text.strip())
         if i in seen: continue
         seen.add(i)
         units.append({"id": i, "kind": kind, "src": text.strip(), "tr": tm.get(i, "")})
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump({"page": page, "units": units, "script": old.get("script", [])},
-              open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    cat = {"page": page, "units": units, "script": old.get("script", [])}
+    if deep: cat["script_html"] = True
+    json.dump(cat, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(page, len(units), "units,", sum(1 for u in units if not u["tr"]), "untranslated")
 
 def pages(lang):
@@ -191,6 +215,9 @@ def localise_links(html, page, lang, done):
     parts = re.split(r"(?is)(<script\b.*?</script>|<style\b.*?</style>)", html)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r"<[a-zA-Z][^<>]*>", tag, parts[i])
+    for i in range(1, len(parts), 2):       # markup a page keeps in its scripts (the other reading depths)
+        for a, b in reversed(list(script_html(parts[i]))):
+            parts[i] = parts[i][:a] + re.sub(r"<[a-zA-Z][^<>]*>", tag, parts[i][a:b]) + parts[i][b:]
     return "".join(parts)
 
 def alternates(page, langs_done):
@@ -357,10 +384,13 @@ def build(lang):
         src = open(os.path.join(ROOT, page), encoding="utf-8").read()
         tr = {u["id"]: u["tr"] for u in cat["units"] if u["tr"]}
         out = []; pos = 0
-        for s, e, k in units_of(src):
+        deep = bool(cat.get("script_html")); held = list(script_html(src)) if deep else []
+        for s, e, k in units_of(src, deep):
             seg = src[s:e]; core = seg.strip()
             t = tr.get(uid(k, core)) or tm.get(uid(k, core))
             if not t: missing += 1; print("  untranslated in", page, ":", core[:70].replace("\n", " ")); continue
+            if any(a <= s < b for a, b in held) and ("`" in t or "${" in t or t.count("\\") != core.count("\\")):
+                missing += 1; print("  not safe inside a script in", page, ":", t[:70].replace("\n", " ")); continue
             lead = seg[:len(seg) - len(seg.lstrip())]; tail = seg[len(seg.rstrip()):]
             out.append(src[pos:s] + lead + t + tail); pos = e
         html = "".join(out) + src[pos:]
@@ -397,7 +427,7 @@ def check(lang):
         cat = json.load(open(cat_path(lang, page)))
         src = open(os.path.join(ROOT, page), encoding="utf-8").read()
         have = {u["id"] for u in cat["units"] if u["tr"]}
-        now = {uid(k, src[s:e].strip()) for s, e, k in units_of(src)}
+        now = {uid(k, src[s:e].strip()) for s, e, k in units_of(src, bool(cat.get("script_html")))}
         new = now - have; gone = {u["id"] for u in cat["units"]} - now - {u["id"] for u in cat["units"] if u["kind"] == "title"}
         if new or gone: bad += 1; print(page, "needs", len(new), "translations;", len(gone), "stale units")
     print("pages out of date:", bad); return bad

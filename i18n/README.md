@@ -22,6 +22,18 @@ makes relative image paths root-absolute, points internal links at the translate
 where one exists (and marks the rest `hreflang="en"`), adds the "translated with AI" note
 to the footer, and writes the sitemap entries.
 
+### Articles with a reading-depth slider
+
+An article with the AI Slider keeps its other three versions as HTML inside JavaScript
+template literals, where `extract` does not normally look. Add `"script_html": true` to
+the page's catalogue (create it with a first `extract`, add the key, run `extract` again):
+the text of every literal that is markup from end to end, with no `${...}` in it, then
+becomes ordinary units, and `build` also localises the links inside them. A translation
+that sits in a script must not contain a backtick, `${`, or a backslash the English does
+not have; `build` reports any that does and counts it as missing. The slider's level names
+and word counts, and any other words in plain JavaScript strings or in an SVG, still go in
+`script` as find/replace pairs.
+
 ## After editing an English page
 
     python3 -I scripts/i18n.py check es
