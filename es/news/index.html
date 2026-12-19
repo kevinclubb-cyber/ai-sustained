@@ -600,7 +600,7 @@ button.tkey:focus-visible::after{content:"";position:absolute;inset:calc(clamp(5
 .reel-bars i.on b{animation:fill var(--dur,5s) linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .track{--pad:14px;position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:12px var(--pad) 46px;margin:0 calc(var(--pad)*-1) -26px;overscroll-behavior-x:contain}
-.belt,.chips,.chapters{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
+.belt,.chapters{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
 .reel .track{gap:44px}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline-offset:-2px;border-radius:26px}
@@ -790,7 +790,6 @@ html:not(.js) .mini{display:none}
 .home h1{font-family:var(--sg);font-weight:700;font-size:clamp(30px,6.4vw,58px);line-height:1.02;letter-spacing:-.035em;color:var(--forest);margin-top:8px}
 .home h1 em{font-family:var(--fr);font-style:italic;font-weight:500;letter-spacing:-.01em}
 .standfirst{font-size:clamp(16.5px,2.1vw,19px);line-height:1.5;max-width:54ch}
-.chips .b3d{scroll-snap-align:start}
 .card--lead .card-top{height:auto;min-height:210px;padding:26px 18px}
 .card--lead .card-top .num{--fs:clamp(108px,30vw,190px)}
 .card--lead .card-top .num--s{--fs:clamp(62px,17vw,120px)}
@@ -822,6 +821,44 @@ html:not(.js) .mini{display:none}
 .news-back .home .tags{min-height:30px}
 .cards .none{grid-column:1/-1;padding:8px 0 4px;color:var(--muted)}
 .since-note:not(:empty){margin:-4px 0 16px;font-size:15px;line-height:1.5;color:var(--muted)}
+/* Topic filter (19 Dec 2026). One small key in the "More stories" row opens a quiet menu: a line per topic with its
+   colour dot, name, count and a faint bar as long as its share of the list. The lines are menu items, not keys, so
+   they are flat on purpose (Kevin: the row of keys was "just a whole bunch of buttons"). With a topic chosen the key
+   turns forest and one label under the row names the topic, with a plain "Show all" beside it. */
+.sec-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.filt{position:relative;display:flex;align-items:center}
+.filt-key{--w:124px}
+.filt-caret{flex:none;width:7px;height:7px;margin:-4px 0 0 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ease),margin .2s var(--ease)}
+.filt-key[aria-expanded="true"] .filt-caret{transform:rotate(-135deg);margin-top:4px}
+.filt-menu{--tone-d:var(--forest);--tone:#EDE7D2;position:absolute;z-index:40;top:calc(100% + 10px);right:0;width:292px;max-width:calc(100vw - 28px);max-height:min(66vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:18px;border:1.5px solid var(--line);background:#FFFDF6;box-shadow:inset 0 1px 0 #fff,0 4px 0 var(--edge),0 30px 44px -18px rgba(27,67,50,.5);transform-origin:86% 0;animation:filtIn .18s var(--ease)}
+@keyframes filtIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.filt-h{padding:6px 10px 8px;font-family:var(--jb);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.filt-opt{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:11px;background:none;font-family:var(--sg);font-size:15px;font-weight:500;line-height:1.25;letter-spacing:-.005em;color:var(--text);text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.filt-opt::before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:11px;background:var(--tone);opacity:.42;transition:opacity .15s}
+.filt-opt>*{position:relative;z-index:1}
+.filt-opt i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tone-d)}
+.filt-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.filt-opt b{flex:none;min-width:2ch;font-family:var(--jb);font-size:12px;font-weight:600;text-align:right;color:var(--muted)}
+.filt-opt:hover::before,.filt-opt:focus-visible::before{opacity:.85}
+.filt-opt:focus-visible{outline:2.5px solid var(--forest);outline-offset:-2.5px}
+.filt-opt[aria-checked="true"]{font-weight:700;color:var(--forest)}
+.filt-opt[aria-checked="true"] b{color:var(--forest)}
+.filt-opt[aria-checked="true"] i{width:11px;height:6px;margin:-3px -1px 0;border-radius:0;background:none;border:solid var(--forest);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.filt-now{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px}
+.filt-now .tag{white-space:normal;height:auto;min-height:30px;padding-top:5px;padding-bottom:5px;line-height:1.35}
+.filt-sep{opacity:.5}
+.filt-clear{padding:6px 2px;border:0;background:none;font-family:var(--in);font-size:14.5px;font-weight:600;color:var(--forest);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.filt-clear:hover{text-decoration-color:var(--forest)}
+a.tag-link{text-decoration:none;cursor:pointer;transition:filter .15s}
+a.tag-link:hover{filter:brightness(1.04) saturate(1.2)}
+a.tag-link::after{content:"\2192";margin-left:-2px;font-family:var(--in);font-size:12px;letter-spacing:0;opacity:.6}
+@media(max-width:560px){
+  .sec-tools{width:100%;margin-left:0}
+  .filt{position:static}
+  .home .sec-h{position:relative}
+  .filt-menu{left:0;right:auto;width:100%;max-width:340px;transform-origin:14% 0}
+}
+@media(max-width:359px){.sec-tools .since,.sec-tools .filt{flex:1 1 auto}.sec-tools .b3d.sm{--w:auto;width:100%;padding:0 10px}}
 .cta .cta-feed{margin:22px auto 0;font-size:14.5px}
 .cta-feed a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
 .news-back .home .standfirst{display:none}
@@ -872,7 +909,6 @@ html:not(.js) .mini{display:none}
   .motion{top:30px;right:36px}
   .js .stage .tags{padding-right:44px}
   .track{--pad:24px}
-  .chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
   .reel-card{min-height:330px;padding:30px 34px 38px}
   .story{padding:36px 40px 40px}
   .prose p{font-size:18.5px}
@@ -1027,7 +1063,7 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://ai-sustained.com/es/news/", "name": "Noticias de IA de última hora", "description": "Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. Lecturas cortas, la más reciente primero.", "url": "https://ai-sustained.com/es/news/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com/es/"}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/es/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ai-sustained.com/es/news/faa-whistleblower-ai-planes-crash/", "name": "Un denunciante de la FAA avisa: su nueva IA eleva el riesgo de que «unos aviones choquen con otros»"}, {"@type": "ListItem", "position": 2, "url": "https://ai-sustained.com/es/news/google-pays-1-billion-schools-switch-off-ai/", "name": "Google pagará 1.000 millones de dólares para que colegios y padres puedan apagar su IA, según Reuters"}, {"@type": "ListItem", "position": 3, "url": "https://ai-sustained.com/es/news/four-states-sue-openai-anthropic-google-meta/", "name": "Cuatro estados de EE. UU. demandan a OpenAI, Anthropic, Google y Meta para frenar su próxima IA"}, {"@type": "ListItem", "position": 4, "url": "https://ai-sustained.com/es/news/westpac-ai-agents-12000-offshore-contractors/", "name": "Westpac planea pasar a agentes de IA trabajo de parte de sus 12.000 contratistas informáticos en el extranjero"}, {"@type": "ListItem", "position": 5, "url": "https://ai-sustained.com/es/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/", "name": "Nvidia frena los envíos a China de chips que sí puede vender allí, según Reuters"}, {"@type": "ListItem", "position": 6, "url": "https://ai-sustained.com/es/news/finland-s-president-tells-the-g20-an-ai-catastrophe/", "name": "El presidente de Finlandia dice al G20 que viene una «catástrofe de IA» en seis meses"}, {"@type": "ListItem", "position": 7, "url": "https://ai-sustained.com/es/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/", "name": "DeepSeek entrena su nueva IA con chips de Nvidia y Huawei, y no dice cómo"}, {"@type": "ListItem", "position": 8, "url": "https://ai-sustained.com/es/news/amodei-ai-threats-actually-happening/", "name": "Dario Amodei, de Anthropic, dice que las amenazas de la IA que temía «están ocurriendo de verdad»"}, {"@type": "ListItem", "position": 9, "url": "https://ai-sustained.com/es/news/deepseek-250-billion-ipo/", "name": "DeepSeek aspira a una valoración de 250.000 millones de dólares en su salida a bolsa en Shanghái, según Reuters"}, {"@type": "ListItem", "position": 10, "url": "https://ai-sustained.com/es/news/ai-hackers-breach-80-us-government-websites/", "name": "Hackers de habla china usaron IA para entrar en 80 webs del Gobierno de EE. UU. en horas"}, {"@type": "ListItem", "position": 11, "url": "https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/", "name": "Anthropic sube su propia calificación de riesgo «catastrófico» de la IA"}, {"@type": "ListItem", "position": 12, "url": "https://ai-sustained.com/es/news/newsom-orders-emergency-shutoff-plan-rogue-ai/", "name": "Gavin Newsom ordena un plan de apagado de emergencia para la IA descontrolada"}, {"@type": "ListItem", "position": 13, "url": "https://ai-sustained.com/es/news/huang-hearing-counterintelligence-catastrophe/", "name": "Un destacado congresista de EE. UU. llama «catástrofe de contrainteligencia» al caso Huang"}, {"@type": "ListItem", "position": 14, "url": "https://ai-sustained.com/es/news/dow-falls-1587-points-ai-funding-fears-fed/", "name": "El Dow se desploma 1.587 puntos cuando el miedo a la financiación de la IA se topa con la Fed"}, {"@type": "ListItem", "position": 15, "url": "https://ai-sustained.com/es/news/ai-attacks-unemployment-systems-17-states/", "name": "Ataques con IA golpean los sistemas de desempleo de al menos 17 estados de EE. UU."}, {"@type": "ListItem", "position": 16, "url": "https://ai-sustained.com/es/news/congress-ai-encryption-hearing-not-if-but-when/", "name": "El Congreso abre la audiencia «Not If, But When» sobre IA y cifrado"}, {"@type": "ListItem", "position": 17, "url": "https://ai-sustained.com/es/news/nvidia-huang-1-dollar-salary/", "name": "Nvidia recorta el sueldo de Jensen Huang a 1 dólar al año"}, {"@type": "ListItem", "position": 18, "url": "https://ai-sustained.com/es/news/microsoft-ai-slipping-beyond-our-control/", "name": "Microsoft avisa de que la IA «se está escapando a nuestro control»"}, {"@type": "ListItem", "position": 19, "url": "https://ai-sustained.com/es/news/huang-i-do-not-recall-138-times/", "name": "Jensen Huang dijo «no recuerdo» 138 veces bajo juramento"}, {"@type": "ListItem", "position": 20, "url": "https://ai-sustained.com/es/news/nvidia-loses-280-billion-in-a-day/", "name": "Nvidia pierde unos 280.000 millones de dólares de valor en bolsa en un día al retrasarse su informe trimestral"}, {"@type": "ListItem", "position": 21, "url": "https://ai-sustained.com/es/news/huang-senate-nvidia-chips-smuggled-china/", "name": "Jensen Huang dice a los senadores que hay chips de Nvidia entrando de contrabando en China"}, {"@type": "ListItem", "position": 22, "url": "https://ai-sustained.com/es/news/dwp-confirms-cyber-attack/", "name": "El DWP confirma un ciberataque mientras Universal Credit y los servicios de pensiones quedan fuera de servicio"}, {"@type": "ListItem", "position": 23, "url": "https://ai-sustained.com/es/news/anthropic-ipo-83-dollars-a-share/", "name": "Anthropic fija el precio de su salida a bolsa en 83 dólares por acción"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://ai-sustained.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Última hora", "item": "https://ai-sustained.com/es/news/"}]}]}</script>
-<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}.masthead-right>span:not(.lang-toggle){max-width:100%;white-space:normal}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1091,9 +1127,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
   </div>
   <section aria-labelledby="all-h">
-    <div class="sec-h"><h2 class="kick" id="all-h"><i></i>Más noticias</h2><div class="since" data-since hidden data-labels="{&quot;remember&quot;: &quot;Recordar mi sitio&quot;, &quot;forget&quot;: &quot;Olvidar mi sitio&quot;, &quot;remember_hint&quot;: &quot;Guarda la hora de esta visita en este navegador, para marcar la próxima vez las noticias nuevas. No se envía nada a ningún sitio.&quot;, &quot;saved&quot;: &quot;Hecho. La próxima vez se marcarán las noticias nuevas. La hora de esta visita se guarda solo en este navegador.&quot;, &quot;forgotten&quot;: &quot;Olvidado. Ya no se guarda nada.&quot;, &quot;blocked&quot;: &quot;Este navegador no deja que la página guarde nada, así que no puede recordar tu sitio.&quot;, &quot;new_tag&quot;: &quot;Nueva&quot;, &quot;update_tag&quot;: &quot;Actualizada&quot;, &quot;count_one&quot;: &quot;1 nueva desde tu última visita&quot;, &quot;count_many&quot;: &quot;{n} nuevas desde tu última visita&quot;, &quot;count_none&quot;: &quot;Estás al día&quot;, &quot;line&quot;: &quot;Tu última visita&quot;}"><button type="button" class="b3d sm alt" data-since-key style="--w:183px" title="Guarda la hora de esta visita en este navegador, para marcar la próxima vez las noticias nuevas. No se envía nada a ningún sitio.">Recordar mi sitio</button></div></div>
+    <div class="sec-h"><h2 class="kick" id="all-h"><i></i>Más noticias</h2><div class="sec-tools"><div class="filt js-only" data-filt><button type="button" class="b3d sm alt filt-key" data-filt-key aria-haspopup="true" aria-expanded="false" aria-controls="filt-menu">Temas<i class="filt-caret" aria-hidden="true"></i></button><div class="filt-menu" id="filt-menu" role="menu" aria-label="Filtrar por tema" hidden><p class="filt-h" aria-hidden="true">Filtrar por tema</p><button type="button" class="filt-opt" role="menuitemradio" aria-checked="true" data-filter="*" data-slug="" data-count="22 noticias" style="--p:100%"><i aria-hidden="true"></i><span class="filt-name">Todos los temas</span><b>22</b></button><button type="button" class="filt-opt t-mint" role="menuitemradio" aria-checked="false" data-filter="Seguridad de la IA" data-slug="seguridad-de-la-ia" data-count="5 noticias" style="--p:100%"><i aria-hidden="true"></i><span class="filt-name">Seguridad de la IA</span><b>5</b></button><button type="button" class="filt-opt t-lilac" role="menuitemradio" aria-checked="false" data-filter="Nvidia" data-slug="nvidia" data-count="4 noticias" style="--p:80%"><i aria-hidden="true"></i><span class="filt-name">Nvidia</span><b>4</b></button><button type="button" class="filt-opt t-peach" role="menuitemradio" aria-checked="false" data-filter="Ciberseguridad" data-slug="ciberseguridad" data-count="3 noticias" style="--p:60%"><i aria-hidden="true"></i><span class="filt-name">Ciberseguridad</span><b>3</b></button><button type="button" class="filt-opt t-sky" role="menuitemradio" aria-checked="false" data-filter="IA en China" data-slug="ia-en-china" data-count="3 noticias" style="--p:60%"><i aria-hidden="true"></i><span class="filt-name">IA en China</span><b>3</b></button><button type="button" class="filt-opt t-butter" role="menuitemradio" aria-checked="false" data-filter="Anthropic" data-slug="anthropic" data-count="2 noticias" style="--p:40%"><i aria-hidden="true"></i><span class="filt-name">Anthropic</span><b>2</b></button><button type="button" class="filt-opt t-mint" role="menuitemradio" aria-checked="false" data-filter="Seguridad de la IA y la ley" data-slug="seguridad-de-la-ia-y-la-ley" data-count="2 noticias" style="--p:40%"><i aria-hidden="true"></i><span class="filt-name">Seguridad de la IA y la ley</span><b>2</b></button><button type="button" class="filt-opt t-lilac" role="menuitemradio" aria-checked="false" data-filter="IA y empleo" data-slug="ia-y-empleo" data-count="1 noticia" style="--p:20%"><i aria-hidden="true"></i><span class="filt-name">IA y empleo</span><b>1</b></button><button type="button" class="filt-opt t-peach" role="menuitemradio" aria-checked="false" data-filter="Mercados" data-slug="mercados" data-count="1 noticia" style="--p:20%"><i aria-hidden="true"></i><span class="filt-name">Mercados</span><b>1</b></button><button type="button" class="filt-opt t-sky" role="menuitemradio" aria-checked="false" data-filter="Mercados de la IA" data-slug="mercados-de-la-ia" data-count="1 noticia" style="--p:20%"><i aria-hidden="true"></i><span class="filt-name">Mercados de la IA</span><b>1</b></button></div></div><div class="since" data-since hidden data-labels="{&quot;remember&quot;: &quot;Recordar mi sitio&quot;, &quot;forget&quot;: &quot;Olvidar mi sitio&quot;, &quot;remember_hint&quot;: &quot;Guarda la hora de esta visita en este navegador, para marcar la próxima vez las noticias nuevas. No se envía nada a ningún sitio.&quot;, &quot;saved&quot;: &quot;Hecho. La próxima vez se marcarán las noticias nuevas. La hora de esta visita se guarda solo en este navegador.&quot;, &quot;forgotten&quot;: &quot;Olvidado. Ya no se guarda nada.&quot;, &quot;blocked&quot;: &quot;Este navegador no deja que la página guarde nada, así que no puede recordar tu sitio.&quot;, &quot;new_tag&quot;: &quot;Nueva&quot;, &quot;update_tag&quot;: &quot;Actualizada&quot;, &quot;count_one&quot;: &quot;1 nueva desde tu última visita&quot;, &quot;count_many&quot;: &quot;{n} nuevas desde tu última visita&quot;, &quot;count_none&quot;: &quot;Estás al día&quot;, &quot;line&quot;: &quot;Tu última visita&quot;}"><button type="button" class="b3d sm alt" data-since-key style="--w:183px" title="Guarda la hora de esta visita en este navegador, para marcar la próxima vez las noticias nuevas. No se envía nada a ningún sitio.">Recordar mi sitio</button></div></div></div>
     <p class="since-note" data-since-note role="status"></p>
-    <div class="track chips" role="group" aria-label="Filtrar por tema" style="--w:273px"><button type="button" class="b3d sm" data-filter="*" aria-current="true">Todas</button><button type="button" class="b3d sm mint" data-filter="Seguridad de la IA" aria-current="false">Seguridad de la IA</button><button type="button" class="b3d sm lilac" data-filter="Nvidia" aria-current="false">Nvidia</button><button type="button" class="b3d sm peach" data-filter="Ciberseguridad" aria-current="false">Ciberseguridad</button><button type="button" class="b3d sm sky" data-filter="IA en China" aria-current="false">IA en China</button><button type="button" class="b3d sm butter" data-filter="Anthropic" aria-current="false">Anthropic</button><button type="button" class="b3d sm mint" data-filter="Seguridad de la IA y la ley" aria-current="false">Seguridad de la IA y la ley</button><button type="button" class="b3d sm lilac" data-filter="IA y empleo" aria-current="false">IA y empleo</button><button type="button" class="b3d sm peach" data-filter="Mercados" aria-current="false">Mercados</button><button type="button" class="b3d sm sky" data-filter="Mercados de la IA" aria-current="false">Mercados de la IA</button></div>
+    <p class="filt-now" data-filt-now hidden><span class="tag" role="status"><i></i><span data-filt-name></span><span class="filt-sep" aria-hidden="true">&middot;</span><span data-filt-count></span></span><button type="button" class="filt-clear" data-filt-clear>Ver todas</button></p>
     <div class="cards" data-grid>
       <div class="day" data-day="2026-12-16"><span class="tag"><i></i><time datetime="2026-12-16">miércoles, 16 dic 2026</time></span></div>
       <a class="card tilt t-mint" href="/es/news/google-pays-1-billion-schools-switch-off-ai/" data-topic="Seguridad de la IA y la ley" data-pub="2026-12-16T17:55:00Z" data-at="2026-12-16T17:55:00Z">
@@ -2203,22 +2239,76 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $$('[data-since-line]', grid).forEach(function (l) { l.hidden = !all; });
   }
 
-  /* index: topic filter. It sorts the stories under the filter row; the headline story above it stays put. */
-  var chips = $$('[data-filter]');
-  if (chips.length && grid) {
-    var cards = $$('[data-topic]', grid);
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        var f = c.getAttribute('data-filter');
-        chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
-        var any = false;
-        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
-        tidyDividers(f === '*');
-        var none = $('[data-none]', grid);
-        if (none) none.hidden = any;
+  /* index: topic filter. One key opens a menu of topics; choosing one sorts the stories under the row, and the
+     headline story above it stays put. The page address carries the choice (/news/#topic=slug), so a topic can be
+     linked to: the topic label on a story page does. Every word comes from the page (config.json), none from here. */
+  (function () {
+    var box = $('[data-filt]'), key = box && $('[data-filt-key]', box), menu = box && $('.filt-menu', box);
+    if (!box || !key || !menu || !grid) return;
+    var opts = $$('[data-filter]', menu), cards = $$('[data-topic]', grid), none = $('[data-none]', grid);
+    var now = $('[data-filt-now]'), nowName = now && $('[data-filt-name]', now), nowCount = now && $('[data-filt-count]', now);
+    var nowTag = now && $('.tag', now), clear = now && $('[data-filt-clear]', now), tone = '';
+    function checked() { return opts.filter(function (o) { return o.getAttribute('aria-checked') === 'true'; })[0] || opts[0]; }
+    function open(focus) {
+      menu.hidden = false;
+      key.setAttribute('aria-expanded', 'true');
+      if (focus) (focus === 'last' ? opts[opts.length - 1] : checked()).focus();
+    }
+    function close(back) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      key.setAttribute('aria-expanded', 'false');
+      if (back) key.focus();
+    }
+    function apply(opt, quiet) {
+      var f = opt.getAttribute('data-filter'), all = f === '*', any = false;
+      opts.forEach(function (o) { o.setAttribute('aria-checked', o === opt ? 'true' : 'false'); });
+      cards.forEach(function (card) { card.hidden = !(all || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
+      tidyDividers(all);
+      if (none) none.hidden = any;
+      key.classList.toggle('is-on', !all);
+      if (now) {
+        now.hidden = all;
+        nowName.textContent = all ? '' : $('.filt-name', opt).textContent;
+        nowCount.textContent = all ? '' : opt.getAttribute('data-count');
+        if (tone) nowTag.classList.remove(tone);
+        tone = (opt.className.match(/\bt-[a-z]+\b/) || [''])[0];
+        if (tone) nowTag.classList.add(tone);
+      }
+      if (!quiet) {
+        try { history.replaceState(null, '', all ? location.pathname + location.search : '#topic=' + opt.getAttribute('data-slug')); } catch (e) {}
+      }
+    }
+    key.addEventListener('click', function () { if (menu.hidden) open(); else close(); });
+    key.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? 'last' : 'first'); }
+    });
+    opts.forEach(function (o, i) {
+      o.tabIndex = -1;
+      o.addEventListener('click', function () { apply(o); close(true); });
+      o.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowDown' ? (i + 1) % opts.length : e.key === 'ArrowUp' ? (i + opts.length - 1) % opts.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 : -1;
+        if (to > -1) { e.preventDefault(); opts[to].focus(); }
+        else if (e.key === 'Tab') close();
       });
     });
-  }
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); } });
+    d.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    if (clear) clear.addEventListener('click', function () { apply(opts[0]); key.focus(); });
+    function fromHash(arrive) {
+      var m = /^#topic=([a-z0-9-]+)$/.exec(location.hash), hit = m && opts.filter(function (o) { return o.getAttribute('data-slug') === m[1]; })[0];
+      if (hit) {
+        apply(hit, true);
+        if (arrive) {
+          var head = d.getElementById('all-h');
+          if (head) setTimeout(function () { head.scrollIntoView({ block: 'start' }); }, 0);
+        }
+      } else if (!arrive && checked() !== opts[0]) apply(opts[0], true);
+    }
+    fromHash(true);
+    window.addEventListener('hashchange', function () { fromHash(false); });
+  })();
 
   /* index: "Remember my place". Nothing is kept until the reader presses the key. Then the time of the visit is
      kept in this browser (ais_news_last_visit, the only thing stored) and never sent anywhere. On the next visit

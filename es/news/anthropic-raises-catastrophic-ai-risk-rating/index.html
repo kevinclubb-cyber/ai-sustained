@@ -604,7 +604,7 @@ button.tkey:focus-visible::after{content:"";position:absolute;inset:calc(clamp(5
 .reel-bars i.on b{animation:fill var(--dur,5s) linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .track{--pad:14px;position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:12px var(--pad) 46px;margin:0 calc(var(--pad)*-1) -26px;overscroll-behavior-x:contain}
-.belt,.chips,.chapters{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
+.belt,.chapters{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
 .reel .track{gap:44px}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline-offset:-2px;border-radius:26px}
@@ -794,7 +794,6 @@ html:not(.js) .mini{display:none}
 .home h1{font-family:var(--sg);font-weight:700;font-size:clamp(30px,6.4vw,58px);line-height:1.02;letter-spacing:-.035em;color:var(--forest);margin-top:8px}
 .home h1 em{font-family:var(--fr);font-style:italic;font-weight:500;letter-spacing:-.01em}
 .standfirst{font-size:clamp(16.5px,2.1vw,19px);line-height:1.5;max-width:54ch}
-.chips .b3d{scroll-snap-align:start}
 .card--lead .card-top{height:auto;min-height:210px;padding:26px 18px}
 .card--lead .card-top .num{--fs:clamp(108px,30vw,190px)}
 .card--lead .card-top .num--s{--fs:clamp(62px,17vw,120px)}
@@ -826,6 +825,44 @@ html:not(.js) .mini{display:none}
 .news-back .home .tags{min-height:30px}
 .cards .none{grid-column:1/-1;padding:8px 0 4px;color:var(--muted)}
 .since-note:not(:empty){margin:-4px 0 16px;font-size:15px;line-height:1.5;color:var(--muted)}
+/* Topic filter (19 Dec 2026). One small key in the "More stories" row opens a quiet menu: a line per topic with its
+   colour dot, name, count and a faint bar as long as its share of the list. The lines are menu items, not keys, so
+   they are flat on purpose (Kevin: the row of keys was "just a whole bunch of buttons"). With a topic chosen the key
+   turns forest and one label under the row names the topic, with a plain "Show all" beside it. */
+.sec-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.filt{position:relative;display:flex;align-items:center}
+.filt-key{--w:124px}
+.filt-caret{flex:none;width:7px;height:7px;margin:-4px 0 0 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ease),margin .2s var(--ease)}
+.filt-key[aria-expanded="true"] .filt-caret{transform:rotate(-135deg);margin-top:4px}
+.filt-menu{--tone-d:var(--forest);--tone:#EDE7D2;position:absolute;z-index:40;top:calc(100% + 10px);right:0;width:292px;max-width:calc(100vw - 28px);max-height:min(66vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:18px;border:1.5px solid var(--line);background:#FFFDF6;box-shadow:inset 0 1px 0 #fff,0 4px 0 var(--edge),0 30px 44px -18px rgba(27,67,50,.5);transform-origin:86% 0;animation:filtIn .18s var(--ease)}
+@keyframes filtIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.filt-h{padding:6px 10px 8px;font-family:var(--jb);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.filt-opt{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:11px;background:none;font-family:var(--sg);font-size:15px;font-weight:500;line-height:1.25;letter-spacing:-.005em;color:var(--text);text-align:left;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.filt-opt::before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:11px;background:var(--tone);opacity:.42;transition:opacity .15s}
+.filt-opt>*{position:relative;z-index:1}
+.filt-opt i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tone-d)}
+.filt-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.filt-opt b{flex:none;min-width:2ch;font-family:var(--jb);font-size:12px;font-weight:600;text-align:right;color:var(--muted)}
+.filt-opt:hover::before,.filt-opt:focus-visible::before{opacity:.85}
+.filt-opt:focus-visible{outline:2.5px solid var(--forest);outline-offset:-2.5px}
+.filt-opt[aria-checked="true"]{font-weight:700;color:var(--forest)}
+.filt-opt[aria-checked="true"] b{color:var(--forest)}
+.filt-opt[aria-checked="true"] i{width:11px;height:6px;margin:-3px -1px 0;border-radius:0;background:none;border:solid var(--forest);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.filt-now{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px}
+.filt-now .tag{white-space:normal;height:auto;min-height:30px;padding-top:5px;padding-bottom:5px;line-height:1.35}
+.filt-sep{opacity:.5}
+.filt-clear{padding:6px 2px;border:0;background:none;font-family:var(--in);font-size:14.5px;font-weight:600;color:var(--forest);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.filt-clear:hover{text-decoration-color:var(--forest)}
+a.tag-link{text-decoration:none;cursor:pointer;transition:filter .15s}
+a.tag-link:hover{filter:brightness(1.04) saturate(1.2)}
+a.tag-link::after{content:"\2192";margin-left:-2px;font-family:var(--in);font-size:12px;letter-spacing:0;opacity:.6}
+@media(max-width:560px){
+  .sec-tools{width:100%;margin-left:0}
+  .filt{position:static}
+  .home .sec-h{position:relative}
+  .filt-menu{left:0;right:auto;width:100%;max-width:340px;transform-origin:14% 0}
+}
+@media(max-width:359px){.sec-tools .since,.sec-tools .filt{flex:1 1 auto}.sec-tools .b3d.sm{--w:auto;width:100%;padding:0 10px}}
 .cta .cta-feed{margin:22px auto 0;font-size:14.5px}
 .cta-feed a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
 .news-back .home .standfirst{display:none}
@@ -876,7 +913,6 @@ html:not(.js) .mini{display:none}
   .motion{top:30px;right:36px}
   .js .stage .tags{padding-right:44px}
   .track{--pad:24px}
-  .chips{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
   .reel-card{min-height:330px;padding:30px 34px 38px}
   .story{padding:36px 40px 40px}
   .prose p{font-size:18.5px}
@@ -1031,7 +1067,7 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/#article", "headline": "Anthropic sube su propia calificación de riesgo «catastrófico» de la IA", "description": "Anthropic califica ahora de «incierto» el riesgo catastrófico de que la IA investigue en IA y de «bajo» pero al alza el de desalineación: Model 7, el retraso del entrenamiento y lo que viene.", "image": ["https://ai-sustained.com/news/anthropic-raises-catastrophic-ai-risk-rating/og.jpg"], "datePublished": "2026-12-11T23:09:00Z", "dateModified": "2026-12-11T23:09:00Z", "mainEntityOfPage": "https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/", "url": "https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/", "inLanguage": "es", "isAccessibleForFree": true, "articleSection": "Última hora", "articleBody": "Anthropic ha subido su propia calificación de riesgo «catastrófico» de la IA. Sí, a mí también me dio un respingo. Se han movido dos indicadores. El riesgo de que su IA se salga del guion ha pasado de «muy bajo» a «bajo». El riesgo de que la IA haga su propia investigación en IA ha pasado de «bajo» a «incierto», que es la palabra que menos quieres oírle a un piloto. La causa es Model 7, un modelo interno que nadie de fuera de la empresa ha usado. Así que una tecnológica de 1,5 billones de dólares está haciendo algo que las tecnológicas rara vez hacen. Frenar. Voluntariamente. Su próximo gran modelo no empezará a entrenarse, como pronto, hasta enero, y más de 100 empleados pasan a trabajar en seguridad. La jerga del informe, traducida: «Desalineación»: la IA hace algo distinto de lo que le pediste. Como un GPS que ha encontrado un atajo y no dice adónde lleva. «Investigación automatizada en IA»: la IA ayudando a construir la siguiente IA. El aprendiz ya está reescribiendo el manual de formación. «Fuertes capacidades encubiertas»: muy buena en no enseñar cómo ha llegado al resultado. La pesadilla de todo profesor de matemáticas, ahora con su propio centro de datos. Hace tres semanas Anthropic salió a bolsa. Ahora dice que no ha visto señales de que la IA trabaje en su contra. Simplemente no puede descartarlo. Los inversores han tenido estrenos más tranquilos.", "author": {"@type": "Person", "name": "Kevin Clubb", "url": "https://kevinclubb.com/", "sameAs": ["https://www.linkedin.com/in/kevin-clubb"]}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/es/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "publishingPrinciples": "https://ai-sustained.com/es/ai-disclosure/", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".headline h1", ".deck", ".facts"]}, "about": {"@type": "Thing", "name": "Anthropic"}, "keywords": "Anthropic", "citation": [{"@type": "CreativeWork", "name": "Anthropic: actualizaciones de la evaluación de riesgos", "url": "https://www.anthropic.com/news/risk-report-updates"}, {"@type": "CreativeWork", "name": "Anthropic: actualización del riesgo de I+D de IA, diciembre de 2026", "url": "https://www.anthropic.com/dec-2026-aird-risk-update"}, {"@type": "CreativeWork", "name": "Anthropic: actualización del riesgo de alineación, diciembre de 2026", "url": "https://www.anthropic.com/dec-2026-alignment-risk-update"}, {"@type": "CreativeWork", "name": "Dario Amodei: We Must Pace the Frontier, Part 2", "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"}, {"@type": "CreativeWork", "name": "Associated Press, 30 de noviembre (vía Anchorage Daily News)", "url": "https://www.adn.com/nation-world/2026/11/30/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/"}], "mentions": [{"@type": "DefinedTerm", "name": "Informe de riesgos", "description": "La evaluación pública de Anthropic sobre los riesgos más graves de su propia IA. La edición de agosto calificó esos riesgos de «bajos»; las actualizaciones de diciembre revisan dos de ellos."}, {"@type": "DefinedTerm", "name": "Pesos del modelo", "description": "Los números que componen un modelo de IA entrenado: quien los tiene puede ejecutarlo. Anthropic dice que impedir que los atacantes más capaces los roben es muy difícil."}, {"@type": "DefinedTerm", "name": "Preentrenamiento", "description": "La primera fase, y la mayor, de la construcción de un modelo de IA. Anthropic ha retrasado la del próximo al menos seis semanas, de noviembre a enero."}, {"@type": "DefinedTerm", "name": "Despliegue interno", "description": "Usar un modelo dentro de la empresa en lugar de publicarlo. Anthropic lleva varias semanas usando Model 7 internamente."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://ai-sustained.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Última hora", "item": "https://ai-sustained.com/es/news/"}, {"@type": "ListItem", "position": 3, "name": "Anthropic sube su calificación de riesgo «catastrófico» de la IA", "item": "https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/"}]}]}</script>
-<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}.masthead-right>span:not(.lang-toggle){max-width:100%;white-space:normal}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1066,7 +1102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="stage t-lilac" data-par data-fx="caustics" data-fx-seed="13">
       <i class="pat pat-rings" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Última hora</span><span class="tag s-developing" style="--i:1"><i></i>En desarrollo</span><span class="tag" style="--i:3"><i></i>Anthropic</span><span class="pass-hop"><span class="pass-splash" aria-hidden="true"><b></b><b></b></span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:4"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Pase gratis</a></span></div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Última hora</span><span class="tag s-developing" style="--i:1"><i></i>En desarrollo</span><a class="tag tag-link" style="--i:3" href="/es/news/#topic=anthropic"><i></i>Anthropic</a><span class="pass-hop"><span class="pass-splash" aria-hidden="true"><b></b><b></b></span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:4"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Pase gratis</a></span></div>
         <div class="times"><time datetime="2026-12-11T23:09:00Z">Publicada el 11 dic 2026, 23:09 GMT</time></div>
         <div class="splash">
           <div class="numwrap"><i class="burst" aria-hidden="true"></i><span class="num num--s" data-count style="--i:0;--em:3.89">Incierto</span><p class="num-label">la nueva calificación de Anthropic para el riesgo de que la IA investigue en IA</p></div>
@@ -2124,22 +2160,76 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $$('[data-since-line]', grid).forEach(function (l) { l.hidden = !all; });
   }
 
-  /* index: topic filter. It sorts the stories under the filter row; the headline story above it stays put. */
-  var chips = $$('[data-filter]');
-  if (chips.length && grid) {
-    var cards = $$('[data-topic]', grid);
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        var f = c.getAttribute('data-filter');
-        chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
-        var any = false;
-        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
-        tidyDividers(f === '*');
-        var none = $('[data-none]', grid);
-        if (none) none.hidden = any;
+  /* index: topic filter. One key opens a menu of topics; choosing one sorts the stories under the row, and the
+     headline story above it stays put. The page address carries the choice (/news/#topic=slug), so a topic can be
+     linked to: the topic label on a story page does. Every word comes from the page (config.json), none from here. */
+  (function () {
+    var box = $('[data-filt]'), key = box && $('[data-filt-key]', box), menu = box && $('.filt-menu', box);
+    if (!box || !key || !menu || !grid) return;
+    var opts = $$('[data-filter]', menu), cards = $$('[data-topic]', grid), none = $('[data-none]', grid);
+    var now = $('[data-filt-now]'), nowName = now && $('[data-filt-name]', now), nowCount = now && $('[data-filt-count]', now);
+    var nowTag = now && $('.tag', now), clear = now && $('[data-filt-clear]', now), tone = '';
+    function checked() { return opts.filter(function (o) { return o.getAttribute('aria-checked') === 'true'; })[0] || opts[0]; }
+    function open(focus) {
+      menu.hidden = false;
+      key.setAttribute('aria-expanded', 'true');
+      if (focus) (focus === 'last' ? opts[opts.length - 1] : checked()).focus();
+    }
+    function close(back) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      key.setAttribute('aria-expanded', 'false');
+      if (back) key.focus();
+    }
+    function apply(opt, quiet) {
+      var f = opt.getAttribute('data-filter'), all = f === '*', any = false;
+      opts.forEach(function (o) { o.setAttribute('aria-checked', o === opt ? 'true' : 'false'); });
+      cards.forEach(function (card) { card.hidden = !(all || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
+      tidyDividers(all);
+      if (none) none.hidden = any;
+      key.classList.toggle('is-on', !all);
+      if (now) {
+        now.hidden = all;
+        nowName.textContent = all ? '' : $('.filt-name', opt).textContent;
+        nowCount.textContent = all ? '' : opt.getAttribute('data-count');
+        if (tone) nowTag.classList.remove(tone);
+        tone = (opt.className.match(/\bt-[a-z]+\b/) || [''])[0];
+        if (tone) nowTag.classList.add(tone);
+      }
+      if (!quiet) {
+        try { history.replaceState(null, '', all ? location.pathname + location.search : '#topic=' + opt.getAttribute('data-slug')); } catch (e) {}
+      }
+    }
+    key.addEventListener('click', function () { if (menu.hidden) open(); else close(); });
+    key.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? 'last' : 'first'); }
+    });
+    opts.forEach(function (o, i) {
+      o.tabIndex = -1;
+      o.addEventListener('click', function () { apply(o); close(true); });
+      o.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowDown' ? (i + 1) % opts.length : e.key === 'ArrowUp' ? (i + opts.length - 1) % opts.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 : -1;
+        if (to > -1) { e.preventDefault(); opts[to].focus(); }
+        else if (e.key === 'Tab') close();
       });
     });
-  }
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); } });
+    d.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    if (clear) clear.addEventListener('click', function () { apply(opts[0]); key.focus(); });
+    function fromHash(arrive) {
+      var m = /^#topic=([a-z0-9-]+)$/.exec(location.hash), hit = m && opts.filter(function (o) { return o.getAttribute('data-slug') === m[1]; })[0];
+      if (hit) {
+        apply(hit, true);
+        if (arrive) {
+          var head = d.getElementById('all-h');
+          if (head) setTimeout(function () { head.scrollIntoView({ block: 'start' }); }, 0);
+        }
+      } else if (!arrive && checked() !== opts[0]) apply(opts[0], true);
+    }
+    fromHash(true);
+    window.addEventListener('hashchange', function () { fromHash(false); });
+  })();
 
   /* index: "Remember my place". Nothing is kept until the reader presses the key. Then the time of the visit is
      kept in this browser (ais_news_last_visit, the only thing stored) and never sent anywhere. On the next visit
