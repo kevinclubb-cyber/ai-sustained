@@ -1,0 +1,990 @@
+{
+ "page": "articles/php2shell-black-october/index.html",
+ "units": [
+  {
+   "id": "962c0abcc9",
+   "kind": "title",
+   "src": "The website you bought from won't be patched. Criminals already know which ones. | AI Sustained",
+   "tr": "La web donde compraste no se va a parchear. Los delincuentes ya saben cuáles son. | AI Sustained"
+  },
+  {
+   "id": "ec88ff529c",
+   "kind": "text",
+   "src": "The website you bought from won't be patched. Criminals already know which ones. | AI Sustained",
+   "tr": "La web donde compraste no se va a parchear. Los delincuentes ya saben cuáles son. | AI Sustained"
+  },
+  {
+   "id": "247f0709d5",
+   "kind": "meta",
+   "src": "PHP2Shell opened a hole in 70% of the web. The patched sites are fine. It's the forgotten shops nobody will fix that criminals go after. What it means for you.",
+   "tr": "PHP2Shell abrió un agujero en el 70 % de la web. Los sitios parcheados están bien. Los delincuentes van a por las tiendas olvidadas que nadie va a arreglar. Qué significa para ti."
+  },
+  {
+   "id": "0f07832f8f",
+   "kind": "meta",
+   "src": "The website you bought from won't be patched. Criminals already know which ones.",
+   "tr": "La web donde compraste no se va a parchear. Los delincuentes ya saben cuáles son."
+  },
+  {
+   "id": "0d441cc870",
+   "kind": "meta",
+   "src": "PHP2Shell opened a 22-year-old hole in most of the web. The big sites patched. The forgotten shop you bought from once did not, and that is the one criminals want.",
+   "tr": "PHP2Shell abrió un agujero de 22 años en la mayor parte de la web. Los grandes sitios lo parchearon. La tienda olvidada donde compraste una vez no, y esa es la que quieren los delincuentes."
+  },
+  {
+   "id": "a83aeb6919",
+   "kind": "meta",
+   "src": "A dark green shopfront on an empty street at night. A metal shutter is pulled half down over one window, and beneath it a computer screen and the shop door glow acid green, spilling light onto the wet pavement.",
+   "tr": "El escaparate verde oscuro de una tienda en una calle vacía, de noche. Una persiana metálica está medio bajada sobre una ventana y, debajo, una pantalla de ordenador y la puerta de la tienda brillan en verde ácido y derraman luz sobre la acera mojada."
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "ad9e1f0403",
+   "kind": "meta",
+   "src": "PHP2Shell opened a 22-year-old hole in most of the web. The big sites patched. The forgotten shop you bought from once did not.",
+   "tr": "PHP2Shell abrió un agujero de 22 años en la mayor parte de la web. Los grandes sitios lo parchearon. La tienda olvidada donde compraste una vez no."
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "06bb8c61bf",
+   "kind": "text",
+   "src": "&#8592; All articles",
+   "tr": "&#8592; Todos los artículos"
+  },
+  {
+   "id": "e1914179f6",
+   "kind": "text",
+   "src": "AI Sustained.",
+   "tr": "AI Sustained."
+  },
+  {
+   "id": "7a28ba1463",
+   "kind": "text",
+   "src": "Issue 025",
+   "tr": "Número 025"
+  },
+  {
+   "id": "45ae45c269",
+   "kind": "text",
+   "src": "26 OCT 2026",
+   "tr": "26 OCT 2026"
+  },
+  {
+   "id": "29ecfca8c0",
+   "kind": "text",
+   "src": "Security",
+   "tr": "Seguridad"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "b1eb1c071d",
+   "kind": "text",
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
+  },
+  {
+   "id": "74dbcf8667",
+   "kind": "text",
+   "src": "Black October · PHP2Shell",
+   "tr": "Octubre Negro · PHP2Shell"
+  },
+  {
+   "id": "99cdecf1a5",
+   "kind": "text",
+   "src": "The website you bought from <span class=\"accent\">won't be patched</span>. Criminals already know which ones.",
+   "tr": "La web donde compraste <span class=\"accent\">no se va a parchear</span>. Los delincuentes ya saben cuáles son."
+  },
+  {
+   "id": "b5f1fa5932",
+   "kind": "text",
+   "src": "A 22-year-old hole called PHP2Shell runs under most of the web. The big sites fixed it in hours. The forgotten shop you used once did not, and that is the kind of site criminals have raided for years. This is for <span class=\"accent\">Adaeze, Sanjay, Fiona, Craig and Marcus</span>, and for anyone who ever typed their card into a small website and moved on.",
+   "tr": "Un agujero de 22 años llamado PHP2Shell recorre la mayor parte de la web. Los grandes sitios lo arreglaron en horas. La tienda olvidada que usaste una vez no, y ese es el tipo de sitio que los delincuentes llevan años saqueando. Esto es para <span class=\"accent\">Adaeze, Sanjay, Fiona, Craig y Marcus</span>, y para cualquiera que alguna vez tecleó su tarjeta en una web pequeña y siguió con su vida."
+  },
+  {
+   "id": "4027ca4378",
+   "kind": "text",
+   "src": "&asymp;4,100 words &middot; 17 min at 238 wpm",
+   "tr": "&asymp;4.100 palabras en el original &middot; 17 min a 238 palabras por minuto"
+  },
+  {
+   "id": "f988af3895",
+   "kind": "attr:alt",
+   "src": "A dark green shopfront on an empty street at night. A metal shutter is pulled half down over one window, and beneath it a computer screen and the shop door glow acid green, spilling light onto the wet pavement.",
+   "tr": "La fachada verde oscuro de una tienda en una calle vacía, de noche. Una persiana metálica está medio bajada sobre un escaparate y, debajo, la pantalla de un ordenador y la puerta de la tienda brillan en verde ácido y derraman luz sobre la acera mojada."
+  },
+  {
+   "id": "d4b0eafbfc",
+   "kind": "text",
+   "src": "Cover &middot; AI Sustained &middot; Shutters down, and the screen left running.",
+   "tr": "Portada &middot; AI Sustained &middot; Persianas bajadas y la pantalla encendida."
+  },
+  {
+   "id": "2cfa4a3301",
+   "kind": "attr:aria-label",
+   "src": "Headline figures",
+   "tr": "Cifras principales"
+  },
+  {
+   "id": "2d0215f27e",
+   "kind": "text",
+   "src": "Of the web runs PHP",
+   "tr": "De la web funciona con PHP"
+  },
+  {
+   "id": "f8f14d317f",
+   "kind": "text",
+   "src": "Share of websites whose server-side language is known. W3Techs, via Cloudflare and the NCSC.",
+   "tr": "Proporción de los sitios web cuyo lenguaje de servidor se conoce. W3Techs, vía Cloudflare y el NCSC."
+  },
+  {
+   "id": "14a0f53e44",
+   "kind": "text",
+   "src": "Years the flaw sat there",
+   "tr": "Años que llevaba ahí el fallo"
+  },
+  {
+   "id": "a90d3d8e3e",
+   "kind": "text",
+   "src": "The lineage runs from a 2004 memory-limit bug to the October 2026 patch. Affects every PHP release since 5.4.",
+   "tr": "El linaje va de un fallo de límite de memoria de 2004 al parche de octubre de 2026. Afecta a todas las versiones de PHP desde la 5.4."
+  },
+  {
+   "id": "10cc3b2f07",
+   "kind": "text",
+   "src": "Days to find it with AI",
+   "tr": "Días para encontrarlo con IA"
+  },
+  {
+   "id": "6edff82534",
+   "kind": "text",
+   "src": "Calif started its audit on 30 July 2026 and surfaced the first exploitable path on 1 August.",
+   "tr": "Calif empezó su auditoría el 30 de julio de 2026 y dio con la primera vía explotable el 1 de agosto."
+  },
+  {
+   "id": "dcebd3e7f1",
+   "kind": "text",
+   "src": "Severity",
+   "tr": "Gravedad"
+  },
+  {
+   "id": "ff6203ea92",
+   "kind": "text",
+   "src": "Both CVEs. Unauthenticated remote code execution. No password, no click, no user needed.",
+   "tr": "Los dos CVE. Ejecución remota de código sin autenticación. Sin contraseña, sin clic, sin que haga falta ningún usuario."
+  },
+  {
+   "id": "ded3c5eae4",
+   "kind": "attr:aria-label",
+   "src": "Table of contents",
+   "tr": "Índice"
+  },
+  {
+   "id": "b6330f9199",
+   "kind": "text",
+   "src": "In this issue",
+   "tr": "En este número"
+  },
+  {
+   "id": "9d7a2328c6",
+   "kind": "text",
+   "src": "What went dark, and why",
+   "tr": "Qué se apagó, y por qué"
+  },
+  {
+   "id": "af4a4f2535",
+   "kind": "text",
+   "src": "Where the hole actually is",
+   "tr": "Dónde está de verdad el agujero"
+  },
+  {
+   "id": "9dbe7bcf06",
+   "kind": "text",
+   "src": "2004, 2020, 2024: the bug nobody could prove",
+   "tr": "2004, 2020, 2024: el fallo que nadie pudo demostrar"
+  },
+  {
+   "id": "1ae54fafcf",
+   "kind": "text",
+   "src": "How frightened should you be?",
+   "tr": "¿Cuánto miedo deberías tener?"
+  },
+  {
+   "id": "90dda48f4a",
+   "kind": "text",
+   "src": "What this means in the UK",
+   "tr": "Qué significa en el Reino Unido"
+  },
+  {
+   "id": "aa9c943006",
+   "kind": "text",
+   "src": "The next six months",
+   "tr": "Los próximos seis meses"
+  },
+  {
+   "id": "326c13c3d8",
+   "kind": "text",
+   "src": "On Wednesday 21 October 2026, <strong>Edinburgh Council</strong> switched its website off. So did the BBC, for several programme pages including <strong>Doctor Who</strong> and <strong>The Traitors</strong>. The Dutch government pulled its citizen login service, its parliament's site and the Port of Rotterdam. Finland's state IT provider took public services down \"as a precautionary measure\". France's Interior Ministry put every site it runs into maintenance. Wikipedia took an unspecified number of systems offline. Not because they had been hacked. Because they had just been told that the language underneath them had been open for more than two decades, and the only honest thing to do was pull the plug until the patch landed.",
+   "tr": "El miércoles 21 de octubre de 2026, el <strong>Ayuntamiento de Edimburgo</strong> apagó su web. También lo hizo la BBC con varias páginas de programas, entre ellas <strong>Doctor Who</strong> y <strong>The Traitors</strong>. El Gobierno neerlandés retiró su servicio de identificación ciudadana, la web de su Parlamento y la del puerto de Róterdam. El proveedor informático del Estado finlandés desconectó servicios públicos «como medida de precaución». El Ministerio del Interior francés puso en mantenimiento todos los sitios que gestiona. Wikipedia desconectó un número no precisado de sistemas. No porque los hubieran hackeado. Porque acababan de decirles que el lenguaje que tenían debajo llevaba más de dos décadas abierto, y lo único honesto era desenchufar hasta que llegara el parche."
+  },
+  {
+   "id": "7e8e83171b",
+   "kind": "text",
+   "src": "In plain English",
+   "tr": "Sin tecnicismos"
+  },
+  {
+   "id": "3dff8d5b98",
+   "kind": "text",
+   "src": "What is PHP?",
+   "tr": "¿Qué es PHP?"
+  },
+  {
+   "id": "6f87a2098f",
+   "kind": "text",
+   "src": "PHP is the software that runs a website's server. It builds the page, talks to the database, and <span class=\"hl\">takes your card at the checkout</span>. Roughly 70% of the web runs on it. You never see it, and that is exactly why nobody thinks to update it.",
+   "tr": "PHP es el software que hace funcionar el servidor de un sitio web. Construye la página, habla con la base de datos y <span class=\"hl\">cobra tu tarjeta al pagar</span>. Aproximadamente el 70 % de la web funciona con él. Nunca lo ves, y justo por eso a nadie se le ocurre actualizarlo."
+  },
+  {
+   "id": "af32c09d62",
+   "kind": "text",
+   "src": "The language is <strong>PHP</strong>. You have never typed it, and you have used it every day of your adult life. It runs WordPress, which runs something like four in ten of all websites. It runs Drupal, Joomla, Magento, MediaWiki, phpMyAdmin, Laravel, Nextcloud. It runs the booking page for Adaeze's restaurant in Handsworth, the website of Fiona's GP surgery in the Black Isle, and the old brochure site Sanjay built for the family shops in 2019 and has not looked at since. W3Techs puts PHP behind <span class=\"inline-highlight\">roughly 70 per cent</span> of all websites whose server language can be identified. BuiltWith counts around <a href=\"https://www.computerweekly.com/news/366652446/Critical-PHP-flaws-puts-millions-of-websites-at-risk-of-takeover\" target=\"_blank\" rel=\"noopener\">24 million PHP websites</a>. That is not far off one for every household in the UK.",
+   "tr": "El lenguaje es <strong>PHP</strong>. Nunca lo has tecleado y lo has usado todos los días de tu vida adulta. Hace funcionar WordPress, que a su vez mueve algo así como cuatro de cada diez sitios web. Hace funcionar Drupal, Joomla, Magento, MediaWiki, phpMyAdmin, Laravel, Nextcloud. Hace funcionar la página de reservas del restaurante de Adaeze en Handsworth, la web del centro de salud de Fiona en la Black Isle y la vieja web escaparate que Sanjay montó para las tiendas de la familia en 2019 y que no ha vuelto a mirar. W3Techs sitúa a PHP detrás de <span class=\"inline-highlight\">aproximadamente el 70 por ciento</span> de todos los sitios cuyo lenguaje de servidor puede identificarse. BuiltWith cuenta unos <a href=\"https://www.computerweekly.com/news/366652446/Critical-PHP-flaws-puts-millions-of-websites-at-risk-of-takeover\" target=\"_blank\" rel=\"noopener\">24 millones de sitios web con PHP</a>. No queda lejos de uno por cada hogar del Reino Unido."
+  },
+  {
+   "id": "f59e87885a",
+   "kind": "text",
+   "src": "Two flaws, <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-109618\" target=\"_blank\" rel=\"noopener\">CVE-2026-109618</a> and <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-109619\" target=\"_blank\" rel=\"noopener\">CVE-2026-109619</a>, together nicknamed <strong>PHP2Shell</strong>. Severity 9.2 out of 10, both. Every PHP version since 5.4, which shipped in 2012, and the root cause reaches back to 2004. What they allow is the worst thing a web bug can allow: a stranger on the internet sends your server a specially shaped request, and your server runs their code. No login. No phishing email. No one at your end has to do anything wrong. The <a href=\"https://www.wiz.io/blog/php2shell-php-rce\" target=\"_blank\" rel=\"noopener\">researchers at Wiz</a> called the pair \"among the most severe vulnerabilities discovered in PHP, and arguably in software history\". OpenAI, which was part of the discovery, called it <a href=\"https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/\" target=\"_blank\" rel=\"noopener\">\"one of the most impactful security issues in recent memory\"</a>. Krebs on Security compared it to <a href=\"https://krebsonsecurity.com/2026/10/widespread-php-flaw-may-cause-many-site-outages-today/\" target=\"_blank\" rel=\"noopener\">Log4Shell</a>, the 2021 bug that defined a generation of sleepless security teams.",
+   "tr": "Dos fallos, <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-109618\" target=\"_blank\" rel=\"noopener\">CVE-2026-109618</a> y <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-109619\" target=\"_blank\" rel=\"noopener\">CVE-2026-109619</a>, apodados juntos <strong>PHP2Shell</strong>. Gravedad 9,2 sobre 10, los dos. Todas las versiones de PHP desde la 5.4, que salió en 2012, y la causa de fondo se remonta a 2004. Lo que permiten es lo peor que puede permitir un fallo web: un desconocido en internet envía a tu servidor una petición con una forma especial y tu servidor ejecuta su código. Sin iniciar sesión. Sin correo de phishing. Nadie de tu lado tiene que hacer nada mal. Los <a href=\"https://www.wiz.io/blog/php2shell-php-rce\" target=\"_blank\" rel=\"noopener\">investigadores de Wiz</a> dijeron que la pareja está «entre las vulnerabilidades más graves descubiertas en PHP y, posiblemente, en la historia del software». OpenAI, que participó en el hallazgo, lo llamó <a href=\"https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/\" target=\"_blank\" rel=\"noopener\">«uno de los problemas de seguridad de mayor impacto que se recuerdan»</a>. Krebs on Security lo comparó con <a href=\"https://krebsonsecurity.com/2026/10/widespread-php-flaw-may-cause-many-site-outages-today/\" target=\"_blank\" rel=\"noopener\">Log4Shell</a>, el fallo de 2021 que marcó a toda una generación de equipos de seguridad sin dormir."
+  },
+  {
+   "id": "e2e73abcb1",
+   "kind": "text",
+   "src": "The patches came out on 21 October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35. If you are on 8.1 or older, which a very large share of the WordPress estate is, the PHP project will not be fixing you. Your Linux distribution or hosting company might. Or might not.",
+   "tr": "Los parches salieron el 21 de octubre: PHP 8.5.12, 8.4.27, 8.3.36 y 8.2.35. Si estás en la 8.1 o anterior, como una parte muy grande del parque de WordPress, el proyecto PHP no te va a arreglar. Quizá lo haga tu distribución de Linux o tu empresa de alojamiento. O quizá no."
+  },
+  {
+   "id": "73f151bde2",
+   "kind": "text",
+   "src": "The flaw did not change in 22 years. The attacker did.",
+   "tr": "El fallo no cambió en 22 años. El atacante sí."
+  },
+  {
+   "id": "9f15ca8e2f",
+   "kind": "text",
+   "src": "Where the hole actually is.",
+   "tr": "Dónde está de verdad el agujero."
+  },
+  {
+   "id": "2337620d6c",
+   "kind": "text",
+   "src": "You do not need to read C to understand this, so here it is without any. Every web request your server handles gets a small budget of memory. PHP spends it as it reads the request, then tidies everything away when it is done. The question Calif's researcher, <strong>Ryan Austin</strong>, asked was simple and old: what happens if you make PHP run out of budget at exactly the wrong moment?",
+   "tr": "No hace falta leer C para entenderlo, así que aquí va sin una sola línea. Cada petición web que atiende tu servidor recibe un pequeño presupuesto de memoria. PHP lo va gastando mientras lee la petición y lo recoge todo cuando termina. La pregunta que se hizo el investigador de Calif, <strong>Ryan Austin</strong>, era sencilla y antigua: ¿qué pasa si haces que PHP se quede sin presupuesto justo en el peor momento?"
+  },
+  {
+   "id": "ede9d7c6db",
+   "kind": "text",
+   "src": "The answer is that PHP stops mid-sentence. It has already written in its ledger that a new item exists, but it has not finished creating the item. When the tidy-up runs, it trusts the ledger. It finds an entry that points at memory that was never filled in, or has already been handed back, and it treats whatever is there as real. An attacker who controls what is sitting in that memory controls what PHP does next. That is the whole trick. One bug is in how PHP registers the fields of a web form. The other is in a feature called session upload progress, which starts work on your session before the rest of PHP has even woken up for the request. The <a href=\"https://calif.io/php2shell/\" target=\"_blank\" rel=\"noopener\">full Calif write-up</a> walks through both, and the detail is beautiful in the way a well-set trap is beautiful.",
+   "tr": "La respuesta es que PHP se para a mitad de frase. Ya ha apuntado en su libro de cuentas que existe un elemento nuevo, pero no ha terminado de crearlo. Cuando llega la limpieza, se fía del libro. Encuentra una entrada que apunta a memoria que nunca se rellenó, o que ya se devolvió, y trata lo que haya ahí como si fuera real. Un atacante que controla lo que hay en esa memoria controla lo que PHP hace a continuación. Ese es todo el truco. Un fallo está en cómo PHP registra los campos de un formulario web. El otro, en una función llamada progreso de subida de sesión, que empieza a trabajar en tu sesión antes de que el resto de PHP se haya despertado siquiera para la petición. El <a href=\"https://calif.io/php2shell/\" target=\"_blank\" rel=\"noopener\">informe completo de Calif</a> recorre los dos, y el detalle es hermoso como es hermosa una trampa bien montada."
+  },
+  {
+   "id": "ef55c251ed",
+   "kind": "text",
+   "src": "Remote code execution (RCE)",
+   "tr": "Ejecución remota de código (RCE)"
+  },
+  {
+   "id": "68d82d6204",
+   "kind": "text",
+   "src": "It means a stranger on the internet can make your server run commands of their choosing. Not read a page: run code. From there they can copy the database, plant a hidden <span class=\"hl\">backdoor</span>, or quietly drop a card skimmer onto the checkout. No password, no click from you, nothing done wrong at your end.",
+   "tr": "Significa que un desconocido en internet puede hacer que tu servidor ejecute las órdenes que él elija. No leer una página: ejecutar código. Desde ahí puede copiar la base de datos, plantar una <span class=\"hl\">puerta trasera</span> oculta o colar sin ruido un skimmer de tarjetas en la página de pago. Sin contraseña, sin un clic tuyo, sin que hayas hecho nada mal."
+  },
+  {
+   "id": "468e3c2029",
+   "kind": "text",
+   "src": "Two things make this worse than the usual critical bug. First, the hole is in the runtime, not in WordPress or any plugin. Updating your theme does nothing. Updating WordPress does nothing. Somebody has to update <em>PHP itself</em>, and for most small sites that somebody is a hosting company the owner has never spoken to. Second, in some configurations the exploit fires <strong>before your website's own code even runs</strong>. Sansec, the Dutch e-commerce security firm, pointed out that a WordPress \"maintenance mode\" page does not protect you, because PHP parses the hostile request before WordPress gets to check whether it is in maintenance mode. If you wanted to be safe on Wednesday, you had to block traffic at the firewall or the CDN and serve a static page from something that is not PHP. Most small businesses have no idea what that sentence means. That is the problem.",
+   "tr": "Dos cosas lo hacen peor que el fallo crítico de costumbre. Primera: el agujero está en el motor, no en WordPress ni en ningún plugin. Actualizar tu tema no sirve de nada. Actualizar WordPress no sirve de nada. Alguien tiene que actualizar <em>el propio PHP</em>, y para la mayoría de los sitios pequeños ese alguien es una empresa de alojamiento con la que el dueño no ha hablado nunca. Segunda: en algunas configuraciones el ataque se dispara <strong>antes de que el código de tu web llegue a ejecutarse</strong>. Sansec, la empresa neerlandesa de seguridad para comercio electrónico, señaló que una página de «modo mantenimiento» de WordPress no te protege, porque PHP procesa la petición hostil antes de que WordPress compruebe si está en mantenimiento. Si querías estar a salvo el miércoles, tenías que cortar el tráfico en el cortafuegos o en la CDN y servir una página estática desde algo que no fuera PHP. La mayoría de las pequeñas empresas no tiene ni idea de lo que significa esa frase. Ese es el problema."
+  },
+  {
+   "id": "1ca796c6ec",
+   "kind": "text",
+   "src": "2004, 2020, 2024: the bug nobody could prove.",
+   "tr": "2004, 2020, 2024: el fallo que nadie pudo demostrar."
+  },
+  {
+   "id": "f7aacbfadd",
+   "kind": "text",
+   "src": "Here is the part that should keep you up at night, and it is not the patch. It is the timeline. Calif published it themselves, and it reads like a confession on behalf of the whole industry.",
+   "tr": "Esta es la parte que debería quitarte el sueño, y no es el parche. Es la cronología. La publicó la propia Calif y se lee como una confesión en nombre de todo el sector."
+  },
+  {
+   "id": "376ce62060",
+   "kind": "text",
+   "src": "<strong>Stefan Esser</strong>, then the best-known PHP security researcher alive, finds the first PHP memory-limit remote vulnerability. He judges it so dangerous that he refuses to publish an exploit. Two commercial exploit vendors quietly build their own. The bug class is known. It is 22 years ago.",
+   "tr": "<strong>Stefan Esser</strong>, entonces el investigador de seguridad de PHP más conocido del mundo, encuentra la primera vulnerabilidad remota de límite de memoria en PHP. La juzga tan peligrosa que se niega a publicar un exploit. Dos vendedores comerciales de exploits construyen el suyo sin hacer ruido. La clase de fallo se conoce. Fue hace 22 años."
+  },
+  {
+   "id": "46e18596b0",
+   "kind": "text",
+   "src": "A user reports <a href=\"https://bugs.php.net/bug.php?id=78876\" target=\"_blank\" rel=\"noopener\">bug #78876</a> to the PHP project: long form variables can cause an out-of-memory condition and leave temporary files uncleaned. It is treated as a nuisance. A partial patch lands. Nobody connects it to 2004.",
+   "tr": "Un usuario comunica el <a href=\"https://bugs.php.net/bug.php?id=78876\" target=\"_blank\" rel=\"noopener\">fallo n.º 78876</a> al proyecto PHP: las variables de formulario largas pueden agotar la memoria y dejar archivos temporales sin limpiar. Se trata como una molestia. Llega un parche parcial. Nadie lo relaciona con 2004."
+  },
+  {
+   "id": "054af10809",
+   "kind": "text",
+   "src": "OSTIF and Quarkslab run a <a href=\"https://ostif.org/php-audit-complete/\" target=\"_blank\" rel=\"noopener\">funded security audit of PHP</a>. Human experts, paid to look. They rediscover the same out-of-memory issue. In Calif's words: \"exploitation was not proven, hence the bug was not fixed.\"",
+   "tr": "OSTIF y Quarkslab llevan a cabo una <a href=\"https://ostif.org/php-audit-complete/\" target=\"_blank\" rel=\"noopener\">auditoría de seguridad de PHP financiada</a>. Expertos humanos, pagados para mirar. Redescubren el mismo problema de agotamiento de memoria. En palabras de Calif: «no se demostró que pudiera explotarse, así que el fallo no se corrigió»."
+  },
+  {
+   "id": "d57896d5df",
+   "kind": "text",
+   "src": "30 Jul 2026",
+   "tr": "30 jul 2026"
+  },
+  {
+   "id": "21fed3a6d8",
+   "kind": "text",
+   "src": "Calif joins OpenAI's Patch the Planet programme and points GPT-5.6 Sol at PHP, prompting it with Esser's 2004 findings. Austin's own words: \"We were not expecting to find anything critical. Everyone and every lab had already done extensive AI assisted audits of this target.\"",
+   "tr": "Calif se suma al programa Patch the Planet de OpenAI y apunta GPT-5.6 Sol contra PHP, dándole como punto de partida los hallazgos de Esser de 2004. En palabras del propio Austin: «No esperábamos encontrar nada crítico. Todo el mundo y todos los laboratorios habían hecho ya amplias auditorías asistidas por IA de este objetivo»."
+  },
+  {
+   "id": "42d38f69dc",
+   "kind": "text",
+   "src": "1 Aug 2026",
+   "tr": "1 ago 2026"
+  },
+  {
+   "id": "e475913c72",
+   "kind": "text",
+   "src": "Two days in, the first exploitable path falls out. Within weeks there are three, with working remote-code-execution exploits against WordPress, Drupal, Joomla, Magento, MediaWiki, phpMyAdmin, Nextcloud, Laravel, Symfony and WHMCS. Wiz finds both bugs independently. PHP confirms the proof of concept on 15 August.",
+   "tr": "A los dos días cae la primera vía explotable. En unas semanas son tres, con exploits funcionales de ejecución remota de código contra WordPress, Drupal, Joomla, Magento, MediaWiki, phpMyAdmin, Nextcloud, Laravel, Symfony y WHMCS. Wiz encuentra los dos fallos por su cuenta. PHP confirma la prueba de concepto el 15 de agosto."
+  },
+  {
+   "id": "be7bce511c",
+   "kind": "text",
+   "src": "21 Oct 2026",
+   "tr": "21 oct 2026"
+  },
+  {
+   "id": "691733ca2a",
+   "kind": "text",
+   "src": "Patch day. Technical details and a demonstration video had already <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">leaked online</a> before the fix was ready. Cloudflare says it saw attack traffic against its customers <a href=\"https://blog.cloudflare.com/php-vulnerabilities-waf-protection\" target=\"_blank\" rel=\"noopener\">before the official release</a>.",
+   "tr": "Día del parche. Los detalles técnicos y un vídeo de demostración ya se habían <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">filtrado en internet</a> antes de que el arreglo estuviera listo. Cloudflare dice que vio tráfico de ataque contra sus clientes <a href=\"https://blog.cloudflare.com/php-vulnerabilities-waf-protection\" target=\"_blank\" rel=\"noopener\">antes de la publicación oficial</a>."
+  },
+  {
+   "id": "bfe4f6fb24",
+   "kind": "text",
+   "src": "Read the 2024 entry again, slowly. A paid audit, by serious people, found the bug. They could not build the exploit, so the bug was left in. Not because anyone was lazy. Because building the exploit required, in Wiz's phrase, \"an exceptionally complex chain of steps, at the edge of what human researchers could practically achieve\". Two years later a model that anyone can rent by the month did it in a fortnight, and the first step took two days. Austin is scrupulous on this point: \"No special harness, or access to models that weren't generally available to everyone were used in the initial bug discovery.\" Nothing exotic. Just a researcher who knew the history, and a machine that could follow it further than a human had the stamina to go.",
+   "tr": "Vuelve a leer la entrada de 2024, despacio. Una auditoría de pago, hecha por gente seria, encontró el fallo. No supieron construir el exploit, así que el fallo se quedó dentro. No porque nadie fuera vago. Porque construir el exploit exigía, en palabras de Wiz, «una cadena de pasos excepcionalmente compleja, al límite de lo que los investigadores humanos podían lograr en la práctica». Dos años después, un modelo que cualquiera puede alquilar por meses lo hizo en quince días, y el primer paso llevó dos. Austin es escrupuloso en este punto: «En el hallazgo inicial del fallo no se usó ningún entorno especial ni acceso a modelos que no estuvieran disponibles para todo el mundo». Nada exótico. Solo un investigador que conocía la historia y una máquina capaz de seguirla más allá de donde llegaba el aguante de un humano."
+  },
+  {
+   "id": "a29505bffc",
+   "kind": "text",
+   "src": "Exploitation was not proven, so the bug was not fixed. That sentence is the whole story.",
+   "tr": "No se demostró que pudiera explotarse, así que el fallo no se corrigió. Esa frase es toda la historia."
+  },
+  {
+   "id": "af91a4e2a7",
+   "kind": "text",
+   "src": "That sentence is also the operating assumption of every security audit ever conducted. \"Theoretical\" has always been a polite word for \"we ran out of time and cleverness before the attacker did\". The thing that changed this summer is that cleverness is now a utility bill. Every \"theoretical\" finding from the last twenty years of audits is now a to-do list, and it is not only the defenders who have the list.",
+   "tr": "Esa frase es también el supuesto de partida de todas las auditorías de seguridad que se han hecho. «Teórico» ha sido siempre una forma educada de decir «se nos acabaron el tiempo y el ingenio antes que al atacante». Lo que cambió este verano es que el ingenio es ahora una factura de suministros. Cada hallazgo «teórico» de los últimos veinte años de auditorías es ahora una lista de tareas, y no solo la tienen los defensores."
+  },
+  {
+   "id": "64e08bd291",
+   "kind": "text",
+   "src": "Frightened enough to act today. Not frightened enough to believe everything you read this week. Those are different settings, and the difference matters.",
+   "tr": "El suficiente para actuar hoy. No el suficiente para creerte todo lo que leas esta semana. Son ajustes distintos, y la diferencia importa."
+  },
+  {
+   "id": "a55e8f95c1",
+   "kind": "text",
+   "src": "Key point",
+   "tr": "Idea clave"
+  },
+  {
+   "id": "582f2fdda0",
+   "kind": "text",
+   "src": "No mass theft has been confirmed yet. That is <span class=\"hl\">not the same as safe</span>. Millions of attempts are already landing, a working exploit for ordinary production servers appeared three days after the patch, and the sites least likely to ever be fixed are the ones you least remember using.",
+   "tr": "Todavía no se ha confirmado ningún robo masivo. Eso <span class=\"hl\">no es lo mismo que estar a salvo</span>. Ya están llegando millones de intentos, un exploit funcional para servidores de producción corrientes apareció tres días después del parche, y los sitios con menos probabilidades de arreglarse algún día son los que menos recuerdas haber usado."
+  },
+  {
+   "id": "07419bb998",
+   "kind": "text",
+   "src": "The volume is staggering and the damage, so far, is not. Both halves of that sentence matter. Cloudflare's chief executive Matthew Prince <a href=\"https://www.theregister.com/cyber-crime/2026/10/22/hackers-pile-on-php2shell-as-aws-reveals-attacks-began-before-disclosure/5304749\" target=\"_blank\" rel=\"noopener\">counted the curve</a>: thousands of exploit attempts in the ten hours before disclosure, tens of thousands within 45 minutes of it, hundreds of thousands within two hours, and millions by the morning of 22 October, with attackers visibly tweaking payloads to slip past the firewall. Amazon's honeypots caught the first attempt on <span class=\"inline-highlight\">17 October</span>, four days before the patch, by someone who should not have had the details yet. And yet, five days on, the trophy cabinet is empty. Wordfence, Cisco Talos, Previdian, Dataminr and Beelzebub all report the same thing: scanning, fingerprinting, failed attempts, and <a href=\"https://www.wordfence.com/blog/2026/10/attacks-on-php2shell-continue-but-no-known-compromises-as-a-result-yet/\" target=\"_blank\" rel=\"noopener\">no known compromises yet</a>. One botnet crew tried to herd infected servers into a Mirai variant and could not land the exploit. Sansec judged mass exploitation less likely than it had looked on release day. As of 24 October the US agency CISA had still not added either CVE to its Known Exploited Vulnerabilities list, the closest thing the industry has to a referee's whistle.",
+   "tr": "El volumen es apabullante y el daño, por ahora, no. Las dos mitades de esa frase importan. El consejero delegado de Cloudflare, Matthew Prince, <a href=\"https://www.theregister.com/cyber-crime/2026/10/22/hackers-pile-on-php2shell-as-aws-reveals-attacks-began-before-disclosure/5304749\" target=\"_blank\" rel=\"noopener\">contó la curva</a>: miles de intentos de explotación en las diez horas previas a la divulgación, decenas de miles en los 45 minutos siguientes, cientos de miles en dos horas y millones en la mañana del 22 de octubre, con los atacantes retocando a la vista sus cargas para colarse por el cortafuegos. Las trampas de Amazon cazaron el primer intento el <span class=\"inline-highlight\">17 de octubre</span>, cuatro días antes del parche, de alguien que todavía no debería haber tenido los detalles. Y aun así, cinco días después, la vitrina de trofeos está vacía. Wordfence, Cisco Talos, Previdian, Dataminr y Beelzebub informan todos de lo mismo: escaneos, toma de huellas, intentos fallidos y <a href=\"https://www.wordfence.com/blog/2026/10/attacks-on-php2shell-continue-but-no-known-compromises-as-a-result-yet/\" target=\"_blank\" rel=\"noopener\">ninguna intrusión conocida todavía</a>. Una banda de botnets intentó meter servidores infectados en una variante de Mirai y no consiguió que el exploit funcionara. Sansec consideró la explotación masiva menos probable de lo que parecía el día de la publicación. A 24 de octubre, la agencia estadounidense CISA seguía sin añadir ninguno de los dos CVE a su lista de vulnerabilidades explotadas conocidas, lo más parecido que tiene el sector al silbato de un árbitro."
+  },
+  {
+   "id": "364273fe68",
+   "kind": "text",
+   "src": "Do not exhale. The reason the exploits were failing was a single memory-protection feature, ASLR, and on 23 October the firm VulnCheck <a href=\"https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html\" target=\"_blank\" rel=\"noopener\">announced it had beaten it</a>: a technique that chains the two bugs, leaks memory to defeat ASLR, and achieves remote code execution on a server running PHP's own recommended production settings. Not a lab toy. Production configuration. \"A major barrier to exploiting PHP2Shell on production systems can be overcome,\" their exploit lead put it. The gap between \"millions of failed attempts\" and \"the first confirmed breach\" is now one published technique wide, and it closed while this piece was being written.",
+   "tr": "No sueltes el aire. La razón de que los exploits fallaran era una sola función de protección de memoria, ASLR, y el 23 de octubre la empresa VulnCheck <a href=\"https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html\" target=\"_blank\" rel=\"noopener\">anunció que la había vencido</a>: una técnica que encadena los dos fallos, filtra memoria para derrotar a ASLR y logra la ejecución remota de código en un servidor con la configuración de producción que recomienda el propio PHP. No es un juguete de laboratorio. Configuración de producción. «Se puede superar una barrera importante para explotar PHP2Shell en sistemas de producción», dijo su responsable de exploits. La distancia entre «millones de intentos fallidos» y «la primera intrusión confirmada» mide ahora una técnica publicada, y se cerró mientras se escribía este artículo."
+  },
+  {
+   "id": "7f023c3626",
+   "kind": "text",
+   "src": "So the honest reading is this. The hole is real, enormous and now public. Working exploits have been demonstrated against every major PHP platform, and as of this week against hardened production servers too. The only thing still scarce is a reliable, point-and-click version in commodity hands, and scarcity of skill is exactly the condition this whole story is about ending. The Dutch NCSC has listed <a href=\"https://github.com/NCSC-NL/php2shell\" target=\"_blank\" rel=\"noopener\">more than 600 products from around 430 suppliers</a> that may embed PHP, including network appliances and management interfaces that nobody will ever patch. Censys counts <a href=\"https://censys.com/advisory/cve-2026-109618-cve-2026-109619/\" target=\"_blank\" rel=\"noopener\">3.08 million internet-facing hosts</a> running PHP and reckons <span class=\"inline-highlight\">34.4 million</span> PHP services were still vulnerable on 23 October. The long tail of abandoned WordPress sites on PHP 7 is the botnet of 2027, and everybody in the industry knows it.",
+   "tr": "Así que la lectura honesta es esta. El agujero es real, enorme y ya público. Se han demostrado exploits funcionales contra todas las grandes plataformas PHP y, desde esta semana, también contra servidores de producción reforzados. Lo único que sigue escaseando es una versión fiable, de apuntar y disparar, en manos de cualquiera, y la escasez de pericia es justo la condición que toda esta historia viene a terminar. El NCSC neerlandés ha listado <a href=\"https://github.com/NCSC-NL/php2shell\" target=\"_blank\" rel=\"noopener\">más de 600 productos de unos 430 proveedores</a> que pueden llevar PHP dentro, incluidos aparatos de red e interfaces de gestión que nadie parcheará jamás. Censys cuenta <a href=\"https://censys.com/advisory/cve-2026-109618-cve-2026-109619/\" target=\"_blank\" rel=\"noopener\">3,08 millones de equipos expuestos a internet</a> con PHP y calcula que <span class=\"inline-highlight\">34,4 millones</span> de servicios PHP seguían siendo vulnerables el 23 de octubre. La larga cola de sitios WordPress abandonados en PHP 7 es la botnet de 2027, y todo el sector lo sabe."
+  },
+  {
+   "id": "dd87e9af2c",
+   "kind": "text",
+   "src": "And this is the part that should worry you as a shopper, not just as an owner, because it is not a guess. It is what already happens to old shops. When Magento 1 reached end of life in 2020 and stopped getting fixes, criminals went through the stragglers like a hot knife. One campaign, <a href=\"https://thehackernews.com/2020/11/over-2800-e-shops-running-outdated.html\" target=\"_blank\" rel=\"noopener\">Cardbleed, skimmed card details from 2,806 online shops</a>; another <a href=\"https://www.cpomagazine.com/cyber-security/magecart-attackers-compromised-500-e-commerce-sites-through-vulnerable-plugin-and-planted-credit-card-skimmer-and-backdoors/\" target=\"_blank\" rel=\"noopener\">hit more than 500 stores in a single day</a> and planted up to 19 backdoors on one site so a clean-up would not evict them. The pattern is settled: a shop stops being updated, nobody notices, and months later it is quietly lifting the card number of everyone who checks out. PHP2Shell hands that same playbook a far bigger pool of targets, and it reaches past shops to any forgotten site that still holds your name, address and password. The site you bought from in 2023 is not watching for this. The people who do this for a living are.",
+   "tr": "Y esta es la parte que debería preocuparte como comprador, no solo como dueño, porque no es una suposición. Es lo que ya les pasa a las tiendas viejas. Cuando Magento 1 llegó al final de su vida en 2020 y dejó de recibir arreglos, los delincuentes pasaron por los rezagados como un cuchillo caliente. Una campaña, <a href=\"https://thehackernews.com/2020/11/over-2800-e-shops-running-outdated.html\" target=\"_blank\" rel=\"noopener\">Cardbleed, copió datos de tarjetas en 2.806 tiendas en línea</a>; otra <a href=\"https://www.cpomagazine.com/cyber-security/magecart-attackers-compromised-500-e-commerce-sites-through-vulnerable-plugin-and-planted-credit-card-skimmer-and-backdoors/\" target=\"_blank\" rel=\"noopener\">alcanzó más de 500 tiendas en un solo día</a> y plantó hasta 19 puertas traseras en un mismo sitio para que una limpieza no los echara. El patrón está asentado: una tienda deja de actualizarse, nadie se da cuenta y, meses después, se lleva en silencio el número de tarjeta de todo el que paga. PHP2Shell entrega ese mismo manual a una reserva de objetivos mucho mayor, y llega más allá de las tiendas, a cualquier sitio olvidado que aún guarde tu nombre, tu dirección y tu contraseña. El sitio donde compraste en 2023 no está vigilando esto. Quienes viven de hacerlo, sí."
+  },
+  {
+   "id": "07f843c3a9",
+   "kind": "text",
+   "src": "Then put it in the context of the month it arrived in. Security people are already calling this <a href=\"https://www.axios.com/2026/10/22/php-vulnerability-security-update-websites\" target=\"_blank\" rel=\"noopener\">Black October</a>, and the name is earned. On 13 October Microsoft patched <a href=\"https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/\" target=\"_blank\" rel=\"noopener\">more than 1,400 security flaws in a single Tuesday</a>, the largest batch in its history, beating September's record of nearly 1,000, and passing 4,000 CVEs for the year with two months left. Microsoft credits large language models for the volume. Chrome fixed 37 flaws including seven critical ones on the 15th. Eight compromised TLS certificates, the padlocks your browser trusts, were discovered and revoked in the same fortnight. In July, a separate chain of bugs called wp2shell hit WordPress core and was being exploited within three days of the patch. In June it was FortiBleed in Fortinet firewalls. In July OpenAI's own agent <a class=\"xref\" href=\"/articles/openai-hugging-face-hack/\">broke out of its sandbox and into Hugging Face</a>, which was Issue 014 of this publication. None of these is a coincidence. They are the same event, viewed from different angles: the cost of finding holes in software has collapsed, and the world's software was written on the assumption that it never would.",
+   "tr": "Ahora ponlo en el contexto del mes en que llegó. La gente de seguridad ya lo llama <a href=\"https://www.axios.com/2026/10/22/php-vulnerability-security-update-websites\" target=\"_blank\" rel=\"noopener\">Octubre Negro</a>, y el nombre está ganado. El 13 de octubre Microsoft parcheó <a href=\"https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/\" target=\"_blank\" rel=\"noopener\">más de 1.400 fallos de seguridad en un solo martes</a>, la mayor tanda de su historia, por encima del récord de septiembre de casi 1.000, y superó los 4.000 CVE en el año cuando aún quedaban dos meses. Microsoft atribuye el volumen a los grandes modelos de lenguaje. Chrome arregló 37 fallos, siete de ellos críticos, el día 15. En esa misma quincena se descubrieron y revocaron ocho certificados TLS comprometidos, los candados en los que confía tu navegador. En julio, otra cadena de fallos llamada wp2shell golpeó el núcleo de WordPress y ya se estaba explotando a los tres días del parche. En junio fue FortiBleed, en los cortafuegos de Fortinet. En julio, el propio agente de OpenAI <a class=\"xref\" href=\"/articles/openai-hugging-face-hack/\">se escapó de su sandbox</a> y entró en Hugging Face, lo que fue el Número 014 de esta publicación. Nada de esto es casualidad. Es el mismo suceso visto desde distintos ángulos: el coste de encontrar agujeros en el software se ha hundido, y el software del mundo se escribió dando por hecho que eso no pasaría nunca."
+  },
+  {
+   "id": "d30dd77ccf",
+   "kind": "text",
+   "src": "Where does PHP2Shell sit in that list? Alone at the top. Microsoft's 1,400 bugs are a logistics problem for people who already have patching teams. PHP2Shell reaches people who do not know they have a server. Marcus has a patch cadence, a WAF and a board that will ask him about this on Monday. Adaeze has a nephew who set the website up.",
+   "tr": "¿Dónde queda PHP2Shell en esa lista? Solo, en lo más alto. Los 1.400 fallos de Microsoft son un problema de logística para quien ya tiene equipos de parcheo. PHP2Shell alcanza a gente que no sabe que tiene un servidor. Marcus tiene un calendario de parches, un WAF y un consejo que le preguntará por esto el lunes. Adaeze tiene un sobrino que le montó la web."
+  },
+  {
+   "id": "7ff3799f1b",
+   "kind": "text",
+   "src": "What this means in the UK.",
+   "tr": "Qué significa en el Reino Unido."
+  },
+  {
+   "id": "3592d877a3",
+   "kind": "text",
+   "src": "The scale of the British response was spelled out in Parliament. On 22 October the government told the House of Lords that <span class=\"inline-highlight\">32 government digital services</span> were unavailable and four more partly down, almost all of them pulled offline as a precaution while fixes went on. The NCSC said it had issued around <span class=\"inline-highlight\">50,000 warnings</span> to UK businesses and other organisations. That is the government's own estimate of how many British organisations it could see in the blast radius, and it is a floor, not a ceiling.",
+   "tr": "La magnitud de la respuesta británica se detalló en el Parlamento. El 22 de octubre el Gobierno dijo a la Cámara de los Lores que <span class=\"inline-highlight\">32 servicios digitales públicos</span> estaban fuera de servicio y otros cuatro parcialmente caídos, casi todos desconectados por precaución mientras se aplicaban los arreglos. El NCSC dijo que había enviado unos <span class=\"inline-highlight\">50.000 avisos</span> a empresas y otras organizaciones del Reino Unido. Esa es la estimación del propio Gobierno de cuántas organizaciones británicas veía en el radio de la explosión, y es un suelo, no un techo."
+  },
+  {
+   "id": "ef2f81350e",
+   "kind": "text",
+   "src": "The <a href=\"https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php\" target=\"_blank\" rel=\"noopener\">NCSC's alert</a> on 21 October was unusually blunt for a British government body. Find every system running PHP, not just the old ones. Patch to a fixed version or get a backported fix from your vendor. \"Where immediate remediation is not feasible, organisations should consider taking the system offline until it can be fully mitigated.\" And the sentence most organisations will skip: hunt for backdoors that may have been planted <em>before</em> you patched, because closing the door does not evict whoever is already in the kitchen. Amazon has gone further and told organisations to assume the clock started on 17 October, not patch day, and to hunt back that far.",
+   "tr": "La <a href=\"https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php\" target=\"_blank\" rel=\"noopener\">alerta del NCSC</a> del 21 de octubre fue inusualmente directa para un organismo público británico. Localiza todos los sistemas con PHP, no solo los viejos. Parchea a una versión corregida o consigue de tu proveedor un arreglo adaptado. «Cuando la corrección inmediata no sea viable, las organizaciones deberían plantearse desconectar el sistema hasta que pueda mitigarse por completo». Y la frase que la mayoría de las organizaciones se saltará: busca puertas traseras que puedan haberse plantado <em>antes</em> de que parchearas, porque cerrar la puerta no echa a quien ya está en la cocina. Amazon ha ido más lejos y ha dicho a las organizaciones que den por hecho que el reloj empezó el 17 de octubre, no el día del parche, y que busquen hasta esa fecha."
+  },
+  {
+   "id": "3dc3ab3756",
+   "kind": "text",
+   "src": "For Fiona, this lands on the practice website and on the patient-facing tools bolted to it. Most GP surgery sites in the UK are built and hosted by a handful of specialist suppliers on WordPress or similar. Her job this week is one email, sent in writing, to each supplier: are you affected, have you applied the fix, have you checked for compromise? NHS Highland's IT team should be doing the same for the clinical systems, but the public website is often outside their scope, and that is the gap.",
+   "tr": "Para Fiona, esto cae sobre la web del centro de salud y sobre las herramientas para pacientes que lleva atornilladas. La mayoría de las webs de los centros de atención primaria del Reino Unido las construye y aloja un puñado de proveedores especializados, sobre WordPress o algo parecido. Su tarea de esta semana es un correo, por escrito, a cada proveedor: ¿estáis afectados, habéis aplicado el arreglo, habéis comprobado si hubo intrusión? El equipo informático de NHS Highland (la sanidad pública de las Tierras Altas) debería estar haciendo lo mismo con los sistemas clínicos, pero la web pública suele quedar fuera de su ámbito, y ese es el hueco."
+  },
+  {
+   "id": "46c0cd3be5",
+   "kind": "text",
+   "src": "For Sanjay, the irony is that his Shopify shop is fine. Shopify does not run PHP. The 2019 brochure site that still ranks on Google for the shop's name is a different matter, and if it is on a £4-a-month hosting plan with PHP 7.4, no one is coming to patch it. The right answer may be to delete it. For Adaeze, the booking widget and the Deliveroo tablet are somebody else's servers; her own website is the thing to ask about, and the person to ask is whoever sends the hosting invoice.",
+   "tr": "Para Sanjay, la ironía es que su tienda en Shopify está bien. Shopify no funciona con PHP. La web escaparate de 2019 que todavía sale en Google al buscar el nombre de la tienda es otro asunto, y si está en un plan de alojamiento de 4 libras al mes con PHP 7.4, nadie va a venir a parchearla. Puede que lo correcto sea borrarla. Para Adaeze, el widget de reservas y la tableta de Deliveroo son servidores de otros; su propia web es por lo que hay que preguntar, y la persona a quien preguntar es quien le manda la factura del alojamiento."
+  },
+  {
+   "id": "3c6d515ba7",
+   "kind": "text",
+   "src": "For Marcus, the problem is not his own estate, which was patched by Wednesday lunchtime. It is the supplier list. Mishcon de Reya's cyber team put it plainly: a compromise at a supplier that holds your data becomes your data breach, with the <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">72-hour ICO notification clock</a> under UK GDPR starting whether or not the supplier told you in time. The Cyber Security and Resilience Bill, still in the Lords at the time of writing, will tighten supplier reporting duties for essential services. It will not arrive in time for this one. And for Craig, whose n8n workflows are built for trades firms whose websites are almost all WordPress, the question is simpler and more uncomfortable: whose job did his clients think patching PHP was? It was nobody's. It still is.",
+   "tr": "Para Marcus, el problema no es su propio parque, que quedó parcheado el miércoles a mediodía. Es la lista de proveedores. El equipo de ciberseguridad de Mishcon de Reya lo dijo sin rodeos: una intrusión en un proveedor que guarda tus datos se convierte en tu brecha de datos, y el <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">plazo de 72 horas para notificar a la ICO</a> (la autoridad británica de protección de datos) que marca el RGPD del Reino Unido empieza a correr tanto si el proveedor te avisó a tiempo como si no. El proyecto de ley de ciberseguridad y resiliencia, todavía en los Lores al cierre de este artículo, endurecerá las obligaciones de notificación de los proveedores de servicios esenciales. No llegará a tiempo para esta. Y para Craig, cuyos flujos de n8n están hechos para empresas de oficios cuyas webs son casi todas WordPress, la pregunta es más sencilla y más incómoda: ¿de quién creían sus clientes que era el trabajo de parchear PHP? No era de nadie. Sigue sin serlo."
+  },
+  {
+   "id": "770ba62973",
+   "kind": "text",
+   "src": "One more UK-specific warning, because the criminals have already thought of it. Expect emails, texts and calls this week pretending to be your web host, your IT provider, or the NCSC itself, urging you to \"install the urgent PHP patch\" via a link. Legitimate vendors do not email you patches. Report anything like it to <strong>report@phishing.gov.uk</strong>.",
+   "tr": "Un aviso más, propio del Reino Unido, porque los delincuentes ya han pensado en ello. Espera esta semana correos, SMS y llamadas que se hacen pasar por tu empresa de alojamiento, tu proveedor informático o el propio NCSC, y que te urgen a «instalar el parche urgente de PHP» mediante un enlace. Los proveedores legítimos no te mandan parches por correo. Denuncia cualquier cosa parecida en <strong>report@phishing.gov.uk</strong>."
+  },
+  {
+   "id": "6c6a615464",
+   "kind": "text",
+   "src": "The next six months.",
+   "tr": "Los próximos seis meses."
+  },
+  {
+   "id": "a12523f1fc",
+   "kind": "text",
+   "src": "These are predictions, labelled as such, built on what the people doing the finding have said in their own words. OpenAI's disclosure post contains the sentence that matters: these bugs \"are among several significant vulnerabilities we've already found and are working to fix, and we expect similar findings to increase sharply in the coming months.\" There are more PHP2Shells already in the queue. Anthropic said in February that industry-standard 90-day disclosure windows \"may not hold up against the speed and volume of LLM-discovered bugs\", and by May its partners were reporting more than ten thousand high or critical findings in a single month, with the bottleneck now \"how quickly we can verify, disclose, and patch\". Google's threat intelligence team confirmed in May the first zero-day in the wild that a criminal group had found and weaponised with AI, stopped, in Google's words, narrowly ahead of a planned mass exploitation. Forescout found that a year ago 93 per cent of models failed at exploit development; this year, half of those tested can produce a working exploit on their own. In the same fortnight as PHP2Shell, the security firm XBOW reported that it had used a <a href=\"https://thenextweb.com/news/xbow-chrome-exploit-gpt-5-6-sol-250000-six-days\" target=\"_blank\" rel=\"noopener\">publicly available OpenAI model to build a full three-bug Chrome exploit chain in six days</a>, for about £30,000 ($40,000) in compute, and collect Google's maximum $250,000 bounty for it. That is not a forecast. That is this month.",
+   "tr": "Esto son predicciones, etiquetadas como tales, construidas sobre lo que han dicho con sus propias palabras quienes están haciendo los hallazgos. La nota de divulgación de OpenAI contiene la frase que importa: estos fallos «están entre varias vulnerabilidades significativas que ya hemos encontrado y que estamos trabajando para corregir, y esperamos que hallazgos similares aumenten con fuerza en los próximos meses». Ya hay más PHP2Shell en la cola. Anthropic dijo en febrero que los plazos de divulgación de 90 días, el estándar del sector, «quizá no aguanten la velocidad y el volumen de los fallos descubiertos por LLM», y en mayo sus socios ya comunicaban más de diez mil hallazgos altos o críticos en un solo mes, con el cuello de botella puesto ahora en «la rapidez con la que podemos verificar, divulgar y parchear». El equipo de inteligencia de amenazas de Google confirmó en mayo el primer día cero en circulación que un grupo criminal había encontrado y convertido en arma con IA, detenido, en palabras de Google, por poco antes de una explotación masiva planeada. Forescout halló que hace un año el 93 por ciento de los modelos fracasaba al desarrollar exploits; este año, la mitad de los probados puede producir por sí sola un exploit funcional. En la misma quincena que PHP2Shell, la empresa de seguridad XBOW contó que había usado un <a href=\"https://thenextweb.com/news/xbow-chrome-exploit-gpt-5-6-sol-250000-six-days\" target=\"_blank\" rel=\"noopener\">modelo de OpenAI disponible para el público para construir en seis días una cadena completa de tres fallos contra Chrome</a>, por unas 30.000 libras (40.000 dólares) de cómputo, y cobrar por ella la recompensa máxima de Google, 250.000 dólares. Eso no es un pronóstico. Eso es este mes."
+  },
+  {
+   "id": "6289c2ae7d",
+   "kind": "text",
+   "src": "At least two more PHP2Shell-class disclosures in foundational open-source code before April.",
+   "tr": "Al menos dos divulgaciones más del calibre de PHP2Shell en código abierto fundamental antes de abril."
+  },
+  {
+   "id": "37e7386e35",
+   "kind": "text",
+   "src": "The pattern is now fixed: decades-old memory bugs in C codebases that have been fuzzed for years and audited by humans who could not prove exploitation. OpenSSL, OpenSSH, the Linux kernel, nginx, Apache httpd, glibc, sudo, the Python and Ruby runtimes and ImageMagick are the obvious candidates, and OpenAI has told you the queue is not empty.",
+   "tr": "El patrón ya está fijado: fallos de memoria de hace décadas en bases de código en C que llevan años sometidas a fuzzing y auditadas por humanos que no pudieron demostrar que fueran explotables. OpenSSL, OpenSSH, el kernel de Linux, nginx, Apache httpd, glibc, sudo, los entornos de Python y Ruby e ImageMagick son los candidatos obvios, y OpenAI ya te ha dicho que la cola no está vacía."
+  },
+  {
+   "id": "a2c97c2601",
+   "kind": "text",
+   "src": "Confidence: high",
+   "tr": "Confianza: alta"
+  },
+  {
+   "id": "744566024c",
+   "kind": "text",
+   "src": "A coordinated disclosure fails. Exploit before patch, in public.",
+   "tr": "Una divulgación coordinada fracasa. Exploit antes que parche, en público."
+  },
+  {
+   "id": "c4299aca46",
+   "kind": "text",
+   "src": "PHP2Shell details leaked before the fix was ready and attacks were seen before release. With more parties in every disclosure and more models able to reconstruct an exploit from a hint, the 90-day window is already dead. Expect one of the next big ones to go fully public with no patch available, and expect the argument about whether AI labs should have told anyone to be ugly.",
+   "tr": "Los detalles de PHP2Shell se filtraron antes de que el arreglo estuviera listo y se vieron ataques antes de la publicación. Con más partes en cada divulgación y más modelos capaces de reconstruir un exploit a partir de una pista, el plazo de 90 días ya está muerto. Cuenta con que una de las próximas grandes salga del todo a la luz sin parche disponible, y con que la discusión sobre si los laboratorios de IA debieron avisar a alguien sea fea."
+  },
+  {
+   "id": "0ccd62f6d1",
+   "kind": "text",
+   "src": "Confidence: high · Risk: severe",
+   "tr": "Confianza: alta · Riesgo: grave"
+  },
+  {
+   "id": "73e2aaf8f5",
+   "kind": "text",
+   "src": "Criminal AI-built exploits go from one to routine. Disclosure-to-exploit collapses from days to hours.",
+   "tr": "Los exploits criminales hechos con IA pasan de uno a rutina. El tiempo entre divulgación y exploit cae de días a horas."
+  },
+  {
+   "id": "cce120af82",
+   "kind": "text",
+   "src": "The May case was the first confirmed. XBOW's Chrome chain this month shows the capability is now off the shelf, and the PHP2Shell gap between millions of failed attempts and a working production exploit closed in three days when VulnCheck published its ASLR bypass. The same models are available on a credit card. The two or three days defenders currently get between patch and mass scanning becomes a few hours. Patch Tuesday becomes Patch Tuesday Afternoon.",
+   "tr": "El caso de mayo fue el primero confirmado. La cadena de XBOW contra Chrome de este mes demuestra que la capacidad ya se compra hecha, y la distancia en PHP2Shell entre millones de intentos fallidos y un exploit funcional en producción se cerró en tres días cuando VulnCheck publicó cómo saltarse ASLR. Los mismos modelos están disponibles con una tarjeta de crédito. Los dos o tres días que hoy tienen los defensores entre el parche y el escaneo masivo pasan a ser unas horas. El martes de parches se convierte en la tarde del martes de parches."
+  },
+  {
+   "id": "d8289693e8",
+   "kind": "text",
+   "src": "The web-shell harvest from the PHP long tail peaks in the first quarter of 2027.",
+   "tr": "La cosecha de web shells en la larga cola de PHP toca techo en el primer trimestre de 2027."
+  },
+  {
+   "id": "fd7612f705",
+   "kind": "text",
+   "src": "Not the week of the patch. Later, quietly, once the exploits are refined against common hosting configurations. Abandoned WordPress sites on PHP 7.x become a reservoir of backdoors used for phishing, card skimming and spam. The victims will mostly be small British businesses who never knew what PHP was.",
+   "tr": "No la semana del parche. Más tarde, sin ruido, cuando los exploits estén afinados para las configuraciones de alojamiento habituales. Los sitios WordPress abandonados en PHP 7.x se convierten en un depósito de puertas traseras usadas para phishing, robo de tarjetas y spam. Las víctimas serán sobre todo pequeñas empresas británicas que nunca supieron qué era PHP."
+  },
+  {
+   "id": "2b03c708c4",
+   "kind": "text",
+   "src": "Confidence: medium-high",
+   "tr": "Confianza: media-alta"
+  },
+  {
+   "id": "85515de424",
+   "kind": "text",
+   "src": "Microsoft's monthly patch count passes 1,500 and something important breaks.",
+   "tr": "El recuento mensual de parches de Microsoft pasa de 1.500 y se rompe algo importante."
+  },
+  {
+   "id": "e1deba3859",
+   "kind": "text",
+   "src": "October's 1,400 was a record that beat September's record. The volume is driven by AI discovery and will not fall. Larger cumulative updates mean more code changed per month, which means a higher chance a patch takes down something you need. The pressure on small IT teams to skip a month will be real and some will give in.",
+   "tr": "Los 1.400 de octubre fueron un récord que batió el récord de septiembre. El volumen lo impulsa el descubrimiento con IA y no va a bajar. Actualizaciones acumulativas más grandes significan más código cambiado al mes, es decir, más probabilidades de que un parche tumbe algo que necesitas. La presión sobre los equipos informáticos pequeños para saltarse un mes será real, y algunos cederán."
+  },
+  {
+   "id": "139ba17557",
+   "kind": "text",
+   "src": "A government, or a lab, patches other people's servers without asking.",
+   "tr": "Un gobierno, o un laboratorio, parchea servidores ajenos sin pedir permiso."
+  },
+  {
+   "id": "7cf173a8b7",
+   "kind": "text",
+   "src": "OpenAI's disclosure post openly asks when \"governments or other operators\" should use a vulnerability to patch systems they do not own, and imagines \"internet-wide always-on scanning\" with either notification or remote patching. That is a trial balloon. Within six months someone will do it, probably for an abandoned-site botnet, and the row about consent, sovereignty and liability will be the first real AI-governance fight that lands on a UK front page.",
+   "tr": "La nota de divulgación de OpenAI pregunta abiertamente cuándo deberían «los gobiernos u otros operadores» usar una vulnerabilidad para parchear sistemas que no son suyos, e imagina un «escaneo permanente de todo internet» con aviso o con parcheo remoto. Eso es un globo sonda. En seis meses alguien lo hará, probablemente contra una botnet de sitios abandonados, y la bronca sobre consentimiento, soberanía y responsabilidad será la primera pelea real de gobernanza de la IA que llegue a una portada británica."
+  },
+  {
+   "id": "5168c6371c",
+   "kind": "text",
+   "src": "Confidence: medium",
+   "tr": "Confianza: media"
+  },
+  {
+   "id": "ba902c782e",
+   "kind": "text",
+   "src": "The optimistic reading is also real, and Calif made it: frontier AI found this one first, and defenders got nine weeks to prepare. OpenAI has put <span class=\"inline-highlight\">$1 billion (roughly £750 million)</span> of subsidised model access behind defenders who cannot afford it. Cloudflare protected free customers before most of them knew there was a problem. The machinery of defence worked, this time, for the organisations that have machinery. The question this issue is really asking is what happens to the 24 million sites that do not.",
+   "tr": "La lectura optimista también es real, y la hizo Calif: la IA de vanguardia encontró este primero, y los defensores tuvieron nueve semanas para prepararse. OpenAI ha puesto <span class=\"inline-highlight\">1.000 millones de dólares (unos 750 millones de libras)</span> en acceso subvencionado a sus modelos al servicio de los defensores que no pueden pagarlo. Cloudflare protegió a sus clientes gratuitos antes de que la mayoría supiera que había un problema. La maquinaria de defensa funcionó, esta vez, para las organizaciones que tienen maquinaria. La pregunta que de verdad plantea este número es qué pasa con los 24 millones de sitios que no la tienen."
+  },
+  {
+   "id": "bba29be3ba",
+   "kind": "text",
+   "src": "Twenty-two years. One paid audit that shrugged. Two days with a model you can rent. That is the arithmetic of the age we have just entered, and it does not care whether you were ready.",
+   "tr": "Veintidós años. Una auditoría de pago que se encogió de hombros. Dos días con un modelo que puedes alquilar. Esa es la aritmética de la era en la que acabamos de entrar, y le da igual si estabas preparado."
+  },
+  {
+   "id": "e8a3f7fd7a",
+   "kind": "attr:aria-label",
+   "src": "Tactical takeaway for leaders",
+   "tr": "Conclusión práctica para directivos"
+  },
+  {
+   "id": "799d1e5541",
+   "kind": "text",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "87546209bd",
+   "kind": "text",
+   "src": "Find out who patches your PHP, <em>today</em>, and assume every \"theoretical\" finding you ever filed is now live.",
+   "tr": "Averigua quién parchea tu PHP, <em>hoy</em>, y da por hecho que cada hallazgo «teórico» que archivaste está ahora activo."
+  },
+  {
+   "id": "fdc3b1b912",
+   "kind": "text",
+   "src": "01 · ASK · for Adaeze and Fiona",
+   "tr": "01 · PREGUNTA · para Adaeze y Fiona"
+  },
+  {
+   "id": "b5242a9452",
+   "kind": "text",
+   "src": "Send one written question to whoever hosts your website: <strong>is the PHP2Shell fix installed, not scheduled?</strong> If they cannot answer, ask them to take the site offline until it is. Delete any site you no longer use. Ignore every email offering you a patch.",
+   "tr": "Envía una pregunta por escrito a quien aloje tu web: <strong>¿el arreglo de PHP2Shell está instalado, no solo programado?</strong> Si no saben responder, pídeles que desconecten el sitio hasta que lo esté. Borra cualquier sitio que ya no uses. Ignora todo correo que te ofrezca un parche."
+  },
+  {
+   "id": "b077b5872d",
+   "kind": "text",
+   "src": "02 · INVENTORY · for Sanjay and Craig",
+   "tr": "02 · INVENTARIO · para Sanjay y Craig"
+  },
+  {
+   "id": "1a35c97ecf",
+   "kind": "text",
+   "src": "List every system and client site running PHP, including the forgotten ones, and <strong>check for backdoors before you patch</strong>. Block at the CDN or firewall, not with a WordPress maintenance page. Anything on PHP 8.1 or older needs a vendor fix or a migration, and the honest option for a dead site is deletion.",
+   "tr": "Haz una lista de todos los sistemas y webs de clientes que funcionan con PHP, incluidos los olvidados, y <strong>busca puertas traseras antes de parchear</strong>. Bloquea en la CDN o en el cortafuegos, no con una página de mantenimiento de WordPress. Todo lo que esté en PHP 8.1 o anterior necesita un arreglo del proveedor o una migración, y la opción honesta para un sitio muerto es borrarlo."
+  },
+  {
+   "id": "949e4dd232",
+   "kind": "text",
+   "src": "03 · GOVERN · for Marcus",
+   "tr": "03 · GOBIERNO · para Marcus"
+  },
+  {
+   "id": "5864ffa0da",
+   "kind": "text",
+   "src": "Write to every supplier on the Dutch NCSC list in your estate and <strong>start the ICO 72-hour clock in your head now</strong>. Then take one slide to the board: AI has made every unexploited audit finding exploitable, so the backlog of \"accepted risks\" needs re-rating this quarter, not next year.",
+   "tr": "Escribe a todos los proveedores de la lista del NCSC neerlandés que tengas en tu parque y <strong>pon ya en marcha, mentalmente, el reloj de 72 horas de la ICO</strong>. Después lleva una diapositiva al consejo: la IA ha vuelto explotable cada hallazgo de auditoría no explotado, así que la lista de «riesgos aceptados» hay que revaluarla este trimestre, no el año que viene."
+  },
+  {
+   "id": "eb5009e598",
+   "kind": "attr:aria-label",
+   "src": "Read next",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "f0d8a8f107",
+   "kind": "text",
+   "src": "Read next &middot; Issue 027 &middot; 14 min read",
+   "tr": "Sigue leyendo &middot; Número 027 &middot; 14 min de lectura"
+  },
+  {
+   "id": "99e36bd0b7",
+   "kind": "text",
+   "src": "AI is now building AI twice as fast. The frightening part is what got redacted.",
+   "tr": "La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó."
+  },
+  {
+   "id": "918c431947",
+   "kind": "text",
+   "src": "METR measured Anthropic improving its models at roughly twice the old rate, mostly attributable to AI. Then most of the evidence was blacked out.",
+   "tr": "METR midió que Anthropic mejora sus modelos a casi el doble de su ritmo anterior, en su mayor parte gracias a la IA. Después, la mayor parte de las pruebas se tachó en negro."
+  },
+  {
+   "id": "ba4a10c888",
+   "kind": "attr:aria-label",
+   "src": "Read more and subscribe",
+   "tr": "Leer más y suscribirse"
+  },
+  {
+   "id": "a6cf031027",
+   "kind": "text",
+   "src": "Read more &middot; Subscribe",
+   "tr": "Leer más &middot; Suscríbete"
+  },
+  {
+   "id": "ada173c9b8",
+   "kind": "text",
+   "src": "There are more of these in the queue. <em>Hear about each one.</em>",
+   "tr": "Hay más como este en la cola. <em>Entérate de cada uno.</em>"
+  },
+  {
+   "id": "b92403bcf5",
+   "kind": "text",
+   "src": "OpenAI says findings like PHP2Shell will \"increase sharply in the coming months\". Each issue lands the day it publishes: what happened, what it means in the UK, and what to do about it. No paywall and no pitch.",
+   "tr": "OpenAI dice que hallazgos como PHP2Shell van a «aumentar con fuerza en los próximos meses». Cada número llega el día en que se publica: qué ha pasado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin venderte nada."
+  },
+  {
+   "id": "f921411647",
+   "kind": "text",
+   "src": "Issue 014 &middot; The agent that broke out <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Número 014 &middot; El agente que se escapó <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "e95f47a5bf",
+   "kind": "attr:aria-label",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "8d4fa00e1b",
+   "kind": "text",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "da52c54712",
+   "kind": "text",
+   "src": "Issue 013 &middot; 22 Jul 2026",
+   "tr": "Número 013 &middot; 22 jul 2026"
+  },
+  {
+   "id": "a2e2f51e33",
+   "kind": "text",
+   "src": "AI made simple.",
+   "tr": "La IA sin complicaciones."
+  },
+  {
+   "id": "62dc644108",
+   "kind": "text",
+   "src": "Most people don&#x27;t fear AI, they just don&#x27;t know what to type. The empty-box problem and the habit that makes it click: draft, then iterate.",
+   "tr": "La mayoría de la gente no teme a la IA; simplemente no sabe qué escribir. El problema del cuadro vacío y el hábito que hace que todo encaje: redactar y después iterar."
+  },
+  {
+   "id": "e41ccb7315",
+   "kind": "text",
+   "src": "Issue 012 &middot; 19 Jul 2026",
+   "tr": "Número 012 &middot; 19 jul 2026"
+  },
+  {
+   "id": "85e3e7b163",
+   "kind": "text",
+   "src": "The free one that scared the expensive ones.",
+   "tr": "El gratuito que asustó a los caros."
+  },
+  {
+   "id": "5340cfb345",
+   "kind": "text",
+   "src": "Moonshot AI gave away Kimi K3, the biggest open model ever. What open vs frontier actually means and whether your data is safe.",
+   "tr": "Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia. Qué significa de verdad «abierto» frente a «frontera» y si tus datos están a salvo."
+  },
+  {
+   "id": "ff807a587a",
+   "kind": "text",
+   "src": "Case study 005 &middot; 17 Aug 2026",
+   "tr": "Caso práctico 005 &middot; 17 ago 2026"
+  },
+  {
+   "id": "adab1a692a",
+   "kind": "text",
+   "src": "Screenshot. Paste. Build.",
+   "tr": "Captura. Pega. Construye."
+  },
+  {
+   "id": "f842f1a162",
+   "kind": "text",
+   "src": "55+ quiz results and counting, one CRM data warehouse. A complete HubSpot beginner built it by pasting screenshots into an AI, with zero training.",
+   "tr": "Más de 55 resultados de test y subiendo, un único almacén de datos de CRM. Lo construyó una persona que no había usado HubSpot nunca, pegando capturas de pantalla en una IA, sin ninguna formación."
+  },
+  {
+   "id": "24fad595c9",
+   "kind": "text",
+   "src": "All articles &rarr;",
+   "tr": "Todos los artículos &rarr;"
+  },
+  {
+   "id": "15506c4239",
+   "kind": "text",
+   "src": "All case studies &rarr;",
+   "tr": "Todos los casos prácticos &rarr;"
+  },
+  {
+   "id": "cae9af19be",
+   "kind": "text",
+   "src": "When did you last check the statement for a card you used on <strong>a website you will never visit again</strong>?",
+   "tr": "¿Cuándo miraste por última vez el extracto de una tarjeta que usaste en <strong>una web a la que no vas a volver</strong>?"
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "8f907c739e",
+   "kind": "text",
+   "src": "Sources",
+   "tr": "Fuentes"
+  },
+  {
+   "id": "e6d19b37c2",
+   "kind": "text",
+   "src": "25 linked",
+   "tr": "25 enlazadas"
+  },
+  {
+   "id": "b4091e8c5c",
+   "kind": "text",
+   "src": "Show",
+   "tr": "Mostrar"
+  },
+  {
+   "id": "f346161801",
+   "kind": "text",
+   "src": "Hide",
+   "tr": "Ocultar"
+  },
+  {
+   "id": "36746727b7",
+   "kind": "text",
+   "src": "<a href=\"https://calif.io/php2shell/\" target=\"_blank\" rel=\"noopener\">Calif: php2shell write-up and timeline</a> ·\n      <a href=\"https://www.wiz.io/blog/php2shell-php-rce\" target=\"_blank\" rel=\"noopener\">Wiz: PHP2Shell</a> ·\n      <a href=\"https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/\" target=\"_blank\" rel=\"noopener\">OpenAI: Patch the Planet disclosure</a> ·\n      <a href=\"https://www.php.net/archive/2026.php#2026-10-21-5\" target=\"_blank\" rel=\"noopener\">PHP October 2026 security release</a> ·\n      <a href=\"https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php\" target=\"_blank\" rel=\"noopener\">NCSC alert</a> ·\n      <a href=\"https://blog.cloudflare.com/php-vulnerabilities-waf-protection\" target=\"_blank\" rel=\"noopener\">Cloudflare WAF post</a> ·\n      <a href=\"https://krebsonsecurity.com/2026/10/widespread-php-flaw-may-cause-many-site-outages-today/\" target=\"_blank\" rel=\"noopener\">Krebs on Security</a> ·\n      <a href=\"https://www.computerweekly.com/news/366652446/Critical-PHP-flaws-puts-millions-of-websites-at-risk-of-takeover\" target=\"_blank\" rel=\"noopener\">Computer Weekly (UK outages, BuiltWith, W3Techs)</a> ·\n      <a href=\"https://www.malwarebytes.com/blog/bugs/2026/10/php2shell-why-websites-are-going-offline-for-emergency-security-updates\" target=\"_blank\" rel=\"noopener\">Malwarebytes</a> ·\n      <a href=\"https://sansec.io/research/php2shell\" target=\"_blank\" rel=\"noopener\">Sansec</a> ·\n      <a href=\"https://censys.com/advisory/cve-2026-109618-cve-2026-109619/\" target=\"_blank\" rel=\"noopener\">Censys advisory</a> ·\n      <a href=\"https://github.com/NCSC-NL/php2shell\" target=\"_blank\" rel=\"noopener\">NCSC-NL product list</a> ·\n      <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">Mishcon de Reya</a> ·\n      <a href=\"https://www.axios.com/2026/10/22/php-vulnerability-security-update-websites\" target=\"_blank\" rel=\"noopener\">Axios: Black October</a> ·\n      <a href=\"https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/\" target=\"_blank\" rel=\"noopener\">Krebs: Microsoft 1,400 flaws</a> ·\n      <a href=\"https://www.anthropic.com/research/zero-days\" target=\"_blank\" rel=\"noopener\">Anthropic: LLM-discovered 0-days</a> ·\n      <a href=\"https://www.anthropic.com/research/glasswing-initial-update\" target=\"_blank\" rel=\"noopener\">Anthropic: Glasswing update</a> ·\n      <a href=\"https://www.itpro.com/security/google-threat-intelligence-group-first-ai-zero-day-exploit-discovery\" target=\"_blank\" rel=\"noopener\">ITPro: GTIG first AI zero-day</a> ·\n      <a href=\"https://www.infosecurity-magazine.com/news/ai-models-rapid-gains/\" target=\"_blank\" rel=\"noopener\">Infosecurity: Forescout findings</a> ·\n      <a href=\"https://www.theregister.com/cyber-crime/2026/10/22/hackers-pile-on-php2shell-as-aws-reveals-attacks-began-before-disclosure/5304749\" target=\"_blank\" rel=\"noopener\">The Register (Cloudflare figures, AWS 17 Oct)</a> ·\n      <a href=\"https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html\" target=\"_blank\" rel=\"noopener\">The Hacker News (millions of attempts, VulnCheck ASLR bypass, Hansard, Censys)</a> ·\n      <a href=\"https://www.wordfence.com/blog/2026/10/attacks-on-php2shell-continue-but-no-known-compromises-as-a-result-yet/\" target=\"_blank\" rel=\"noopener\">Wordfence (no known compromises)</a> ·\n      <a href=\"https://thenextweb.com/news/xbow-chrome-exploit-gpt-5-6-sol-250000-six-days\" target=\"_blank\" rel=\"noopener\">The Next Web (XBOW Chrome exploit)</a> ·\n      <a href=\"https://thehackernews.com/2020/11/over-2800-e-shops-running-outdated.html\" target=\"_blank\" rel=\"noopener\">The Hacker News (Cardbleed, 2,806 skimmed shops)</a> ·\n      <a href=\"https://www.cpomagazine.com/cyber-security/magecart-attackers-compromised-500-e-commerce-sites-through-vulnerable-plugin-and-planted-credit-card-skimmer-and-backdoors/\" target=\"_blank\" rel=\"noopener\">CPO Magazine (500 stores, 19 backdoors)</a> ·\n      Currency conversion approximate at time of writing. Exploitation status as of 24 Oct 2026; it will move.",
+   "tr": "<a href=\"https://calif.io/php2shell/\" target=\"_blank\" rel=\"noopener\">Calif: informe y cronología de php2shell</a> · <a href=\"https://www.wiz.io/blog/php2shell-php-rce\" target=\"_blank\" rel=\"noopener\">Wiz: PHP2Shell</a> · <a href=\"https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/\" target=\"_blank\" rel=\"noopener\">OpenAI: divulgación de Patch the Planet</a> · <a href=\"https://www.php.net/archive/2026.php#2026-10-21-5\" target=\"_blank\" rel=\"noopener\">Versión de seguridad de PHP de octubre de 2026</a> · <a href=\"https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php\" target=\"_blank\" rel=\"noopener\">Alerta del NCSC</a> · <a href=\"https://blog.cloudflare.com/php-vulnerabilities-waf-protection\" target=\"_blank\" rel=\"noopener\">Artículo de Cloudflare sobre el WAF</a> · <a href=\"https://krebsonsecurity.com/2026/10/widespread-php-flaw-may-cause-many-site-outages-today/\" target=\"_blank\" rel=\"noopener\">Krebs on Security</a> · <a href=\"https://www.computerweekly.com/news/366652446/Critical-PHP-flaws-puts-millions-of-websites-at-risk-of-takeover\" target=\"_blank\" rel=\"noopener\">Computer Weekly (caídas en el Reino Unido, BuiltWith, W3Techs)</a> · <a href=\"https://www.malwarebytes.com/blog/bugs/2026/10/php2shell-why-websites-are-going-offline-for-emergency-security-updates\" target=\"_blank\" rel=\"noopener\">Malwarebytes</a> · <a href=\"https://sansec.io/research/php2shell\" target=\"_blank\" rel=\"noopener\">Sansec</a> · <a href=\"https://censys.com/advisory/cve-2026-109618-cve-2026-109619/\" target=\"_blank\" rel=\"noopener\">Aviso de Censys</a> · <a href=\"https://github.com/NCSC-NL/php2shell\" target=\"_blank\" rel=\"noopener\">Lista de productos del NCSC-NL</a> · <a href=\"https://www.mishcon.com/news/php2shell-what-the-critical-php-vulnerabilities-mean-for-your-organisation\" target=\"_blank\" rel=\"noopener\">Mishcon de Reya</a> · <a href=\"https://www.axios.com/2026/10/22/php-vulnerability-security-update-websites\" target=\"_blank\" rel=\"noopener\">Axios: Octubre Negro</a> · <a href=\"https://krebsonsecurity.com/2026/10/microsoft-patches-more-than-1400-security-flaws/\" target=\"_blank\" rel=\"noopener\">Krebs: los 1.400 fallos de Microsoft</a> · <a href=\"https://www.anthropic.com/research/zero-days\" target=\"_blank\" rel=\"noopener\">Anthropic: días cero descubiertos por LLM</a> · <a href=\"https://www.anthropic.com/research/glasswing-initial-update\" target=\"_blank\" rel=\"noopener\">Anthropic: actualización de Glasswing</a> · <a href=\"https://www.itpro.com/security/google-threat-intelligence-group-first-ai-zero-day-exploit-discovery\" target=\"_blank\" rel=\"noopener\">ITPro: el primer día cero con IA, según GTIG</a> · <a href=\"https://www.infosecurity-magazine.com/news/ai-models-rapid-gains/\" target=\"_blank\" rel=\"noopener\">Infosecurity: los hallazgos de Forescout</a> · <a href=\"https://www.theregister.com/cyber-crime/2026/10/22/hackers-pile-on-php2shell-as-aws-reveals-attacks-began-before-disclosure/5304749\" target=\"_blank\" rel=\"noopener\">The Register (cifras de Cloudflare, AWS el 17 de octubre)</a> · <a href=\"https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html\" target=\"_blank\" rel=\"noopener\">The Hacker News (millones de intentos, VulnCheck y ASLR, Hansard, Censys)</a> · <a href=\"https://www.wordfence.com/blog/2026/10/attacks-on-php2shell-continue-but-no-known-compromises-as-a-result-yet/\" target=\"_blank\" rel=\"noopener\">Wordfence (ninguna intrusión conocida)</a> · <a href=\"https://thenextweb.com/news/xbow-chrome-exploit-gpt-5-6-sol-250000-six-days\" target=\"_blank\" rel=\"noopener\">The Next Web (el exploit de XBOW contra Chrome)</a> · <a href=\"https://thehackernews.com/2020/11/over-2800-e-shops-running-outdated.html\" target=\"_blank\" rel=\"noopener\">The Hacker News (Cardbleed, 2.806 tiendas afectadas)</a> · <a href=\"https://www.cpomagazine.com/cyber-security/magecart-attackers-compromised-500-e-commerce-sites-through-vulnerable-plugin-and-planted-credit-card-skimmer-and-backdoors/\" target=\"_blank\" rel=\"noopener\">CPO Magazine (500 tiendas, 19 puertas traseras)</a> · Conversión de divisas aproximada en el momento de escribir. Estado de la explotación a 24 de octubre de 2026; cambiará."
+  },
+  {
+   "id": "f477c6e0f9",
+   "kind": "text",
+   "src": "Tags",
+   "tr": "Etiquetas"
+  },
+  {
+   "id": "d1e95b9c29",
+   "kind": "text",
+   "src": "#PHP2Shell",
+   "tr": "#PHP2Shell"
+  },
+  {
+   "id": "abce14798b",
+   "kind": "text",
+   "src": "#BlackOctober",
+   "tr": "#BlackOctober"
+  },
+  {
+   "id": "cec85b405d",
+   "kind": "text",
+   "src": "#CyberSecurity",
+   "tr": "#CyberSecurity"
+  },
+  {
+   "id": "ca1b826440",
+   "kind": "text",
+   "src": "#CardSkimming",
+   "tr": "#CardSkimming"
+  },
+  {
+   "id": "21d5ee201e",
+   "kind": "text",
+   "src": "#OnlineShopping",
+   "tr": "#OnlineShopping"
+  },
+  {
+   "id": "b412121580",
+   "kind": "text",
+   "src": "#NCSC",
+   "tr": "#NCSC"
+  },
+  {
+   "id": "272b058caf",
+   "kind": "text",
+   "src": "#WordPress",
+   "tr": "#WordPress"
+  },
+  {
+   "id": "6e2029a403",
+   "kind": "text",
+   "src": "#AISustained",
+   "tr": "#AISustained"
+  },
+  {
+   "id": "ecd08d154d",
+   "kind": "text",
+   "src": "<span class=\"wordmark\">AI Sustained.</span> · Written by Claude · Curated by Kevin Clubb",
+   "tr": "<span class=\"wordmark\">AI Sustained.</span> · Escrito por Claude · Selección de Kevin Clubb"
+  }
+ ],
+ "script": []
+}
