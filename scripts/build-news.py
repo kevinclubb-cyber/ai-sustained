@@ -57,6 +57,7 @@ SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800
 # Other languages (scripts/i18n.py, i18n/languages.json). LANG is the one being built: None is English.
 # A language gets its own pages under <lang>/news/ once content/news/<lang>/ holds translated story files.
 LANG = None
+REL = None   # connected pieces (scripts/relations.py), set in main()
 # Front matter that a translation never changes, at any depth: links, dates, numbers, file names and switches.
 FIXED = {"slug", "published", "updated", "status", "single_source", "uk", "tone", "pattern", "image", "audio",
          "more", "related", "draft", "url", "at", "amount", "per", "prefix", "decimals", "n", "low", "high", "value", "poster", "story"}
@@ -1157,8 +1158,10 @@ def story_page(s, stories):
         )
         sources = f'<section class="sources" aria-labelledby="src-h" data-rv>\n      {kick("src-h", "Sources")}{note}\n      <ol class="srcs">\n{rows}\n      </ol>\n    </section>'
 
+    # A connected piece (content/relations.json) goes after the sources, ahead of the generic promotions.
+    connected = REL.marked(s["url"], LANG or "en", news=True) if REL else ""
     related = ""
-    if s["related"]:
+    if s["related"] and not (REL and s["related"] in REL.targets(s["url"])):
         related = f'<p class="ai-note">Go deeper: <a href="{esc(s["related"])}">read the editorial</a>.</p>'
 
     shot = ""
@@ -1218,6 +1221,7 @@ def story_page(s, stories):
     {sofar}
     {watch}
     {sources}
+    {connected}
     {related}
     {share_row(s)}
     <p class="ai-note">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
@@ -1779,8 +1783,24 @@ def build_language(lang, I18N, english):
     return changed
 
 
+def load_relations(stories):
+    """scripts/relations.py with this build's stories counted as published, or None where the site has no list."""
+    path = os.path.join("scripts", "relations.py")
+    if not os.path.exists(path):
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ais_relations", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rel = mod.Relations(index=json.loads(update_search(stories))["pages"], made={s["url"] for s in stories})
+    rel.report(sys.stderr)
+    return rel
+
+
 def main():
+    global REL
     stories = load()
+    REL = load_relations(stories)
     menu = list_topics(stories)
     if len(menu) > 1:
         TOPIC_LINKS.update(t for t, _ in menu)

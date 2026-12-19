@@ -74,3 +74,7 @@ A story with no Spanish file has no Spanish page: its card on `/es/news/` stays 
 to the English story. The build prints a note for each, and for any template word that still
 reads the same in both languages (add it to `labels/news.json`, or to its `same` list if it is
 a name). Feeds, `llms.txt`, the search index and the share pictures stay English.
+
+## Connected pieces
+
+A block between `<!-- ais-rel:start -->` and `<!-- ais-rel:end -->` (see `scripts/relations.py`) is not translated unit by unit. `i18n.py` lifts it out of the English page and builds it again in the page's language from `content/relations.json`, where each record carries its own `"es"` labels. Nothing to extract.

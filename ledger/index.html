@@ -528,6 +528,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: transform .2s, border-color .2s, box-shadow .2s;
   }
   .receipt:hover { transform: translateY(-4px); border-color: rgba(232,255,58,0.4); box-shadow: 0 18px 40px rgba(10,15,12,0.35); }
+  .receipt--linked { outline: 2px solid #E8FF3A; outline-offset: 4px; }
   .receipt-top {
     display: flex; justify-content: space-between; align-items: baseline;
     font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
@@ -942,7 +943,7 @@ function renderWall() {
     wall.innerHTML = list.map(function (e) {
       var d = new Date(e.date + "T00:00:00");
       var dateStr = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-      return '<div class="receipt">' +
+      return '<div class="receipt" id="receipt-' + esc(e.id) + '">' +
         '<div class="receipt-top"><span>&#8470; ' + String(e.id).padStart(3, "0") + '</span><span>' + esc(dateStr) + '</span></div>' +
         '<div class="receipt-saved">' + esc(e.minutes) + ' min<span class="unit">' + esc(e.cadence) + '</span></div>' +
         '<div class="receipt-task">' + esc(e.task) + '</div>' +
@@ -955,7 +956,17 @@ function renderWall() {
     "// " + state.entries.length + " receipts on the ledger · last updated " + (state.updated || "") + " · file yours below";
 }
 
-function renderAll() { renderTotals(); renderChips(); renderWall(); }
+function renderAll() { renderTotals(); renderChips(); renderWall(); showLinked(); }
+
+/* ---- a link to one receipt (/ledger/#receipt-3) lands on it ---- */
+function showLinked() {
+  var m = /^#receipt-(\d+)$/.exec(location.hash); if (!m) return;
+  var el = document.getElementById("receipt-" + m[1]); if (!el) return;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.classList.add("receipt--linked");
+  el.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+}
+window.addEventListener("hashchange", showLinked);
 
 /* ---- load data ---- */
 fetch("/ledger/receipts.json", { cache: "no-store" })

@@ -34,6 +34,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import importlib.util
 
 _spec = importlib.util.spec_from_file_location(
@@ -41,6 +42,12 @@ _spec = importlib.util.spec_from_file_location(
 )
 ticker = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ticker)  # ensure_ticker(): the AI news bar on every article and case study
+
+_spec = importlib.util.spec_from_file_location(
+    "relations", os.path.join(os.path.dirname(os.path.abspath(__file__)), "relations.py")
+)
+relations = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(relations)  # connected pieces: content/relations.json, both directions from one record
 
 HOST = "https://ai-sustained.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -105,6 +112,9 @@ items = [
 ]
 items.sort(key=lambda p: p["date"], reverse=True)
 by_url = {p["url"]: p for p in items}
+# Connected pieces (content/relations.json). A reviewed record that is broken stops the build here.
+rel = relations.Relations(index)
+rel.report(sys.stderr)
 home, cases = read("index.html"), read("case-studies/index.html")
 
 
@@ -560,6 +570,7 @@ def ensure_principles(text):
 
 def strip_markers(text):
     text = re.sub(r"\n<!-- ais-next:start -->[\s\S]*?<!-- ais-next:end -->", "", text)
+    text = relations.MARKED.sub("", text)
     text = re.sub(r"\n<!-- ais-ai:start -->[\s\S]*?<!-- ais-ai:end -->", "", text)
     return re.sub(r"<!-- ais-(head|more|ai-foot|ai):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
 
@@ -605,12 +616,23 @@ for p in items:
     # Onward links. Read next goes straight after the takeaway (pages without
     # one get none); Keep reading leaves out Read next and anything the
     # hand-written subscribe slab already links to.
+    # A connected piece (content/relations.json) comes first, in the same space, and
+    # nothing it links to is offered a second time below it.
     slab = slab_links(text)
+    linked = rel.targets(p["url"])
     after = takeaway_end(text)
-    nxt = read_next(p, slab) if after is not None else None
+    nxt = read_next(p, list(slab) + linked) if after is not None else None
+    onward = rel.marked(p["url"])
     if nxt:
-        text = text[:after] + f"\n<!-- ais-next:start -->\n{next_block(nxt)}\n<!-- ais-next:end -->" + text[after:]
-    picks = related(p, skip=set(slab) | ({nxt["url"]} if nxt else set()))
+        onward += f"\n<!-- ais-next:start -->\n{next_block(nxt)}\n<!-- ais-next:end -->"
+    if onward and after is not None:
+        text = text[:after] + ("\n" if onward.startswith("<!-- ais-rel") else "") + onward + text[after:]
+    elif onward:
+        # no takeaway on this template: the connected piece goes ahead of the closing note
+        m = list(re.finditer(r"<footer\b", text))
+        if m:
+            text = text[: m[-1].start()] + onward + "\n" + text[m[-1].start():]
+    picks = related(p, skip=set(slab) | set(linked) | ({nxt["url"]} if nxt else set()))
     text = between(text, "ais-ai-foot", ai_foot_block(p), r"<footer\b", last=True)
     text = between(text, "ais-more", more_block(p, picks, slab), r"<footer\b", last=True)
     # The editorial comes first: no outside-headline ticker, no sign-up bar above the headline.
@@ -623,6 +645,21 @@ for p in items:
     text = text[:at] + f"\n<!-- ais-ai:start -->\n{ai_block(p)}\n<!-- ais-ai:end -->" + text[at:]
     text = label_media(text, p)
     text = ensure_principles(text)
+    if write(path, text):
+        changed.append(path)
+
+# Films: the evidence behind a scenario goes under "How this was made", clear of the player and the transcript.
+for url in rel.pages() + [u for u in (p["url"] for p in index if p.get("ref") == "Watch") if u not in rel.pages()]:
+    if not re.fullmatch(r"/watch/[^/]+/", url) or not os.path.exists(page_file(url)):
+        continue
+    path = page_file(url)
+    text = relations.MARKED.sub("", read(path))
+    block = rel.marked(url)
+    if block:
+        m = re.search(r'\n[ \t]*<div class="kicker w-more">|\n</main>', text)
+        if not m:
+            raise SystemExit(f"no place for the connected piece in {path}")
+        text = text[: m.start()] + "\n" + block + text[m.start():]
     if write(path, text):
         changed.append(path)
 

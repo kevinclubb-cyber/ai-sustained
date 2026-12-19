@@ -1,0 +1,45 @@
+{
+  "note": "Connected pieces. One record makes the link on both pages. Read scripts/relations.py before editing. A record reaches the public site only when \"reviewed\" is true: set it once Kevin has read every label in the record and checked for later reporting. Titles and dates are not typed here, they come from search-index.json.",
+  "relations": [
+    {
+      "id": "schools-search",
+      "kind": "follow-up",
+      "earlier": "/articles/let-students-search/",
+      "later": "/news/google-pays-1-billion-schools-switch-off-ai/",
+      "forwardLabel": "What changed for schools in the US?",
+      "backLabel": "Why did schools have to choose between Search and AI answers?",
+      "thenText": "The original feature asked whether schools could keep Search without AI answers.",
+      "laterText": "Reuters reported a US settlement that would give schools and parents a choice.",
+      "openText": "What will UK schools actually see in their settings?",
+      "es": {
+        "forwardLabel": "¿Qué cambió para los colegios en Estados Unidos?",
+        "backLabel": "¿Por qué tuvieron que elegir los colegios entre el buscador y las respuestas de IA?",
+        "thenText": "El artículo original preguntaba si los colegios podían conservar el buscador sin las respuestas de IA.",
+        "laterText": "Reuters informó de un acuerdo en Estados Unidos que daría a colegios y familias la posibilidad de elegir.",
+        "openText": "¿Qué verán de verdad los colegios del Reino Unido en sus ajustes?"
+      },
+      "allowGame": false,
+      "reviewed": false
+    },
+    {
+      "id": "next-version-film",
+      "kind": "film",
+      "film": "/watch/who-checks-the-next-version/",
+      "evidence": "/articles/who-holds-the-leash/",
+      "filmLabel": "Watch the scenario: a 70-second film",
+      "evidenceLabel": "Read the evidence behind this scenario",
+      "es": {
+        "filmLabel": "Mira el escenario: una película de 70 segundos",
+        "evidenceLabel": "Lee las pruebas detrás de este escenario"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "teach-it-once-receipt",
+      "kind": "receipt",
+      "page": "/case-studies/teach-it-once/",
+      "receipt": 3,
+      "reviewed": false
+    }
+  ]
+}

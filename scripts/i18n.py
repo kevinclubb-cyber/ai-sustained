@@ -16,6 +16,9 @@ A section that a build script writes (the Breaking pages, by build-news.py) is
 translated at the source instead: that script builds /<lang>/... from translated
 content and calls generated_page() here for the template's fixed words, the
 links and the language toggle. languages.json lists those folders under "generated".
+A connected-pieces block (<!-- ais-rel:start/end -->, scripts/relations.py) is not
+translated unit by unit either: it is lifted out of the English page and built again
+in the page's language from content/relations.json, which holds its labels.
 See i18n/README.md.
 """
 import sys, os, re, json, hashlib
@@ -32,6 +35,25 @@ INLINE = {"a","abbr","b","bdi","bdo","br","cite","code","data","dfn","em","i","k
 ATTRS = ("alt","title","aria-label","placeholder","aria-roledescription","data-label")
 META = {"description","twitter:title","twitter:description","twitter:image:alt",
         "og:title","og:description","og:image:alt","og:site_name"}
+
+REL_HOLD = "<!-- ais-rel -->"
+_rel = []
+def relations():
+    """scripts/relations.py, loaded when a page first needs it."""
+    if not _rel:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("relations", os.path.join(ROOT, "scripts", "relations.py"))
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        _rel.extend([mod, mod.Relations()])
+    return _rel
+
+def without_rel(src):
+    """The page with any connected-pieces block swapped for a placeholder, so its words are not units."""
+    return relations()[0].MARKED.sub("\n" + REL_HOLD, src) if "<!-- ais-rel:start -->" in src else src
+
+def with_rel(html, page, lang):
+    if REL_HOLD not in html: return html
+    return html.replace(REL_HOLD, relations()[1].marked(url_of(page), lang), 1)
 
 def uid(kind, src):
     return hashlib.sha1((kind + "\0" + src).encode()).hexdigest()[:10]
@@ -137,7 +159,7 @@ def load_tm(lang):
     return tm
 
 def extract(lang, page):
-    src = open(os.path.join(ROOT, page), encoding="utf-8").read()
+    src = without_rel(open(os.path.join(ROOT, page), encoding="utf-8").read())
     p = cat_path(lang, page)
     old = json.load(open(p)) if os.path.exists(p) else {"script": []}
     deep = bool(old.get("script_html"))
@@ -382,7 +404,8 @@ def build(lang):
     shared = shared_script(lang)
     for page in sorted(done):
         cat = json.load(open(cat_path(lang, page)))
-        src = open(os.path.join(ROOT, page), encoding="utf-8").read()
+        whole = open(os.path.join(ROOT, page), encoding="utf-8").read()
+        src = without_rel(whole)
         tr = {u["id"]: u["tr"] for u in cat["units"] if u["tr"]}
         out = []; pos = 0
         deep = bool(cat.get("script_html")); held = list(script_html(src)) if deep else []
@@ -401,13 +424,14 @@ def build(lang):
         for r in cat.get("script", []):
             if r["find"] not in html: print("  script string not found in", page, ":", r["find"][:60]); missing += 1
             html = html.replace(r["find"], r["replace"])
+        html = with_rel(html, page, lang)
         html = finish(html, page, lang, done | made, shared)   # shared: strings that recur on many pages (cookie banner, search)
         dest = os.path.join(ROOT, lang, page)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(html)
         # the English page gets the same alternates and a link across
-        en = english(src, page, [lang])
-        if en != src: open(os.path.join(ROOT, page), "w", encoding="utf-8").write(en)
+        en = english(whole, page, [lang])
+        if en != whole: open(os.path.join(ROOT, page), "w", encoding="utf-8").write(en)
         print("built", "/" + lang + url_of(page))
     sitemap(lang, done | made)
     print("missing:", missing)
@@ -426,7 +450,7 @@ def check(lang):
     bad = 0
     for page in pages(lang):
         cat = json.load(open(cat_path(lang, page)))
-        src = open(os.path.join(ROOT, page), encoding="utf-8").read()
+        src = without_rel(open(os.path.join(ROOT, page), encoding="utf-8").read())
         have = {u["id"] for u in cat["units"] if u["tr"]}
         now = {uid(k, src[s:e].strip()) for s, e, k in units_of(src, bool(cat.get("script_html")))}
         new = now - have; gone = {u["id"] for u in cat["units"]} - now - {u["id"] for u in cat["units"] if u["kind"] == "title"}
