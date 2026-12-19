@@ -1,0 +1,173 @@
+{
+ "units": [],
+ "script": [
+  {
+   "find": "w.setAttribute('aria-label','Cookie choices');",
+   "replace": "w.setAttribute('aria-label','Opciones de cookies');"
+  },
+  {
+   "find": "<h2>Your call on cookies</h2>",
+   "replace": "<h2>Las cookies, tú decides</h2>"
+  },
+  {
+   "find": "<p>I use a few cookies to see which articles land and where people give up reading. '",
+   "replace": "<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '"
+  },
+  {
+   "find": "'Nothing fires until you choose. Reject and the site works exactly the same. '",
+   "replace": "'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '"
+  },
+  {
+   "find": "\">Read the privacy notice</a>.</p>'",
+   "replace": "\">Lee el aviso de privacidad</a> (en inglés).</p>'"
+  },
+  {
+   "find": "data-a=\"accept\">Accept all</button>",
+   "replace": "data-a=\"accept\">Aceptar todas</button>"
+  },
+  {
+   "find": "data-a=\"reject\">Reject all</button>",
+   "replace": "data-a=\"reject\">Rechazar todas</button>"
+  },
+  {
+   "find": "aria-expanded=\"false\">Choose what I share</button>",
+   "replace": "aria-expanded=\"false\">Elegir qué comparto</button>"
+  },
+  {
+   "find": "'Strictly necessary','Keeps the site working and secure. Always on, and exempt from consent under PECR.'",
+   "replace": "'Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.'"
+  },
+  {
+   "find": "'Audience measurement','Google Analytics. Which pages get read, roughly where visitors come from.'",
+   "replace": "'Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.'"
+  },
+  {
+   "find": "'Session recording','Microsoft Clarity. Anonymised replays and heatmaps showing where people scroll and stop. Text you type is masked.'",
+   "replace": "'Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.'"
+  },
+  {
+   "find": "'Marketing','TikTok and Meta advertising pixels. Not currently active, listed so this notice stays honest when they are.'",
+   "replace": "'Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.'"
+  },
+  {
+   "find": "data-a=\"save\">Save my choices</button>",
+   "replace": "data-a=\"save\">Guardar mis opciones</button>"
+  },
+  {
+   "find": "b.textContent = open ? 'Hide options' : 'Choose what I share';",
+   "replace": "b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';"
+  },
+  {
+   "find": "mb.textContent = 'Hide options';",
+   "replace": "mb.textContent = 'Ocultar opciones';"
+  },
+  {
+   "find": "a.textContent = 'Cookie choices';",
+   "replace": "a.textContent = 'Opciones de cookies';"
+  },
+  {
+   "find": "<div class=\"ss-empty\">Search is having a moment. Try again shortly.</div>",
+   "replace": "<div class=\"ss-empty\">La búsqueda está teniendo un mal momento. Vuelve a intentarlo enseguida.</div>"
+  },
+  {
+   "find": "<div class=\"ss-chip\">Weather &middot; 8 seconds</div>",
+   "replace": "<div class=\"ss-chip\">El tiempo &middot; 8 segundos</div>"
+  },
+  {
+   "find": "<div class=\"ss-title\">There is a tornado in the logo.</div>",
+   "replace": "<div class=\"ss-title\">Hay un tornado en el logotipo.</div>"
+  },
+  {
+   "find": "<div class=\"ss-sum\">Press Enter to let it out. It makes a noise.</div>",
+   "replace": "<div class=\"ss-sum\">Pulsa Intro para soltarlo. Hace ruido.</div>"
+  },
+  {
+   "find": "<div class=\"ss-empty\">Your device has asked for less motion, so the storm stays in its box.</div>",
+   "replace": "<div class=\"ss-empty\">Tu dispositivo ha pedido menos movimiento, así que la tormenta se queda en su caja.</div>"
+  },
+  {
+   "find": "'Latest on the site'",
+   "replace": "'Lo último en el sitio (en inglés)'"
+  },
+  {
+   "find": "<div class=\"ss-empty\">Nothing found. Either it does not exist yet, or it is worth an email.</div>",
+   "replace": "<div class=\"ss-empty\">No hay resultados. La búsqueda funciona de momento en inglés; o aún no existe, o merece un correo.</div>"
+  },
+  {
+   "find": "say(\"Please enter a valid email address.\"",
+   "replace": "say(\"Escribe una dirección de correo válida.\""
+  },
+  {
+   "find": "say(\"Subscribing\\u2026\"",
+   "replace": "say(\"Suscribiendo\\u2026\""
+  },
+  {
+   "find": "say(\"That didn\\u2019t go through. Please try again.\"",
+   "replace": "say(\"No se ha podido enviar. Vuelve a intentarlo.\""
+  },
+  {
+   "find": "say(\"You\\u2019re in. Check your inbox to confirm.\"",
+   "replace": "say(\"Ya estás dentro. Revisa tu bandeja de entrada para confirmar.\""
+  },
+  {
+   "find": "say('Copy this link for Instagram: '",
+   "replace": "say('Copia este enlace para Instagram: '"
+  },
+  {
+   "find": "say('Copy this link: '",
+   "replace": "say('Copia este enlace: '"
+  },
+  {
+   "find": "say('Link copied. Instagram has no share page for links, so paste it into a story or a message.', 'Open Instagram'",
+   "replace": "say('Enlace copiado. Instagram no tiene página para compartir enlaces, así que pégalo en una historia o en un mensaje.', 'Abrir Instagram'"
+  },
+  {
+   "find": "say('Link copied. Paste it wherever you like.'",
+   "replace": "say('Enlace copiado. Pégalo donde quieras.'"
+  },
+  {
+   "find": "say('Opening Facebook in a new tab.'",
+   "replace": "say('Abriendo Facebook en una pestaña nueva.'"
+  },
+  {
+   "find": "say('Opening X in a new tab.'",
+   "replace": "say('Abriendo X en una pestaña nueva.'"
+  },
+  {
+   "find": "say('Pick Instagram from the share menu.'",
+   "replace": "say('Elige Instagram en el menú de compartir.'"
+  },
+  {
+   "find": "say('Thanks for passing it on.'",
+   "replace": "say('Gracias por compartirlo.'"
+  },
+  {
+   "find": "audio.paused ? 'Play the commentary' : 'Pause the commentary'",
+   "replace": "audio.paused ? 'Reproducir el comentario' : 'Pausar el comentario'"
+  },
+  {
+   "find": "on ? 'Pause the commentary' : 'Play the commentary'",
+   "replace": "on ? 'Pausar el comentario' : 'Reproducir el comentario'"
+  },
+  {
+   "find": "'Playback speed, ' + SPEEDS[si] + ' times'",
+   "replace": "'Velocidad de reproducción, ' + SPEEDS[si] + ' veces'"
+  },
+  {
+   "find": "pv.textContent = 'Privacy';",
+   "replace": "pv.textContent = 'Privacidad';"
+  },
+  {
+   "find": "(votes[k] === 'yes' ? 'I agree that ' : 'I disagree that ')",
+   "replace": "(votes[k] === 'yes' ? 'Estoy de acuerdo en que ' : 'No estoy de acuerdo en que ')"
+  },
+  {
+   "find": "verdict.textContent = 'You agreed with ' + yes + ' of 3. Now tell someone who will not.';",
+   "replace": "verdict.textContent = 'Has estado de acuerdo con ' + yes + ' de 3. Ahora cuéntaselo a alguien que no lo estará.';"
+  },
+  {
+   "find": "copy.textContent = 'Copied. Paste it wherever the argument is.';",
+   "replace": "copy.textContent = 'Copiado. Pégalo allí donde esté la discusión.';"
+  }
+ ]
+}

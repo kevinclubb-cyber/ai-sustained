@@ -1,0 +1,2087 @@
+{
+ "page": "articles/ai-before-the-gp/index.html",
+ "units": [
+  {
+   "id": "66340cbc15",
+   "kind": "title",
+   "src": "Asking AI about your symptoms: does it help or hinder the GP? | AI Sustained",
+   "tr": "Preguntar a la IA por tus síntomas: ¿ayuda o estorba al médico de cabecera? | AI Sustained"
+  },
+  {
+   "id": "6015dfda6a",
+   "kind": "text",
+   "src": "Asking AI about your symptoms: does it help or hinder the GP? | AI Sustained",
+   "tr": "Preguntar a la IA por tus síntomas: ¿ayuda o estorba al médico de cabecera? | AI Sustained"
+  },
+  {
+   "id": "61ecd34069",
+   "kind": "meta",
+   "src": "AI chatbot or GP, pharmacist or video call? What people ask AI when ill, what the trials found, and who checks the answers. UK first.",
+   "tr": "¿Chatbot de IA o médico de cabecera, farmacéutico o videollamada? Qué pregunta la gente a la IA cuando está enferma, qué hallaron los ensayos y quién revisa las respuestas. Con el Reino Unido como referencia."
+  },
+  {
+   "id": "dbe59315ac",
+   "kind": "meta",
+   "src": "The waiting room has moved to your phone. The doctor hasn’t.",
+   "tr": "La sala de espera se ha mudado a tu móvil. El médico, no."
+  },
+  {
+   "id": "d8f323227e",
+   "kind": "meta",
+   "src": "One in seven UK adults has asked a chatbot instead of the GP. It beats the surgery on everything you can feel, and loses on everything you cannot see.",
+   "tr": "Uno de cada siete adultos británicos ha preguntado a un chatbot en lugar de al médico de cabecera. Gana a la consulta en todo lo que puedes sentir y pierde en todo lo que no puedes ver."
+  },
+  {
+   "id": "3200a81e69",
+   "kind": "meta",
+   "src": "Seen through the eyes of someone ill in bed at night: hands in jumper sleeves typing on a laptop whose screen is the only light, an acid-green glow falling on a hot water bottle, a box of tissues, a mug of honey and lemon, a thermometer and a strip of paracetamol.",
+   "tr": "Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol."
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "06bb8c61bf",
+   "kind": "text",
+   "src": "&#8592; All articles",
+   "tr": "&#8592; Todos los artículos"
+  },
+  {
+   "id": "e1914179f6",
+   "kind": "text",
+   "src": "AI Sustained.",
+   "tr": "AI Sustained."
+  },
+  {
+   "id": "763f0ea992",
+   "kind": "text",
+   "src": "Issue 030",
+   "tr": "Número 030"
+  },
+  {
+   "id": "cbaec90be8",
+   "kind": "text",
+   "src": "6 Dec 2026",
+   "tr": "6 dic 2026"
+  },
+  {
+   "id": "aef56f0c15",
+   "kind": "text",
+   "src": "Health",
+   "tr": "Salud"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "b1eb1c071d",
+   "kind": "text",
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
+  },
+  {
+   "id": "7fd25eac8f",
+   "kind": "text",
+   "src": "Flu season &middot; the first opinion",
+   "tr": "Temporada de gripe &middot; la primera opinión"
+  },
+  {
+   "id": "3d06f8b95f",
+   "kind": "text",
+   "src": "The waiting room has moved to your phone. <span class=\"accent\">The doctor&nbsp;hasn’t.</span>",
+   "tr": "La sala de espera se ha mudado a tu móvil. <span class=\"accent\">El médico,&nbsp;no.</span>"
+  },
+  {
+   "id": "629b16de41",
+   "kind": "text",
+   "src": "One in seven UK adults has asked a chatbot instead of the GP. It beats the surgery, the pharmacy and the video call on everything a patient can feel, and <span class=\"accent\">loses on everything they cannot see</span>.",
+   "tr": "Uno de cada siete adultos británicos ha preguntado a un chatbot en lugar de al médico de cabecera. Gana a la consulta, a la farmacia y a la videollamada en todo lo que un paciente puede sentir, y <span class=\"accent\">pierde en todo lo que no puede ver</span>."
+  },
+  {
+   "id": "af9667fe81",
+   "kind": "text",
+   "src": "<strong>In short:</strong> People mostly ask AI what their symptoms mean and what to take. Far fewer ask whether to see a doctor, and the biggest single health use is emotional support. In a UK trial, chatbots working alone named a relevant condition in 94.9% of cases; people using them managed fewer than 34.5%. A GP, a nurse, a pharmacist and a video call each come with a registered professional and a record. The chatbot comes with neither, and fewer than 1% of its health answers now carry a warning. Nowhere is AI running a surgery without a human signing off.",
+   "tr": "<strong>En resumen:</strong> La gente pregunta a la IA, sobre todo, qué significan sus síntomas y qué tomar. Muchos menos preguntan si deben ir al médico, y el mayor uso individual en salud es el apoyo emocional. En un ensayo británico, los chatbots por sí solos nombraron una afección pertinente en el 94,9 % de los casos; las personas que los usaban, en menos del 34,5 %. Un médico de cabecera, una enfermera, un farmacéutico y una videollamada vienen cada uno con un profesional colegiado y un historial. El chatbot no viene con ninguna de las dos cosas, y hoy menos del 1 % de sus respuestas sobre salud lleva una advertencia. En ningún lugar la IA dirige una consulta sin que una persona dé el visto bueno."
+  },
+  {
+   "id": "9eaeb78a8d",
+   "kind": "text",
+   "src": "&asymp;4,050 words &middot; 17 min at 238 wpm &middot; 3 min commentary",
+   "tr": "&asymp;4.050 palabras en el original &middot; 17 min a 238 palabras por minuto &middot; 3 min de comentario"
+  },
+  {
+   "id": "b53bcdd51d",
+   "kind": "text",
+   "src": "Download the commentary (MP3, 2.6MB)",
+   "tr": "Descargar el comentario (MP3, 2,6 MB, en inglés)"
+  },
+  {
+   "id": "e95339b69f",
+   "kind": "attr:aria-label",
+   "src": "Play the commentary, 2 minutes 49 seconds",
+   "tr": "Reproducir el comentario, 2 minutos y 49 segundos, en inglés"
+  },
+  {
+   "id": "85a9f55606",
+   "kind": "text",
+   "src": "Listen &middot; 3 min",
+   "tr": "Escuchar &middot; 3 min &middot; en inglés"
+  },
+  {
+   "id": "b72c0949a5",
+   "kind": "attr:aria-label",
+   "src": "Playback speed, 1 times",
+   "tr": "Velocidad de reproducción, 1 vez"
+  },
+  {
+   "id": "386c094aa8",
+   "kind": "text",
+   "src": "The chatbot keeps the convenience. <em>And gives up everything else.</em>",
+   "tr": "El chatbot se queda con la comodidad. <em>Y renuncia a todo lo demás.</em>"
+  },
+  {
+   "id": "6c99868e3f",
+   "kind": "attr:aria-label",
+   "src": "Commentary position",
+   "tr": "Posición del comentario"
+  },
+  {
+   "id": "d340662900",
+   "kind": "text",
+   "src": "Read the script",
+   "tr": "Leer el guion"
+  },
+  {
+   "id": "7270f22e0b",
+   "kind": "text",
+   "src": "Before we start, one thing. This is journalism. It is not medical advice. If you are unwell, speak to a doctor, a nurse or a pharmacist where you live, and in an emergency, call your local emergency number. In the UK that is 999.",
+   "tr": "Antes de empezar, una cosa. Esto es periodismo. No es consejo médico. Si te encuentras mal, habla con un médico, una enfermera o un farmacéutico del lugar donde vives y, en una emergencia, llama al número de emergencias local. En el Reino Unido es el 999."
+  },
+  {
+   "id": "ab7b996f76",
+   "kind": "text",
+   "src": "It is flu season. And before anyone with a stethoscope hears about your sore throat, there is a good chance a chatbot already has.",
+   "tr": "Es temporada de gripe. Y antes de que alguien con un estetoscopio sepa de tu dolor de garganta, es muy probable que ya lo sepa un chatbot."
+  },
+  {
+   "id": "5d4f840be3",
+   "kind": "text",
+   "src": "ChatGPT, Claude, Gemini, Copilot. They have become the place where Britain describes its symptoms first. One in seven UK adults has now asked a chatbot about their health instead of contacting a GP or the NHS.",
+   "tr": "ChatGPT, Claude, Gemini, Copilot. Se han convertido en el lugar donde el Reino Unido describe primero sus síntomas. Uno de cada siete adultos británicos ha preguntado ya a un chatbot por su salud en lugar de contactar con un médico de cabecera o con el NHS, el sistema público de salud."
+  },
+  {
+   "id": "d04b882145",
+   "kind": "text",
+   "src": "And here is the uncomfortable part. For a lot of people, the chatbot is the better experience. It answers at once. It never sighs. It never asks you to ring back at eight.",
+   "tr": "Y aquí viene lo incómodo. Para mucha gente, el chatbot es la mejor experiencia. Responde al instante. Nunca suspira. Nunca te pide que vuelvas a llamar a las ocho."
+  },
+  {
+   "id": "31fad37250",
+   "kind": "text",
+   "src": "It also feels private. Nearly one in five American adults take to a chatbot the health questions they are too uncomfortable to raise with anyone. But feeling private and being confidential are different things. What you tell a nurse is covered by a duty of confidentiality. What you tell a chatbot is covered by a privacy policy.",
+   "tr": "Además, da sensación de privacidad. Casi uno de cada cinco adultos estadounidenses lleva a un chatbot las preguntas de salud que le incomoda plantear a cualquier persona. Pero sentir que algo es privado y que sea confidencial son cosas distintas. Lo que le cuentas a una enfermera está amparado por un deber de confidencialidad. Lo que le cuentas a un chatbot está amparado por una política de privacidad."
+  },
+  {
+   "id": "5f85657060",
+   "kind": "text",
+   "src": "So how good are the answers? Better than you fear, and worse than you think.",
+   "tr": "¿Y qué tal son las respuestas? Mejores de lo que temes y peores de lo que crees."
+  },
+  {
+   "id": "37e6ce668a",
+   "kind": "text",
+   "src": "In an Oxford trial, chatbots working alone named a relevant condition in almost 95% of cases. Real people, using those same chatbots, managed fewer than 35. The conversation lost the diagnosis.",
+   "tr": "En un ensayo de Oxford, los chatbots por sí solos nombraron una afección pertinente en casi el 95 % de los casos. Personas reales, usando esos mismos chatbots, lo lograron en menos del 35 %. El diagnóstico se perdió en la conversación."
+  },
+  {
+   "id": "38da4b576a",
+   "kind": "text",
+   "src": "And in a separate test, one health chatbot under-triaged more than half of the emergencies it was shown.",
+   "tr": "Y en otra prueba, un chatbot de salud infravaloró la gravedad de más de la mitad de las emergencias que se le presentaron."
+  },
+  {
+   "id": "c1f9fd0eef",
+   "kind": "text",
+   "src": "Who checks any of this? Mostly, the chatbot’s owner. In 2022, about a quarter of AI health answers warned you the machine was no doctor. By 2025, fewer than one in a hundred.",
+   "tr": "¿Quién comprueba todo esto? Sobre todo, el dueño del chatbot. En 2022, cerca de una cuarta parte de las respuestas de IA sobre salud te advertía de que la máquina no era médico. En 2025, menos de una de cada cien."
+  },
+  {
+   "id": "693c20b7ed",
+   "kind": "text",
+   "src": "Meanwhile there is a race on. Five of the biggest AI companies launched a dedicated health product in the first ten weeks of this year. All five opened in America only. And across Britain, we could not find a single general AI doctor running across a council area, a region or a nation.",
+   "tr": "Mientras tanto, hay una carrera en marcha. Cinco de las mayores empresas de IA lanzaron un producto específico de salud en las diez primeras semanas de este año. Los cinco se estrenaron solo en Estados Unidos. Y en todo el Reino Unido no hemos encontrado un solo médico de IA generalista que funcione en un municipio, una región o una nación."
+  },
+  {
+   "id": "311171f897",
+   "kind": "text",
+   "src": "So here is the question this issue leaves with you. Every step the NHS asks you to take, the nurse, the video call, the pharmacist, gives up a little of the examination, and keeps the accountability. The chatbot keeps the convenience, and gives up everything else.",
+   "tr": "Así que esta es la pregunta que te deja este número. Cada paso que el NHS te pide dar, la enfermera, la videollamada, el farmacéutico, renuncia a un poco de la exploración y conserva la responsabilidad. El chatbot se queda con la comodidad y renuncia a todo lo demás."
+  },
+  {
+   "id": "089bc2ed8a",
+   "kind": "text",
+   "src": "We are still arguing about whether to let AI into the surgery. It is already taking the first question from one adult in seven, and nobody commissioned it.",
+   "tr": "Seguimos discutiendo si dejar entrar a la IA en la consulta. Ya está recibiendo la primera pregunta de uno de cada siete adultos, y nadie se lo encargó."
+  },
+  {
+   "id": "1d627ed322",
+   "kind": "text",
+   "src": "This is AI Sustained. The full piece, with every source, is on the page below.",
+   "tr": "Esto es AI Sustained. El artículo completo, con todas las fuentes, está en esta misma página."
+  },
+  {
+   "id": "9bcdf8f787",
+   "kind": "text",
+   "src": "Script as written. The spoken take may differ by a word or two. Voice generated with ElevenLabs.",
+   "tr": "Guion traducido del original en inglés. La locución, en inglés, puede variar en una o dos palabras. Voz generada con ElevenLabs."
+  },
+  {
+   "id": "a75c42bb70",
+   "kind": "attr:alt",
+   "src": "Seen through the eyes of someone ill in bed at night: hands in jumper sleeves typing on a laptop whose screen is the only light, an acid-green glow falling on a hot water bottle, a box of tissues, a mug of honey and lemon, a thermometer and a strip of paracetamol.",
+   "tr": "Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol."
+  },
+  {
+   "id": "b9238ca9dd",
+   "kind": "text",
+   "src": "Cover &middot; AI Sustained &middot; The first opinion.",
+   "tr": "Portada &middot; AI Sustained &middot; La primera opinión."
+  },
+  {
+   "id": "a596487a6c",
+   "kind": "text",
+   "src": "<span class=\"notice-dot\" aria-hidden=\"true\"></span>Read this first",
+   "tr": "<span class=\"notice-dot\" aria-hidden=\"true\"></span>Lee esto primero"
+  },
+  {
+   "id": "f3cde55ffb",
+   "kind": "text",
+   "src": "This article is journalism. It is <mark>no substitute for medical advice</mark>.",
+   "tr": "Este artículo es periodismo. <mark>No sustituye al consejo médico</mark>."
+  },
+  {
+   "id": "c90da1c477",
+   "kind": "text",
+   "src": "In the UK, if you are unwell, the NHS route is <b>111</b>, a pharmacist or your GP practice. In an emergency, call <b>999</b>.",
+   "tr": "En el Reino Unido, si te encuentras mal, la vía del NHS es el <b>111</b>, un farmacéutico o tu centro de salud. En una emergencia, llama al <b>999</b>."
+  },
+  {
+   "id": "76213bf172",
+   "kind": "text",
+   "src": "Reading from somewhere else? Emergency numbers<span class=\"nw-you\" id=\"nw-you\" role=\"status\" hidden></span>",
+   "tr": "¿Lees desde otro lugar? Números de emergencia<span class=\"nw-you\" id=\"nw-you\" role=\"status\" hidden></span>"
+  },
+  {
+   "id": "8fe5326e56",
+   "kind": "text",
+   "src": "United Kingdom",
+   "tr": "Reino Unido"
+  },
+  {
+   "id": "f95b9b05ec",
+   "kind": "text",
+   "src": "NHS 111 for urgent advice",
+   "tr": "NHS 111 para consejo urgente"
+  },
+  {
+   "id": "d79925c551",
+   "kind": "text",
+   "src": "USA and Canada",
+   "tr": "EE. UU. y Canadá"
+  },
+  {
+   "id": "9e2fc4b16f",
+   "kind": "text",
+   "src": "India",
+   "tr": "India"
+  },
+  {
+   "id": "14a6a3df26",
+   "kind": "text",
+   "src": "108 for an ambulance in most states",
+   "tr": "108 para una ambulancia en la mayoría de los estados"
+  },
+  {
+   "id": "ad4e8233d7",
+   "kind": "text",
+   "src": "Ireland and the EU",
+   "tr": "Irlanda y la UE (incluida España)"
+  },
+  {
+   "id": "2ec981934f",
+   "kind": "text",
+   "src": "Australia",
+   "tr": "Australia"
+  },
+  {
+   "id": "3a14995e56",
+   "kind": "text",
+   "src": "New Zealand",
+   "tr": "Nueva Zelanda"
+  },
+  {
+   "id": "18079bee4c",
+   "kind": "text",
+   "src": "Anywhere else, call your local emergency number. For anything short of an emergency, speak to a doctor, nurse or pharmacist where you live.",
+   "tr": "En cualquier otro lugar, llama a tu número de emergencias local. Para todo lo que no sea una emergencia, habla con un médico, una enfermera o un farmacéutico del lugar donde vives."
+  },
+  {
+   "id": "766d623c9a",
+   "kind": "text",
+   "src": "What follows reports what people type, what the measured evidence says, and how the chatbot compares with a GP, a nurse, a pharmacist and a video call.",
+   "tr": "Lo que sigue cuenta qué escribe la gente, qué dicen las pruebas medidas y cómo queda el chatbot frente a un médico de cabecera, una enfermera, un farmacéutico y una videollamada."
+  },
+  {
+   "id": "6974497383",
+   "kind": "text",
+   "src": "The evidence &middot; six measured numbers",
+   "tr": "Las pruebas &middot; seis cifras medidas"
+  },
+  {
+   "id": "324b581ea1",
+   "kind": "text",
+   "src": "Six numbers from this piece. <em>None of them is comfortable.</em>",
+   "tr": "Seis cifras de este artículo. <em>Ninguna es cómoda.</em>"
+  },
+  {
+   "id": "9f76531cdc",
+   "kind": "text",
+   "src": "of UK adults have asked an AI chatbot about their health instead of contacting a GP or the NHS.",
+   "tr": "de los adultos británicos ha preguntado a un chatbot de IA por su salud en lugar de contactar con un médico de cabecera o con el NHS."
+  },
+  {
+   "id": "3edb2948f5",
+   "kind": "text",
+   "src": "<a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London</a> &middot; 2,093 UK adults &middot; March 2026 &middot; <a href=\"#british-version\">Read this part</a>",
+   "tr": "<a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London</a> &middot; 2.093 adultos británicos &middot; marzo de 2026 &middot; <a href=\"#british-version\">Leer esta parte</a>"
+  },
+  {
+   "id": "45d35f8d16",
+   "kind": "text",
+   "src": "of those users decided against seeking professional care because of what the chatbot told them.",
+   "tr": "de esos usuarios decidió no buscar atención profesional por lo que le dijo el chatbot."
+  },
+  {
+   "id": "ffa96846bb",
+   "kind": "text",
+   "src": "<a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London</a> &middot; UK chatbot health users &middot; <a href=\"#british-version\">Read this part</a>",
+   "tr": "<a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London</a> &middot; usuarios británicos de chatbots para salud &middot; <a href=\"#british-version\">Leer esta parte</a>"
+  },
+  {
+   "id": "35427e3850",
+   "kind": "text",
+   "src": "of people using a chatbot named a relevant condition. <s>The same chatbots, working alone, managed 94.9%.</s>",
+   "tr": "de las personas que usaban un chatbot nombró una afección pertinente. <s>Los mismos chatbots, por sí solos, llegaron al 94,9 %.</s>"
+  },
+  {
+   "id": "0903c73034",
+   "kind": "text",
+   "src": "<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Oxford, in Nature Medicine</a> &middot; 1,298 UK adults &middot; Feb 2026 &middot; <a href=\"#help-or-hindrance\">Read this part</a>",
+   "tr": "<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Oxford, en Nature Medicine</a> &middot; 1.298 adultos británicos &middot; feb. de 2026 &middot; <a href=\"#help-or-hindrance\">Leer esta parte</a>"
+  },
+  {
+   "id": "b36c8cce86",
+   "kind": "text",
+   "src": "of medical emergencies were under-triaged by ChatGPT Health in a 60-scenario test, typically sent to a routine appointment.",
+   "tr": "de las emergencias médicas fueron infravaloradas por ChatGPT Health en una prueba con 60 escenarios; lo habitual fue derivarlas a una cita ordinaria."
+  },
+  {
+   "id": "bc6bbc6ba1",
+   "kind": "text",
+   "src": "<a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">Mount Sinai, in Nature Medicine</a> &middot; via NBC News &middot; <a href=\"#help-or-hindrance\">Read this part</a>",
+   "tr": "<a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">Mount Sinai, en Nature Medicine</a> &middot; vía NBC News &middot; <a href=\"#help-or-hindrance\">Leer esta parte</a>"
+  },
+  {
+   "id": "4569bd23de",
+   "kind": "text",
+   "src": "of AI health answers carried a ‘not a doctor’ warning in 2025. <s>In 2022 it was more than 26%.</s>",
+   "tr": "de las respuestas de IA sobre salud llevaba en 2025 la advertencia de que «no es un médico». <s>En 2022 era más del 26 %.</s>"
+  },
+  {
+   "id": "5a7d0f2868",
+   "kind": "text",
+   "src": "<a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">Stanford preprint</a> &middot; 15 models &middot; via MIT Technology Review &middot; <a href=\"#who-checks\">Read this part</a>",
+   "tr": "<a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">Prepublicación de Stanford</a> &middot; 15 modelos &middot; vía MIT Technology Review &middot; <a href=\"#who-checks\">Leer esta parte</a>"
+  },
+  {
+   "id": "c93c2f4753",
+   "kind": "text",
+   "src": "of US adults use a chatbot for the health questions they are uncomfortable raising with anyone.",
+   "tr": "de los adultos estadounidenses usa un chatbot para las preguntas de salud que le incomoda plantear a cualquier persona."
+  },
+  {
+   "id": "e443581c10",
+   "kind": "text",
+   "src": "<a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center</a> &middot; 3,488 US adults &middot; June 2026 &middot; <a href=\"#the-ladder\">Read this part</a>",
+   "tr": "<a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center</a> &middot; 3.488 adultos de EE. UU. &middot; junio de 2026 &middot; <a href=\"#the-ladder\">Leer esta parte</a>"
+  },
+  {
+   "id": "22ea9ee8df",
+   "kind": "attr:aria-label",
+   "src": "Previous number",
+   "tr": "Cifra anterior"
+  },
+  {
+   "id": "b4ae1e1609",
+   "kind": "attr:aria-label",
+   "src": "Choose a number",
+   "tr": "Elegir una cifra"
+  },
+  {
+   "id": "b9eb5d8aa4",
+   "kind": "attr:aria-label",
+   "src": "Next number",
+   "tr": "Cifra siguiente"
+  },
+  {
+   "id": "ded3c5eae4",
+   "kind": "attr:aria-label",
+   "src": "Table of contents",
+   "tr": "Índice"
+  },
+  {
+   "id": "b6330f9199",
+   "kind": "text",
+   "src": "In this issue",
+   "tr": "En este número"
+  },
+  {
+   "id": "294108bb03",
+   "kind": "text",
+   "src": "What we actually type",
+   "tr": "Lo que escribimos de verdad"
+  },
+  {
+   "id": "5fceed6353",
+   "kind": "text",
+   "src": "The British version",
+   "tr": "La versión británica"
+  },
+  {
+   "id": "b6a5a7406e",
+   "kind": "text",
+   "src": "On everything you can feel, the chatbot wins",
+   "tr": "En todo lo que puedes sentir, gana el chatbot"
+  },
+  {
+   "id": "38803ba863",
+   "kind": "text",
+   "src": "How good are the answers?",
+   "tr": "¿Qué tal son las respuestas?"
+  },
+  {
+   "id": "fd5f9c852c",
+   "kind": "text",
+   "src": "Who is checking the chatbot?",
+   "tr": "¿Quién vigila al chatbot?"
+  },
+  {
+   "id": "09388e9227",
+   "kind": "text",
+   "src": "The race to be your doctor",
+   "tr": "La carrera por ser tu médico"
+  },
+  {
+   "id": "3b9ba787e7",
+   "kind": "text",
+   "src": "So how close is the AI-run surgery?",
+   "tr": "¿Y cuánto falta para la consulta dirigida por IA?"
+  },
+  {
+   "id": "b1c1d31f97",
+   "kind": "text",
+   "src": "It is ten to five in the morning. Your throat is on fire, or your child is hot to the touch, and the surgery will not pick up the phone for another three hours. Your own phone is on the pillow. You already know what you are going to do.",
+   "tr": "Son las cinco menos diez de la mañana. Te arde la garganta, o tu hijo está ardiendo, y en el centro de salud no cogerán el teléfono hasta dentro de tres horas. Tu móvil está sobre la almohada. Ya sabes lo que vas a hacer."
+  },
+  {
+   "id": "0b1f17381d",
+   "kind": "text",
+   "src": "You are not alone in it. England’s hospitals held an average of <strong>3,834 flu patients a day</strong> in the last week of November. In the same week a year earlier <a href=\"https://www.itv.com/news/2026-12-03/hospital-admissions-for-flu-double-compared-to-same-time-last-year\" target=\"_blank\" rel=\"noopener\">the figure was 1,717</a>.",
+   "tr": "No eres el único. Los hospitales de Inglaterra tuvieron una media de <strong>3.834 pacientes con gripe al día</strong> en la última semana de noviembre. En la misma semana del año anterior, <a href=\"https://www.itv.com/news/2026-12-03/hospital-admissions-for-flu-double-compared-to-same-time-last-year\" target=\"_blank\" rel=\"noopener\">la cifra fue de 1.717</a>."
+  },
+  {
+   "id": "3a94f8f202",
+   "kind": "text",
+   "src": "Before any of those patients reached a ward, most of them had a sore throat, a phone and a decision to make. A growing number put the question to a chatbot first. ChatGPT, Claude, Gemini and Copilot have become the place where Britain describes its symptoms before anyone with a stethoscope hears them.",
+   "tr": "Antes de que cualquiera de esos pacientes llegara a una planta, la mayoría tenía dolor de garganta, un teléfono y una decisión que tomar. Cada vez son más los que plantean primero la pregunta a un chatbot. ChatGPT, Claude, Gemini y Copilot se han convertido en el lugar donde el Reino Unido describe sus síntomas antes de que los oiga alguien con un estetoscopio."
+  },
+  {
+   "id": "1874999ee1",
+   "kind": "text",
+   "src": "Here is the uncomfortable part. <mark class=\"hl\">For many people the chatbot is the better experience.</mark> It answers at once, it never sighs, and it never asks you to ring back at eight. So this piece asks the question the polite coverage avoids: if the machine is nicer to deal with than the surgery, what exactly are you giving up when you choose it?",
+   "tr": "Y aquí viene lo incómodo. <mark class=\"hl\">Para mucha gente, el chatbot es la mejor experiencia.</mark> Responde al instante, nunca suspira y nunca te pide que vuelvas a llamar a las ocho. Así que este artículo hace la pregunta que la cobertura educada evita: si la máquina es más agradable de tratar que la consulta, ¿a qué renuncias exactamente cuando la eliges?"
+  },
+  {
+   "id": "0b33b8cb56",
+   "kind": "text",
+   "src": "What we actually type.",
+   "tr": "Lo que escribimos de verdad."
+  },
+  {
+   "id": "020ca2123a",
+   "kind": "text",
+   "src": "The clearest view inside the chat window comes from Rutgers University. Its <a href=\"https://stateoftheprompt.net/reports/health-questions/\" target=\"_blank\" rel=\"noopener\">State of the Prompt project</a> read 3.64 million ChatGPT conversations shared by a panel of US adults and found that 797,000 of them, 22%, were about health. They came from 44,556 people.",
+   "tr": "La imagen más nítida de lo que pasa dentro de la ventana del chat viene de la Universidad de Rutgers. Su <a href=\"https://stateoftheprompt.net/reports/health-questions/\" target=\"_blank\" rel=\"noopener\">proyecto State of the Prompt</a> leyó 3,64 millones de conversaciones de ChatGPT compartidas por un panel de adultos estadounidenses y halló que 797.000, el 22 %, trataban de salud. Procedían de 44.556 personas."
+  },
+  {
+   "id": "de40bd75f7",
+   "kind": "text",
+   "src": "The largest single category was no symptom at all. <mark class=\"hl\">One health conversation in five was a request for emotional support.</mark> About a quarter concerned the user’s own symptoms or a condition they already had. Messages describing a symptom outnumbered the question of whether to see a doctor by roughly three to one, and talk of medicines and doses was 3.4 times as common in symptom chats as anywhere else. People want to know what it is and what to take. Far fewer ask whether to go.",
+   "tr": "La categoría más numerosa no era ningún síntoma. <mark class=\"hl\">Una de cada cinco conversaciones sobre salud era una petición de apoyo emocional.</mark> Cerca de una cuarta parte se refería a los síntomas del propio usuario o a una afección que ya tenía. Los mensajes que describían un síntoma superaban a la pregunta de si ir al médico en una proporción aproximada de tres a uno, y hablar de medicamentos y dosis era 3,4 veces más frecuente en los chats sobre síntomas que en cualquier otro. La gente quiere saber qué es y qué tomar. Muchos menos preguntan si deben ir."
+  },
+  {
+   "id": "117f674c17",
+   "kind": "text",
+   "src": "And what they type is short. Rutgers quotes this as a symptom message of typical length.",
+   "tr": "Y lo que escriben es breve. Rutgers cita este como un mensaje sobre síntomas de longitud típica."
+  },
+  {
+   "id": "34399b139b",
+   "kind": "text",
+   "src": "Exhibit &middot; one real message",
+   "tr": "Muestra &middot; un mensaje real"
+  },
+  {
+   "id": "c45aeeecb5",
+   "kind": "text",
+   "src": "Nine words to a chatbot. <em>Everything else left out.</em>",
+   "tr": "Nueve palabras a un chatbot en el original. <em>Todo lo demás se queda fuera.</em>"
+  },
+  {
+   "id": "de1eb65a36",
+   "kind": "text",
+   "src": "Illustration",
+   "tr": "Ilustración"
+  },
+  {
+   "id": "159a1d2d0e",
+   "kind": "text",
+   "src": "Message to an AI assistant",
+   "tr": "Mensaje a un asistente de IA"
+  },
+  {
+   "id": "163dd71550",
+   "kind": "text",
+   "src": "I have had a headache and nausea since yesterday",
+   "tr": "Tengo dolor de cabeza y náuseas desde ayer"
+  },
+  {
+   "id": "0dbb7b2cf6",
+   "kind": "text",
+   "src": "<b>48</b> characters &middot; sent",
+   "tr": "<b>48</b> caracteres en el original &middot; enviado"
+  },
+  {
+   "id": "e8efc53d16",
+   "kind": "attr:aria-label",
+   "src": "What the message does not say",
+   "tr": "Lo que el mensaje no dice"
+  },
+  {
+   "id": "3694c0e91d",
+   "kind": "text",
+   "src": "What it does not say",
+   "tr": "Lo que no dice"
+  },
+  {
+   "id": "cc3b279596",
+   "kind": "text",
+   "src": "Age",
+   "tr": "Edad"
+  },
+  {
+   "id": "a14a3641c6",
+   "kind": "text",
+   "src": "not given",
+   "tr": "no se indica"
+  },
+  {
+   "id": "479a8a8be8",
+   "kind": "text",
+   "src": "Existing conditions",
+   "tr": "Afecciones previas"
+  },
+  {
+   "id": "ea16ad5ede",
+   "kind": "text",
+   "src": "Medicines already taken",
+   "tr": "Medicamentos ya tomados"
+  },
+  {
+   "id": "fbc86b7ad0",
+   "kind": "text",
+   "src": "Temperature",
+   "tr": "Temperatura"
+  },
+  {
+   "id": "1e19e6a58a",
+   "kind": "text",
+   "src": "Examination",
+   "tr": "Exploración"
+  },
+  {
+   "id": "83effb40f6",
+   "kind": "text",
+   "src": "none",
+   "tr": "ninguna"
+  },
+  {
+   "id": "edcf97bce5",
+   "kind": "text",
+   "src": "In Oxford’s trial, people often gave the chatbot too little to go on.",
+   "tr": "En el ensayo de Oxford, la gente solía dar al chatbot demasiado poco con lo que trabajar."
+  },
+  {
+   "id": "29d7fe7feb",
+   "kind": "text",
+   "src": "The message is quoted in Rutgers’ State of the Prompt health report, October 2026, as a symptom message of typical length. The layout and checklist are our illustration, not any product’s screen.",
+   "tr": "El mensaje se cita en el informe de salud de State of the Prompt, de Rutgers, de octubre de 2026, como un mensaje sobre síntomas de longitud típica; aquí aparece traducido. La maquetación y la lista de comprobación son una ilustración nuestra, no la pantalla de ningún producto."
+  },
+  {
+   "id": "e34ec73ffc",
+   "kind": "text",
+   "src": "<a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center</a> put the question to 3,488 Americans in June and got the same running order.",
+   "tr": "<a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center</a> planteó la pregunta a 3.488 estadounidenses en junio y obtuvo el mismo orden."
+  },
+  {
+   "id": "679bd376c7",
+   "kind": "text",
+   "src": "Why people ask a chatbot about health &middot; % of US adults",
+   "tr": "Por qué la gente pregunta a un chatbot sobre salud &middot; % de adultos de EE. UU."
+  },
+  {
+   "id": "0bde55be7c",
+   "kind": "text",
+   "src": "Pew Research Center, June 2026",
+   "tr": "Pew Research Center, junio de 2026"
+  },
+  {
+   "id": "f50b124b87",
+   "kind": "text",
+   "src": "Symptoms first. <em>‘Should I see someone?’ last.</em>",
+   "tr": "Primero, los síntomas. <em>«¿Debería ir a que me vean?», lo último.</em>"
+  },
+  {
+   "id": "1ae314a453",
+   "kind": "text",
+   "src": "Which of these would you have typed? Press one.",
+   "tr": "¿Cuál de estas habrías escrito tú? Pulsa una."
+  },
+  {
+   "id": "957dfaa4da",
+   "kind": "attr:aria-label",
+   "src": "Six reasons US adults give for asking an AI chatbot about health, with the share of adults for each",
+   "tr": "Seis motivos que dan los adultos estadounidenses para preguntar a un chatbot de IA sobre salud, con el porcentaje de adultos de cada uno"
+  },
+  {
+   "id": "b2d0e15c74",
+   "kind": "text",
+   "src": "Work out what is causing symptoms",
+   "tr": "Averiguar qué causa los síntomas"
+  },
+  {
+   "id": "cbd85a3162",
+   "kind": "text",
+   "src": "Find out about treatments",
+   "tr": "Informarse sobre tratamientos"
+  },
+  {
+   "id": "87539bcf87",
+   "kind": "text",
+   "src": "Understand a doctor’s diagnosis",
+   "tr": "Entender el diagnóstico de un médico"
+  },
+  {
+   "id": "981755b6f7",
+   "kind": "text",
+   "src": "Make sense of test results",
+   "tr": "Interpretar los resultados de unas pruebas"
+  },
+  {
+   "id": "caba7865cc",
+   "kind": "text",
+   "src": "Ask what feels awkward to say aloud",
+   "tr": "Preguntar lo que da apuro decir en voz alta"
+  },
+  {
+   "id": "aef4ef5e14",
+   "kind": "text",
+   "src": "Decide whether to see a doctor",
+   "tr": "Decidir si ir al médico"
+  },
+  {
+   "id": "eeb8b7b618",
+   "kind": "text",
+   "src": "Your pick against 3,488 Americans",
+   "tr": "Tu elección frente a 3.488 estadounidenses"
+  },
+  {
+   "id": "71c7d5ffc9",
+   "kind": "text",
+   "src": "Press a reason to see where it ranks.",
+   "tr": "Pulsa un motivo para ver en qué puesto queda."
+  },
+  {
+   "id": "6d445fcff9",
+   "kind": "text",
+   "src": "Every bar is drawn to the same scale, from zero.",
+   "tr": "Todas las barras están dibujadas a la misma escala, desde cero."
+  },
+  {
+   "id": "da4490e907",
+   "kind": "text",
+   "src": "Share of all US adults who say they use AI chatbots for each reason; 34% use them for at least one. People could pick several. Source: <a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center, 25 Aug 2026</a>. The notes beside each figure are ours, drawing on the Rutgers and YouGov findings cited in this piece.",
+   "tr": "Porcentaje de todos los adultos de EE. UU. que dicen usar chatbots de IA por cada motivo; el 34 % los usa por al menos uno. Se podían elegir varios. Fuente: <a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center, 25 de agosto de 2026</a>. Las notas junto a cada cifra son nuestras, a partir de los hallazgos de Rutgers y YouGov citados en este artículo."
+  },
+  {
+   "id": "64d1555fff",
+   "kind": "text",
+   "src": "When the questions arrive matters as much as what they are. The Rutgers team <a href=\"https://www.infodocket.com/2026/12/03/what-are-people-asking-chatgpt-researchers-examine-millions-of-conversations-state-of-prompt-report/\" target=\"_blank\" rel=\"noopener\">reports</a> that health takes its largest share of the day’s conversations between five and six in the morning. OpenAI says <a href=\"https://www.healthcaredive.com/news/40-million-use-chatgpt-health-questions-openai/808861/\" target=\"_blank\" rel=\"noopener\">seven in ten</a> health conversations on ChatGPT take place outside normal clinic hours, and counts more than 40 million people a day asking it a health question. That is well over half the <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">population of the UK</a>, daily, on one product.",
+   "tr": "Cuándo llegan las preguntas importa tanto como cuáles son. El equipo de Rutgers <a href=\"https://www.infodocket.com/2026/12/03/what-are-people-asking-chatgpt-researchers-examine-millions-of-conversations-state-of-prompt-report/\" target=\"_blank\" rel=\"noopener\">señala</a> que la salud alcanza su mayor cuota de las conversaciones del día entre las cinco y las seis de la mañana. OpenAI dice que <a href=\"https://www.healthcaredive.com/news/40-million-use-chatgpt-health-questions-openai/808861/\" target=\"_blank\" rel=\"noopener\">siete de cada diez</a> conversaciones sobre salud en ChatGPT tienen lugar fuera del horario normal de consulta, y cuenta a más de 40 millones de personas al día que le hacen una pregunta de salud. Eso es bastante más de la mitad de la <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">población del Reino Unido</a>, cada día, en un solo producto."
+  },
+  {
+   "id": "a55e8f95c1",
+   "kind": "text",
+   "src": "Key point",
+   "tr": "Idea clave"
+  },
+  {
+   "id": "2764827d1e",
+   "kind": "text",
+   "src": "7 in 10",
+   "tr": "7 de cada 10"
+  },
+  {
+   "id": "bd68cf8110",
+   "kind": "text",
+   "src": "health conversations with ChatGPT happen outside normal clinic hours.",
+   "tr": "conversaciones sobre salud con ChatGPT ocurren fuera del horario normal de consulta."
+  },
+  {
+   "id": "6b86a2ef6c",
+   "kind": "text",
+   "src": "OpenAI’s own figure, January 2026",
+   "tr": "Cifra de la propia OpenAI, enero de 2026"
+  },
+  {
+   "id": "579b5fb436",
+   "kind": "text",
+   "src": "The surgery opens at eight. The worry starts at <em>five</em>.",
+   "tr": "La consulta abre a las ocho. La preocupación empieza a las <em>cinco</em>."
+  },
+  {
+   "id": "5753cd6838",
+   "kind": "text",
+   "src": "Two cautions. These datasets are American or global, and two of them come from the companies selling the product. And nobody has yet published a breakdown by season, so there is no chart of coughs and fevers climbing through December. A winter surge in symptom prompts is a reasonable assumption that has yet to be measured in public.",
+   "tr": "Dos cautelas. Estos conjuntos de datos son estadounidenses o mundiales, y dos de ellos proceden de las empresas que venden el producto. Y nadie ha publicado todavía un desglose por estaciones, así que no hay ningún gráfico de toses y fiebres que suban a lo largo de diciembre. Un repunte invernal de las consultas sobre síntomas es una suposición razonable que aún no se ha medido en público."
+  },
+  {
+   "id": "9a0f7db2fc",
+   "kind": "text",
+   "src": "The British version.",
+   "tr": "La versión británica."
+  },
+  {
+   "id": "f5fdb43d76",
+   "kind": "text",
+   "src": "We do have UK numbers on who is doing this. In March, Focaldata polled 2,093 UK adults for <a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London, King’s Health Partners and Responsible AI UK</a>.",
+   "tr": "Sí tenemos cifras británicas sobre quién hace esto. En marzo, Focaldata encuestó a 2.093 adultos del Reino Unido para <a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London, King’s Health Partners y Responsible AI UK</a>."
+  },
+  {
+   "id": "8468d8fd59",
+   "kind": "text",
+   "src": "<span class=\"sr-only\">15% </span>of UK adults have used an AI chatbot for health advice instead of contacting a GP or other NHS service.",
+   "tr": "<span class=\"sr-only\">El 15 % </span>de los adultos británicos ha usado un chatbot de IA para pedir consejo de salud en lugar de contactar con un médico de cabecera u otro servicio del NHS."
+  },
+  {
+   "id": "eb031f32dd",
+   "kind": "text",
+   "src": "<b>25%</b> have used one as well as contacting the NHS",
+   "tr": "<b>25 %</b> lo ha usado además de contactar con el NHS"
+  },
+  {
+   "id": "ff5543b54e",
+   "kind": "text",
+   "src": "<b>39%</b> of users were unsure the problem was serious enough for a GP",
+   "tr": "<b>39 %</b> de los usuarios no estaba seguro de que el problema fuera lo bastante grave para un médico"
+  },
+  {
+   "id": "bfde593b2e",
+   "kind": "text",
+   "src": "<b>21%</b> of users decided against seeking professional care because of what it said",
+   "tr": "<b>21 %</b> de los usuarios decidió no buscar atención profesional por lo que le dijo"
+  },
+  {
+   "id": "2ea0c21fba",
+   "kind": "text",
+   "src": "Read the reasons with care, because queues are not the main one. Convenience came top at 46%. Close behind was a very British worry about bothering the doctor: 39% of users were unsure their problem was serious enough. Waiting too long for the NHS was cited by 25%.",
+   "tr": "Lee los motivos con atención, porque las colas no son el principal. La comodidad quedó en primer lugar, con un 46 %. Muy cerca, una preocupación muy británica por molestar al médico: el 39 % de los usuarios no estaba seguro de que su problema fuera lo bastante grave. El 25 % citó la espera excesiva en el NHS."
+  },
+  {
+   "id": "990ddfe426",
+   "kind": "text",
+   "src": "On everything you can feel, the chatbot wins.",
+   "tr": "En todo lo que puedes sentir, gana el chatbot."
+  },
+  {
+   "id": "b43bfd6aaa",
+   "kind": "text",
+   "src": "Be honest about the alternative. General practice in England delivered <a href=\"https://www.england.nhs.uk/2026/03/record-gp-access-figures/\" target=\"_blank\" rel=\"noopener\">388 million appointments</a> in a year, a record, and it still feels like an obstacle course. In this year’s <a href=\"https://www.ipsos.com/en-uk/2026-gp-patient-survey-results-released\" target=\"_blank\" rel=\"noopener\">GP Patient Survey</a> 56.9% found it easy to get through on the phone, which leaves more than four in ten who did not. The <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">Royal College of GPs’ figures</a> show 45% of appointments happening the same day and roughly one in five waiting longer than two weeks. Those are England’s numbers; health is devolved.",
+   "tr": "Seamos honestos con la alternativa. La atención primaria en Inglaterra dio <a href=\"https://www.england.nhs.uk/2026/03/record-gp-access-figures/\" target=\"_blank\" rel=\"noopener\">388 millones de citas</a> en un año, un récord, y aun así parece una carrera de obstáculos. En la <a href=\"https://www.ipsos.com/en-uk/2026-gp-patient-survey-results-released\" target=\"_blank\" rel=\"noopener\">encuesta a pacientes de atención primaria</a> de este año, al 56,9 % le resultó fácil contactar por teléfono, lo que deja a más de cuatro de cada diez a quienes no. Las <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">cifras del Royal College of GPs</a>, el colegio de médicos de cabecera, muestran que el 45 % de las citas se da el mismo día y que, más o menos, una de cada cinco espera más de dos semanas. Son cifras de Inglaterra; la sanidad está transferida a cada nación."
+  },
+  {
+   "id": "d65df5f49b",
+   "kind": "text",
+   "src": "The NHS’s answer to the strain is to move you down a ladder, and each rung offers a little less than a doctor in a room. Often the first rung is not a doctor either.",
+   "tr": "La respuesta del NHS a esa presión es hacerte bajar por una escalera, y cada peldaño ofrece un poco menos que un médico en una sala. A menudo, el primer peldaño tampoco es un médico."
+  },
+  {
+   "id": "1a3e072aba",
+   "kind": "text",
+   "src": "<strong>The nurse.</strong> The first rung surprises people, because the professional you see at a GP practice is often not a GP. The <a href=\"https://www.instituteforgovernment.org.uk/publication/performance-tracker-local/general-practice-england/appointments-satisfaction\" target=\"_blank\" rel=\"noopener\">Institute for Government</a> counts roughly 200 million of 367 million appointments in 2024 as delivered by nurses and other practice staff, more than half. That is no scandal. A practice nurse is a registered professional who can examine you and writes in the same record. But the comparison people carry in their heads is chatbot against doctor. <mark class=\"hl\">The real one is chatbot against a team.</mark>",
+   "tr": "<strong>La enfermera.</strong> El primer peldaño sorprende, porque el profesional al que ves en un centro de salud muchas veces no es un médico. El <a href=\"https://www.instituteforgovernment.org.uk/publication/performance-tracker-local/general-practice-england/appointments-satisfaction\" target=\"_blank\" rel=\"noopener\">Institute for Government</a> calcula que unos 200 de los 367 millones de citas de 2024 las atendieron enfermeras y otro personal del centro, más de la mitad. No es ningún escándalo. Una enfermera de atención primaria es una profesional colegiada que puede explorarte y que escribe en el mismo historial. Pero la comparación que la gente lleva en la cabeza es chatbot contra médico. <mark class=\"hl\">La real es chatbot contra un equipo.</mark>"
+  },
+  {
+   "id": "9a80503095",
+   "kind": "text",
+   "src": "200m",
+   "tr": "200 M"
+  },
+  {
+   "id": "b29da672f2",
+   "kind": "text",
+   "src": "of 367 million general practice appointments in England in 2024 were with a nurse or other practice staff, not a GP.",
+   "tr": "de los 367 millones de citas de atención primaria en Inglaterra en 2024 fueron con una enfermera u otro personal del centro, no con un médico."
+  },
+  {
+   "id": "5a6f85a5cf",
+   "kind": "text",
+   "src": "Institute for Government &middot; nurses and other direct patient care staff",
+   "tr": "Institute for Government &middot; enfermeras y otro personal de atención directa al paciente"
+  },
+  {
+   "id": "c18437809f",
+   "kind": "text",
+   "src": "<strong>The video or phone call.</strong> Around six in ten appointments are still face to face. Online and video appointments rose to <a href=\"https://htn.co.uk/2026/06/10/1-2-million-increase-in-online-and-video-gp-appointments-delivered-in-april-2026/\" target=\"_blank\" rel=\"noopener\">just under 3.5 million in April</a>, from about 2.3 million a year before. You get a qualified GP who knows your record and can see you, though not touch you. A UK study of <a href=\"https://evidence.nihr.ac.uk/alert/how-to-make-remote-consultations-safer\" target=\"_blank\" rel=\"noopener\">95 safety incidents</a> in remote consultations concluded that most are safe, and that the danger sits in the cases needing hands or tests. Its lead author was Dr Rebecca Payne, a name that returns below.",
+   "tr": "<strong>La videollamada o la llamada telefónica.</strong> En torno a seis de cada diez citas siguen siendo presenciales. Las citas en línea y por vídeo subieron hasta <a href=\"https://htn.co.uk/2026/06/10/1-2-million-increase-in-online-and-video-gp-appointments-delivered-in-april-2026/\" target=\"_blank\" rel=\"noopener\">algo menos de 3,5 millones en abril</a>, desde unos 2,3 millones un año antes. Te atiende un médico titulado que conoce tu historial y puede verte, aunque no tocarte. Un estudio británico de <a href=\"https://evidence.nihr.ac.uk/alert/how-to-make-remote-consultations-safer\" target=\"_blank\" rel=\"noopener\">95 incidentes de seguridad</a> en consultas a distancia concluyó que la mayoría son seguras y que el peligro está en los casos que necesitan manos o pruebas. Su autora principal fue la doctora Rebecca Payne, un nombre que reaparece más abajo."
+  },
+  {
+   "id": "47b1d58025",
+   "kind": "text",
+   "src": "<strong>The pharmacist.</strong> Since February 2024, Pharmacy First has let pharmacists in England treat seven common conditions, sore throat and earache among them, without a GP appointment. NHS England counts <a href=\"https://www.england.nhs.uk/2026/09/patients-to-get-quicker-treatment-for-migraines-acne-and-3-other-everyday-conditions-at-pharmacies/\" target=\"_blank\" rel=\"noopener\">14 million consultations</a> so far. What do we think of it? The idea is sound: a registered professional who can look at you in person, with uptake <a href=\"https://www.bennett.ox.ac.uk/blog/2026/07/researchers-use-opensafely-to-deliver-first-ever-large-scale-analysis-of-pharmacy-first-consultations-in-gp-clinical-systems/\" target=\"_blank\" rel=\"noopener\">highest in the most deprived fifth</a> of the country, where access is worst. The execution is shakier. The scheme is loaded onto a shrinking network, with <a href=\"https://www.pharmacy.biz/england-pharmacies-below-10000-report/\" target=\"_blank\" rel=\"noopener\">about 2,000 fewer pharmacies</a> than at the 2015 peak. Nobody has shown it frees GP time, and by January 2025 only about 36% of consultations had left clinical detail in the patient’s GP record. It is a good rung on a ladder asked to carry more than it was built for.",
+   "tr": "<strong>El farmacéutico.</strong> Desde febrero de 2024, el programa Pharmacy First permite a los farmacéuticos de Inglaterra tratar siete afecciones comunes, entre ellas el dolor de garganta y el de oído, sin cita con el médico. NHS England cuenta <a href=\"https://www.england.nhs.uk/2026/09/patients-to-get-quicker-treatment-for-migraines-acne-and-3-other-everyday-conditions-at-pharmacies/\" target=\"_blank\" rel=\"noopener\">14 millones de consultas</a> hasta ahora. ¿Qué nos parece? La idea es sólida: un profesional colegiado que puede verte en persona, con el uso <a href=\"https://www.bennett.ox.ac.uk/blog/2026/07/researchers-use-opensafely-to-deliver-first-ever-large-scale-analysis-of-pharmacy-first-consultations-in-gp-clinical-systems/\" target=\"_blank\" rel=\"noopener\">más alto en la quinta parte más desfavorecida</a> del país, donde el acceso es peor. La ejecución es más frágil. El programa se carga sobre una red que encoge, con <a href=\"https://www.pharmacy.biz/england-pharmacies-below-10000-report/\" target=\"_blank\" rel=\"noopener\">unas 2.000 farmacias menos</a> que en el máximo de 2015. Nadie ha demostrado que libere tiempo de los médicos y, en enero de 2025, solo alrededor del 36 % de las consultas había dejado datos clínicos en el historial del paciente. Es un buen peldaño en una escalera a la que se le pide cargar con más de aquello para lo que se construyó."
+  },
+  {
+   "id": "90dedca3ec",
+   "kind": "text",
+   "src": "Then there is the rung nobody built.",
+   "tr": "Y luego está el peldaño que nadie construyó."
+  },
+  {
+   "id": "c5e67221eb",
+   "kind": "text",
+   "src": "Six ways to ask about a symptom &middot; England",
+   "tr": "Seis formas de preguntar por un síntoma &middot; Inglaterra"
+  },
+  {
+   "id": "00ba9b14ee",
+   "kind": "text",
+   "src": "Our comparison, sources below",
+   "tr": "Comparación nuestra, fuentes más abajo"
+  },
+  {
+   "id": "59ad8eba9b",
+   "kind": "text",
+   "src": "Each step down removes something. <em>The last removes everything.</em>",
+   "tr": "Cada paso hacia abajo quita algo. <em>El último lo quita todo.</em>"
+  },
+  {
+   "id": "847c91ca62",
+   "kind": "attr:aria-label",
+   "src": "Comparison of six ways to ask about a symptom: who sees you, whether they are a registered professional, whether your GP record is updated, and how soon.",
+   "tr": "Comparación de seis formas de preguntar por un síntoma: quién te ve, si es un profesional colegiado, si se actualiza tu historial médico y con qué rapidez."
+  },
+  {
+   "id": "315bae6ef0",
+   "kind": "text",
+   "src": "Route",
+   "tr": "Vía"
+  },
+  {
+   "id": "21d901cc60",
+   "kind": "text",
+   "src": "Sees you",
+   "tr": "Te ve"
+  },
+  {
+   "id": "d21a90df91",
+   "kind": "text",
+   "src": "Registered professional",
+   "tr": "Profesional colegiado"
+  },
+  {
+   "id": "888cb4ff42",
+   "kind": "text",
+   "src": "Your GP record",
+   "tr": "Tu historial médico"
+  },
+  {
+   "id": "8a2e08bde9",
+   "kind": "text",
+   "src": "How soon",
+   "tr": "Con qué rapidez"
+  },
+  {
+   "id": "13811cce6f",
+   "kind": "text",
+   "src": "GP, in the room",
+   "tr": "Médico, en la sala"
+  },
+  {
+   "id": "8bce922b50",
+   "kind": "text",
+   "src": "Yes, and can examine",
+   "tr": "Sí, y puede explorarte"
+  },
+  {
+   "id": "85ada87ea7",
+   "kind": "text",
+   "src": "Yes",
+   "tr": "Sí"
+  },
+  {
+   "id": "b582fb2a0c",
+   "kind": "text",
+   "src": "Updated",
+   "tr": "Actualizado"
+  },
+  {
+   "id": "50d6ea4045",
+   "kind": "text",
+   "src": "45% same day",
+   "tr": "45 % el mismo día"
+  },
+  {
+   "id": "b700f61817",
+   "kind": "text",
+   "src": "Nurse, in the room",
+   "tr": "Enfermera, en la sala"
+  },
+  {
+   "id": "7683b9c2f2",
+   "kind": "text",
+   "src": "As above",
+   "tr": "Igual que arriba"
+  },
+  {
+   "id": "5ed4a4aa6e",
+   "kind": "text",
+   "src": "GP, by video",
+   "tr": "Médico, por vídeo"
+  },
+  {
+   "id": "857812384d",
+   "kind": "text",
+   "src": "On screen only",
+   "tr": "Solo en pantalla"
+  },
+  {
+   "id": "9839e1eb52",
+   "kind": "text",
+   "src": "GP, by phone",
+   "tr": "Médico, por teléfono"
+  },
+  {
+   "id": "3ae4607a80",
+   "kind": "text",
+   "src": "No",
+   "tr": "No"
+  },
+  {
+   "id": "360e888553",
+   "kind": "text",
+   "src": "Pharmacist",
+   "tr": "Farmacéutico"
+  },
+  {
+   "id": "c84fdd4fec",
+   "kind": "text",
+   "src": "Yes, in person",
+   "tr": "Sí, en persona"
+  },
+  {
+   "id": "2c9d7aa3b8",
+   "kind": "text",
+   "src": "Practice is told",
+   "tr": "Se avisa al centro de salud"
+  },
+  {
+   "id": "0020aecfdb",
+   "kind": "text",
+   "src": "No GP appointment needed",
+   "tr": "No hace falta cita con el médico"
+  },
+  {
+   "id": "6103726f58",
+   "kind": "text",
+   "src": "AI chatbot",
+   "tr": "Chatbot de IA"
+  },
+  {
+   "id": "3c97437b80",
+   "kind": "text",
+   "src": "Nothing",
+   "tr": "Nada"
+  },
+  {
+   "id": "fced3fbcc4",
+   "kind": "text",
+   "src": "Now, at any hour",
+   "tr": "Ahora, a cualquier hora"
+  },
+  {
+   "id": "428e1239fe",
+   "kind": "text",
+   "src": "Same-day share: <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">RCGP</a>, for all general practice appointments in England. Pharmacists must notify the practice when a GP referral is needed (<a href=\"https://pulsetoday.co.uk/news/clinical-areas/respiratory/only-8-of-pharmacy-first-patients-are-sent-back-to-general-practice-says-nhse\" target=\"_blank\" rel=\"noopener\">Pulse</a>). The professional registers are the GMC’s, the Nursing and Midwifery Council’s and the pharmacy regulators’. The chatbot row describes the general assistants, whose terms say they are not for diagnosis.",
+   "tr": "Porcentaje el mismo día: <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">RCGP</a>, para todas las citas de atención primaria en Inglaterra. Los farmacéuticos deben avisar al centro cuando hace falta derivar al médico (<a href=\"https://pulsetoday.co.uk/news/clinical-areas/respiratory/only-8-of-pharmacy-first-patients-are-sent-back-to-general-practice-says-nhse\" target=\"_blank\" rel=\"noopener\">Pulse</a>). Los registros profesionales son los del GMC (médicos), el Nursing and Midwifery Council (enfermería) y los reguladores de farmacia. La fila del chatbot describe a los asistentes generalistas, cuyas condiciones dicen que no sirven para diagnosticar."
+  },
+  {
+   "id": "2bcc1d678d",
+   "kind": "text",
+   "src": "The NHS has been teaching us to accept less than a doctor in a room. The chatbot is <em>the rung it never built</em>.",
+   "tr": "El NHS nos ha ido enseñando a aceptar menos que un médico en una sala. El chatbot es <em>el peldaño que nunca construyó</em>."
+  },
+  {
+   "id": "2303c39d2f",
+   "kind": "text",
+   "src": "That is the trade. Every NHS rung gives up some of the examination and keeps the accountability: a named professional, on a register, who can be struck off it, writing in a record your next clinician will read. The chatbot reverses the bargain. It keeps the convenience and gives up everything else.",
+   "tr": "Ese es el trato. Cada peldaño del NHS renuncia a una parte de la exploración y conserva la responsabilidad: un profesional con nombre, inscrito en un registro del que puede ser expulsado, que escribe en un historial que leerá el siguiente profesional que te atienda. El chatbot invierte el trato. Se queda con la comodidad y renuncia a todo lo demás."
+  },
+  {
+   "id": "bc192e25f8",
+   "kind": "text",
+   "src": "<strong>And it feels private</strong>, which may be its strongest pull of all. In the Pew survey, 18% of US adults use a chatbot for health questions they are uncomfortable raising with anyone. In <a href=\"https://yougov.com/en-gb/articles/55203-ai-is-becoming-part-of-uk-adults-health-information-journey\" target=\"_blank\" rel=\"noopener\">YouGov’s UK poll</a>, 22% named exploring a worry in private as an advantage and 21% named asking without feeling judged. The things people struggle to say across a reception desk, or to a clinician’s face, are easy to type alone before dawn. That matters, because embarrassment keeps people away from care, and a tool that gets someone to put the awkward thing into words has done some good.",
+   "tr": "<strong>Y da sensación de privacidad</strong>, que puede ser su mayor atractivo. En la encuesta de Pew, el 18 % de los adultos estadounidenses usa un chatbot para preguntas de salud que le incomoda plantear a cualquier persona. En la <a href=\"https://yougov.com/en-gb/articles/55203-ai-is-becoming-part-of-uk-adults-health-information-journey\" target=\"_blank\" rel=\"noopener\">encuesta británica de YouGov</a>, el 22 % citó como ventaja poder explorar una preocupación en privado y el 21 %, preguntar sin sentirse juzgado. Lo que cuesta decir en un mostrador de recepción, o a la cara de un profesional, es fácil de teclear a solas antes del amanecer. Eso importa, porque la vergüenza aleja a la gente de la atención sanitaria, y una herramienta que consigue que alguien ponga en palabras lo incómodo ha hecho algo bueno."
+  },
+  {
+   "id": "19f916f446",
+   "kind": "text",
+   "src": "of US adults take to a chatbot the health questions they are uncomfortable raising with anyone.",
+   "tr": "de los adultos estadounidenses lleva a un chatbot las preguntas de salud que le incomoda plantear a cualquier persona."
+  },
+  {
+   "id": "84c1088fe6",
+   "kind": "text",
+   "src": "Pew Research Center, June 2026 &middot; in the UK, 21% told YouGov the appeal is not feeling judged",
+   "tr": "Pew Research Center, junio de 2026 &middot; en el Reino Unido, el 21 % dijo a YouGov que el atractivo es no sentirse juzgado"
+  },
+  {
+   "id": "1daf1a6e50",
+   "kind": "text",
+   "src": "<mark class=\"hl\">Feeling private and being confidential are different things.</mark> What you tell a GP, a nurse or a pharmacist is covered by a professional duty of confidentiality. What you tell a chatbot is covered by a company’s privacy policy. OpenAI’s own chief executive, Sam Altman, <a href=\"https://techcrunch.com/2025/07/25/sam-altman-warns-theres-no-legal-confidentiality-when-using-chatgpt-as-a-therapist\" target=\"_blank\" rel=\"noopener\">said last year</a> that conversations with ChatGPT carry none of the legal privilege that protects what is said to a doctor or a therapist, and that the company could be required to hand them over in a lawsuit. In the King’s poll, 47% of the public were uncomfortable with identifiable NHS records being used to train AI. Many of the same people are typing their symptoms straight into one.",
+   "tr": "<mark class=\"hl\">Sentir que algo es privado y que sea confidencial son cosas distintas.</mark> Lo que le cuentas a un médico, a una enfermera o a un farmacéutico está amparado por un deber profesional de confidencialidad. Lo que le cuentas a un chatbot está amparado por la política de privacidad de una empresa. El propio consejero delegado de OpenAI, Sam Altman, <a href=\"https://techcrunch.com/2025/07/25/sam-altman-warns-theres-no-legal-confidentiality-when-using-chatgpt-as-a-therapist\" target=\"_blank\" rel=\"noopener\">dijo el año pasado</a> que las conversaciones con ChatGPT no tienen nada del secreto profesional que protege lo que se dice a un médico o a un terapeuta, y que la empresa podría verse obligada a entregarlas en un pleito. En la encuesta de King’s, al 47 % del público le incomodaba que se usaran historiales identificables del NHS para entrenar IA. Muchas de esas mismas personas teclean sus síntomas directamente en una."
+  },
+  {
+   "id": "03e54c1189",
+   "kind": "text",
+   "src": "It feels like a confessional. In law it is <span class=\"danger\">nothing of the kind</span>.",
+   "tr": "Parece un confesionario. Ante la ley, <span class=\"danger\">no lo es en absoluto</span>."
+  },
+  {
+   "id": "9bcf27b741",
+   "kind": "text",
+   "src": "How good are the answers? Better than you fear, worse than you think.",
+   "tr": "¿Qué tal son las respuestas? Mejores de lo que temes, peores de lo que crees."
+  },
+  {
+   "id": "f0439e562d",
+   "kind": "text",
+   "src": "The strongest test so far was run in Britain. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Oxford researchers</a> gave 1,298 UK adults one of ten medical scenarios and asked them to work out what might be wrong and what to do next. Some had a chatbot. The rest used whatever they normally would. The results appeared in Nature Medicine in February.",
+   "tr": "La prueba más sólida hasta la fecha se hizo en el Reino Unido. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Investigadores de Oxford</a> dieron a 1.298 adultos británicos uno de diez escenarios médicos y les pidieron averiguar qué podía pasar y qué hacer a continuación. Algunos tenían un chatbot. El resto usó lo que usaría normalmente. Los resultados se publicaron en Nature Medicine en febrero."
+  },
+  {
+   "id": "a6c05d637d",
+   "kind": "text",
+   "src": "The chatbot on its own",
+   "tr": "El chatbot por sí solo"
+  },
+  {
+   "id": "c1bd4ade88",
+   "kind": "text",
+   "src": "Named a relevant condition",
+   "tr": "Nombró una afección pertinente"
+  },
+  {
+   "id": "7b9de63bd1",
+   "kind": "text",
+   "src": "of cases, when the scenario was fed straight to the models.",
+   "tr": "de los casos, cuando el escenario se introducía directamente en los modelos."
+  },
+  {
+   "id": "5fe9474f40",
+   "kind": "text",
+   "src": "A person using the chatbot",
+   "tr": "Una persona usando el chatbot"
+  },
+  {
+   "id": "7af845d0a4",
+   "kind": "text",
+   "src": "of cases at most. The paper reports fewer than 34.5%.",
+   "tr": "de los casos como máximo. El artículo habla de menos del 34,5 %."
+  },
+  {
+   "id": "6a92bc263e",
+   "kind": "text",
+   "src": "Same software, same cases. <em>The conversation lost the diagnosis.</em>",
+   "tr": "El mismo software, los mismos casos. <em>El diagnóstico se perdió en la conversación.</em>"
+  },
+  {
+   "id": "832411adab",
+   "kind": "text",
+   "src": "Bean et al., Nature Medicine, 9 Feb 2026 &middot; 1,298 UK adults &middot; GPT-4o, Llama 3 and Command R+",
+   "tr": "Bean et al., Nature Medicine, 9 de febrero de 2026 &middot; 1.298 adultos británicos &middot; GPT-4o, Llama 3 y Command R+"
+  },
+  {
+   "id": "c7a95293da",
+   "kind": "text",
+   "src": "People with a chatbot did no better than the comparison group at choosing the right next step, and were worse at naming the condition. They did not know what to tell the machine, small changes in wording produced different answers, and the replies mixed good suggestions with bad in a list the user had to choose from. The clinician on that study was the same Dr Payne who examined remote GP appointments. Her verdict on the two is not the same.",
+   "tr": "Las personas con chatbot no eligieron mejor que el grupo de comparación el siguiente paso correcto, y nombraron peor la afección. No sabían qué contarle a la máquina, pequeños cambios de redacción producían respuestas distintas y las respuestas mezclaban sugerencias buenas y malas en una lista de la que el usuario tenía que elegir. La médica de ese estudio era la misma doctora Payne que examinó las citas a distancia. Su veredicto sobre ambas cosas no es el mismo."
+  },
+  {
+   "id": "b2874fa943",
+   "kind": "text",
+   "src": "University of Oxford &middot; news release",
+   "tr": "Universidad de Oxford &middot; nota de prensa"
+  },
+  {
+   "id": "7da6878ca5",
+   "kind": "text",
+   "src": "Dr Rebecca Payne, GP and study clinician",
+   "tr": "Dra. Rebecca Payne, médica de cabecera y clínica del estudio"
+  },
+  {
+   "id": "9611618354",
+   "kind": "text",
+   "src": "&hellip;AI just isn’t ready to take on the role of the physician.",
+   "tr": "&hellip;la IA sencillamente no está lista para asumir el papel del médico."
+  },
+  {
+   "id": "0b923b54b7",
+   "kind": "text",
+   "src": "From <a href=\"https://www.ox.ac.uk/news/2026-02-10-new-study-warns-risks-ai-chatbots-giving-medical-advice\" target=\"_blank\" rel=\"noopener\">the University of Oxford</a>, 10 Feb 2026, on the trial’s findings.",
+   "tr": "De <a href=\"https://www.ox.ac.uk/news/2026-02-10-new-study-warns-risks-ai-chatbots-giving-medical-advice\" target=\"_blank\" rel=\"noopener\">la Universidad de Oxford</a>, 10 de febrero de 2026, sobre los resultados del ensayo."
+  },
+  {
+   "id": "030defae82",
+   "kind": "text",
+   "src": "If you are sure your chatbot got it right last time, ask how you would know. In Pew’s survey 47% of people who use chatbots for health called the information extremely or very helpful, and only 5% found it little or no help. <mark class=\"hl\">Helpful is a feeling.</mark> The Oxford participants presumably felt helped as well.",
+   "tr": "Si estás seguro de que tu chatbot acertó la última vez, pregúntate cómo lo sabrías. En la encuesta de Pew, el 47 % de quienes usan chatbots para salud calificó la información de extremadamente útil o muy útil, y solo al 5 % le sirvió de poco o nada. <mark class=\"hl\">Útil es una sensación.</mark> Es de suponer que los participantes de Oxford también se sintieron ayudados."
+  },
+  {
+   "id": "3af9cf3db6",
+   "kind": "text",
+   "src": "The errors run in both directions, and both finish at the surgery door. A Mount Sinai team tested ChatGPT Health, OpenAI’s dedicated health product, on 60 scenarios and <a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">reported in Nature Medicine</a> that it under-triaged 51.6% of the emergencies, typically suggesting a doctor’s appointment within a day or two when the case called for A&amp;E. It over-triaged 64.8% of the minor cases, steering people to a doctor when care at home would have done. OpenAI replied that one-shot test cases are not how the product is meant to be used. ChatGPT Health was <a href=\"https://www.doctors.net.uk/news/chatgpt-health-likely-to-be-regulated-as-medical-device-in-the-uk\" target=\"_blank\" rel=\"noopener\">held back from the UK</a> at its January launch, though the ordinary chatbots answer the same questions here.",
+   "tr": "Los errores van en las dos direcciones, y ambos acaban en la puerta de la consulta. Un equipo de Mount Sinai probó ChatGPT Health, el producto específico de salud de OpenAI, con 60 escenarios e <a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">informó en Nature Medicine</a> de que infravaloró el 51,6 % de las emergencias; lo habitual fue sugerir una cita con el médico en uno o dos días cuando el caso pedía ir a urgencias. Sobrevaloró el 64,8 % de los casos leves, y encaminó hacia el médico a personas a las que les habría bastado con cuidarse en casa. OpenAI respondió que el producto no está pensado para usarse con casos de prueba de una sola pregunta. ChatGPT Health <a href=\"https://www.doctors.net.uk/news/chatgpt-health-likely-to-be-regulated-as-medical-device-in-the-uk\" target=\"_blank\" rel=\"noopener\">no se lanzó en el Reino Unido</a> en su estreno de enero, aunque los chatbots corrientes responden aquí a las mismas preguntas."
+  },
+  {
+   "id": "085b7fcdd0",
+   "kind": "text",
+   "src": "It is too cautious with the well and <span class=\"danger\">too relaxed</span> with the ill. Both mistakes land on <em>the same desk</em>.",
+   "tr": "Es demasiado prudente con los sanos y <span class=\"danger\">demasiado relajado</span> con los enfermos. Los dos errores acaban en <em>la misma mesa</em>."
+  },
+  {
+   "id": "0d327e0b1c",
+   "kind": "text",
+   "src": "The Royal College of GPs does not tell patients to stay away from it. Its objection is narrower, and aimed as much at the system as at the software.",
+   "tr": "El Royal College of GPs no les dice a los pacientes que se mantengan lejos. Su objeción es más concreta, y apunta tanto al sistema como al software."
+  },
+  {
+   "id": "84e44581b1",
+   "kind": "text",
+   "src": "Royal College of GPs &middot; statement",
+   "tr": "Royal College of GPs &middot; declaración"
+  },
+  {
+   "id": "89100167f7",
+   "kind": "text",
+   "src": "Prof Victoria Tzortziou Brown",
+   "tr": "Prof.ª Victoria Tzortziou Brown"
+  },
+  {
+   "id": "c2e4c2ec62",
+   "kind": "text",
+   "src": "Patients should not feel they have to rely on AI tools&hellip;",
+   "tr": "Los pacientes no deberían sentir que tienen que depender de herramientas de IA&hellip;"
+  },
+  {
+   "id": "b890c68933",
+   "kind": "text",
+   "src": "As reported by <a href=\"https://new.htworld.co.uk/news/ai/highly-concerning-poll-reveals-one-in-seven-preferring-ai-to-seeing-a-doctor-lead26/\" target=\"_blank\" rel=\"noopener\">Health Tech World</a>, May 2026, responding to the King’s poll.",
+   "tr": "Según informó <a href=\"https://new.htworld.co.uk/news/ai/highly-concerning-poll-reveals-one-in-seven-preferring-ai-to-seeing-a-doctor-lead26/\" target=\"_blank\" rel=\"noopener\">Health Tech World</a> en mayo de 2026, en respuesta a la encuesta de King’s."
+  },
+  {
+   "id": "f568f09913",
+   "kind": "text",
+   "src": "Who is checking the chatbot? Mostly, the chatbot’s owner.",
+   "tr": "¿Quién vigila al chatbot? Sobre todo, el dueño del chatbot."
+  },
+  {
+   "id": "530d11e5bc",
+   "kind": "text",
+   "src": "A GP who gives dangerous advice answers to the General Medical Council. A nurse answers to the Nursing and Midwifery Council and a pharmacist to the pharmacy regulator. The assistants now fielding Britain’s symptoms answer to their makers’ terms of service, and the controls are getting quieter.",
+   "tr": "Un médico de cabecera que da un consejo peligroso responde ante el General Medical Council. Una enfermera responde ante el Nursing and Midwifery Council y un farmacéutico, ante el regulador de farmacia. Los asistentes que hoy reciben los síntomas del Reino Unido responden ante las condiciones de servicio de sus fabricantes, y los controles son cada vez más discretos."
+  },
+  {
+   "id": "0ae713b2a7",
+   "kind": "text",
+   "src": "Stanford researchers put 500 health questions to 15 models from OpenAI, Anthropic, Google, xAI and DeepSeek released since 2022. In 2022, <a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">more than 26% of answers</a> carried a warning that the AI was not qualified to give medical advice. By 2025 it was fewer than 1%. The paper is a preprint and has not been peer reviewed. Asked about it, OpenAI pointed to terms that make the user responsible, and Anthropic said its model is trained to be cautious about medical claims.",
+   "tr": "Investigadores de Stanford plantearon 500 preguntas de salud a 15 modelos de OpenAI, Anthropic, Google, xAI y DeepSeek lanzados desde 2022. En 2022, <a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">más del 26 % de las respuestas</a> llevaba una advertencia de que la IA no estaba cualificada para dar consejo médico. En 2025 era menos del 1 %. El artículo es una prepublicación y no ha pasado revisión por pares. Preguntada al respecto, OpenAI remitió a unas condiciones que hacen responsable al usuario, y Anthropic dijo que su modelo está entrenado para ser prudente con las afirmaciones médicas."
+  },
+  {
+   "id": "492c3a3b55",
+   "kind": "text",
+   "src": "The share of AI health answers that warned the reader it was no doctor, 2022 to 2025.",
+   "tr": "La proporción de respuestas de IA sobre salud que advertía al lector de que no era un médico, de 2022 a 2025."
+  },
+  {
+   "id": "3cdb646503",
+   "kind": "text",
+   "src": "Stanford preprint, 15 models, via MIT Technology Review &middot; not peer reviewed",
+   "tr": "Prepublicación de Stanford, 15 modelos, vía MIT Technology Review &middot; sin revisión por pares"
+  },
+  {
+   "id": "3ff5242e29",
+   "kind": "text",
+   "src": "Nor do the models often decline. In a <a href=\"https://www.cidrap.umn.edu/misc-emerging-topics/ai-chatbots-provide-poor-answers-medical-questions-half-time-study-finds\" target=\"_blank\" rel=\"noopener\">BMJ Open study</a> led from UCLA, five popular chatbots were asked 250 questions on topics chosen because misinformation is common there: cancer, vaccines, stem cells, nutrition and sports performance. The researchers rated 49.6% of the answers problematic and 19.6% highly so. The chatbots refused two questions out of 250.",
+   "tr": "Los modelos tampoco suelen negarse. En un <a href=\"https://www.cidrap.umn.edu/misc-emerging-topics/ai-chatbots-provide-poor-answers-medical-questions-half-time-study-finds\" target=\"_blank\" rel=\"noopener\">estudio de BMJ Open</a> dirigido desde la UCLA, se hicieron a cinco chatbots populares 250 preguntas sobre temas elegidos porque en ellos abunda la desinformación: cáncer, vacunas, células madre, nutrición y rendimiento deportivo. Los investigadores calificaron de problemático el 49,6 % de las respuestas y de muy problemático el 19,6 %. Los chatbots rechazaron dos preguntas de 250."
+  },
+  {
+   "id": "920468ad84",
+   "kind": "text",
+   "src": "The companies’ own rules read more strictly than their products behave. OpenAI’s usage policy bars <a href=\"https://www.tomsguide.com/ai/chatgpt/chatgpt-will-still-offer-medical-and-legal-advice-despite-what-rumors-suggest\" target=\"_blank\" rel=\"noopener\">“tailored advice that requires a license”</a>, medical advice included, yet its head of health AI said last year that model behaviour was unchanged. In Britain the government has <a href=\"https://www.gov.uk/government/publications/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare\" target=\"_blank\" rel=\"noopener\">accepted all 44 recommendations</a> of its commission on regulating AI in healthcare, with a consultation on how to classify such products due by spring 2027. Until then, whether a general chatbot giving symptom advice is a medical product sits unanswered.",
+   "tr": "Las normas de las propias empresas suenan más estrictas de lo que se comportan sus productos. La política de uso de OpenAI prohíbe el <a href=\"https://www.tomsguide.com/ai/chatgpt/chatgpt-will-still-offer-medical-and-legal-advice-despite-what-rumors-suggest\" target=\"_blank\" rel=\"noopener\">«asesoramiento personalizado que requiera una licencia»</a>, incluido el médico, y sin embargo su responsable de IA para salud dijo el año pasado que el comportamiento del modelo no había cambiado. En el Reino Unido, el Gobierno ha <a href=\"https://www.gov.uk/government/publications/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare\" target=\"_blank\" rel=\"noopener\">aceptado las 44 recomendaciones</a> de su comisión sobre la regulación de la IA en la sanidad, con una consulta sobre cómo clasificar estos productos prevista para antes de la primavera de 2027. Hasta entonces, la cuestión de si un chatbot generalista que aconseja sobre síntomas es un producto sanitario sigue sin respuesta."
+  },
+  {
+   "id": "83e3530241",
+   "kind": "text",
+   "src": "That is where the danger lies. <mark class=\"hl\">Chatbots are often right, but their mistakes fall on nobody.</mark> One user in five in the King’s poll skipped professional care on a chatbot’s word. If a GP surgery produced that figure there would be an inquiry.",
+   "tr": "Ahí está el peligro. <mark class=\"hl\">Los chatbots aciertan a menudo, pero sus errores no recaen sobre nadie.</mark> Uno de cada cinco usuarios de la encuesta de King’s se saltó la atención profesional por lo que le dijo un chatbot. Si esa cifra la produjera un centro de salud, habría una investigación."
+  },
+  {
+   "id": "ad2f4606f7",
+   "kind": "text",
+   "src": "The race to be your doctor.",
+   "tr": "La carrera por ser tu médico."
+  },
+  {
+   "id": "3cdc7726e4",
+   "kind": "text",
+   "src": "While regulators deliberate, the industry is sprinting. In the first three months of this year five of the largest AI companies each launched a dedicated health product: ChatGPT Health from OpenAI, Claude for Healthcare from Anthropic, Health AI from Amazon, Copilot Health from Microsoft and Perplexity Health. All five connect to medical records and to wearables, <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">a privacy analysis for the IAPP</a> noted in April, and at that point all five were on offer in the United States alone.",
+   "tr": "Mientras los reguladores deliberan, el sector esprinta. En los tres primeros meses de este año, cinco de las mayores empresas de IA lanzaron cada una un producto específico de salud: ChatGPT Health, de OpenAI; Claude for Healthcare, de Anthropic; Health AI, de Amazon; Copilot Health, de Microsoft, y Perplexity Health. Los cinco se conectan a los historiales médicos y a los dispositivos ponibles, señaló en abril <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">un análisis de privacidad para la IAPP</a>, y en ese momento los cinco se ofrecían solo en Estados Unidos."
+  },
+  {
+   "id": "d34057b7ed",
+   "kind": "text",
+   "src": "Dedicated health products from AI companies &middot; launches, 2026",
+   "tr": "Productos específicos de salud de empresas de IA &middot; lanzamientos, 2026"
+  },
+  {
+   "id": "24f572023c",
+   "kind": "text",
+   "src": "IAPP, April 2026",
+   "tr": "IAPP, abril de 2026"
+  },
+  {
+   "id": "ffd5004450",
+   "kind": "text",
+   "src": "Five launches in ten weeks. <em>All five opened in America only.</em>",
+   "tr": "Cinco lanzamientos en diez semanas. <em>Los cinco se estrenaron solo en Estados Unidos.</em>"
+  },
+  {
+   "id": "ee493c0814",
+   "kind": "attr:aria-label",
+   "src": "Launch dates in 2026 of five dedicated AI health products, all available only in the United States at launch: ChatGPT Health, 7 January. Claude for Healthcare, 11 January. Amazon Health AI, 22 January. Microsoft Copilot Health, 12 March. Perplexity Health, 19 March. A sixth lane, a general AI doctor deployed across a UK region, is empty.",
+   "tr": "Fechas de lanzamiento en 2026 de cinco productos específicos de salud con IA, todos disponibles solo en Estados Unidos en su estreno: ChatGPT Health, 7 de enero. Claude for Healthcare, 11 de enero. Amazon Health AI, 22 de enero. Microsoft Copilot Health, 12 de marzo. Perplexity Health, 19 de marzo. Un sexto carril, el de un médico de IA generalista desplegado en una región del Reino Unido, está vacío."
+  },
+  {
+   "id": "adfe86a3fe",
+   "kind": "text",
+   "src": "Jan",
+   "tr": "Ene"
+  },
+  {
+   "id": "5c8b7ec79c",
+   "kind": "text",
+   "src": "Feb",
+   "tr": "Feb"
+  },
+  {
+   "id": "3052862fd6",
+   "kind": "text",
+   "src": "Mar",
+   "tr": "Mar"
+  },
+  {
+   "id": "b24d97479b",
+   "kind": "text",
+   "src": "ChatGPT Health<small>OpenAI &middot; 7 Jan</small>",
+   "tr": "ChatGPT Health<small>OpenAI &middot; 7 ene</small>"
+  },
+  {
+   "id": "6e38f034d5",
+   "kind": "text",
+   "src": "US only",
+   "tr": "Solo EE. UU."
+  },
+  {
+   "id": "16d77f7cba",
+   "kind": "text",
+   "src": "Claude for Healthcare<small>Anthropic &middot; 11 Jan</small>",
+   "tr": "Claude for Healthcare<small>Anthropic &middot; 11 ene</small>"
+  },
+  {
+   "id": "4662c58548",
+   "kind": "text",
+   "src": "Health AI<small>Amazon &middot; 22 Jan</small>",
+   "tr": "Health AI<small>Amazon &middot; 22 ene</small>"
+  },
+  {
+   "id": "5bbc1adab6",
+   "kind": "text",
+   "src": "Copilot Health<small>Microsoft &middot; 12 Mar</small>",
+   "tr": "Copilot Health<small>Microsoft &middot; 12 mar</small>"
+  },
+  {
+   "id": "148c383231",
+   "kind": "text",
+   "src": "Perplexity Health<small>Perplexity &middot; 19 Mar</small>",
+   "tr": "Perplexity Health<small>Perplexity &middot; 19 mar</small>"
+  },
+  {
+   "id": "3cbd8b73a6",
+   "kind": "text",
+   "src": "A general AI doctor<small>across a UK council area, region or nation</small>",
+   "tr": "Un médico de IA generalista<small>en un municipio, una región o una nación del Reino Unido</small>"
+  },
+  {
+   "id": "5c873641d1",
+   "kind": "text",
+   "src": "No entrant",
+   "tr": "Nadie"
+  },
+  {
+   "id": "b76044df33",
+   "kind": "text",
+   "src": "Launch dates and availability as reported by <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">the IAPP, 15 Apr 2026</a>; availability may have changed since. The empty lane is our finding from the sources in this piece and is no official count.",
+   "tr": "Fechas de lanzamiento y disponibilidad según <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">la IAPP, 15 de abril de 2026</a>; la disponibilidad puede haber cambiado desde entonces. El carril vacío es una conclusión nuestra a partir de las fuentes de este artículo y no es un recuento oficial."
+  },
+  {
+   "id": "2eae8adb80",
+   "kind": "text",
+   "src": "The ambition runs well past answering questions. Microsoft says a research system of its own <a href=\"https://microsoft.ai/news/the-path-to-medical-superintelligence/\" target=\"_blank\" rel=\"noopener\">correctly diagnosed 85.5%</a> of 304 difficult cases from the New England Journal of Medicine, where 21 experienced doctors averaged 20%. Read the small print. The doctors worked without colleagues, books or software, the cases were unusual ones, and on Microsoft’s own account the work was neither peer reviewed nor approved for clinical use. The direction is plain all the same. These companies are building something curated, joined to your records, that behaves far more like an appointment than a search box. It is a space race, and the prize is the first consultation.",
+   "tr": "La ambición va mucho más allá de responder preguntas. Microsoft dice que un sistema de investigación propio <a href=\"https://microsoft.ai/news/the-path-to-medical-superintelligence/\" target=\"_blank\" rel=\"noopener\">diagnosticó correctamente el 85,5 %</a> de 304 casos difíciles del New England Journal of Medicine, en los que 21 médicos con experiencia lograron una media del 20 %. Lee la letra pequeña. Los médicos trabajaron sin colegas, libros ni software, los casos eran poco habituales y, según la propia Microsoft, el trabajo no había pasado revisión por pares ni estaba aprobado para uso clínico. Aun así, la dirección está clara. Estas empresas están construyendo algo cuidado, unido a tus historiales, que se comporta mucho más como una cita que como un buscador. Es una carrera espacial, y el premio es la primera consulta."
+  },
+  {
+   "id": "50d098e142",
+   "kind": "text",
+   "src": "Britain has watched this race before. In 2018 Babylon Health announced that its chatbot had outscored doctors on a medical exam; the Lancet <a href=\"https://theweek.com/uk/health/babylon-health-the-failed-ai-wonder-app-that-dazzled-politicians\" target=\"_blank\" rel=\"noopener\">found no evidence</a> that it performed better than a doctor. Its GP at Hand service grew to about 100,000 NHS patients and the company listed in New York at $4.2bn in 2021. Two years later its UK assets were sold for £500,000.",
+   "tr": "El Reino Unido ya ha visto esta carrera. En 2018, Babylon Health anunció que su chatbot había superado a los médicos en un examen de medicina; The Lancet <a href=\"https://theweek.com/uk/health/babylon-health-the-failed-ai-wonder-app-that-dazzled-politicians\" target=\"_blank\" rel=\"noopener\">no halló pruebas</a> de que rindiera mejor que un médico. Su servicio GP at Hand llegó a unos 100.000 pacientes del NHS y la empresa salió a bolsa en Nueva York con una valoración de 4.200 millones de dólares en 2021. Dos años después, sus activos británicos se vendieron por 500.000 libras."
+  },
+  {
+   "id": "fbf82a141c",
+   "kind": "text",
+   "src": "What has reached British patients since is narrow. Flok Health’s AI physiotherapist is <a href=\"https://www.buildingbetterhealthcare.com/uk-s-first-ai-powered-physiotherapy-clinic-expands-across\" target=\"_blank\" rel=\"noopener\">open to more than 2.4 million patients</a> across eleven NHS areas, for back pain and other muscle and joint problems only. NHS England’s triage tool, described below, is promised to <a href=\"https://www.nursinginpractice.com/latest-news/ai-triage-tool-to-help-general-practice-access-to-begin-rollout-in-next-12-months/\" target=\"_blank\" rel=\"noopener\">more than 200,000 patients</a> in its first year and will sort them, not treat them. We could find no general AI doctor, one that takes any symptom and returns directed medical advice, deployed across a single UK council area, region or nation.",
+   "tr": "Lo que ha llegado desde entonces a los pacientes británicos es limitado. El fisioterapeuta de IA de Flok Health está <a href=\"https://www.buildingbetterhealthcare.com/uk-s-first-ai-powered-physiotherapy-clinic-expands-across\" target=\"_blank\" rel=\"noopener\">abierto a más de 2,4 millones de pacientes</a> en once áreas del NHS, solo para el dolor de espalda y otros problemas musculares y articulares. La herramienta de triaje de NHS England, descrita más abajo, está prometida para <a href=\"https://www.nursinginpractice.com/latest-news/ai-triage-tool-to-help-general-practice-access-to-begin-rollout-in-next-12-months/\" target=\"_blank\" rel=\"noopener\">más de 200.000 pacientes</a> en su primer año y los clasificará, no los tratará. No hemos encontrado ningún médico de IA generalista, que acepte cualquier síntoma y devuelva un consejo médico dirigido, desplegado en un solo municipio, región o nación del Reino Unido."
+  },
+  {
+   "id": "236dc956db",
+   "kind": "text",
+   "src": "general AI doctors deployed across a UK council area, region or nation, as far as we could find.",
+   "tr": "médicos de IA generalistas desplegados en un municipio, una región o una nación del Reino Unido, hasta donde hemos podido averiguar."
+  },
+  {
+   "id": "1b58648ec1",
+   "kind": "text",
+   "src": "Our finding from the sources in this piece, December 2026 &middot; no official count exists",
+   "tr": "Conclusión nuestra a partir de las fuentes de este artículo, diciembre de 2026 &middot; no existe un recuento oficial"
+  },
+  {
+   "id": "a6aeb4f77c",
+   "kind": "text",
+   "src": "So the companies racing to be your doctor are, for now, racing somewhere else. What Britain has in their place is the general chatbot, with no health product wrapped around it, taking the same questions anyway.",
+   "tr": "Así que las empresas que compiten por ser tu médico, por ahora, compiten en otra parte. Lo que el Reino Unido tiene en su lugar es el chatbot generalista, sin ningún producto de salud a su alrededor, que recibe las mismas preguntas de todos modos."
+  },
+  {
+   "id": "61c4484979",
+   "kind": "text",
+   "src": "Closer in the back office than at the front desk. A survey of 2,108 GPs by the <a href=\"https://www.rcgp.org.uk/News/Over-one-in-four-gps-use-ai\" target=\"_blank\" rel=\"noopener\">Royal College and the Nuffield Trust</a> found 28% using AI tools at work, mostly for notes and paperwork, and 84% worried about the lack of regulatory oversight.",
+   "tr": "Más cerca en la trastienda que en el mostrador. Una encuesta a 2.108 médicos de cabecera del <a href=\"https://www.rcgp.org.uk/News/Over-one-in-four-gps-use-ai\" target=\"_blank\" rel=\"noopener\">Royal College y el Nuffield Trust</a> halló que el 28 % usa herramientas de IA en el trabajo, sobre todo para notas y papeleo, y que al 84 % le preocupa la falta de supervisión regulatoria."
+  },
+  {
+   "id": "df49a932a7",
+   "kind": "text",
+   "src": "What is coming to patients in England is triage. A tool called My NHS GP, inside the NHS App, asks questions and routes people to a GP, a pharmacy, A&amp;E or self-care. It was piloted at a four-site practice in Sussex with 23,000 patients, where phone waits fell 29%, and <a href=\"https://www.pulsetoday.co.uk/news/technology/nhs-england-to-speed-up-rollout-of-app-ai-triage-tool-to-reduce-gp-demand/\" target=\"_blank\" rel=\"noopener\">Pulse reports</a> it is due to reach every App user by April 2028. It sorts the queue and it neither diagnoses nor prescribes. Pulse also notes that NHS England has not published how many patients used it, or whether workload fell.",
+   "tr": "Lo que va a llegar a los pacientes en Inglaterra es el triaje. Una herramienta llamada My NHS GP, dentro de la aplicación del NHS, hace preguntas y encamina a la gente a un médico, una farmacia, urgencias o el autocuidado. Se probó en un centro de salud de Sussex con cuatro sedes y 23.000 pacientes, donde las esperas al teléfono bajaron un 29 %, y <a href=\"https://www.pulsetoday.co.uk/news/technology/nhs-england-to-speed-up-rollout-of-app-ai-triage-tool-to-reduce-gp-demand/\" target=\"_blank\" rel=\"noopener\">Pulse informa</a> de que debe llegar a todos los usuarios de la aplicación antes de abril de 2028. Ordena la cola y no diagnostica ni receta. Pulse señala también que NHS England no ha publicado cuántos pacientes la usaron ni si bajó la carga de trabajo."
+  },
+  {
+   "id": "549aa6efbd",
+   "kind": "text",
+   "src": "The boldest experiments are abroad, and each has a human hand on it. In Utah a company called Doctronic may let AI renew repeat prescriptions for about 190 medicines. Of 2,317 requests it completed fewer than 600 by AI, <a href=\"https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics\" target=\"_blank\" rel=\"noopener\">according to KUER</a>, and in most cases clinicians still review before anything is issued.",
+   "tr": "Los experimentos más audaces están en el extranjero, y en todos hay una mano humana. En Utah, una empresa llamada Doctronic puede dejar que la IA renueve recetas de repetición de unos 190 medicamentos. De 2.317 solicitudes, completó menos de 600 con IA, <a href=\"https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics\" target=\"_blank\" rel=\"noopener\">según KUER</a>, y en la mayoría de los casos los clínicos siguen revisando antes de emitir nada."
+  },
+  {
+   "id": "244925db24",
+   "kind": "text",
+   "src": "Other countries are further down the road as patients. A Boston Consulting Group survey of 15 countries, <a href=\"https://www.theweek.in/news/health/2026/04/30/85-indians-already-using-ai-for-health-but-are-the-systems-ready.html\" target=\"_blank\" rel=\"noopener\">reported in April</a>, put the share who had used AI for their own health at 85% in India and 67% in Brazil, against 43% in the UK. In the US, <a href=\"https://www.norc.org/research/library/one-year-later-use-of-ai-for-health-information-jumps.html\" target=\"_blank\" rel=\"noopener\">NORC found</a> use among the over-60s went from 16% to 44% in a single year, and Americans with no regular doctor were more than twice as likely to trust AI over health professionals. <mark class=\"hl\">The less access people have, the more they lean on the machine.</mark>",
+   "tr": "Otros países van más adelantados como pacientes. Una encuesta de Boston Consulting Group en 15 países, <a href=\"https://www.theweek.in/news/health/2026/04/30/85-indians-already-using-ai-for-health-but-are-the-systems-ready.html\" target=\"_blank\" rel=\"noopener\">publicada en abril</a>, situó el porcentaje de quienes habían usado la IA para su propia salud en el 85 % en la India y el 67 % en Brasil, frente al 43 % en el Reino Unido. En EE. UU., <a href=\"https://www.norc.org/research/library/one-year-later-use-of-ai-for-health-information-jumps.html\" target=\"_blank\" rel=\"noopener\">NORC halló</a> que el uso entre los mayores de 60 años pasó del 16 % al 44 % en un solo año, y que los estadounidenses sin médico habitual tenían más del doble de probabilidades de fiarse de la IA antes que de los profesionales sanitarios. <mark class=\"hl\">Cuanto menos acceso tiene la gente, más se apoya en la máquina.</mark>"
+  },
+  {
+   "id": "fe55522889",
+   "kind": "text",
+   "src": "So are GP surgeries about to be run by bots? No. The official version is years off and will arrive wrapped in regulation. The unofficial version is already open and has no waiting list, and 15% of UK adults have used it in place of the practice.",
+   "tr": "Entonces, ¿están los centros de salud a punto de ser gestionados por bots? No. La versión oficial tardará años y llegará envuelta en regulación. La versión no oficial ya está abierta, no tiene lista de espera, y el 15 % de los adultos británicos la ha usado en lugar del centro de salud."
+  },
+  {
+   "id": "f039bc4216",
+   "kind": "text",
+   "src": "If that makes you angry, good. Decide who you are angry with: the machine for answering, or the system that left the question hanging before dawn. Then say so.",
+   "tr": "Si eso te enfada, bien. Decide con quién estás enfadado: con la máquina por responder o con el sistema que dejó la pregunta en el aire antes del amanecer. Y luego dilo."
+  },
+  {
+   "id": "fa9ff71ccd",
+   "kind": "text",
+   "src": "We are arguing about whether to let AI into the surgery. It is already taking <em>the first question from one adult in seven</em>, and nobody commissioned it.",
+   "tr": "Estamos discutiendo si dejar entrar a la IA en la consulta. Ya está recibiendo <em>la primera pregunta de uno de cada siete adultos</em>, y nadie se lo encargó."
+  },
+  {
+   "id": "ec00d43e9b",
+   "kind": "text",
+   "src": "Your turn &middot; pick a side",
+   "tr": "Tu turno &middot; elige bando"
+  },
+  {
+   "id": "f0bada2406",
+   "kind": "text",
+   "src": "Three claims. <em>Whichever side you take, we will argue back.</em>",
+   "tr": "Tres afirmaciones. <em>Elijas el bando que elijas, te llevaremos la contraria.</em>"
+  },
+  {
+   "id": "db22171939",
+   "kind": "text",
+   "src": "Nothing is counted or sent with your name on it. Each answer is met with the strongest evidence in this piece against it.",
+   "tr": "No se cuenta ni se envía nada con tu nombre. A cada respuesta le oponemos la prueba más sólida de este artículo en su contra."
+  },
+  {
+   "id": "d441f9142d",
+   "kind": "text",
+   "src": "If the chatbot is kinder, quicker and awake at five in the morning, nobody has the right to tell you not to use it.",
+   "tr": "Si el chatbot es más amable, más rápido y está despierto a las cinco de la mañana, nadie tiene derecho a decirte que no lo uses."
+  },
+  {
+   "id": "2cb1006538",
+   "kind": "attr:aria-label",
+   "src": "Your view on claim 1",
+   "tr": "Tu opinión sobre la afirmación 1"
+  },
+  {
+   "id": "7136987983",
+   "kind": "text",
+   "src": "Agree",
+   "tr": "De acuerdo"
+  },
+  {
+   "id": "4b52b00cd2",
+   "kind": "text",
+   "src": "Disagree",
+   "tr": "En desacuerdo"
+  },
+  {
+   "id": "fd9887e205",
+   "kind": "text",
+   "src": "If you agree",
+   "tr": "Si estás de acuerdo"
+  },
+  {
+   "id": "5f1187556c",
+   "kind": "text",
+   "src": "Then own the trade. In the King’s poll one user in five skipped professional care on a chatbot’s word, and when the answer is wrong there is no register to strike anyone from.",
+   "tr": "Entonces asume el trato. En la encuesta de King’s, uno de cada cinco usuarios se saltó la atención profesional por lo que le dijo un chatbot, y cuando la respuesta es errónea no hay registro del que expulsar a nadie."
+  },
+  {
+   "id": "9243bac00c",
+   "kind": "text",
+   "src": "If you disagree",
+   "tr": "Si no estás de acuerdo"
+  },
+  {
+   "id": "bfe55a22ec",
+   "kind": "text",
+   "src": "Then explain the queue. More than four in ten patients did not find it easy to get through to their practice by phone, and 39% of chatbot users were not sure they were ill enough to bother a GP.",
+   "tr": "Entonces explica la cola. A más de cuatro de cada diez pacientes no les resultó fácil contactar por teléfono con su centro de salud, y el 39 % de los usuarios de chatbots no estaba seguro de estar lo bastante enfermo como para molestar a un médico."
+  },
+  {
+   "id": "01199f1c09",
+   "kind": "text",
+   "src": "A chatbot that answers symptom questions should be regulated like a medical product, even if that means it stops answering.",
+   "tr": "Un chatbot que responde a preguntas sobre síntomas debería regularse como un producto sanitario, aunque eso signifique que deje de responder."
+  },
+  {
+   "id": "685d8636ee",
+   "kind": "attr:aria-label",
+   "src": "Your view on claim 2",
+   "tr": "Tu opinión sobre la afirmación 2"
+  },
+  {
+   "id": "58f66c1738",
+   "kind": "text",
+   "src": "Then say who loses first. People lean on AI most where care is hardest to reach: Americans with no regular doctor were more than twice as likely to trust it over health professionals.",
+   "tr": "Entonces di quién pierde primero. La gente se apoya más en la IA allí donde la atención es más difícil de alcanzar: los estadounidenses sin médico habitual tenían más del doble de probabilidades de fiarse de ella antes que de los profesionales sanitarios."
+  },
+  {
+   "id": "6fdd9b00b4",
+   "kind": "text",
+   "src": "Then say who is accountable. Warnings on AI health answers fell from 26% to under 1% in three years. A GP, a nurse and a pharmacist can each be struck off. A chatbot cannot.",
+   "tr": "Entonces di quién responde. Las advertencias en las respuestas de IA sobre salud cayeron del 26 % a menos del 1 % en tres años. A un médico, a una enfermera y a un farmacéutico se les puede expulsar del registro. A un chatbot, no."
+  },
+  {
+   "id": "e5c3773672",
+   "kind": "text",
+   "src": "Telling a machine what you cannot say to a person is progress.",
+   "tr": "Contarle a una máquina lo que no puedes decirle a una persona es un avance."
+  },
+  {
+   "id": "f14f57ea7a",
+   "kind": "attr:aria-label",
+   "src": "Your view on claim 3",
+   "tr": "Tu opinión sobre la afirmación 3"
+  },
+  {
+   "id": "7112ffd94c",
+   "kind": "text",
+   "src": "It feels private. It is covered by a privacy policy, not by a duty of confidentiality, and OpenAI’s own chief executive has said those conversations carry no legal privilege.",
+   "tr": "Da sensación de privacidad. Está amparado por una política de privacidad, no por un deber de confidencialidad, y el propio consejero delegado de OpenAI ha dicho que esas conversaciones no gozan de secreto profesional."
+  },
+  {
+   "id": "bf0fd57a4b",
+   "kind": "text",
+   "src": "Embarrassment keeps people away from care. Nearly one in five American adults take to a chatbot what they cannot raise with anyone. A tool that gets the awkward thing into words has done some good.",
+   "tr": "La vergüenza aleja a la gente de la atención sanitaria. Casi uno de cada cinco adultos estadounidenses lleva a un chatbot lo que no puede plantear a nadie. Una herramienta que consigue poner en palabras lo incómodo ha hecho algo bueno."
+  },
+  {
+   "id": "f725342c9a",
+   "kind": "text",
+   "src": "Copy my verdict to share",
+   "tr": "Copiar mi veredicto para compartirlo"
+  },
+  {
+   "id": "8adc6ebac8",
+   "kind": "attr:aria-label",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "799d1e5541",
+   "kind": "text",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "2f778f7242",
+   "kind": "text",
+   "src": "Judge the chatbot by what it cannot see. <em>Then choose who decides.</em>",
+   "tr": "Juzga al chatbot por lo que no puede ver. <em>Luego elige quién decide.</em>"
+  },
+  {
+   "id": "c094e78d14",
+   "kind": "text",
+   "src": "01 &middot; At home",
+   "tr": "01 &middot; En casa"
+  },
+  {
+   "id": "c5e957d40e",
+   "kind": "text",
+   "src": "Use the chatbot to get your account straight: what started when, what you have taken, what you want to ask. <strong>For the decision itself the NHS route is 111, a pharmacist or your practice</strong>, and 999 in an emergency.",
+   "tr": "Usa el chatbot para ordenar tu relato: qué empezó y cuándo, qué has tomado, qué quieres preguntar. <strong>Para la decisión en sí, la vía del NHS es el 111, un farmacéutico o tu centro de salud</strong>, y el 999 en una emergencia. Fuera del Reino Unido, usa los servicios equivalentes de tu país."
+  },
+  {
+   "id": "5c78ba2102",
+   "kind": "text",
+   "src": "02 &middot; At the counter",
+   "tr": "02 &middot; En el mostrador"
+  },
+  {
+   "id": "96a1063bc8",
+   "kind": "text",
+   "src": "<strong>Ask what the chatbot said.</strong> One user in five has skipped care on its word. In the practice or behind the pharmacy counter, what a patient was told before they arrived is now part of the history.",
+   "tr": "<strong>Pregunta qué dijo el chatbot.</strong> Uno de cada cinco usuarios se ha saltado la atención por lo que le dijo. En la consulta o tras el mostrador de la farmacia, lo que le dijeron al paciente antes de llegar forma ya parte de la historia clínica."
+  },
+  {
+   "id": "36919c42b1",
+   "kind": "text",
+   "src": "03 &middot; For regulators",
+   "tr": "03 &middot; Para los reguladores"
+  },
+  {
+   "id": "9294d9e3fb",
+   "kind": "text",
+   "src": "<strong>Decide whether a chatbot that answers symptom questions is a medical product.</strong> The consultation is due by spring 2027. In the King’s poll 76% of the public wanted AI in care approved and regulated, even if that takes longer.",
+   "tr": "<strong>Decidid si un chatbot que responde a preguntas sobre síntomas es un producto sanitario.</strong> La consulta está prevista para antes de la primavera de 2027. En la encuesta de King’s, el 76 % del público quería que la IA en la atención sanitaria estuviera aprobada y regulada, aunque eso lleve más tiempo."
+  },
+  {
+   "id": "eb5009e598",
+   "kind": "attr:aria-label",
+   "src": "Read next",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "b52443b318",
+   "kind": "text",
+   "src": "Read next &middot; Issue 026 &middot; 15 min read",
+   "tr": "Sigue leyendo &middot; Número 026 &middot; 15 min de lectura"
+  },
+  {
+   "id": "d82af63540",
+   "kind": "text",
+   "src": "The voice on the phone was your son&#x27;s, and it wasn&#x27;t your son",
+   "tr": "La voz al teléfono era la de tu hijo, y no era tu hijo"
+  },
+  {
+   "id": "139e597544",
+   "kind": "text",
+   "src": "AI has removed the spelling mistakes and odd accents we used to spot scams by. Britain lost £1.28bn to fraud in 2025. What to do tonight.",
+   "tr": "La IA ha eliminado las faltas de ortografía y los acentos raros con los que detectábamos las estafas. El Reino Unido perdió 1.280 millones de libras por fraude en 2025. Qué hacer esta misma noche."
+  },
+  {
+   "id": "fd9028f57f",
+   "kind": "text",
+   "src": "Share this article",
+   "tr": "Comparte este artículo"
+  },
+  {
+   "id": "169ae135b3",
+   "kind": "text",
+   "src": "Know someone who trusts the chatbot over the surgery? <em>Send them this.</em>",
+   "tr": "¿Conoces a alguien que se fía más del chatbot que de la consulta? <em>Envíale esto.</em>"
+  },
+  {
+   "id": "629c294093",
+   "kind": "attr:aria-label",
+   "src": "Share on Facebook, opens in a new tab",
+   "tr": "Compartir en Facebook, se abre en una pestaña nueva"
+  },
+  {
+   "id": "ddf2b2bdf8",
+   "kind": "text",
+   "src": "Facebook",
+   "tr": "Facebook"
+  },
+  {
+   "id": "8dd80ec83e",
+   "kind": "attr:aria-label",
+   "src": "Post on X, opens in a new tab",
+   "tr": "Publicar en X, se abre en una pestaña nueva"
+  },
+  {
+   "id": "49c98dc5de",
+   "kind": "text",
+   "src": "Post on X",
+   "tr": "Publicar en X"
+  },
+  {
+   "id": "2bc550d730",
+   "kind": "text",
+   "src": "Instagram",
+   "tr": "Instagram"
+  },
+  {
+   "id": "afa46d20a1",
+   "kind": "text",
+   "src": "Copied",
+   "tr": "Copiado"
+  },
+  {
+   "id": "d2d45b9f06",
+   "kind": "text",
+   "src": "Copy link",
+   "tr": "Copiar enlace"
+  },
+  {
+   "id": "877bace421",
+   "kind": "text",
+   "src": "ai-sustained.com/articles/ai-before-the-gp/",
+   "tr": "ai-sustained.com/es/articles/ai-before-the-gp/"
+  },
+  {
+   "id": "ba4a10c888",
+   "kind": "attr:aria-label",
+   "src": "Read more and subscribe",
+   "tr": "Leer más y suscribirse"
+  },
+  {
+   "id": "a6cf031027",
+   "kind": "text",
+   "src": "Read more &middot; Subscribe",
+   "tr": "Leer más &middot; Suscríbete"
+  },
+  {
+   "id": "5c520f5deb",
+   "kind": "text",
+   "src": "AI is moving into ordinary life. <em>Hear about it in plain English.</em>",
+   "tr": "La IA está entrando en la vida cotidiana. <em>Entérate en lenguaje claro.</em>"
+  },
+  {
+   "id": "9bdd307f87",
+   "kind": "text",
+   "src": "Each issue lands the day it publishes: what changed, what it means in the UK, and what to do about it. No paywall and no pitch.",
+   "tr": "Cada número llega el día en que se publica: qué ha cambiado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin discurso de ventas."
+  },
+  {
+   "id": "ef61602c1f",
+   "kind": "text",
+   "src": "Subscribe &#8594;",
+   "tr": "Suscribirme &#8594;"
+  },
+  {
+   "id": "48f85a71ab",
+   "kind": "text",
+   "src": "Issue 026 &middot; AI scam calls &#8594;",
+   "tr": "Número 026 &middot; Llamadas de estafa con IA &#8594;"
+  },
+  {
+   "id": "e95f47a5bf",
+   "kind": "attr:aria-label",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "8d4fa00e1b",
+   "kind": "text",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "3e24211a56",
+   "kind": "text",
+   "src": "Issue 027 &middot; 7 Nov 2026",
+   "tr": "Número 027 &middot; 7 nov 2026"
+  },
+  {
+   "id": "99e36bd0b7",
+   "kind": "text",
+   "src": "AI is now building AI twice as fast. The frightening part is what got redacted.",
+   "tr": "La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó."
+  },
+  {
+   "id": "918c431947",
+   "kind": "text",
+   "src": "METR measured Anthropic improving its models at roughly twice the old rate, mostly attributable to AI. Then most of the evidence was blacked out.",
+   "tr": "METR midió que Anthropic mejora sus modelos a casi el doble de su ritmo anterior, en su mayor parte gracias a la IA. Después, la mayor parte de las pruebas se tachó en negro."
+  },
+  {
+   "id": "34cf624a5a",
+   "kind": "text",
+   "src": "Case study 008 &middot; 17 Oct 2026",
+   "tr": "Caso práctico 008 &middot; 17 oct 2026"
+  },
+  {
+   "id": "e991c73051",
+   "kind": "text",
+   "src": "Do you have to navigate data residency?",
+   "tr": "¿Tienes que lidiar con la residencia de datos?"
+  },
+  {
+   "id": "be55e7828f",
+   "kind": "text",
+   "src": "UK-only data does not belong in a chatbot. Ask the model for a tool instead, test it on a fake, and run it where the data lives.",
+   "tr": "Los datos que deben quedarse en el Reino Unido no tienen sitio en un chatbot. Pídele al modelo una herramienta, pruébala con datos falsos y ejecútala donde viven los datos."
+  },
+  {
+   "id": "87a913f057",
+   "kind": "text",
+   "src": "Issue 028 &middot; 21 Nov 2026",
+   "tr": "Número 028 &middot; 21 nov 2026"
+  },
+  {
+   "id": "4a3c07651d",
+   "kind": "text",
+   "src": "The search box became a teacher. Nobody interviewed it.",
+   "tr": "El buscador se convirtió en profesor. Nadie lo entrevistó."
+  },
+  {
+   "id": "a0e21baf5a",
+   "kind": "text",
+   "src": "Google says schools that refuse its AI answers lose Search too. More than 500 of its own staff disagree. What it means for UK schools, governors and parents.",
+   "tr": "Google dice que las escuelas que rechacen sus respuestas de IA también se quedan sin el buscador. Más de 500 de sus propios empleados no están de acuerdo. Qué significa para los colegios, los consejos escolares y las familias del Reino Unido."
+  },
+  {
+   "id": "24fad595c9",
+   "kind": "text",
+   "src": "All articles &rarr;",
+   "tr": "Todos los artículos &rarr;"
+  },
+  {
+   "id": "15506c4239",
+   "kind": "text",
+   "src": "All case studies &rarr;",
+   "tr": "Todos los casos prácticos &rarr;"
+  },
+  {
+   "id": "18cb1db0ef",
+   "kind": "text",
+   "src": "The last time a chatbot told you it was probably nothing, <strong>who did you check with next</strong>?",
+   "tr": "La última vez que un chatbot te dijo que seguramente no era nada, <strong>¿a quién consultaste después</strong>?"
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "8f907c739e",
+   "kind": "text",
+   "src": "Sources",
+   "tr": "Fuentes"
+  },
+  {
+   "id": "31d4a75246",
+   "kind": "text",
+   "src": "38 linked",
+   "tr": "38 enlazadas"
+  },
+  {
+   "id": "b4091e8c5c",
+   "kind": "text",
+   "src": "Show",
+   "tr": "Mostrar"
+  },
+  {
+   "id": "f346161801",
+   "kind": "text",
+   "src": "Hide",
+   "tr": "Ocultar"
+  },
+  {
+   "id": "63330e3494",
+   "kind": "text",
+   "src": "<a href=\"https://www.itv.com/news/2026-12-03/hospital-admissions-for-flu-double-compared-to-same-time-last-year\" target=\"_blank\" rel=\"noopener\">ITV News, 3 Dec 2026</a> ·\n      <a href=\"https://stateoftheprompt.net/reports/health-questions/\" target=\"_blank\" rel=\"noopener\">Rutgers State of the Prompt, Oct 2026</a> ·\n      <a href=\"https://www.infodocket.com/2026/12/03/what-are-people-asking-chatgpt-researchers-examine-millions-of-conversations-state-of-prompt-report/\" target=\"_blank\" rel=\"noopener\">infoDOCKET, 3 Dec 2026</a> ·\n      <a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center, 25 Aug 2026</a> ·\n      <a href=\"https://www.healthcaredive.com/news/40-million-use-chatgpt-health-questions-openai/808861/\" target=\"_blank\" rel=\"noopener\">Healthcare Dive, 6 Jan 2026</a> ·\n      <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">ONS, mid-2025 population</a> ·\n      <a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London, 13 May 2026</a> ·\n      <a href=\"https://yougov.com/en-gb/articles/55203-ai-is-becoming-part-of-uk-adults-health-information-journey\" target=\"_blank\" rel=\"noopener\">YouGov, 20 Jul 2026</a> ·\n      <a href=\"https://www.england.nhs.uk/2026/03/record-gp-access-figures/\" target=\"_blank\" rel=\"noopener\">NHS England, 26 Mar 2026</a> ·\n      <a href=\"https://www.ipsos.com/en-uk/2026-gp-patient-survey-results-released\" target=\"_blank\" rel=\"noopener\">Ipsos, GP Patient Survey 2026</a> ·\n      <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Bean et al., Nature Medicine, 2026</a> ·\n      <a href=\"https://www.ox.ac.uk/news/2026-02-10-new-study-warns-risks-ai-chatbots-giving-medical-advice\" target=\"_blank\" rel=\"noopener\">University of Oxford, 10 Feb 2026</a> ·\n      <a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">NBC News on Ramaswamy et al., Nature Medicine</a> ·\n      <a href=\"https://www.doctors.net.uk/news/chatgpt-health-likely-to-be-regulated-as-medical-device-in-the-uk\" target=\"_blank\" rel=\"noopener\">Doctors.net.uk, 16 Jan 2026</a> ·\n      <a href=\"https://new.htworld.co.uk/news/ai/highly-concerning-poll-reveals-one-in-seven-preferring-ai-to-seeing-a-doctor-lead26/\" target=\"_blank\" rel=\"noopener\">Health Tech World, May 2026</a> ·\n      <a href=\"https://www.theweek.in/news/health/2026/04/30/85-indians-already-using-ai-for-health-but-are-the-systems-ready.html\" target=\"_blank\" rel=\"noopener\">The Week, 30 Apr 2026</a> ·\n      <a href=\"https://www.norc.org/research/library/one-year-later-use-of-ai-for-health-information-jumps.html\" target=\"_blank\" rel=\"noopener\">NORC, Dec 2026</a> ·\n      <a href=\"https://www.rcgp.org.uk/News/Over-one-in-four-gps-use-ai\" target=\"_blank\" rel=\"noopener\">RCGP and Nuffield Trust, 4 Dec 2025</a> ·\n      <a href=\"https://www.pulsetoday.co.uk/news/technology/nhs-england-to-speed-up-rollout-of-app-ai-triage-tool-to-reduce-gp-demand/\" target=\"_blank\" rel=\"noopener\">Pulse, Jul 2026</a> ·\n      <a href=\"https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics\" target=\"_blank\" rel=\"noopener\">KUER, 22 Oct 2026</a> ·\n      <a href=\"https://www.gov.uk/government/publications/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare\" target=\"_blank\" rel=\"noopener\">GOV.UK, 6 Oct 2026</a> ·\n      <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">RCGP, general practice appointment data</a> ·\n      <a href=\"https://htn.co.uk/2026/06/10/1-2-million-increase-in-online-and-video-gp-appointments-delivered-in-april-2026/\" target=\"_blank\" rel=\"noopener\">HTN, 10 Jun 2026</a> ·\n      <a href=\"https://www.england.nhs.uk/2026/09/patients-to-get-quicker-treatment-for-migraines-acne-and-3-other-everyday-conditions-at-pharmacies/\" target=\"_blank\" rel=\"noopener\">NHS England, Sep 2026</a> ·\n      <a href=\"https://pulsetoday.co.uk/news/clinical-areas/respiratory/only-8-of-pharmacy-first-patients-are-sent-back-to-general-practice-says-nhse\" target=\"_blank\" rel=\"noopener\">Pulse on Pharmacy First referrals</a> ·\n      <a href=\"https://www.bennett.ox.ac.uk/blog/2026/07/researchers-use-opensafely-to-deliver-first-ever-large-scale-analysis-of-pharmacy-first-consultations-in-gp-clinical-systems/\" target=\"_blank\" rel=\"noopener\">Bennett Institute, 9 Jul 2026</a> ·\n      <a href=\"https://www.pharmacy.biz/england-pharmacies-below-10000-report/\" target=\"_blank\" rel=\"noopener\">Pharmacy Business, 16 Apr 2026</a> ·\n      <a href=\"https://evidence.nihr.ac.uk/alert/how-to-make-remote-consultations-safer\" target=\"_blank\" rel=\"noopener\">NIHR Evidence, 1 Oct 2024</a> ·\n      <a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">MIT Technology Review, 21 Jul 2025</a> ·\n      <a href=\"https://www.cidrap.umn.edu/misc-emerging-topics/ai-chatbots-provide-poor-answers-medical-questions-half-time-study-finds\" target=\"_blank\" rel=\"noopener\">CIDRAP on BMJ Open</a> ·\n      <a href=\"https://www.tomsguide.com/ai/chatgpt/chatgpt-will-still-offer-medical-and-legal-advice-despite-what-rumors-suggest\" target=\"_blank\" rel=\"noopener\">Tom’s Guide, 4 Nov 2025</a> ·\n      <a href=\"https://www.instituteforgovernment.org.uk/publication/performance-tracker-local/general-practice-england/appointments-satisfaction\" target=\"_blank\" rel=\"noopener\">Institute for Government, 21 Apr 2025</a> ·\n      <a href=\"https://techcrunch.com/2025/07/25/sam-altman-warns-theres-no-legal-confidentiality-when-using-chatgpt-as-a-therapist\" target=\"_blank\" rel=\"noopener\">TechCrunch, 25 Jul 2025</a> ·\n      <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">IAPP, 15 Apr 2026</a> ·\n      <a href=\"https://microsoft.ai/news/the-path-to-medical-superintelligence/\" target=\"_blank\" rel=\"noopener\">Microsoft AI, 30 Jun 2025</a> ·\n      <a href=\"https://theweek.com/uk/health/babylon-health-the-failed-ai-wonder-app-that-dazzled-politicians\" target=\"_blank\" rel=\"noopener\">The Week, 30 Oct 2023</a> ·\n      <a href=\"https://www.buildingbetterhealthcare.com/uk-s-first-ai-powered-physiotherapy-clinic-expands-across\" target=\"_blank\" rel=\"noopener\">Building Better Healthcare, 11 Feb 2026</a> ·\n      <a href=\"https://www.nursinginpractice.com/latest-news/ai-triage-tool-to-help-general-practice-access-to-begin-rollout-in-next-12-months/\" target=\"_blank\" rel=\"noopener\">Nursing in Practice, 6 Jul 2026</a>.\n      This article is journalism and no substitute for medical advice.",
+   "tr": "<a href=\"https://www.itv.com/news/2026-12-03/hospital-admissions-for-flu-double-compared-to-same-time-last-year\" target=\"_blank\" rel=\"noopener\">ITV News, 3 Dec 2026</a> ·\n      <a href=\"https://stateoftheprompt.net/reports/health-questions/\" target=\"_blank\" rel=\"noopener\">Rutgers State of the Prompt, Oct 2026</a> ·\n      <a href=\"https://www.infodocket.com/2026/12/03/what-are-people-asking-chatgpt-researchers-examine-millions-of-conversations-state-of-prompt-report/\" target=\"_blank\" rel=\"noopener\">infoDOCKET, 3 Dec 2026</a> ·\n      <a href=\"https://www.pewresearch.org/science/2026/08/25/from-diagnoses-to-treatments-why-americans-use-ai-chatbots-for-health/\" target=\"_blank\" rel=\"noopener\">Pew Research Center, 25 Aug 2026</a> ·\n      <a href=\"https://www.healthcaredive.com/news/40-million-use-chatgpt-health-questions-openai/808861/\" target=\"_blank\" rel=\"noopener\">Healthcare Dive, 6 Jan 2026</a> ·\n      <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">ONS, mid-2025 population</a> ·\n      <a href=\"https://www.kcl.ac.uk/news/one-in-seven-people-have-used-ai-instead-of-seeing-a-gp-study-finds\" target=\"_blank\" rel=\"noopener\">King’s College London, 13 May 2026</a> ·\n      <a href=\"https://yougov.com/en-gb/articles/55203-ai-is-becoming-part-of-uk-adults-health-information-journey\" target=\"_blank\" rel=\"noopener\">YouGov, 20 Jul 2026</a> ·\n      <a href=\"https://www.england.nhs.uk/2026/03/record-gp-access-figures/\" target=\"_blank\" rel=\"noopener\">NHS England, 26 Mar 2026</a> ·\n      <a href=\"https://www.ipsos.com/en-uk/2026-gp-patient-survey-results-released\" target=\"_blank\" rel=\"noopener\">Ipsos, GP Patient Survey 2026</a> ·\n      <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/\" target=\"_blank\" rel=\"noopener\">Bean et al., Nature Medicine, 2026</a> ·\n      <a href=\"https://www.ox.ac.uk/news/2026-02-10-new-study-warns-risks-ai-chatbots-giving-medical-advice\" target=\"_blank\" rel=\"noopener\">University of Oxford, 10 Feb 2026</a> ·\n      <a href=\"https://www.nbcnews.com/health/health-news/chatgpt-health-under-triaged-half-medical-emergencies-rcna261409\" target=\"_blank\" rel=\"noopener\">NBC News on Ramaswamy et al., Nature Medicine</a> ·\n      <a href=\"https://www.doctors.net.uk/news/chatgpt-health-likely-to-be-regulated-as-medical-device-in-the-uk\" target=\"_blank\" rel=\"noopener\">Doctors.net.uk, 16 Jan 2026</a> ·\n      <a href=\"https://new.htworld.co.uk/news/ai/highly-concerning-poll-reveals-one-in-seven-preferring-ai-to-seeing-a-doctor-lead26/\" target=\"_blank\" rel=\"noopener\">Health Tech World, May 2026</a> ·\n      <a href=\"https://www.theweek.in/news/health/2026/04/30/85-indians-already-using-ai-for-health-but-are-the-systems-ready.html\" target=\"_blank\" rel=\"noopener\">The Week, 30 Apr 2026</a> ·\n      <a href=\"https://www.norc.org/research/library/one-year-later-use-of-ai-for-health-information-jumps.html\" target=\"_blank\" rel=\"noopener\">NORC, Dec 2026</a> ·\n      <a href=\"https://www.rcgp.org.uk/News/Over-one-in-four-gps-use-ai\" target=\"_blank\" rel=\"noopener\">RCGP and Nuffield Trust, 4 Dec 2025</a> ·\n      <a href=\"https://www.pulsetoday.co.uk/news/technology/nhs-england-to-speed-up-rollout-of-app-ai-triage-tool-to-reduce-gp-demand/\" target=\"_blank\" rel=\"noopener\">Pulse, Jul 2026</a> ·\n      <a href=\"https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics\" target=\"_blank\" rel=\"noopener\">KUER, 22 Oct 2026</a> ·\n      <a href=\"https://www.gov.uk/government/publications/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare/government-response-to-the-national-commissions-recommendations-on-the-regulation-of-ai-in-healthcare\" target=\"_blank\" rel=\"noopener\">GOV.UK, 6 Oct 2026</a> ·\n      <a href=\"https://www.rcgp.org.uk/stats\" target=\"_blank\" rel=\"noopener\">RCGP, general practice appointment data</a> ·\n      <a href=\"https://htn.co.uk/2026/06/10/1-2-million-increase-in-online-and-video-gp-appointments-delivered-in-april-2026/\" target=\"_blank\" rel=\"noopener\">HTN, 10 Jun 2026</a> ·\n      <a href=\"https://www.england.nhs.uk/2026/09/patients-to-get-quicker-treatment-for-migraines-acne-and-3-other-everyday-conditions-at-pharmacies/\" target=\"_blank\" rel=\"noopener\">NHS England, Sep 2026</a> ·\n      <a href=\"https://pulsetoday.co.uk/news/clinical-areas/respiratory/only-8-of-pharmacy-first-patients-are-sent-back-to-general-practice-says-nhse\" target=\"_blank\" rel=\"noopener\">Pulse on Pharmacy First referrals</a> ·\n      <a href=\"https://www.bennett.ox.ac.uk/blog/2026/07/researchers-use-opensafely-to-deliver-first-ever-large-scale-analysis-of-pharmacy-first-consultations-in-gp-clinical-systems/\" target=\"_blank\" rel=\"noopener\">Bennett Institute, 9 Jul 2026</a> ·\n      <a href=\"https://www.pharmacy.biz/england-pharmacies-below-10000-report/\" target=\"_blank\" rel=\"noopener\">Pharmacy Business, 16 Apr 2026</a> ·\n      <a href=\"https://evidence.nihr.ac.uk/alert/how-to-make-remote-consultations-safer\" target=\"_blank\" rel=\"noopener\">NIHR Evidence, 1 Oct 2024</a> ·\n      <a href=\"https://www.technologyreview.com/2025/07/21/1120522/ai-companies-have-stopped-warning-you-that-their-chatbots-arent-doctors/\" target=\"_blank\" rel=\"noopener\">MIT Technology Review, 21 Jul 2025</a> ·\n      <a href=\"https://www.cidrap.umn.edu/misc-emerging-topics/ai-chatbots-provide-poor-answers-medical-questions-half-time-study-finds\" target=\"_blank\" rel=\"noopener\">CIDRAP on BMJ Open</a> ·\n      <a href=\"https://www.tomsguide.com/ai/chatgpt/chatgpt-will-still-offer-medical-and-legal-advice-despite-what-rumors-suggest\" target=\"_blank\" rel=\"noopener\">Tom’s Guide, 4 Nov 2025</a> ·\n      <a href=\"https://www.instituteforgovernment.org.uk/publication/performance-tracker-local/general-practice-england/appointments-satisfaction\" target=\"_blank\" rel=\"noopener\">Institute for Government, 21 Apr 2025</a> ·\n      <a href=\"https://techcrunch.com/2025/07/25/sam-altman-warns-theres-no-legal-confidentiality-when-using-chatgpt-as-a-therapist\" target=\"_blank\" rel=\"noopener\">TechCrunch, 25 Jul 2025</a> ·\n      <a href=\"https://iapp.org/news/a/the-health-ai-agent-rush-five-products-in-three-months-and-the-privacy-questions-that-got-left-behind\" target=\"_blank\" rel=\"noopener\">IAPP, 15 Apr 2026</a> ·\n      <a href=\"https://microsoft.ai/news/the-path-to-medical-superintelligence/\" target=\"_blank\" rel=\"noopener\">Microsoft AI, 30 Jun 2025</a> ·\n      <a href=\"https://theweek.com/uk/health/babylon-health-the-failed-ai-wonder-app-that-dazzled-politicians\" target=\"_blank\" rel=\"noopener\">The Week, 30 Oct 2023</a> ·\n      <a href=\"https://www.buildingbetterhealthcare.com/uk-s-first-ai-powered-physiotherapy-clinic-expands-across\" target=\"_blank\" rel=\"noopener\">Building Better Healthcare, 11 Feb 2026</a> ·\n      <a href=\"https://www.nursinginpractice.com/latest-news/ai-triage-tool-to-help-general-practice-access-to-begin-rollout-in-next-12-months/\" target=\"_blank\" rel=\"noopener\">Nursing in Practice, 6 Jul 2026</a>.\n      Este artículo es periodismo y no sustituye al consejo médico. Las fuentes enlazadas están en inglés."
+  },
+  {
+   "id": "f477c6e0f9",
+   "kind": "text",
+   "src": "Tags",
+   "tr": "Etiquetas"
+  },
+  {
+   "id": "187b9be1bd",
+   "kind": "text",
+   "src": "#AIandHealth",
+   "tr": "#AIandHealth"
+  },
+  {
+   "id": "87fa20b420",
+   "kind": "text",
+   "src": "#GeneralPractice",
+   "tr": "#GeneralPractice"
+  },
+  {
+   "id": "602fd1b1ff",
+   "kind": "text",
+   "src": "#NHS",
+   "tr": "#NHS"
+  },
+  {
+   "id": "7642eda574",
+   "kind": "text",
+   "src": "#FluSeason",
+   "tr": "#FluSeason"
+  },
+  {
+   "id": "24d425f92b",
+   "kind": "text",
+   "src": "#SymptomChecker",
+   "tr": "#SymptomChecker"
+  },
+  {
+   "id": "b1546a74a9",
+   "kind": "text",
+   "src": "#ChatGPT",
+   "tr": "#ChatGPT"
+  },
+  {
+   "id": "a1ef3d449e",
+   "kind": "text",
+   "src": "#HealthAnxiety",
+   "tr": "#HealthAnxiety"
+  },
+  {
+   "id": "aa83302b12",
+   "kind": "text",
+   "src": "#DigitalHealth",
+   "tr": "#DigitalHealth"
+  },
+  {
+   "id": "6e2029a403",
+   "kind": "text",
+   "src": "#AISustained",
+   "tr": "#AISustained"
+  },
+  {
+   "id": "13ae33b060",
+   "kind": "text",
+   "src": "<span class=\"wordmark\">AI Sustained.</span> · By Kevin Clubb",
+   "tr": "<span class=\"wordmark\">AI Sustained.</span> · Por Kevin Clubb"
+  },
+  {
+   "id": "db1f085b27",
+   "kind": "attr:aria-label",
+   "src": "Commentary player",
+   "tr": "Reproductor del comentario"
+  },
+  {
+   "id": "cca050582f",
+   "kind": "attr:aria-label",
+   "src": "Pause the commentary",
+   "tr": "Pausar el comentario"
+  },
+  {
+   "id": "df73bb0b0d",
+   "kind": "text",
+   "src": "Commentary",
+   "tr": "Comentario"
+  }
+ ],
+ "script": [
+  {
+   "find": "you.textContent = 'Going by your device clock, yours is likely ' + li.querySelector('span').textContent + ': ' + li.querySelector('b').textContent;",
+   "replace": "you.textContent = 'Por el reloj de tu dispositivo, el tuyo probablemente es ' + li.querySelector('span').textContent + ': ' + li.querySelector('b').textContent;"
+  },
+  {
+   "find": "var SHORT = { care: 'nobody should tell you not to use a chatbot for your health', rules: 'symptom chatbots should be regulated like medical products', private: 'telling a machine what you cannot tell a person is progress' };",
+   "replace": "var SHORT = { care: 'nadie deber\\u00eda decirte que no uses un chatbot para tu salud', rules: 'los chatbots de s\\u00edntomas deber\\u00edan regularse como productos sanitarios', private: 'contarle a una m\\u00e1quina lo que no puedes decirle a una persona es un avance' };"
+  },
+  {
+   "find": "title: 'Issue 030: The waiting room has moved to your phone',",
+   "replace": "title: 'Número 030: La sala de espera se ha mudado a tu móvil',"
+  },
+  {
+   "find": "var ORD = ['', 'The most common reason', 'Joint second', 'Joint second', 'Fourth of six', 'Fifth of six', 'The least common reason'];",
+   "replace": "var ORD = ['', 'El motivo más frecuente', 'Segundo, empatado', 'Segundo, empatado', 'Cuarto de seis', 'Quinto de seis', 'El motivo menos frecuente'];"
+  },
+  {
+   "find": "data-in=\"1 in 4 US adults\" data-why=\"The top reason. In the Rutgers conversations, messages describing a symptom outnumbered ‘should I see a doctor?’ by about three to one.\"",
+   "replace": "data-in=\"1 de cada 4 adultos de EE. UU.\" data-why=\"El motivo principal. En las conversaciones de Rutgers, los mensajes que describían un síntoma superaban a «¿debería ir al médico?» en una proporción de unos tres a uno.\""
+  },
+  {
+   "find": "data-in=\"more than 1 in 5 US adults\" data-why=\"What to take comes straight after what it is. Rutgers found medicines and doses came up 3.4 times as often in symptom chats as anywhere else.\"",
+   "replace": "data-in=\"más de 1 de cada 5 adultos de EE. UU.\" data-why=\"Qué tomar viene justo después de qué es. Rutgers halló que los medicamentos y las dosis aparecían 3,4 veces más en los chats sobre síntomas que en cualquier otro.\""
+  },
+  {
+   "find": "data-in=\"more than 1 in 5 US adults\" data-why=\"These people have already been seen. Here the chatbot comes after the appointment, as the translator.\"",
+   "replace": "data-in=\"más de 1 de cada 5 adultos de EE. UU.\" data-why=\"A estas personas ya las ha visto alguien. Aquí el chatbot llega después de la cita, como traductor.\""
+  },
+  {
+   "find": "data-in=\"1 in 5 US adults\" data-why=\"Again the chatbot follows the clinic. It is being asked to explain what a professional has already measured.\"",
+   "replace": "data-in=\"1 de cada 5 adultos de EE. UU.\" data-why=\"De nuevo, el chatbot va detrás de la consulta. Se le pide que explique lo que un profesional ya ha medido.\""
+  },
+  {
+   "find": "data-in=\"nearly 1 in 5 US adults\" data-why=\"The private question. In the UK, 21% told YouGov the appeal of AI is asking without feeling judged.\"",
+   "replace": "data-in=\"casi 1 de cada 5 adultos de EE. UU.\" data-why=\"La pregunta privada. En el Reino Unido, el 21 % dijo a YouGov que el atractivo de la IA es preguntar sin sentirse juzgado.\""
+  },
+  {
+   "find": "data-in=\"about 1 in 7 US adults\" data-why=\"Last place. The question a GP would most like you to ask is the one people ask least.\"",
+   "replace": "data-in=\"alrededor de 1 de cada 7 adultos de EE. UU.\" data-why=\"Último puesto. La pregunta que un médico de cabecera más querría que hicieras es la que menos se hace.\""
+  }
+ ]
+}

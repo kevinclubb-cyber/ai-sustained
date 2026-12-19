@@ -1,0 +1,504 @@
+{
+ "page": "privacy/index.html",
+ "units": [
+  {
+   "id": "625667da8f",
+   "kind": "title",
+   "src": "Privacy &amp; Cookies | AI Sustained",
+   "tr": "Privacidad y cookies | AI Sustained"
+  },
+  {
+   "id": "f02e8eebe3",
+   "kind": "text",
+   "src": "Privacy &amp; Cookies | AI Sustained",
+   "tr": "Privacidad y cookies | AI Sustained"
+  },
+  {
+   "id": "13d4054101",
+   "kind": "meta",
+   "src": "How AI Sustained handles your data: email subscriptions via HubSpot, the AI Survival Score, website analytics via Google Analytics, and your rights under UK GDPR.",
+   "tr": "Cómo trata AI Sustained tus datos: suscripciones por correo mediante HubSpot, el AI Survival Score, la analítica web con Google Analytics y tus derechos conforme al RGPD del Reino Unido."
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "644eaef33e",
+   "kind": "meta",
+   "src": "Privacy &amp; Cookies | AI Sustained",
+   "tr": "Privacidad y cookies | AI Sustained"
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "266cc4390a",
+   "kind": "attr:alt",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "4d9159745e",
+   "kind": "attr:alt",
+   "src": "AI Sustained. AI that survives Monday morning.",
+   "tr": "AI Sustained. IA que sobrevive al lunes por la mañana."
+  },
+  {
+   "id": "86d02f5635",
+   "kind": "text",
+   "src": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "id": "24eb9459a4",
+   "kind": "text",
+   "src": "Case studies",
+   "tr": "Casos prácticos"
+  },
+  {
+   "id": "c857a7767e",
+   "kind": "text",
+   "src": "Learn",
+   "tr": "Aprender"
+  },
+  {
+   "id": "9122748e34",
+   "kind": "text",
+   "src": "Subscribe",
+   "tr": "Suscríbete"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "276278a73a",
+   "kind": "text",
+   "src": "<a href=\"/\">Home</a> &nbsp;/&nbsp; Privacy",
+   "tr": "<a href=\"/\">Inicio</a> &nbsp;/&nbsp; Privacidad"
+  },
+  {
+   "id": "58da3b6204",
+   "kind": "text",
+   "src": "Privacy &amp; cookies",
+   "tr": "Privacidad y cookies"
+  },
+  {
+   "id": "dade74f344",
+   "kind": "text",
+   "src": "The <em>plain-English</em> version.",
+   "tr": "La versión <em>en lenguaje claro</em>."
+  },
+  {
+   "id": "778cc481f6",
+   "kind": "text",
+   "src": "Last updated · 10 December 2026",
+   "tr": "Última actualización · 10 de diciembre de 2026"
+  },
+  {
+   "id": "fccf6a165b",
+   "kind": "text",
+   "src": "AI Sustained is a personal editorial project run by <strong>Kevin Clubb</strong>. This note explains what data is collected when you visit the site or subscribe, why, and what control you have. It's written to be readable; the short version is that I collect as little as possible and never sell it.",
+   "tr": "AI Sustained es un proyecto editorial personal de <strong>Kevin Clubb</strong>. Esta nota explica qué datos se recogen cuando visitas el sitio o te suscribes, por qué, y qué control tienes. Está escrita para que se pueda leer; la versión corta es que recojo lo mínimo posible y nunca lo vendo."
+  },
+  {
+   "id": "bc007227c9",
+   "kind": "text",
+   "src": "Who's responsible",
+   "tr": "Quién es el responsable"
+  },
+  {
+   "id": "7a80ccf290",
+   "kind": "text",
+   "src": "The data controller is Kevin Clubb, operating as AI Sustained (ai-sustained.com), United Kingdom. You can reach me at <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> for anything in this note.",
+   "tr": "El responsable del tratamiento es Kevin Clubb, que opera como AI Sustained (ai-sustained.com), Reino Unido. Puedes escribirme a <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> para cualquier cuestión de esta nota."
+  },
+  {
+   "id": "1ce09d4fd3",
+   "kind": "text",
+   "src": "Email subscription (HubSpot)",
+   "tr": "Suscripción por correo (HubSpot)"
+  },
+  {
+   "id": "76df16f381",
+   "kind": "text",
+   "src": "When you subscribe, your email address, and anything else you choose to enter, is stored and processed in <strong>HubSpot</strong>, which I use as my CRM and email platform. I use it to send you new editorials and case studies as they're published, plus occasional updates, promotions and new products. The <strong>legal basis is your consent</strong>, given when you submit the form. You can withdraw it at any time using the unsubscribe link in any email, or by emailing me.",
+   "tr": "Cuando te suscribes, tu dirección de correo y cualquier otro dato que decidas introducir se almacenan y se tratan en <strong>HubSpot</strong>, que uso como CRM y plataforma de correo. Lo utilizo para enviarte los nuevos editoriales y casos prácticos cuando se publican, además de novedades, promociones y nuevos productos de forma ocasional. La <strong>base jurídica es tu consentimiento</strong>, que das al enviar el formulario. Puedes retirarlo en cualquier momento con el enlace de baja de cualquier correo o escribiéndome."
+  },
+  {
+   "id": "e0d83d3928",
+   "kind": "text",
+   "src": "HubSpot may set cookies to record that you submitted a form and to measure email engagement (opens and clicks). HubSpot, Inc. processes data in line with its own privacy policy and standard data-protection terms.",
+   "tr": "HubSpot puede instalar cookies para registrar que enviaste un formulario y para medir la interacción con los correos (aperturas y clics). HubSpot, Inc. trata los datos conforme a su propia política de privacidad y a las cláusulas estándar de protección de datos."
+  },
+  {
+   "id": "7818d00275",
+   "kind": "text",
+   "src": "Ask a question (email, WhatsApp, live chat)",
+   "tr": "Haz una pregunta (correo, WhatsApp, chat en directo)"
+  },
+  {
+   "id": "0db1c2ef08",
+   "kind": "text",
+   "src": "The learn hub (ai-sustained.com/learn) invites you to ask me questions three ways. Each is optional, and you choose which to use:",
+   "tr": "El centro de aprendizaje (ai-sustained.com/learn) te invita a hacerme preguntas de tres maneras. Todas son opcionales y tú eliges cuál usar:"
+  },
+  {
+   "id": "8b52c5bc42",
+   "kind": "text",
+   "src": "<strong>Email</strong>: if you email <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a>, your email address and message are stored in my inbox and in HubSpot alongside your contact record, so I can reply and remember the conversation.",
+   "tr": "<strong>Correo</strong>: si escribes a <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a>, tu dirección y tu mensaje se guardan en mi bandeja de entrada y en HubSpot junto a tu ficha de contacto, para que pueda responderte y recordar la conversación."
+  },
+  {
+   "id": "e1176883dc",
+   "kind": "text",
+   "src": "<strong>WhatsApp</strong>: if you message the AI Made Simple WhatsApp number, I see your WhatsApp profile name and phone number, and the conversation is stored in WhatsApp. WhatsApp (Meta) processes your messages under <a class=\"inline\" href=\"https://www.whatsapp.com/legal/privacy-policy-eea\" target=\"_blank\" rel=\"noopener\">its own privacy terms</a>. I don't add your number to any marketing list.",
+   "tr": "<strong>WhatsApp</strong>: si escribes al número de WhatsApp de AI Made Simple, veo tu nombre de perfil y tu número de teléfono, y la conversación se guarda en WhatsApp. WhatsApp (Meta) trata tus mensajes conforme a <a class=\"inline\" href=\"https://www.whatsapp.com/legal/privacy-policy-eea\" target=\"_blank\" rel=\"noopener\">sus propias condiciones de privacidad</a>. No añado tu número a ninguna lista de marketing."
+  },
+  {
+   "id": "f99eeae24a",
+   "kind": "text",
+   "src": "<strong>Live chat</strong>: the chat widget runs on <strong>HubSpot Conversations</strong>. It sets a cookie so the conversation follows you between pages (you're asked to agree before the chat starts), and the transcript is stored in HubSpot so I can reply properly. Asking a question in chat does not subscribe you to anything.",
+   "tr": "<strong>Chat en directo</strong>: el widget de chat funciona con <strong>HubSpot Conversations</strong>. Instala una cookie para que la conversación te siga de una página a otra (se te pide que aceptes antes de empezar el chat), y la transcripción se guarda en HubSpot para que pueda responderte bien. Hacer una pregunta en el chat no te suscribe a nada."
+  },
+  {
+   "id": "e34f4ec427",
+   "kind": "text",
+   "src": "The <strong>legal basis</strong> for all three is legitimate interest: you asked me a question, I need your message and reply address to answer it. Email me to have any conversation deleted.",
+   "tr": "La <strong>base jurídica</strong> de las tres es el interés legítimo: me has hecho una pregunta y necesito tu mensaje y tu dirección de respuesta para contestarla. Escríbeme para que borre cualquier conversación."
+  },
+  {
+   "id": "658f3f1005",
+   "kind": "text",
+   "src": "The AI Survival Score (learn hub)",
+   "tr": "El AI Survival Score (centro de aprendizaje)"
+  },
+  {
+   "id": "c417da239a",
+   "kind": "text",
+   "src": "If you take the <strong>AI Survival Score</strong> at ai-sustained.com/learn/score, your quiz answers are scored in your browser. When you enter your first name and email to see the breakdown, I store in HubSpot: your name, email, your overall score, your result tier and your weakest pillar. I use this to send you your pillar-by-pillar report and practical follow-up emails from AI Sustained.",
+   "tr": "Si haces el <strong>AI Survival Score</strong> en ai-sustained.com/learn/score, tus respuestas se puntúan en tu navegador. Cuando introduces tu nombre y tu correo para ver el desglose, guardo en HubSpot: tu nombre, tu correo, tu puntuación global, tu nivel de resultado y tu pilar más débil. Lo uso para enviarte tu informe pilar por pilar y correos prácticos de seguimiento de AI Sustained."
+  },
+  {
+   "id": "10d36ded52",
+   "kind": "text",
+   "src": "If you <strong>retake the quiz</strong>, your latest score replaces the previous one on your contact record. HubSpot holds the history of your scores behind the scenes; it isn't currently displayed when you retake, but you can email me and I'll send you your history on request. Aggregate, anonymised score data (never your name or email) may be used in AI Sustained editorial content, for example how scores are distributed across everyone who has taken it. That comparison is what powers the \"how you compare to others\" part of your result.",
+   "tr": "Si <strong>repites el test</strong>, tu última puntuación sustituye a la anterior en tu ficha de contacto. HubSpot conserva el historial de tus puntuaciones entre bastidores; ahora mismo no se muestra al repetir el test, pero puedes escribirme y te lo enviaré si me lo pides. Los datos de puntuación agregados y anonimizados (nunca tu nombre ni tu correo) pueden usarse en el contenido editorial de AI Sustained; por ejemplo, cómo se reparten las puntuaciones entre todos los que lo han hecho. Esa comparación es la que alimenta la parte de «cómo quedas frente a los demás» de tu resultado."
+  },
+  {
+   "id": "75dc49d5ed",
+   "kind": "text",
+   "src": "The <strong>legal basis is your consent</strong>, given when you submit the form. Every email has an unsubscribe link. You can also email me to have your score data deleted entirely.",
+   "tr": "La <strong>base jurídica es tu consentimiento</strong>, que das al enviar el formulario. Todos los correos llevan un enlace de baja. También puedes escribirme para que borre por completo tus datos de puntuación."
+  },
+  {
+   "id": "656e5b6f2c",
+   "kind": "text",
+   "src": "The \"Want more details?\" form (learn hub)",
+   "tr": "El formulario «Want more details?» (centro de aprendizaje)"
+  },
+  {
+   "id": "caa31d47f3",
+   "kind": "text",
+   "src": "If you use the sign-up form on the learn page, I store your first name and email in HubSpot, marked as having requested the AI Made Simple ways-of-working details, and subscribe you to <strong>\"AI Made Simple updates\"</strong>. I use this to send you the details you asked for and occasional related updates, and nothing else.",
+   "tr": "Si usas el formulario de registro de la página de aprendizaje, guardo tu nombre y tu correo en HubSpot, con la indicación de que has pedido los detalles de la forma de trabajar de AI Made Simple, y te suscribo a <strong>«AI Made Simple updates»</strong>. Lo uso para enviarte los detalles que pediste y, de forma ocasional, novedades relacionadas, y nada más."
+  },
+  {
+   "id": "d3c5caee78",
+   "kind": "text",
+   "src": "The <strong>legal basis is your consent</strong>, given via the tick box on the form. Every email has an unsubscribe link, and unsubscribing stops these emails immediately.",
+   "tr": "La <strong>base jurídica es tu consentimiento</strong>, que das con la casilla del formulario. Todos los correos llevan un enlace de baja, y darte de baja detiene estos correos de inmediato."
+  },
+  {
+   "id": "31dde0a322",
+   "kind": "text",
+   "src": "Booking and sessions",
+   "tr": "Reservas y sesiones"
+  },
+  {
+   "id": "7e21527e8e",
+   "kind": "text",
+   "src": "If we arrange a session together, the booking runs through <strong>HubSpot Meetings</strong>, which stores your name, email and the appointment details alongside your contact record. Session notes I keep are limited to what's needed to prepare for and follow up your sessions, and are never shared. Payment details are handled by the payment provider named at booking. I never see or store card numbers.",
+   "tr": "Si acordamos una sesión, la reserva se gestiona con <strong>HubSpot Meetings</strong>, que guarda tu nombre, tu correo y los datos de la cita junto a tu ficha de contacto. Las notas de sesión que conservo se limitan a lo necesario para preparar tus sesiones y hacerles seguimiento, y nunca se comparten. Los datos de pago los gestiona el proveedor de pagos indicado al reservar. Nunca veo ni guardo números de tarjeta."
+  },
+  {
+   "id": "92afc3f907",
+   "kind": "text",
+   "src": "Nothing runs until you choose",
+   "tr": "No se ejecuta nada hasta que elijas"
+  },
+  {
+   "id": "4796ca79a5",
+   "kind": "text",
+   "src": "When you first arrive, a banner asks what you're willing to share. Until you answer, <strong>every non-essential cookie and script is blocked</strong> &mdash; enforced technically through Google Consent Mode, not just promised. Rejecting everything takes one click, in a button identical in size and prominence to the accept button, and the site behaves exactly the same afterwards.",
+   "tr": "Cuando llegas por primera vez, un aviso te pregunta qué estás dispuesto a compartir. Hasta que respondas, <strong>todas las cookies y scripts no esenciales están bloqueados</strong> &mdash; algo que se aplica técnicamente mediante Google Consent Mode, no una simple promesa. Rechazarlo todo es cuestión de un clic, en un botón idéntico en tamaño y visibilidad al de aceptar, y el sitio se comporta exactamente igual después."
+  },
+  {
+   "id": "0e843db8ae",
+   "kind": "text",
+   "src": "You can change your mind whenever you like using the <strong>Cookie choices</strong> link in the footer of every page. Your decision is remembered for six months, then I ask again.",
+   "tr": "Puedes cambiar de opinión cuando quieras con el enlace <strong>Opciones de cookies</strong> del pie de cada página. Tu decisión se recuerda durante seis meses; después vuelvo a preguntar."
+  },
+  {
+   "id": "92ab42e981",
+   "kind": "text",
+   "src": "Website analytics (Google Analytics)",
+   "tr": "Analítica web (Google Analytics)"
+  },
+  {
+   "id": "3375015140",
+   "kind": "text",
+   "src": "With your consent, this site uses <strong>Google Analytics 4</strong> to understand, in aggregate, which articles are read and how people arrive. It collects approximate location, device, browser and the pages you view. It helps me write more of what's useful and retire what isn't. I do not use it to identify you personally, and it does not run at all if you decline.",
+   "tr": "Con tu consentimiento, este sitio usa <strong>Google Analytics 4</strong> para entender, de forma agregada, qué artículos se leen y cómo llega la gente. Recoge la ubicación aproximada, el dispositivo, el navegador y las páginas que ves. Me ayuda a escribir más de lo que resulta útil y a retirar lo que no. No lo uso para identificarte personalmente, y no se ejecuta en absoluto si lo rechazas."
+  },
+  {
+   "id": "47b2752059",
+   "kind": "text",
+   "src": "Session recording (Microsoft Clarity)",
+   "tr": "Grabación de sesiones (Microsoft Clarity)"
+  },
+  {
+   "id": "ebc69485e7",
+   "kind": "text",
+   "src": "With your consent, I use <strong>Microsoft Clarity</strong> to record anonymised session replays and heatmaps &mdash; where people scroll, what they click, and where they stop reading. Text you type into any field is masked before it leaves your browser, so I never see it. This exists so I can tell which articles lose people halfway down, which is not something aggregate analytics will tell you. Decline and no recording happens.",
+   "tr": "Con tu consentimiento, uso <strong>Microsoft Clarity</strong> para grabar repeticiones de sesión anonimizadas y mapas de calor &mdash; hasta dónde se desplaza la gente, dónde hace clic y dónde deja de leer. El texto que escribes en cualquier campo se oculta antes de salir de tu navegador, así que nunca lo veo. Sirve para saber qué artículos pierden a los lectores a mitad de camino, algo que la analítica agregada no te dice. Si lo rechazas, no se graba nada."
+  },
+  {
+   "id": "f9e34dbb8d",
+   "kind": "text",
+   "src": "Advertising",
+   "tr": "Publicidad"
+  },
+  {
+   "id": "9e44c1d3f6",
+   "kind": "text",
+   "src": "The site currently carries <strong>no advertising and no advertising pixels</strong>. If I add TikTok or Meta pixels to measure whether social posts actually bring anyone here, they will sit behind the marketing toggle in the cookie banner, off by default, and this page will be updated before they go live. Any sponsored content will be clearly labelled, and no advertiser will be given your personal data. The position on partnerships is set out on the <a class=\"inline\" href=\"/advertise/\">advertising page</a>.",
+   "tr": "Ahora mismo el sitio <strong>no lleva publicidad ni píxeles publicitarios</strong>. Si añado píxeles de TikTok o Meta para medir si las publicaciones en redes traen de verdad a alguien hasta aquí, estarán detrás del interruptor de marketing del aviso de cookies, desactivados por defecto, y esta página se actualizará antes de que se activen. Todo contenido patrocinado irá claramente identificado, y ningún anunciante recibirá tus datos personales. La postura sobre las colaboraciones se explica en la <a class=\"inline\" href=\"/advertise/\">página de publicidad</a>."
+  },
+  {
+   "id": "0ed78a5884",
+   "kind": "text",
+   "src": "Audio commentary and AI voices",
+   "tr": "Comentario de audio y voces de IA"
+  },
+  {
+   "id": "c8d4200b09",
+   "kind": "text",
+   "src": "Some articles open with a short spoken commentary. <strong>The voice is generated by AI.</strong> I write every script myself, and the audio is produced from that script with <strong>ElevenLabs</strong> text-to-speech. It is not a recording of a person reading. The script sits under the player on the same page, so you can read it instead of listening.",
+   "tr": "Algunos artículos empiezan con un breve comentario hablado. <strong>La voz está generada por IA.</strong> Escribo yo mismo todos los guiones, y el audio se produce a partir de ese guion con la síntesis de voz de <strong>ElevenLabs</strong>. No es la grabación de una persona leyendo. El guion aparece debajo del reproductor en la misma página, así que puedes leerlo en lugar de escucharlo."
+  },
+  {
+   "id": "7a21f31610",
+   "kind": "text",
+   "src": "The audio file is hosted on this site. Pressing play downloads it from here: <strong>nothing is sent to ElevenLabs</strong>, and no ElevenLabs cookies or scripts run on the page. Whether the commentary was played, and roughly how far through it got, is measured by Google Analytics under the same consent as the rest of the site, described above.",
+   "tr": "El archivo de audio está alojado en este sitio. Al pulsar el botón de reproducción se descarga desde aquí: <strong>no se envía nada a ElevenLabs</strong>, y en la página no se ejecutan cookies ni scripts de ElevenLabs. Si se reprodujo el comentario y, más o menos, hasta dónde se llegó, lo mide Google Analytics con el mismo consentimiento que el resto del sitio, descrito más arriba."
+  },
+  {
+   "id": "a60e095869",
+   "kind": "text",
+   "src": "Cookies",
+   "tr": "Cookies"
+  },
+  {
+   "id": "2b33e5ca2a",
+   "kind": "text",
+   "src": "Four categories, three of them optional:",
+   "tr": "Cuatro categorías, tres de ellas opcionales:"
+  },
+  {
+   "id": "c9ce57e706",
+   "kind": "text",
+   "src": "<strong>Strictly necessary</strong>: remembers your cookie choice and keeps the site secure. Always on, exempt from consent under PECR, holds nothing that identifies you.",
+   "tr": "<strong>Estrictamente necesarias</strong>: recuerdan tu elección de cookies y mantienen el sitio seguro. Siempre activas, exentas de consentimiento según la normativa PECR, y no contienen nada que te identifique."
+  },
+  {
+   "id": "54cef468f4",
+   "kind": "text",
+   "src": "<strong>Audience measurement</strong>: set by Google Analytics. Optional.",
+   "tr": "<strong>Medición de audiencia</strong>: las instala Google Analytics. Opcionales."
+  },
+  {
+   "id": "0b2673bb59",
+   "kind": "text",
+   "src": "<strong>Session recording</strong>: set by Microsoft Clarity. Optional.",
+   "tr": "<strong>Grabación de sesiones</strong>: las instala Microsoft Clarity. Opcionales."
+  },
+  {
+   "id": "75403c0dd1",
+   "kind": "text",
+   "src": "<strong>Marketing</strong>: advertising pixels. Optional, and not currently active.",
+   "tr": "<strong>Marketing</strong>: píxeles publicitarios. Opcionales, y ahora mismo no están activos."
+  },
+  {
+   "id": "55335c5243",
+   "kind": "text",
+   "src": "<strong>Form and chat</strong>: set by HubSpot when you interact with the subscribe form, the AI Survival Score, the &ldquo;Want more details?&rdquo; form or the booking pages, and if you agree to start a live chat so the conversation follows you between pages. You're asked before these are set.",
+   "tr": "<strong>Formularios y chat</strong>: las instala HubSpot cuando interactúas con el formulario de suscripción, el AI Survival Score, el formulario &ldquo;Want more details?&rdquo; o las páginas de reserva, y si aceptas iniciar un chat en directo para que la conversación te siga de una página a otra. Se te pregunta antes de instalarlas."
+  },
+  {
+   "id": "49a6252103",
+   "kind": "text",
+   "src": "The Breaking pages also keep two small settings in your browser&rsquo;s own storage, never sent to me or anyone else: whether you paused the moving patterns (<code>ais_motion</code>, set when you press the pause key), and, only if you press <strong>Remember my place</strong>, the time of your last visit (<code>ais_news_last_visit</code>), so stories that are new next time can be marked. <strong>Forget my place</strong> deletes it.",
+   "tr": "Las páginas de Última hora también guardan dos pequeños ajustes en el almacenamiento de tu propio navegador, que nunca se me envían ni a mí ni a nadie: si has pausado los patrones en movimiento (<code>ais_motion</code>, que se fija al pulsar la tecla de pausa) y, solo si pulsas <strong>Remember my place</strong>, la hora de tu última visita (<code>ais_news_last_visit</code>), para poder marcar las noticias que sean nuevas la próxima vez. <strong>Forget my place</strong> la borra."
+  },
+  {
+   "id": "106944fe1c",
+   "kind": "text",
+   "src": "The daily games save your own rounds in your browser&rsquo;s storage so that a result, a streak or a half-played board is still there when you come back: <code>penalty:v1</code>, <code>oneshot:v1</code>, <code>hundred:v1</code>, <code>stoppress:v1</code> and <code>outvoted:v1</code>, plus your sound choice. They are needed for the games to work, they stay on your device, and clearing your browser&rsquo;s site data removes them. A prompt you are part-way through writing, and the list of stories you opened from a game, are held only for as long as the tab is open.",
+   "tr": "Los juegos diarios guardan tus propias partidas en el almacenamiento de tu navegador para que un resultado, una racha o un tablero a medias sigan ahí cuando vuelvas: <code>penalty:v1</code>, <code>oneshot:v1</code>, <code>hundred:v1</code>, <code>stoppress:v1</code> y <code>outvoted:v1</code>, además de tu preferencia de sonido. Son necesarios para que los juegos funcionen, se quedan en tu dispositivo y se eliminan al borrar los datos del sitio en tu navegador. Un prompt que tengas a medio escribir y la lista de noticias que hayas abierto desde un juego solo se conservan mientras la pestaña esté abierta."
+  },
+  {
+   "id": "33d76faec0",
+   "kind": "text",
+   "src": "A finished round also offers a box to get a daily reminder for that game, and new issues, by email. It is optional and works like the subscribe form above: the address goes to HubSpot and is not kept in your browser. The browser only remembers that you signed up, or that you said no thanks (<code>ais:mail</code>), so the box is not shown again.",
+   "tr": "Al terminar una partida también se ofrece una casilla para recibir por correo un recordatorio diario de ese juego y los nuevos números. Es opcional y funciona como el formulario de suscripción de más arriba: la dirección va a HubSpot y no se guarda en tu navegador. El navegador solo recuerda que te apuntaste o que dijiste que no (<code>ais:mail</code>), para no volver a mostrar la casilla."
+  },
+  {
+   "id": "45c06e91a5",
+   "kind": "text",
+   "src": "The Breaking pages offer the same thing as a &ldquo;reader&rsquo;s pass&rdquo;: an optional box for an email when a new editorial or case study is published. It works the same way: the address goes to HubSpot and is not kept in your browser, which only remembers (<code>ais:mail</code>) that you signed up or said no thanks.",
+   "tr": "Las páginas de Última hora ofrecen lo mismo en forma de &ldquo;pase de lector&rdquo;: una casilla opcional para recibir un correo cuando se publique un nuevo editorial o caso práctico. Funciona igual: la dirección va a HubSpot y no se guarda en tu navegador, que solo recuerda (<code>ais:mail</code>) que te apuntaste o que dijiste que no."
+  },
+  {
+   "id": "0a8abcfb9b",
+   "kind": "text",
+   "src": "You can also block or delete cookies in your browser settings; the site will still work.",
+   "tr": "También puedes bloquear o borrar las cookies en los ajustes de tu navegador; el sitio seguirá funcionando."
+  },
+  {
+   "id": "ee32eb275c",
+   "kind": "text",
+   "src": "Legal basis, plainly",
+   "tr": "La base jurídica, sin rodeos"
+  },
+  {
+   "id": "61a1b49cfd",
+   "kind": "text",
+   "src": "Cookies and similar technologies are governed by the Privacy and Electronic Communications Regulations (PECR), which require consent for anything not strictly necessary. Personal data is governed by UK GDPR. I rely on <strong>consent</strong> for analytics, session recording and any future pixels.",
+   "tr": "Las cookies y tecnologías similares se rigen por el reglamento británico de privacidad y comunicaciones electrónicas (PECR), que exige consentimiento para todo lo que no sea estrictamente necesario. Los datos personales se rigen por el RGPD del Reino Unido. Me baso en el <strong>consentimiento</strong> para la analítica, la grabación de sesiones y cualquier píxel futuro."
+  },
+  {
+   "id": "7cc60feebe",
+   "kind": "text",
+   "src": "Narrow exemptions to consent exist for statistical purposes. I've chosen not to rely on them, because the tools I use send data to third parties who process it for their own purposes too. Consent is the honest position.",
+   "tr": "Existen exenciones limitadas al consentimiento con fines estadísticos. He decidido no acogerme a ellas, porque las herramientas que uso envían datos a terceros que también los tratan para sus propios fines. El consentimiento es la postura honesta."
+  },
+  {
+   "id": "d979cab173",
+   "kind": "text",
+   "src": "Other services I link to",
+   "tr": "Otros servicios a los que enlazo"
+  },
+  {
+   "id": "f4f4b01d99",
+   "kind": "text",
+   "src": "<strong>Substack</strong>: long-form posts and podcasts live there under Substack's own privacy terms.",
+   "tr": "<strong>Substack</strong>: los artículos largos y los pódcast están allí, sujetos a las condiciones de privacidad de Substack."
+  },
+  {
+   "id": "787cd3720e",
+   "kind": "text",
+   "src": "<strong>Cloudflare</strong>: hosts the site and processes basic request logs for security and delivery.",
+   "tr": "<strong>Cloudflare</strong>: aloja el sitio y trata registros básicos de peticiones por motivos de seguridad y entrega."
+  },
+  {
+   "id": "2b440507f6",
+   "kind": "text",
+   "src": "<strong>Social platforms</strong>: LinkedIn, TikTok and Facebook links take you to those platforms, which track you under their own policies.",
+   "tr": "<strong>Redes sociales</strong>: los enlaces a LinkedIn, TikTok y Facebook te llevan a esas plataformas, que te rastrean conforme a sus propias políticas."
+  },
+  {
+   "id": "0d1b24301d",
+   "kind": "text",
+   "src": "How long data is kept",
+   "tr": "Cuánto tiempo se conservan los datos"
+  },
+  {
+   "id": "348f8674e2",
+   "kind": "text",
+   "src": "Subscriber, score, opt-in and chat data is kept in HubSpot until you unsubscribe or ask me to delete it. Question emails and WhatsApp messages are kept as long as needed to deal with the conversation. Analytics data is kept by Google Analytics for 14 months, then deleted automatically.",
+   "tr": "Los datos de suscriptores, puntuaciones, consentimientos y chat se conservan en HubSpot hasta que te des de baja o me pidas que los borre. Los correos con preguntas y los mensajes de WhatsApp se conservan el tiempo necesario para atender la conversación. Google Analytics conserva los datos de analítica durante 14 meses y después los borra automáticamente."
+  },
+  {
+   "id": "69a7d3b308",
+   "kind": "text",
+   "src": "Your rights",
+   "tr": "Tus derechos"
+  },
+  {
+   "id": "79a4bce67d",
+   "kind": "text",
+   "src": "Under UK GDPR you can ask to access, correct, export or delete the personal data I hold about you, and object to or restrict its processing. Email <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and I'll action it. If you're unhappy with how I've handled your data, you can complain to the <a class=\"inline\" href=\"https://ico.org.uk/\" target=\"_blank\" rel=\"noopener\">Information Commissioner's Office (ICO)</a>.",
+   "tr": "Conforme al RGPD del Reino Unido, puedes pedir acceder a los datos personales que tengo sobre ti, corregirlos, exportarlos o borrarlos, y oponerte a su tratamiento o limitarlo. Escribe a <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y lo tramitaré. Si no estás conforme con cómo he tratado tus datos, puedes reclamar ante la <a class=\"inline\" href=\"https://ico.org.uk/\" target=\"_blank\" rel=\"noopener\">Information Commissioner's Office (ICO)</a>, la autoridad británica de protección de datos."
+  },
+  {
+   "id": "c172abc89a",
+   "kind": "text",
+   "src": "This is a plain-English summary of how the site actually works, not formal legal advice. If your circumstances are specific, take your own professional advice, and tell me if anything here looks wrong.",
+   "tr": "Esto es un resumen en lenguaje claro de cómo funciona de verdad el sitio, no asesoramiento jurídico formal. Si tu caso es particular, busca tu propio asesoramiento profesional, y avísame si ves algo incorrecto aquí. Esta página es una traducción: en caso de discrepancia, prevalece la versión en inglés."
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ee76d0e632",
+   "kind": "text",
+   "src": "Terms",
+   "tr": "Condiciones"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "48d9666162",
+   "kind": "text",
+   "src": "AI Sustained · Privacy · 2026",
+   "tr": "AI Sustained · Privacidad · 2026"
+  }
+ ],
+ "script": []
+}

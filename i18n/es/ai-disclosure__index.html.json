@@ -1,0 +1,402 @@
+{
+ "page": "ai-disclosure/index.html",
+ "units": [
+  {
+   "id": "b47c6c584a",
+   "kind": "title",
+   "src": "How we use AI | AI Sustained",
+   "tr": "Cómo usamos la IA | AI Sustained"
+  },
+  {
+   "id": "d7f1fbdcf7",
+   "kind": "text",
+   "src": "How we use AI | AI Sustained",
+   "tr": "Cómo usamos la IA | AI Sustained"
+  },
+  {
+   "id": "f78ad1b81a",
+   "kind": "meta",
+   "src": "AI Sustained is written with AI. How articles, case studies and images are made, which tools are used (ChatGPT, Claude, Gemini), and what the human editor does.",
+   "tr": "AI Sustained se escribe con IA. Cómo se hacen los artículos, los casos prácticos y las imágenes, qué herramientas se usan (ChatGPT, Claude, Gemini) y qué hace el editor humano."
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "83da3751dc",
+   "kind": "meta",
+   "src": "How we use AI | AI Sustained",
+   "tr": "Cómo usamos la IA | AI Sustained"
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "266cc4390a",
+   "kind": "attr:alt",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "4d9159745e",
+   "kind": "attr:alt",
+   "src": "AI Sustained. AI that survives Monday morning.",
+   "tr": "AI Sustained. IA que sobrevive al lunes por la mañana."
+  },
+  {
+   "id": "86d02f5635",
+   "kind": "text",
+   "src": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "id": "24eb9459a4",
+   "kind": "text",
+   "src": "Case studies",
+   "tr": "Casos prácticos"
+  },
+  {
+   "id": "c857a7767e",
+   "kind": "text",
+   "src": "Learn",
+   "tr": "Aprender"
+  },
+  {
+   "id": "9122748e34",
+   "kind": "text",
+   "src": "Subscribe",
+   "tr": "Suscríbete"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "e6a0919e3f",
+   "kind": "text",
+   "src": "<a href=\"/\">Home</a> &nbsp;/&nbsp; How we use AI",
+   "tr": "<a href=\"/\">Inicio</a> &nbsp;/&nbsp; Cómo usamos la IA"
+  },
+  {
+   "id": "2b233e957b",
+   "kind": "text",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "029440096d",
+   "kind": "text",
+   "src": "Yes, <em>AI writes</em> this site.",
+   "tr": "Sí, <em>la IA escribe</em> este sitio."
+  },
+  {
+   "id": "64983456a1",
+   "kind": "text",
+   "src": "Last updated · 4 December 2026",
+   "tr": "Última actualización · 4 de diciembre de 2026"
+  },
+  {
+   "id": "0d7eff2770",
+   "kind": "text",
+   "src": "AI Sustained is a site about AI, made with AI, and it should say so up front. <strong>Most of the prose in the articles and case studies is drafted by AI language models.</strong> I'm <strong>Kevin Clubb</strong>, and I don't claim to be a traditional writer. I'm the curator and editor: I choose the subject, set the angle, supply the experience and the sources, direct the draft, rewrite and cut it, check the facts, and decide what goes out. My name is on it, so I'm accountable for every word, including the ones I didn't type.",
+   "tr": "AI Sustained es un sitio sobre IA, hecho con IA, y debe decirlo de entrada. <strong>La mayor parte de la prosa de los artículos y los casos prácticos la redactan modelos de lenguaje de IA.</strong> Soy <strong>Kevin Clubb</strong> y no pretendo ser un escritor tradicional. Soy el curador y el editor: elijo el tema, fijo el enfoque, aporto la experiencia y las fuentes, dirijo el borrador, lo reescribo y lo recorto, compruebo los datos y decido qué se publica. Lleva mi nombre, así que respondo de cada palabra, incluidas las que no tecleé."
+  },
+  {
+   "id": "c0b11623fc",
+   "kind": "text",
+   "src": "The short version",
+   "tr": "La versión corta"
+  },
+  {
+   "id": "752aadedba",
+   "kind": "text",
+   "src": "What",
+   "tr": "Qué"
+  },
+  {
+   "id": "5d8d750a79",
+   "kind": "text",
+   "src": "What AI does",
+   "tr": "Qué hace la IA"
+  },
+  {
+   "id": "217ef48d71",
+   "kind": "text",
+   "src": "What I do",
+   "tr": "Qué hago yo"
+  },
+  {
+   "id": "63ec23db37",
+   "kind": "text",
+   "src": "Articles",
+   "tr": "Artículos"
+  },
+  {
+   "id": "3d2f10f737",
+   "kind": "text",
+   "src": "Drafts the prose from my brief, sources and house style.",
+   "tr": "Redacta la prosa a partir de mi encargo, mis fuentes y el libro de estilo."
+  },
+  {
+   "id": "c650018233",
+   "kind": "text",
+   "src": "Topic, angle, brief, sources, editing, fact-checking, sign-off.",
+   "tr": "Tema, enfoque, encargo, fuentes, edición, verificación de datos y visto bueno."
+  },
+  {
+   "id": "ba74ce536a",
+   "kind": "text",
+   "src": "Drafts the write-up from my notes.",
+   "tr": "Redacta el texto a partir de mis notas."
+  },
+  {
+   "id": "d7fd6c8b84",
+   "kind": "text",
+   "src": "The project work itself, the notes and figures, review. Client details are generalised.",
+   "tr": "El trabajo del proyecto en sí, las notas y las cifras, la revisión. Los datos de los clientes se generalizan."
+  },
+  {
+   "id": "ccfafb6e48",
+   "kind": "text",
+   "src": "Images",
+   "tr": "Imágenes"
+  },
+  {
+   "id": "9fba9715dd",
+   "kind": "text",
+   "src": "Generates cover and hero images. They are not photographs.",
+   "tr": "Genera las imágenes de portada y de cabecera. No son fotografías."
+  },
+  {
+   "id": "a4f2fc2cae",
+   "kind": "text",
+   "src": "The brief and the choice.",
+   "tr": "El encargo y la elección."
+  },
+  {
+   "id": "21bfca2631",
+   "kind": "text",
+   "src": "Audio",
+   "tr": "Audio"
+  },
+  {
+   "id": "d560cd1661",
+   "kind": "text",
+   "src": "Reads the commentary in an AI voice (ElevenLabs).",
+   "tr": "Lee el comentario con una voz de IA (ElevenLabs)."
+  },
+  {
+   "id": "720065f3d5",
+   "kind": "text",
+   "src": "The script, which sits under the player.",
+   "tr": "El guion, que aparece debajo del reproductor."
+  },
+  {
+   "id": "f8b0d9e304",
+   "kind": "text",
+   "src": "Charts and code",
+   "tr": "Gráficos y código"
+  },
+  {
+   "id": "ce8a159a87",
+   "kind": "text",
+   "src": "Helps build charts, diagrams and the site itself.",
+   "tr": "Ayuda a construir los gráficos, los diagramas y el propio sitio."
+  },
+  {
+   "id": "494757479b",
+   "kind": "text",
+   "src": "The spec and the checking.",
+   "tr": "La especificación y la comprobación."
+  },
+  {
+   "id": "a1d32acb14",
+   "kind": "text",
+   "src": "Opinions",
+   "tr": "Opiniones"
+  },
+  {
+   "id": "0334ec3db7",
+   "kind": "text",
+   "src": "None of its own.",
+   "tr": "Ninguna propia."
+  },
+  {
+   "id": "66f3765897",
+   "kind": "text",
+   "src": "All of them. Disagree with me, not the model.",
+   "tr": "Todas. Discrepa conmigo, no con el modelo."
+  },
+  {
+   "id": "1af5c989df",
+   "kind": "text",
+   "src": "Which tools",
+   "tr": "Qué herramientas"
+  },
+  {
+   "id": "cba512f659",
+   "kind": "text",
+   "src": "I use <strong>ChatGPT</strong>, <strong>Claude</strong> and <strong>Gemini</strong>. Claude does most of the drafting. The others are used for research, alternative drafts, images and, most usefully, for checking each other. The line-up changes as the models do, and this page will change with it.",
+   "tr": "Uso <strong>ChatGPT</strong>, <strong>Claude</strong> y <strong>Gemini</strong>. Claude hace la mayor parte de la redacción. Los demás se usan para investigar, para borradores alternativos, para imágenes y, lo más útil, para revisarse entre sí. La alineación cambia a medida que cambian los modelos, y esta página cambiará con ella."
+  },
+  {
+   "id": "868145aa35",
+   "kind": "text",
+   "src": "What the human part actually is",
+   "tr": "En qué consiste de verdad la parte humana"
+  },
+  {
+   "id": "85299b695b",
+   "kind": "text",
+   "src": "Very little of it is typing. It is:",
+   "tr": "Muy poco de ella es teclear. Consiste en:"
+  },
+  {
+   "id": "43e631c4d5",
+   "kind": "text",
+   "src": "Choosing what is worth writing about, and the angle a UK reader at work needs.",
+   "tr": "Elegir sobre qué merece la pena escribir y el enfoque que necesita un lector británico en su trabajo."
+  },
+  {
+   "id": "0ebd7e7114",
+   "kind": "text",
+   "src": "A house style and a standing set of language rules, specified rather than improvised.",
+   "tr": "Un libro de estilo y un conjunto fijo de reglas de lenguaje, especificados y no improvisados."
+  },
+  {
+   "id": "0b57c6e611",
+   "kind": "text",
+   "src": "Guardrails on what may be claimed, and where a piece has to stop.",
+   "tr": "Límites sobre lo que se puede afirmar y sobre dónde debe detenerse un texto."
+  },
+  {
+   "id": "c575a9154f",
+   "kind": "text",
+   "src": "Context and sources gathered before any drafting starts.",
+   "tr": "Contexto y fuentes reunidos antes de empezar a redactar."
+  },
+  {
+   "id": "8ce8ef54c3",
+   "kind": "text",
+   "src": "Rewriting, cutting and restructuring the draft until it says what I mean.",
+   "tr": "Reescribir, recortar y reestructurar el borrador hasta que diga lo que quiero decir."
+  },
+  {
+   "id": "559afc8b7a",
+   "kind": "text",
+   "src": "Final sign-off. Nothing publishes automatically.",
+   "tr": "El visto bueno final. Nada se publica de forma automática."
+  },
+  {
+   "id": "b4165e2521",
+   "kind": "text",
+   "src": "How facts get checked",
+   "tr": "Cómo se comprueban los datos"
+  },
+  {
+   "id": "45bdde846a",
+   "kind": "text",
+   "src": "Factual claims are checked against the original source where one exists, and linked so you can check them too. Drafts are also cross-checked by a <strong>different</strong> model from the one that wrote them, because a model marking its own homework is a formality, not a control. That reduces errors. It does not remove them. If you spot one, email <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and I'll correct the page.",
+   "tr": "Las afirmaciones de hecho se comprueban con la fuente original cuando existe, y se enlazan para que tú también puedas comprobarlas. Además, los borradores los revisa un modelo <strong>distinto</strong> del que los escribió, porque un modelo que corrige sus propios deberes es un trámite, no un control. Eso reduce los errores. No los elimina. Si ves alguno, escribe a <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y corregiré la página."
+  },
+  {
+   "id": "14c32efcbd",
+   "kind": "text",
+   "src": "Where you'll see this",
+   "tr": "Dónde verás esto"
+  },
+  {
+   "id": "e92aa5f398",
+   "kind": "text",
+   "src": "Every article and case study carries a short <strong>AI disclosure</strong> note at the top that links here. Every page links here from the footer. The site's structured data points search engines and other machines at this page as its publishing principles.",
+   "tr": "Cada artículo y cada caso práctico lleva arriba una breve nota de <strong>uso de la IA</strong> que enlaza aquí. Todas las páginas enlazan aquí desde el pie. Los datos estructurados del sitio señalan esta página a los buscadores y a otras máquinas como sus principios editoriales."
+  },
+  {
+   "id": "0c64e76d50",
+   "kind": "text",
+   "src": "Why curate rather than hide it",
+   "tr": "Por qué curar en vez de ocultarlo"
+  },
+  {
+   "id": "b635009416",
+   "kind": "text",
+   "src": "I argued the position in <a class=\"inline\" href=\"/articles/claude-text-watermark-debate/\">Issue 017</a>: authorship has always attached to judgement, selection and responsibility, not to who physically produced the words. On that scale this site is <strong>curated</strong>: I own the system, the judgement and the accountability, and the model does the assembly. I benefit from that argument, so discount it as you see fit. What I won't do is pretend the prose was hand-written.",
+   "tr": "Defendí esta postura en el <a class=\"inline\" href=\"/articles/claude-text-watermark-debate/\">número 017</a>: la autoría siempre ha estado ligada al criterio, la selección y la responsabilidad, no a quién produjo físicamente las palabras. En esa escala, este sitio está <strong>curado</strong>: el sistema, el criterio y la responsabilidad son míos, y el modelo hace el montaje. Ese argumento me beneficia, así que descuéntalo como te parezca. Lo que no voy a hacer es fingir que la prosa está escrita a mano."
+  },
+  {
+   "id": "29001219d1",
+   "kind": "text",
+   "src": "AI-detection tools will flag most of this site as AI-generated. They are right. That's why this page exists.",
+   "tr": "Las herramientas de detección de IA marcarán la mayor parte de este sitio como generado por IA. Tienen razón. Por eso existe esta página. La versión en español, además, es una traducción hecha con IA."
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ee76d0e632",
+   "kind": "text",
+   "src": "Terms",
+   "tr": "Condiciones"
+  },
+  {
+   "id": "f9e34dbb8d",
+   "kind": "text",
+   "src": "Advertising",
+   "tr": "Publicidad"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "8b883bd592",
+   "kind": "text",
+   "src": "AI Sustained · How we use AI · 2026",
+   "tr": "AI Sustained · Cómo usamos la IA · 2026"
+  }
+ ],
+ "script": []
+}

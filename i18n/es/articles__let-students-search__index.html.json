@@ -1,0 +1,1243 @@
+{
+ "page": "articles/let-students-search/index.html",
+ "units": [
+  {
+   "id": "96db827915",
+   "kind": "title",
+   "src": "Google AI in schools: can a school turn off AI answers and keep Search? | AI Sustained",
+   "tr": "La IA de Google en las escuelas: ¿puede un colegio desactivar las respuestas de IA y conservar el buscador? | AI Sustained"
+  },
+  {
+   "id": "1e34cf0fd9",
+   "kind": "text",
+   "src": "Google AI in schools: can a school turn off AI answers and keep Search? | AI Sustained",
+   "tr": "La IA de Google en las escuelas: ¿puede un colegio desactivar las respuestas de IA y conservar el buscador? | AI Sustained"
+  },
+  {
+   "id": "5313535f68",
+   "kind": "meta",
+   "src": "Google says schools that refuse its AI answers lose Search too. More than 500 of its own staff disagree. What it means for UK schools and governors.",
+   "tr": "Google dice que las escuelas que rechacen sus respuestas de IA también se quedan sin el buscador. Más de 500 de sus propios empleados no están de acuerdo. Qué significa para los colegios y los consejos escolares del Reino Unido."
+  },
+  {
+   "id": "20e8f73cd2",
+   "kind": "meta",
+   "src": "The search box became a teacher. Nobody interviewed it.",
+   "tr": "El buscador se convirtió en profesor. Nadie lo entrevistó."
+  },
+  {
+   "id": "9434b902c2",
+   "kind": "meta",
+   "src": "Google says schools that refuse its AI lose Search too. Its own staff disagree. The evidence, the UK duty on governors, and who should hold the switch.",
+   "tr": "Google dice que las escuelas que rechacen su IA también pierden el buscador. Su propia plantilla no está de acuerdo. Las pruebas, la obligación de los consejos escolares británicos y quién debería tener el interruptor."
+  },
+  {
+   "id": "365697aa0e",
+   "kind": "meta",
+   "src": "An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty.",
+   "tr": "Un aula vacía antes de la primera clase, vista desde los pupitres: un portátil casi cerrado, solo sobre la mesa del profesor, deja escapar luz verde ácido; la silla del profesor está apartada y vacía."
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "06bb8c61bf",
+   "kind": "text",
+   "src": "&#8592; All articles",
+   "tr": "&#8592; Todos los artículos"
+  },
+  {
+   "id": "e1914179f6",
+   "kind": "text",
+   "src": "AI Sustained.",
+   "tr": "AI Sustained."
+  },
+  {
+   "id": "90f2d352fd",
+   "kind": "text",
+   "src": "Issue 028",
+   "tr": "Número 028"
+  },
+  {
+   "id": "1cc54325a7",
+   "kind": "text",
+   "src": "21 Nov 2026",
+   "tr": "21 nov 2026"
+  },
+  {
+   "id": "07f4f4790b",
+   "kind": "text",
+   "src": "Education",
+   "tr": "Educación"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "b1eb1c071d",
+   "kind": "text",
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
+  },
+  {
+   "id": "9551856b4e",
+   "kind": "text",
+   "src": "Who holds the switch",
+   "tr": "Quién tiene el interruptor"
+  },
+  {
+   "id": "339506ae15",
+   "kind": "text",
+   "src": "The search box became a teacher. <span class=\"accent\">Nobody interviewed&nbsp;it.</span>",
+   "tr": "El buscador se convirtió en profesor. <span class=\"accent\">Nadie lo&nbsp;entrevistó.</span>"
+  },
+  {
+   "id": "4d2a010ac0",
+   "kind": "text",
+   "src": "More than 500 Google staff have asked their own bosses to let schools switch off AI answers and keep Search. The row is about <span class=\"accent\">who decides what a pupil reads first</span>.",
+   "tr": "Más de 500 empleados de Google han pedido a sus propios jefes que dejen a las escuelas desactivar las respuestas de IA y conservar el buscador. La disputa trata de <span class=\"accent\">quién decide qué lee primero un alumno</span>."
+  },
+  {
+   "id": "efe984f514",
+   "kind": "text",
+   "src": "<strong>In short:</strong> From early 2027, Google is switching off Gemini and Search for school pupil accounts until a school turns them on — but a school that keeps AI off loses Search as well, because, in Google’s words, “Search and AI are deeply integrated.” More than 500 Google staff have signed a petition asking for a switch to turn the AI answers off and keep Search. In England, governors are responsible for filtering, and must review it every year.",
+   "tr": "<strong>En resumen:</strong> Desde principios de 2027, Google desactivará Gemini y el buscador en las cuentas escolares de los alumnos hasta que la escuela los active; pero una escuela que mantenga la IA apagada pierde también el buscador porque, en palabras de Google, “el buscador y la IA están profundamente integrados”. Más de 500 empleados de Google han firmado una petición que reclama un interruptor para apagar las respuestas de IA y conservar el buscador. En Inglaterra, los consejos escolares son responsables del filtrado de contenidos y deben revisarlo cada año."
+  },
+  {
+   "id": "b16c28d583",
+   "kind": "text",
+   "src": "&asymp;2,100 words &middot; 9 min at 238 wpm &middot; 2 min commentary",
+   "tr": "&asymp;2.100 palabras en el original &middot; 9 min a 238 palabras por minuto &middot; 2 min de comentario"
+  },
+  {
+   "id": "0efc7f4429",
+   "kind": "text",
+   "src": "Download the commentary (MP3, 1.9MB)",
+   "tr": "Descargar el comentario (MP3, 1,9 MB, en inglés)"
+  },
+  {
+   "id": "a88973ef1c",
+   "kind": "attr:aria-label",
+   "src": "Play the commentary, 1 minute 57 seconds",
+   "tr": "Reproducir el comentario, 1 minuto y 57 segundos, en inglés"
+  },
+  {
+   "id": "c71a0efcc7",
+   "kind": "text",
+   "src": "Listen &middot; 2 min",
+   "tr": "Escuchar &middot; 2 min &middot; en inglés"
+  },
+  {
+   "id": "b72c0949a5",
+   "kind": "attr:aria-label",
+   "src": "Playback speed, 1 times",
+   "tr": "Velocidad de reproducción, 1 vez"
+  },
+  {
+   "id": "ce4325a61a",
+   "kind": "text",
+   "src": "Schools vet every adult who takes questions from children. <em>So who interviewed the search box?</em>",
+   "tr": "Las escuelas investigan a todo adulto que responde a preguntas de niños. <em>¿Y quién entrevistó al buscador?</em>"
+  },
+  {
+   "id": "6c99868e3f",
+   "kind": "attr:aria-label",
+   "src": "Commentary position",
+   "tr": "Posición del comentario"
+  },
+  {
+   "id": "b5547f0a77",
+   "kind": "text",
+   "src": "Read the transcript",
+   "tr": "Leer la transcripción"
+  },
+  {
+   "id": "016aced56f",
+   "kind": "text",
+   "src": "Schools vet every adult who takes questions from children. References, background checks and an interview.",
+   "tr": "Las escuelas investigan a todo adulto que responde a preguntas de niños. Referencias, comprobación de antecedentes y una entrevista."
+  },
+  {
+   "id": "b35d8ad4af",
+   "kind": "text",
+   "src": "So who interviewed the search box?",
+   "tr": "¿Y quién entrevistó al buscador?"
+  },
+  {
+   "id": "dd55358257",
+   "kind": "text",
+   "src": "On the third of November, Google changed the rules for school accounts. From early next year, Gemini and Search stay off for pupils until the school turns each one on.",
+   "tr": "El 3 de noviembre, Google cambió las reglas de las cuentas escolares. Desde principios del año que viene, Gemini y el buscador estarán desactivados para los alumnos hasta que la escuela active cada uno."
+  },
+  {
+   "id": "fcbf8dd2c7",
+   "kind": "text",
+   "src": "But try to keep the search and lose the AI. You can&rsquo;t. The AI answers have no switch of their own. Google&rsquo;s education chief gave the reason, and I quote: &ldquo;Search and AI are deeply integrated.&rdquo;",
+   "tr": "Pero intenta quedarte con el buscador y prescindir de la IA. No puedes. Las respuestas de IA no tienen interruptor propio. El responsable de educación de Google dio el motivo, y cito: &ldquo;El buscador y la IA están profundamente integrados&rdquo;."
+  },
+  {
+   "id": "e913aa4dc1",
+   "kind": "text",
+   "src": "More than 500 of Google&rsquo;s own staff have signed a petition against that. It is called Let Students Search.",
+   "tr": "Más de 500 empleados de la propia Google han firmado una petición en contra. Se llama Let Students Search, «dejad buscar a los alumnos»."
+  },
+  {
+   "id": "427f0163f1",
+   "kind": "text",
+   "src": "The evidence explains why they care. In a study of nearly 1,000 pupils, a plain chatbot lifted practice scores by 48% and left exam results 17% lower than pupils who had no AI at all. A tutor that gave hints and held the answer back did no such harm.",
+   "tr": "Las pruebas explican por qué les importa. En un estudio con casi 1.000 alumnos, un chatbot sin más mejoró un 48 % las notas en los ejercicios de práctica y dejó los resultados del examen un 17 % por debajo de los de los alumnos que no tuvieron IA. Un tutor que daba pistas y se guardaba la respuesta no causó ese daño."
+  },
+  {
+   "id": "11ef935566",
+   "kind": "text",
+   "src": "Google accepts this. Its new Guided Learning mode makes pupils work for the answer. So on how children learn, Google and its critics agree. The argument left is who holds the switch.",
+   "tr": "Google lo acepta. Su nuevo modo Guided Learning hace que los alumnos se ganen la respuesta. Así que, sobre cómo aprenden los niños, Google y sus críticos están de acuerdo. La discusión que queda es quién tiene el interruptor."
+  },
+  {
+   "id": "68499c6ad3",
+   "kind": "text",
+   "src": "In the UK, 79% of 13 to 18 year olds have used generative AI. In England, governors answer for what a school filters, and must review it every year. Google has not said whether these settings will reach British schools.",
+   "tr": "En el Reino Unido, el 79 % de los jóvenes de 13 a 18 años ha usado IA generativa. En Inglaterra, los consejos escolares responden de lo que filtra una escuela y deben revisarlo cada año. Google no ha dicho si estos ajustes llegarán a las escuelas británicas."
+  },
+  {
+   "id": "91088799ac",
+   "kind": "text",
+   "src": "A British newspaper has won the right to keep its articles out of Google&rsquo;s AI answers. A British school has no setting that keeps those answers out of its classrooms.",
+   "tr": "Un periódico británico ha conseguido el derecho a mantener sus artículos fuera de las respuestas de IA de Google. Una escuela británica no tiene ningún ajuste que mantenga esas respuestas fuera de sus aulas."
+  },
+  {
+   "id": "308dd294df",
+   "kind": "text",
+   "src": "So ask one question. Who chose what sits at the top of a pupil&rsquo;s search? Find out who set the default. Then set it yourself.",
+   "tr": "Así que haz una pregunta. ¿Quién eligió lo que aparece en lo alto de la búsqueda de un alumno? Averigua quién fijó la opción por defecto. Y luego fíjala tú."
+  },
+  {
+   "id": "1906ee1842",
+   "kind": "text",
+   "src": "Transcribed from the recording.",
+   "tr": "Transcrito de la grabación y traducido del inglés."
+  },
+  {
+   "id": "a6b6bb8fa5",
+   "kind": "attr:alt",
+   "src": "An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty. A thread of steam rises from a mug beside it.",
+   "tr": "Un aula vacía antes de la primera clase, vista desde los pupitres: un portátil casi cerrado, solo sobre la mesa del profesor, deja escapar luz verde ácido; la silla del profesor está apartada y vacía. Un hilo de vapor sube de una taza a su lado."
+  },
+  {
+   "id": "741712c595",
+   "kind": "text",
+   "src": "Cover &middot; AI Sustained &middot; First question of the day.",
+   "tr": "Portada &middot; AI Sustained &middot; La primera pregunta del día."
+  },
+  {
+   "id": "77d7e0bdbf",
+   "kind": "text",
+   "src": "Try it &middot; ten seconds",
+   "tr": "Pruébalo &middot; diez segundos"
+  },
+  {
+   "id": "15436128bb",
+   "kind": "text",
+   "src": "Switch the AI off. <em>Keep the search.</em>",
+   "tr": "Apaga la IA. <em>Conserva el buscador.</em>"
+  },
+  {
+   "id": "da1817cfd1",
+   "kind": "attr:aria-label",
+   "src": "School settings, an illustration",
+   "tr": "Ajustes de la escuela, una ilustración"
+  },
+  {
+   "id": "6a2d34a028",
+   "kind": "text",
+   "src": "School settings &middot; illustration",
+   "tr": "Ajustes de la escuela &middot; ilustración"
+  },
+  {
+   "id": "d685f36299",
+   "kind": "text",
+   "src": "Gemini chatbot",
+   "tr": "Chatbot Gemini"
+  },
+  {
+   "id": "80de3ed119",
+   "kind": "text",
+   "src": "Google Search",
+   "tr": "Buscador de Google"
+  },
+  {
+   "id": "7b54734e70",
+   "kind": "text",
+   "src": "AI answers in Search<small>AI Overviews and AI Mode</small>",
+   "tr": "Respuestas de IA en el buscador<small>AI Overviews y AI Mode</small>"
+  },
+  {
+   "id": "855f11e610",
+   "kind": "text",
+   "src": "Two of these switches exist. The bottom one does not: AI answers come with Search.",
+   "tr": "Dos de estos interruptores existen. El de abajo, no: las respuestas de IA vienen con el buscador."
+  },
+  {
+   "id": "b6d875404f",
+   "kind": "text",
+   "src": "Gemini",
+   "tr": "Gemini"
+  },
+  {
+   "id": "2dc4898f89",
+   "kind": "text",
+   "src": "causes of the first world war",
+   "tr": "causas de la primera guerra mundial"
+  },
+  {
+   "id": "2de73e4ec9",
+   "kind": "text",
+   "src": "AI answer",
+   "tr": "Respuesta de IA"
+  },
+  {
+   "id": "dde76ece65",
+   "kind": "text",
+   "src": "Search is not available on this account.",
+   "tr": "El buscador no está disponible en esta cuenta."
+  },
+  {
+   "id": "5d96b97fe8",
+   "kind": "text",
+   "src": "The choice a school faces from early 2027, as Google described it on 3 November. Our illustration, not Google&rsquo;s console.",
+   "tr": "La elección a la que se enfrenta una escuela desde principios de 2027, tal como la describió Google el 3 de noviembre. Ilustración nuestra, no la consola de Google."
+  },
+  {
+   "id": "ded3c5eae4",
+   "kind": "attr:aria-label",
+   "src": "Table of contents",
+   "tr": "Índice"
+  },
+  {
+   "id": "b6330f9199",
+   "kind": "text",
+   "src": "In this issue",
+   "tr": "En este número"
+  },
+  {
+   "id": "f6f569be2b",
+   "kind": "text",
+   "src": "What Google actually said",
+   "tr": "Lo que Google dijo de verdad"
+  },
+  {
+   "id": "ee53b2780f",
+   "kind": "text",
+   "src": "The shortcut became the lesson",
+   "tr": "El atajo se convirtió en la lección"
+  },
+  {
+   "id": "9c861879a3",
+   "kind": "text",
+   "src": "“Deeply integrated” is a decision",
+   "tr": "“Profundamente integrados” es una decisión"
+  },
+  {
+   "id": "7fb0852541",
+   "kind": "text",
+   "src": "So what for a UK school?",
+   "tr": "¿Y qué supone para una escuela británica?"
+  },
+  {
+   "id": "8aced8ee5f",
+   "kind": "text",
+   "src": "The uncomfortable part for both camps",
+   "tr": "La parte incómoda para ambos bandos"
+  },
+  {
+   "id": "0a8f82535f",
+   "kind": "text",
+   "src": "An English school cannot put an adult in front of a class without paperwork: proof of identity, references, a DBS check and a line on the single central record. The answer box at the top of a Google search went through none of that. It arrived in the results one day, began explaining photosynthesis and the causes of the First World War to anyone who asked, and has been taking the first question in a great many classrooms since.",
+   "tr": "Una escuela inglesa no puede poner a un adulto delante de una clase sin papeleo: acreditación de identidad, referencias, un certificado de antecedentes (el DBS) y una línea en el registro central único. El cuadro de respuestas que encabeza una búsqueda de Google no pasó por nada de eso. Un día apareció en los resultados, empezó a explicar la fotosíntesis y las causas de la Primera Guerra Mundial a quien preguntara, y desde entonces recibe la primera pregunta en muchísimas aulas."
+  },
+  {
+   "id": "2a22aa5d16",
+   "kind": "text",
+   "src": "This week <strong>more than 500 of Google’s own staff</strong> <a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">signed a petition</a> asking the company to let schools turn that box off. It is called Let Students Search, it was organised by the Alphabet Workers Union, and it is addressed to chief executive Sundar Pichai, Search chief Elizabeth Reid and education chief Chris Phillips. The request is narrow: let a school remove the AI features from Search and keep Search.",
+   "tr": "Esta semana, <strong>más de 500 empleados de la propia Google</strong> <a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">firmaron una petición</a> que pide a la empresa que deje a las escuelas apagar ese cuadro. Se llama Let Students Search, la organizó el sindicato Alphabet Workers Union y va dirigida al consejero delegado, Sundar Pichai; a la responsable del buscador, Elizabeth Reid, y al responsable de educación, Chris Phillips. La petición es concreta: que una escuela pueda quitar las funciones de IA del buscador y conservar el buscador."
+  },
+  {
+   "id": "bca31ab4d4",
+   "kind": "text",
+   "src": "Picture the lesson this lands on. Chloe Barnes is one of our composite readers, a second-year English teacher in Lewisham whose Year 10s once handed in six copies of the same essay. Her answer is a unit on weighing sources. Pupils get a question and a page of links, and have to say which they trust and why. It only works if they meet the links before they meet an answer.",
+   "tr": "Imagina la clase en la que cae esto. Chloe Barnes es una de nuestras lectoras ficticias, una profesora de Lengua en su segundo año, en Lewisham, cuyos alumnos de 14 y 15 años le entregaron una vez seis copias de la misma redacción. Su respuesta es una unidad sobre cómo valorar las fuentes. Los alumnos reciben una pregunta y una página de enlaces, y tienen que decir de cuáles se fían y por qué. Solo funciona si se encuentran con los enlaces antes que con una respuesta."
+  },
+  {
+   "id": "e2c2cb18c7",
+   "kind": "text",
+   "src": "What Google actually said.",
+   "tr": "Lo que Google dijo de verdad."
+  },
+  {
+   "id": "125e6237aa",
+   "kind": "text",
+   "src": "On 3 November Phillips <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">published a post</a> saying four services would be switched off for school pupil accounts until an administrator turns them on: Gemini, Gemini Notebook, Gemini in Classroom and Google Search. Read quickly, that is what campaigners had been asking for. AI stays off unless the school says otherwise.",
+   "tr": "El 3 de noviembre, Phillips <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">publicó una entrada</a> en la que decía que cuatro servicios quedarían desactivados en las cuentas escolares de los alumnos hasta que un administrador los active: Gemini, Gemini Notebook, Gemini en Classroom y el buscador de Google. Leído deprisa, es lo que pedían los activistas. La IA sigue apagada salvo que la escuela diga otra cosa."
+  },
+  {
+   "id": "7a563af602",
+   "kind": "text",
+   "src": "The trouble was the fourth item. Phillips told the New York Times that a school which keeps AI off loses Search as well, and that its pupils get a notice saying so. His reason fits on a card.",
+   "tr": "El problema era el cuarto punto. Phillips dijo al New York Times que una escuela que mantenga la IA apagada pierde también el buscador, y que sus alumnos reciben un aviso que lo dice. Su motivo cabe en una tarjeta."
+  },
+  {
+   "id": "e69a2eab92",
+   "kind": "text",
+   "src": "Google &middot; to the New York Times",
+   "tr": "Google &middot; al New York Times"
+  },
+  {
+   "id": "f502937b8a",
+   "kind": "text",
+   "src": "Chris Phillips, education chief",
+   "tr": "Chris Phillips, responsable de educación"
+  },
+  {
+   "id": "d145a917e9",
+   "kind": "text",
+   "src": "Search and AI are deeply integrated.",
+   "tr": "El buscador y la IA están profundamente integrados."
+  },
+  {
+   "id": "b31bfb0d67",
+   "kind": "text",
+   "src": "As reported by <a href=\"https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/\" target=\"_blank\" rel=\"noopener\">TechCrunch</a>, 3 Nov 2026, on why a school that refuses the AI loses the search.",
+   "tr": "Según informó <a href=\"https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/\" target=\"_blank\" rel=\"noopener\">TechCrunch</a> el 3 de noviembre de 2026, sobre por qué una escuela que rechaza la IA pierde el buscador."
+  },
+  {
+   "id": "e4130988d9",
+   "kind": "text",
+   "src": "Later that day Google <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">clarified</a> that each product has its own switch and a school may run Search without the Gemini chatbot. What no school can run is <a href=\"https://www.medianama.com/2026/11/223-google-schools-switch-off-gemini/\" target=\"_blank\" rel=\"noopener\">Search without AI Overviews and AI Mode</a>, the generated answers that sit above the links. <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">Education Week reports</a> the change starts early in 2027.",
+   "tr": "Ese mismo día, más tarde, Google <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">aclaró</a> que cada producto tiene su propio interruptor y que una escuela puede usar el buscador sin el chatbot Gemini. Lo que ninguna escuela puede tener es <a href=\"https://www.medianama.com/2026/11/223-google-schools-switch-off-gemini/\" target=\"_blank\" rel=\"noopener\">el buscador sin AI Overviews ni AI Mode</a>, las respuestas generadas que aparecen encima de los enlaces. <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">Education Week informa</a> de que el cambio empieza a principios de 2027."
+  },
+  {
+   "id": "8e73c6d390",
+   "kind": "text",
+   "src": "Google’s case deserves a fair hearing. It says schools will be able to give pupils a Guided Learning version of Search that walks them through a problem in steps and holds back the answer, and it is piloting that in selected US schools this month. Its post talks about <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">“productive struggle”</a>, which is a serious idea.",
+   "tr": "El argumento de Google merece ser escuchado con justicia. Dice que las escuelas podrán dar a los alumnos una versión Guided Learning del buscador, que los guía por un problema paso a paso y se guarda la respuesta, y este mes la está probando en escuelas seleccionadas de EE. UU. Su entrada habla de <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">“esfuerzo productivo”</a>, que es una idea seria."
+  },
+  {
+   "id": "39103c0adc",
+   "kind": "text",
+   "src": "The reaction was not gentle. Senator Bernie Sanders <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">called it “extortion”</a>, and former US competition chief Lina Khan accused Google of using its search monopoly to push AI into schools. About 30 parents and educators <a href=\"https://www.chalkbeat.org/chicago/2026/11/12/chicago-ai-protest-against-google-removal-in-school-classrooms/\" target=\"_blank\" rel=\"noopener\">protested outside Google’s Chicago office</a>. Gizmodo, citing the New York Times, says New York, Los Angeles and Chicago are weighing other search engines.",
+   "tr": "La reacción no fue suave. El senador Bernie Sanders <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">lo llamó “extorsión”</a>, y la exresponsable de competencia de EE. UU. Lina Khan acusó a Google de usar su monopolio de las búsquedas para meter la IA en las escuelas. Unos 30 padres y educadores <a href=\"https://www.chalkbeat.org/chicago/2026/11/12/chicago-ai-protest-against-google-removal-in-school-classrooms/\" target=\"_blank\" rel=\"noopener\">protestaron ante la oficina de Google en Chicago</a>. Gizmodo, que cita al New York Times, dice que Nueva York, Los Ángeles y Chicago están valorando otros buscadores."
+  },
+  {
+   "id": "62f191b622",
+   "kind": "text",
+   "src": "Scale explains the heat. Google says <a href=\"https://www.valleynewslive.com/2026/11/05/google-says-it-will-cut-off-search-engine-access-students-schools-that-reject-ai/\" target=\"_blank\" rel=\"noopener\">150 million students and teachers</a> use Classroom worldwide, which is more than twice <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">the population of the UK</a>. A default chosen in California lands on a lot of desks.",
+   "tr": "La escala explica la tensión. Google dice que <a href=\"https://www.valleynewslive.com/2026/11/05/google-says-it-will-cut-off-search-engine-access-students-schools-that-reject-ai/\" target=\"_blank\" rel=\"noopener\">150 millones de alumnos y profesores</a> usan Classroom en todo el mundo, más del doble de <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">la población del Reino Unido</a>. Una opción por defecto elegida en California cae sobre muchos pupitres."
+  },
+  {
+   "id": "cfcaf8b1ca",
+   "kind": "text",
+   "src": "The shortcut became the lesson.",
+   "tr": "El atajo se convirtió en la lección."
+  },
+  {
+   "id": "38bd8ca054",
+   "kind": "text",
+   "src": "Anyone who taught in the 2000s will enjoy the irony. Search was once the thing schools fretted about. Pupils were told not to trust the first result and never to cite Wikipedia. Two decades on, a plain page of links is what teachers and Google engineers are campaigning to protect, because choosing between sources is the skill and the answer box does the choosing for you.",
+   "tr": "Quien diera clase en los años 2000 disfrutará de la ironía. El buscador fue en su día lo que inquietaba a las escuelas. A los alumnos se les decía que no se fiaran del primer resultado y que nunca citaran Wikipedia. Dos décadas después, una simple página de enlaces es lo que profesores e ingenieros de Google hacen campaña por proteger, porque elegir entre fuentes es la habilidad, y el cuadro de respuestas elige por ti."
+  },
+  {
+   "id": "4bd6430e67",
+   "kind": "text",
+   "src": "The evidence is better than the shouting suggests. In <a href=\"https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/\" target=\"_blank\" rel=\"noopener\">a field experiment with nearly 1,000 secondary pupils in Turkey</a>, one group practised maths with a plain chatbot and another with a version built to give hints and hold back answers. Both raced ahead in practice. Then the AI was taken away and everyone sat the exam.",
+   "tr": "Las pruebas son mejores de lo que hacen pensar los gritos. En <a href=\"https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/\" target=\"_blank\" rel=\"noopener\">un experimento de campo con casi 1.000 alumnos de secundaria en Turquía</a>, un grupo practicó matemáticas con un chatbot sin más y otro con una versión diseñada para dar pistas y guardarse las respuestas. Los dos avanzaron a toda velocidad en la práctica. Luego se retiró la IA y todos hicieron el examen."
+  },
+  {
+   "id": "9ade7fc9bb",
+   "kind": "text",
+   "src": "Field experiment &middot; secondary maths",
+   "tr": "Experimento de campo &middot; matemáticas de secundaria"
+  },
+  {
+   "id": "d2edb9585b",
+   "kind": "text",
+   "src": "PNAS, 2025",
+   "tr": "PNAS, 2025"
+  },
+  {
+   "id": "eae861c575",
+   "kind": "text",
+   "src": "Practice went up. <em>Learning did not.</em>",
+   "tr": "La práctica mejoró. <em>El aprendizaje, no.</em>"
+  },
+  {
+   "id": "cd062532d9",
+   "kind": "attr:aria-label",
+   "src": "Scores against pupils with no AI. Plain chatbot: practice 48% higher, exam 17% lower. Hint-giving tutor: practice 127% higher, exam level.",
+   "tr": "Notas frente a los alumnos sin IA. Chatbot sin más: práctica un 48 % más alta, examen un 17 % más bajo. Tutor que da pistas: práctica un 127 % más alta, examen igual."
+  },
+  {
+   "id": "4de94c0b6c",
+   "kind": "text",
+   "src": "Plain chatbot",
+   "tr": "Chatbot sin más"
+  },
+  {
+   "id": "ff46e823d3",
+   "kind": "text",
+   "src": "Practice",
+   "tr": "Práctica"
+  },
+  {
+   "id": "aee731352e",
+   "kind": "text",
+   "src": "Exam",
+   "tr": "Examen"
+  },
+  {
+   "id": "572736406d",
+   "kind": "text",
+   "src": "17% lower",
+   "tr": "17 % más bajo"
+  },
+  {
+   "id": "dbed3faa82",
+   "kind": "text",
+   "src": "Hint-giving tutor",
+   "tr": "Tutor que da pistas"
+  },
+  {
+   "id": "7374c0c937",
+   "kind": "text",
+   "src": "Level",
+   "tr": "Igual"
+  },
+  {
+   "id": "3884327311",
+   "kind": "text",
+   "src": "Scores against pupils who had no AI at all. Source: <a href=\"https://doi.org/10.1073/pnas.2422633122\" target=\"_blank\" rel=\"noopener\">Bastani and colleagues, PNAS</a>.",
+   "tr": "Notas frente a los alumnos que no tuvieron ninguna IA. Fuente: <a href=\"https://doi.org/10.1073/pnas.2422633122\" target=\"_blank\" rel=\"noopener\">Bastani y colegas, PNAS</a>."
+  },
+  {
+   "id": "b3e9a0f361",
+   "kind": "text",
+   "src": "So the design decides. And the AI in ordinary Google Search has not been the careful design. When Common Sense Media, a US charity, ran more than 2,600 test searches this summer from accounts set up as 11 and 15 year olds, AI Mode <a href=\"https://www.pbs.org/newshour/nation/googles-ai-search-features-pose-unacceptable-risk-to-children-new-report-finds\" target=\"_blank\" rel=\"noopener\">completed all <span class=\"inline-highlight\">180 of 180</span> homework assignments</a> it was given. The charity gave the features <a href=\"https://institute.commonsensemedia.org/risk-assessments/google-search\" target=\"_blank\" rel=\"noopener\">its lowest rating</a>. Google rejects the method, saying the test questions were artificial and that it could not reproduce many of the answers.",
+   "tr": "Así que el diseño decide. Y la IA del buscador corriente de Google no ha sido el diseño cuidadoso. Cuando Common Sense Media, una organización benéfica estadounidense, hizo este verano más de 2.600 búsquedas de prueba desde cuentas configuradas como de niños de 11 y 15 años, AI Mode <a href=\"https://www.pbs.org/newshour/nation/googles-ai-search-features-pose-unacceptable-risk-to-children-new-report-finds\" target=\"_blank\" rel=\"noopener\">completó las <span class=\"inline-highlight\">180 de 180</span> tareas escolares</a> que se le dieron. La organización puso a esas funciones <a href=\"https://institute.commonsensemedia.org/risk-assessments/google-search\" target=\"_blank\" rel=\"noopener\">su calificación más baja</a>. Google rechaza el método: dice que las preguntas de prueba eran artificiales y que no pudo reproducir muchas de las respuestas."
+  },
+  {
+   "id": "1f3feb4a0c",
+   "kind": "text",
+   "src": "Follow that through. Guided Learning is Google accepting the teaching argument: pupils learn more when the machine makes them work.",
+   "tr": "Lleva eso hasta el final. Guided Learning es Google aceptando el argumento pedagógico: los alumnos aprenden más cuando la máquina les hace trabajar."
+  },
+  {
+   "id": "7f21ee6a7f",
+   "kind": "text",
+   "src": "On how children learn, Google and its critics have ended up in the same place. The argument left is <em>who holds the switch</em>.",
+   "tr": "Sobre cómo aprenden los niños, Google y sus críticos han acabado en el mismo sitio. La discusión que queda es <em>quién tiene el interruptor</em>."
+  },
+  {
+   "id": "825618af65",
+   "kind": "text",
+   "src": "“Deeply integrated” is a decision.",
+   "tr": "“Profundamente integrados” es una decisión."
+  },
+  {
+   "id": "5e1eeb313d",
+   "kind": "text",
+   "src": "Nothing in the record so far suggests the separation is beyond Google’s engineers. Fairfax County’s schools in Virginia are <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">testing their own browser extension</a> that hides AI Overviews, and an edtech firm behind <a href=\"https://let-students-search.org/\" target=\"_blank\" rel=\"noopener\">a separate public campaign</a> gives one away. Then there is the petition from inside the building, and what its organisers say about whose call this is.",
+   "tr": "Nada de lo conocido hasta ahora indica que la separación supere a los ingenieros de Google. Las escuelas del condado de Fairfax, en Virginia, están <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">probando su propia extensión de navegador</a>, que oculta AI Overviews, y una empresa de tecnología educativa que está detrás de <a href=\"https://let-students-search.org/\" target=\"_blank\" rel=\"noopener\">otra campaña pública</a> regala una. Y luego está la petición que sale de dentro de la casa, y lo que dicen sus organizadores sobre a quién corresponde decidir."
+  },
+  {
+   "id": "fd593ae933",
+   "kind": "text",
+   "src": "Alphabet Workers Union &middot; Let Students Search",
+   "tr": "Alphabet Workers Union &middot; Let Students Search"
+  },
+  {
+   "id": "25d06f034d",
+   "kind": "text",
+   "src": "Parul Koul, president",
+   "tr": "Parul Koul, presidenta"
+  },
+  {
+   "id": "21d42f4097",
+   "kind": "text",
+   "src": "&hellip;belongs to the educators leading it, not the executives who stand to profit&hellip;",
+   "tr": "&hellip;corresponde a los educadores que la dirigen, no a los ejecutivos que saldrán ganando&hellip;"
+  },
+  {
+   "id": "3c960ff81c",
+   "kind": "text",
+   "src": "From the union’s statement, as reported by <a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">Gizmodo</a>, on who should decide how and when AI enters a classroom. Koul is a Google software engineer.",
+   "tr": "Del comunicado del sindicato, según informó <a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">Gizmodo</a>, sobre quién debe decidir cómo y cuándo entra la IA en un aula. Koul es ingeniera de software de Google."
+  },
+  {
+   "id": "ff03d82150",
+   "kind": "text",
+   "src": "The UK has already made Google build something close. On 3 June the Competition and Markets Authority used its new digital markets powers to <a href=\"https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk\" target=\"_blank\" rel=\"noopener\">order Google to give publishers a way to keep their work out of AI Overviews</a>, which it called a world first, with nine months to comply. Different customer, same lesson: integration bends when someone with authority insists.",
+   "tr": "El Reino Unido ya ha obligado a Google a construir algo parecido. El 3 de junio, la autoridad de competencia británica (CMA) usó sus nuevos poderes sobre mercados digitales para <a href=\"https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk\" target=\"_blank\" rel=\"noopener\">ordenar a Google que dé a los editores una forma de mantener su trabajo fuera de AI Overviews</a>, algo que calificó de primicia mundial, con nueve meses para cumplir. Otro cliente, la misma lección: la integración cede cuando alguien con autoridad insiste."
+  },
+  {
+   "id": "bcce172666",
+   "kind": "text",
+   "src": "A British newspaper has won the right to keep its articles out of Google’s answer box. A British school has <em>no setting that keeps the answer box out of its classrooms</em>.",
+   "tr": "Un periódico británico ha conseguido el derecho a mantener sus artículos fuera del cuadro de respuestas de Google. Una escuela británica <em>no tiene ningún ajuste que mantenga el cuadro de respuestas fuera de sus aulas</em>."
+  },
+  {
+   "id": "ce6e0ebc29",
+   "kind": "text",
+   "src": "Why hold the line, then? One theory, put to <a href=\"https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/\" target=\"_blank\" rel=\"noopener\">NPR</a> by a former Google education specialist, is legal: a US judge has accepted Google’s case that Search and its AI are a single product, and a tidy off switch for schools would be inconvenient evidence against that. The competition experts NPR asked were not wholly convinced and did not dismiss it. Google did not answer the question.",
+   "tr": "¿Por qué mantenerse firme, entonces? Una teoría, que un antiguo especialista en educación de Google expuso a <a href=\"https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/\" target=\"_blank\" rel=\"noopener\">NPR</a>, es jurídica: un juez estadounidense ha aceptado el argumento de Google de que el buscador y su IA son un único producto, y un interruptor limpio para las escuelas sería una prueba incómoda en su contra. Los expertos en competencia a los que preguntó NPR no quedaron del todo convencidos, pero tampoco lo descartaron. Google no respondió a la pregunta."
+  },
+  {
+   "id": "a9423cc5b0",
+   "kind": "text",
+   "src": "Start with the gap in the record. Google has not said whether the new defaults apply outside the United States, and its post names no country. Guided Learning in Classroom is already global, and it was <a href=\"https://edtechinnovationhub.com/news/google-takes-guided-learning-global-in-classroom-as-schools-gain-new-ai-controls\" target=\"_blank\" rel=\"noopener\">trialled for four weeks in three Ark secondary schools</a> here before launch. A UK school on Google Workspace should assume the choice is coming and ask its reseller now.",
+   "tr": "Empieza por el hueco en lo que se sabe. Google no ha dicho si las nuevas opciones por defecto se aplican fuera de Estados Unidos, y su entrada no nombra ningún país. Guided Learning en Classroom ya es mundial, y aquí se <a href=\"https://edtechinnovationhub.com/news/google-takes-guided-learning-global-in-classroom-as-schools-gain-new-ai-controls\" target=\"_blank\" rel=\"noopener\">probó durante cuatro semanas en tres institutos de la red Ark</a> antes del lanzamiento. Una escuela británica que use Google Workspace debería dar por hecho que la elección llegará y preguntar ya a su distribuidor."
+  },
+  {
+   "id": "94252a3f2c",
+   "kind": "text",
+   "src": "Then look at who carries the duty. In England, <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\" target=\"_blank\" rel=\"noopener\">Keeping Children Safe in Education 2026</a> has been in force since 1 September and <a href=\"https://www.edtechinnovationhub.com/news/dfe-publishes-kcsie-2026-with-mobile-phone-free-default-and-ai-safeguarding-rules\" target=\"_blank\" rel=\"noopener\">expects filtering and monitoring to be reviewed</a> at least once every academic year. The <a href=\"https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-standards-for-schools-and-colleges\" target=\"_blank\" rel=\"noopener\">DfE standard behind it</a> gives governing bodies overall strategic responsibility and counts AI-generated content as something filtering has to handle. So a governing body answers for what a search box tells a 12-year-old, while the setting that controls it sits with the supplier. (That guidance covers England. Scotland, Wales and Northern Ireland set their own.)",
+   "tr": "Después, mira quién carga con la obligación. En Inglaterra, la guía <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\" target=\"_blank\" rel=\"noopener\">Keeping Children Safe in Education 2026</a> está en vigor desde el 1 de septiembre y <a href=\"https://www.edtechinnovationhub.com/news/dfe-publishes-kcsie-2026-with-mobile-phone-free-default-and-ai-safeguarding-rules\" target=\"_blank\" rel=\"noopener\">espera que el filtrado y la supervisión se revisen</a> al menos una vez por curso. La <a href=\"https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-standards-for-schools-and-colleges\" target=\"_blank\" rel=\"noopener\">norma del Ministerio de Educación (DfE) en la que se apoya</a> atribuye a los consejos escolares la responsabilidad estratégica general y considera el contenido generado por IA algo de lo que el filtrado debe ocuparse. Así que un consejo escolar responde de lo que un buscador le dice a un niño de 12 años, mientras que el ajuste que lo controla está en manos del proveedor. (Esa guía se aplica a Inglaterra. Escocia, Gales e Irlanda del Norte fijan las suyas.)"
+  },
+  {
+   "id": "da1bac1013",
+   "kind": "text",
+   "src": "The same guidance made English schools mobile phone-free by default this year, so the Department for Education is plainly willing to set a default when it thinks one matters. On search, the default currently arrives with the product.",
+   "tr": "La misma guía convirtió este año las escuelas inglesas en espacios sin móviles por defecto, así que el Ministerio de Educación está claramente dispuesto a fijar una opción por defecto cuando cree que importa. En las búsquedas, hoy la opción por defecto viene con el producto."
+  },
+  {
+   "id": "dfbd0f5162",
+   "kind": "text",
+   "src": "Meanwhile the pupils are well ahead of the policy. The <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">National Literacy Trust’s 2026 survey</a> put the question to more than 40,000 young people.",
+   "tr": "Mientras tanto, los alumnos van muy por delante de la norma. La <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">encuesta de 2026 del National Literacy Trust</a> planteó la pregunta a más de 40.000 jóvenes."
+  },
+  {
+   "id": "05be44268f",
+   "kind": "text",
+   "src": "<span class=\"sr-only\">79% </span>of UK 13 to 18 year olds have used generative AI.",
+   "tr": "<span class=\"sr-only\">El 79 % </span>de los jóvenes británicos de 13 a 18 años ha usado IA generativa."
+  },
+  {
+   "id": "ddbdde3da8",
+   "kind": "text",
+   "src": "<b>59.5%</b> use it weekly or more",
+   "tr": "<b>59,5 %</b> la usa cada semana o más"
+  },
+  {
+   "id": "ec65468213",
+   "kind": "text",
+   "src": "<b>24.1%</b> of those using it for homework copy what it gives them",
+   "tr": "<b>24,1 %</b> de quienes la usan para los deberes copia lo que les da"
+  },
+  {
+   "id": "0a833dfcfd",
+   "kind": "text",
+   "src": "<b>31.6%</b> among pupils on free school meals",
+   "tr": "<b>31,6 %</b> entre los alumnos con beca de comedor"
+  },
+  {
+   "id": "346d74c346",
+   "kind": "text",
+   "src": "The staffroom has moved as well. The same survey asked 2,567 teachers, and two things rose together: their own use of AI, and their worry about what pupils do with it.",
+   "tr": "La sala de profesores también se ha movido. La misma encuesta preguntó a 2.567 docentes, y dos cosas subieron a la vez: su propio uso de la IA y su preocupación por lo que los alumnos hacen con ella."
+  },
+  {
+   "id": "8715387790",
+   "kind": "text",
+   "src": "National Literacy Trust &middot; UK",
+   "tr": "National Literacy Trust &middot; Reino Unido"
+  },
+  {
+   "id": "d3f284e41d",
+   "kind": "text",
+   "src": "2025 to 2026",
+   "tr": "De 2025 a 2026"
+  },
+  {
+   "id": "f1556dbb57",
+   "kind": "text",
+   "src": "Teachers use it more. <em>They worry more too.</em>",
+   "tr": "Los profesores la usan más. <em>Y también se preocupan más.</em>"
+  },
+  {
+   "id": "d21fde9bf3",
+   "kind": "attr:aria-label",
+   "src": "Teachers using AI themselves: 58.0% in 2025, 80.6% in 2026. Teachers worried about pupils using AI: 43.2% in 2025, 60.1% in 2026. Pupils who check what AI tells them: 42.8% in 2025, 52.3% in 2026.",
+   "tr": "Profesores que usan la IA: 58,0 % en 2025, 80,6 % en 2026. Profesores preocupados por el uso de la IA por parte de los alumnos: 43,2 % en 2025, 60,1 % en 2026. Alumnos que comprueban lo que les dice la IA: 42,8 % en 2025, 52,3 % en 2026."
+  },
+  {
+   "id": "eb54b0657d",
+   "kind": "text",
+   "src": "Teachers using AI themselves",
+   "tr": "Profesores que usan la IA"
+  },
+  {
+   "id": "fd3f22f1a1",
+   "kind": "text",
+   "src": "58.0% to <b>80.6%</b>",
+   "tr": "Del 58,0 % al <b>80,6 %</b>"
+  },
+  {
+   "id": "941ca04d98",
+   "kind": "text",
+   "src": "Teachers worried about pupils’ use",
+   "tr": "Profesores preocupados por el uso de los alumnos"
+  },
+  {
+   "id": "59159b32f8",
+   "kind": "text",
+   "src": "43.2% to <b>60.1%</b>",
+   "tr": "Del 43,2 % al <b>60,1 %</b>"
+  },
+  {
+   "id": "5969809beb",
+   "kind": "text",
+   "src": "Pupils who check what AI tells them",
+   "tr": "Alumnos que comprueban lo que les dice la IA"
+  },
+  {
+   "id": "889eff320d",
+   "kind": "text",
+   "src": "42.8% to <b>52.3%</b>",
+   "tr": "Del 42,8 % al <b>52,3 %</b>"
+  },
+  {
+   "id": "81d21e9b11",
+   "kind": "text",
+   "src": "Shares reported in the Trust’s 2025 and 2026 surveys of UK teachers and 13 to 18 year olds. Source: <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">National Literacy Trust, 2026</a>.",
+   "tr": "Porcentajes de las encuestas de 2025 y 2026 del Trust a docentes y jóvenes de 13 a 18 años del Reino Unido. Fuente: <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">National Literacy Trust, 2026</a>."
+  },
+  {
+   "id": "d4895da994",
+   "kind": "text",
+   "src": "Nor is the British state a bystander. The DfE wants <a href=\"https://www.gov.uk/government/news/450000-disadvantaged-pupils-could-benefit-from-ai-tutoring-tools\" target=\"_blank\" rel=\"noopener\">AI tutoring tools in schools by the end of 2027</a>, reaching up to 450,000 disadvantaged pupils. Google was on the first supplier list and <a href=\"https://schoolsweek.co.uk/google-no-longer-helping-government-develop-ai-tutoring-tools-for-schools\" target=\"_blank\" rel=\"noopener\">is no longer on it</a>. Neither side has explained why. The government said only that it would not give one supplier different terms from the rest.",
+   "tr": "Tampoco el Estado británico es un espectador. El DfE quiere <a href=\"https://www.gov.uk/government/news/450000-disadvantaged-pupils-could-benefit-from-ai-tutoring-tools\" target=\"_blank\" rel=\"noopener\">herramientas de tutoría con IA en las escuelas antes de que acabe 2027</a>, que lleguen a hasta 450.000 alumnos desfavorecidos. Google estaba en la primera lista de proveedores y <a href=\"https://schoolsweek.co.uk/google-no-longer-helping-government-develop-ai-tutoring-tools-for-schools\" target=\"_blank\" rel=\"noopener\">ya no figura en ella</a>. Ninguna de las partes ha explicado por qué. El Gobierno solo dijo que no daría a un proveedor condiciones distintas de las del resto."
+  },
+  {
+   "id": "deac4c2ff9",
+   "kind": "text",
+   "src": "The uncomfortable part for both camps.",
+   "tr": "La parte incómoda para ambos bandos."
+  },
+  {
+   "id": "2df26304e4",
+   "kind": "text",
+   "src": "If you want AI out of schools, the switch will not deliver that. Roughly four in five teenagers have already used it. Copying its answers is more common among pupils on free school meals, and only 31% of the lowest-income parents feel confident helping with AI, against 80% of the highest-income. For some children, school is the one place they will meet either a guided tool or an adult with time to explain. An all-or-nothing setting takes away the option that would serve them best, which is links first and AI when the teacher says so.",
+   "tr": "Si quieres la IA fuera de las escuelas, el interruptor no te lo dará. Cerca de cuatro de cada cinco adolescentes ya la han usado. Copiar sus respuestas es más frecuente entre los alumnos con beca de comedor, y solo el 31 % de los padres con menos ingresos se siente capaz de ayudar con la IA, frente al 80 % de los de ingresos más altos. Para algunos niños, la escuela es el único lugar donde encontrarán una herramienta guiada o un adulto con tiempo para explicar. Un ajuste de todo o nada les quita la opción que más les serviría: primero los enlaces, y la IA cuando lo diga el profesor."
+  },
+  {
+   "id": "4e951fcc7c",
+   "kind": "text",
+   "src": "For those who want AI everywhere, the universities offer a warning. On 11 November England’s higher education regulator <a href=\"https://www.officeforstudents.org.uk/publications/making-ai-work-for-students-reflections-on-institutional-practice/\" target=\"_blank\" rel=\"noopener\">reported</a> that detection tools do not reliably catch AI use, and said it will expect assessment that is secure, which in many cases means AI-free. A 2026 survey by HEPI and Kortext puts AI use in assessed work at <a href=\"https://www.hepi.ac.uk/2026/07/14/verifiable-judgment-what-ai-actually-demands-of-universities/\" target=\"_blank\" rel=\"noopener\">94% of UK undergraduates</a>. If degrees are heading back to the exam hall, schools are where unassisted thinking has to be built first.",
+   "tr": "Para quienes quieren IA en todas partes, las universidades ofrecen un aviso. El 11 de noviembre, el regulador de la educación superior de Inglaterra <a href=\"https://www.officeforstudents.org.uk/publications/making-ai-work-for-students-reflections-on-institutional-practice/\" target=\"_blank\" rel=\"noopener\">informó</a> de que las herramientas de detección no captan de forma fiable el uso de IA, y dijo que esperará evaluaciones seguras, lo que en muchos casos significa sin IA. Una encuesta de 2026 de HEPI y Kortext sitúa el uso de IA en trabajos evaluados en el <a href=\"https://www.hepi.ac.uk/2026/07/14/verifiable-judgment-what-ai-actually-demands-of-universities/\" target=\"_blank\" rel=\"noopener\">94 % de los estudiantes de grado británicos</a>. Si las carreras vuelven al aula de examen, las escuelas son el lugar donde primero hay que construir el pensamiento sin ayuda."
+  },
+  {
+   "id": "8fcfa99fc3",
+   "kind": "text",
+   "src": "Which brings us back to Chloe’s Year 10s. Her unit needs control at the level of a lesson: AI answers off while pupils weigh sources, a guided tool on for revision. Under Google’s plan a school can set different rules for different groups of pupils, but <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">any group barred from AI loses Search</a> with it. Her choice would be the answer box on top of every search, or no Google Search in the room.",
+   "tr": "Lo que nos devuelve a los alumnos de Chloe. Su unidad necesita control a la escala de una clase: respuestas de IA apagadas mientras los alumnos valoran fuentes y una herramienta guiada encendida para repasar. Con el plan de Google, una escuela puede fijar reglas distintas para distintos grupos de alumnos, pero <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">cualquier grupo al que se le vete la IA pierde el buscador</a> con ella. Su elección sería el cuadro de respuestas encima de cada búsqueda o ningún buscador de Google en el aula."
+  },
+  {
+   "id": "9b462fee71",
+   "kind": "text",
+   "src": "Schools interview everyone else who takes questions from children. The least a supplier can offer is the right to say <em>not yet</em>.",
+   "tr": "Las escuelas entrevistan a todos los demás que responden a preguntas de niños. Lo mínimo que puede ofrecer un proveedor es el derecho a decir <em>todavía no</em>."
+  },
+  {
+   "id": "8adc6ebac8",
+   "kind": "attr:aria-label",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "799d1e5541",
+   "kind": "text",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "704310ca1a",
+   "kind": "text",
+   "src": "Find out who set the default, then <em>set it yourself</em>.",
+   "tr": "Averigua quién fijó la opción por defecto y luego <em>fíjala tú</em>."
+  },
+  {
+   "id": "1271819f1b",
+   "kind": "text",
+   "src": "01 &middot; In the classroom",
+   "tr": "01 &middot; En el aula"
+  },
+  {
+   "id": "d1fb36b15c",
+   "kind": "text",
+   "src": "Put the answer box on trial. Give pupils one AI answer and the sources beneath it, and have them <strong>mark the machine’s homework</strong>.",
+   "tr": "Somete a juicio el cuadro de respuestas. Da a los alumnos una respuesta de IA y las fuentes que tiene debajo, y haz que <strong>corrijan los deberes de la máquina</strong>."
+  },
+  {
+   "id": "0813bf0f55",
+   "kind": "text",
+   "src": "02 &middot; At home",
+   "tr": "02 &middot; En casa"
+  },
+  {
+   "id": "d402c13512",
+   "kind": "text",
+   "src": "Ask the school one question: <strong>what sits at the top of a search on a school login, and who chose it?</strong> A shrug is an answer too.",
+   "tr": "Haz una pregunta a la escuela: <strong>¿qué aparece en lo alto de una búsqueda con una cuenta escolar y quién lo eligió?</strong> Encogerse de hombros también es una respuesta."
+  },
+  {
+   "id": "4a1389b6be",
+   "kind": "text",
+   "src": "03 &middot; For governors",
+   "tr": "03 &middot; Para los consejos escolares"
+  },
+  {
+   "id": "5ab85e3df3",
+   "kind": "text",
+   "src": "Put search AI on this year’s filtering review. <strong>Ask the supplier in writing whether AI Overviews can be suppressed</strong>, and minute who set the default.",
+   "tr": "Incluid la IA del buscador en la revisión de filtrado de este año. <strong>Preguntad por escrito al proveedor si AI Overviews se puede suprimir</strong> y dejad constancia en acta de quién fijó la opción por defecto."
+  },
+  {
+   "id": "eb5009e598",
+   "kind": "attr:aria-label",
+   "src": "Read next",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "8e30f80c31",
+   "kind": "text",
+   "src": "Read next &middot; Issue 009 &middot; 9 min read",
+   "tr": "Sigue leyendo &middot; Número 009 &middot; 9 min de lectura"
+  },
+  {
+   "id": "14cc690270",
+   "kind": "text",
+   "src": "Siri, but make it Gemini.",
+   "tr": "Siri, pero que sea Gemini."
+  },
+  {
+   "id": "53b9fbf82a",
+   "kind": "text",
+   "src": "Apple has outsourced Siri&#x27;s brain to Google for roughly $1 billion a year. What it means, what it costs, when it ships.",
+   "tr": "Apple ha subcontratado el cerebro de Siri a Google por unos 1.000 millones de dólares al año. Qué significa, cuánto cuesta y cuándo llega."
+  },
+  {
+   "id": "fd9028f57f",
+   "kind": "text",
+   "src": "Share this article",
+   "tr": "Comparte este artículo"
+  },
+  {
+   "id": "f6d8097456",
+   "kind": "text",
+   "src": "Know who sets the defaults at your school? <em>Send them this.</em>",
+   "tr": "¿Sabes quién fija las opciones por defecto en tu escuela? <em>Envíale esto.</em>"
+  },
+  {
+   "id": "629c294093",
+   "kind": "attr:aria-label",
+   "src": "Share on Facebook, opens in a new tab",
+   "tr": "Compartir en Facebook, se abre en una pestaña nueva"
+  },
+  {
+   "id": "ddf2b2bdf8",
+   "kind": "text",
+   "src": "Facebook",
+   "tr": "Facebook"
+  },
+  {
+   "id": "8dd80ec83e",
+   "kind": "attr:aria-label",
+   "src": "Post on X, opens in a new tab",
+   "tr": "Publicar en X, se abre en una pestaña nueva"
+  },
+  {
+   "id": "49c98dc5de",
+   "kind": "text",
+   "src": "Post on X",
+   "tr": "Publicar en X"
+  },
+  {
+   "id": "2bc550d730",
+   "kind": "text",
+   "src": "Instagram",
+   "tr": "Instagram"
+  },
+  {
+   "id": "afa46d20a1",
+   "kind": "text",
+   "src": "Copied",
+   "tr": "Copiado"
+  },
+  {
+   "id": "d2d45b9f06",
+   "kind": "text",
+   "src": "Copy link",
+   "tr": "Copiar enlace"
+  },
+  {
+   "id": "f1a89c99c6",
+   "kind": "text",
+   "src": "ai-sustained.com/articles/let-students-search/",
+   "tr": "ai-sustained.com/es/articles/let-students-search/"
+  },
+  {
+   "id": "ba4a10c888",
+   "kind": "attr:aria-label",
+   "src": "Read more and subscribe",
+   "tr": "Leer más y suscribirse"
+  },
+  {
+   "id": "a6cf031027",
+   "kind": "text",
+   "src": "Read more &middot; Subscribe",
+   "tr": "Leer más &middot; Suscríbete"
+  },
+  {
+   "id": "b67053635a",
+   "kind": "text",
+   "src": "Defaults keep changing. <em>Someone should tell you when.</em>",
+   "tr": "Las opciones por defecto no dejan de cambiar. <em>Alguien debería avisarte cuando pase.</em>"
+  },
+  {
+   "id": "9bdd307f87",
+   "kind": "text",
+   "src": "Each issue lands the day it publishes: what changed, what it means in the UK, and what to do about it. No paywall and no pitch.",
+   "tr": "Cada número llega el día en que se publica: qué ha cambiado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin discurso de ventas."
+  },
+  {
+   "id": "ef61602c1f",
+   "kind": "text",
+   "src": "Subscribe &#8594;",
+   "tr": "Suscribirme &#8594;"
+  },
+  {
+   "id": "877a8853d5",
+   "kind": "text",
+   "src": "Issue 024 &middot; Reading again &#8594;",
+   "tr": "Número 024 &middot; Volver a leer &#8594;"
+  },
+  {
+   "id": "e95f47a5bf",
+   "kind": "attr:aria-label",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "8d4fa00e1b",
+   "kind": "text",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "2f45571456",
+   "kind": "text",
+   "src": "Issue 030 &middot; 6 Dec 2026",
+   "tr": "Número 030 &middot; 6 dic 2026"
+  },
+  {
+   "id": "a008d5a826",
+   "kind": "text",
+   "src": "The waiting room has moved to your phone. The doctor hasn’t.",
+   "tr": "La sala de espera se ha mudado a tu móvil. El médico, no."
+  },
+  {
+   "id": "4b3816a9c0",
+   "kind": "text",
+   "src": "AI chatbot against GP, pharmacist and video call: what people ask when ill, what UK trials found, and who checks the answers.",
+   "tr": "El chatbot de IA frente al médico de cabecera, el farmacéutico y la videollamada: qué pregunta la gente cuando está enferma, qué hallaron los ensayos británicos y quién revisa las respuestas."
+  },
+  {
+   "id": "db4f798716",
+   "kind": "text",
+   "src": "Issue 003 &middot; 28 Apr 2026",
+   "tr": "Número 003 &middot; 28 abr 2026"
+  },
+  {
+   "id": "dd4081034a",
+   "kind": "text",
+   "src": "Four labs. Seven days. No clear winner.",
+   "tr": "Cuatro laboratorios. Siete días. Ningún ganador claro."
+  },
+  {
+   "id": "c73dcd7dc2",
+   "kind": "text",
+   "src": "Four labs trading the lead in seven-day cycles. A clear-eyed map of where capability sits, and what it means for enterprise strategy.",
+   "tr": "Cuatro laboratorios que se turnan en cabeza en ciclos de siete días. Un mapa sin adornos de dónde está la capacidad y qué significa para la estrategia de las empresas."
+  },
+  {
+   "id": "88f5ecbdbe",
+   "kind": "text",
+   "src": "Case study 007 &middot; 23 Sep 2026",
+   "tr": "Caso práctico 007 &middot; 23 sept 2026"
+  },
+  {
+   "id": "48afb37c53",
+   "kind": "text",
+   "src": "Pause before you paste.",
+   "tr": "Párate antes de pegar."
+  },
+  {
+   "id": "91acd2625c",
+   "kind": "text",
+   "src": "Nobody opens the AI policy at the moment they paste a spreadsheet into a chatbot, so the policy went into the chatbot instead: organisation instructions plus one skill that pause a risky prompt, name the data type and offer a safer route. Three live tests, three correct calls.",
+   "tr": "Nadie abre la política de IA en el momento de pegar una hoja de cálculo en un chatbot, así que la política se metió dentro del chatbot: instrucciones de la organización más una skill que detienen un prompt arriesgado, nombran el tipo de dato y ofrecen una vía más segura. Tres pruebas reales, tres decisiones correctas."
+  },
+  {
+   "id": "24fad595c9",
+   "kind": "text",
+   "src": "All articles &rarr;",
+   "tr": "Todos los artículos &rarr;"
+  },
+  {
+   "id": "15506c4239",
+   "kind": "text",
+   "src": "All case studies &rarr;",
+   "tr": "Todos los casos prácticos &rarr;"
+  },
+  {
+   "id": "0f0e6cd0d7",
+   "kind": "text",
+   "src": "Who chose the default on the search box your pupils use, and <strong>did anyone at your school get a vote</strong>?",
+   "tr": "¿Quién eligió la opción por defecto del buscador que usan tus alumnos, y <strong>tuvo alguien de tu escuela voz en ello</strong>?"
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "8f907c739e",
+   "kind": "text",
+   "src": "Sources",
+   "tr": "Fuentes"
+  },
+  {
+   "id": "e6d19b37c2",
+   "kind": "text",
+   "src": "25 linked",
+   "tr": "25 enlazadas"
+  },
+  {
+   "id": "b4091e8c5c",
+   "kind": "text",
+   "src": "Show",
+   "tr": "Mostrar"
+  },
+  {
+   "id": "f346161801",
+   "kind": "text",
+   "src": "Hide",
+   "tr": "Ocultar"
+  },
+  {
+   "id": "f1a095a855",
+   "kind": "text",
+   "src": "<a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">Gizmodo, 19 Nov 2026</a> ·\n      <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">Google, 3 Nov 2026</a> ·\n      <a href=\"https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/\" target=\"_blank\" rel=\"noopener\">TechCrunch, 3 Nov 2026</a> ·\n      <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">GovTech, 4 Nov 2026</a> ·\n      <a href=\"https://www.medianama.com/2026/11/223-google-schools-switch-off-gemini/\" target=\"_blank\" rel=\"noopener\">MediaNama, 4 Nov 2026</a> ·\n      <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">Education Week, 3 Nov 2026</a> ·\n      <a href=\"https://www.chalkbeat.org/chicago/2026/11/12/chicago-ai-protest-against-google-removal-in-school-classrooms/\" target=\"_blank\" rel=\"noopener\">Chalkbeat, 12 Nov 2026</a> ·\n      <a href=\"https://www.valleynewslive.com/2026/11/05/google-says-it-will-cut-off-search-engine-access-students-schools-that-reject-ai/\" target=\"_blank\" rel=\"noopener\">Associated Press, 5 Nov 2026</a> ·\n      <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">ONS, mid-2025 population</a> ·\n      <a href=\"https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/\" target=\"_blank\" rel=\"noopener\">Wharton</a> on\n      <a href=\"https://doi.org/10.1073/pnas.2422633122\" target=\"_blank\" rel=\"noopener\">Bastani et al., PNAS, 2025</a> ·\n      <a href=\"https://www.pbs.org/newshour/nation/googles-ai-search-features-pose-unacceptable-risk-to-children-new-report-finds\" target=\"_blank\" rel=\"noopener\">PBS News, 15 Jul 2026</a> ·\n      <a href=\"https://institute.commonsensemedia.org/risk-assessments/google-search\" target=\"_blank\" rel=\"noopener\">Common Sense Media, Jul 2026</a> ·\n      <a href=\"https://let-students-search.org/\" target=\"_blank\" rel=\"noopener\">let-students-search.org</a> ·\n      <a href=\"https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk\" target=\"_blank\" rel=\"noopener\">CMA, 3 Jun 2026</a> ·\n      <a href=\"https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/\" target=\"_blank\" rel=\"noopener\">NPR, 13 Nov 2026</a> ·\n      <a href=\"https://edtechinnovationhub.com/news/google-takes-guided-learning-global-in-classroom-as-schools-gain-new-ai-controls\" target=\"_blank\" rel=\"noopener\">EdTech Innovation Hub, Nov 2026</a> ·\n      <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\" target=\"_blank\" rel=\"noopener\">DfE, KCSIE 2026</a> ·\n      <a href=\"https://www.edtechinnovationhub.com/news/dfe-publishes-kcsie-2026-with-mobile-phone-free-default-and-ai-safeguarding-rules\" target=\"_blank\" rel=\"noopener\">EdTech Innovation Hub, 8 Jul 2026</a> ·\n      <a href=\"https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-standards-for-schools-and-colleges\" target=\"_blank\" rel=\"noopener\">DfE filtering and monitoring standard</a> ·\n      <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">National Literacy Trust, 2026</a> ·\n      <a href=\"https://www.gov.uk/government/news/450000-disadvantaged-pupils-could-benefit-from-ai-tutoring-tools\" target=\"_blank\" rel=\"noopener\">DfE, 26 Jan 2026</a> ·\n      <a href=\"https://schoolsweek.co.uk/google-no-longer-helping-government-develop-ai-tutoring-tools-for-schools\" target=\"_blank\" rel=\"noopener\">Schools Week, 9 Sep 2026</a> ·\n      <a href=\"https://www.officeforstudents.org.uk/publications/making-ai-work-for-students-reflections-on-institutional-practice/\" target=\"_blank\" rel=\"noopener\">Office for Students, 11 Nov 2026</a> ·\n      <a href=\"https://www.hepi.ac.uk/2026/07/14/verifiable-judgment-what-ai-actually-demands-of-universities/\" target=\"_blank\" rel=\"noopener\">HEPI, 14 Jul 2026</a>.\n      Chloe Barnes is an invented composite reader.",
+   "tr": "<a href=\"https://gizmodo.com/google-employees-petition-to-let-schools-use-search-without-ai-2000842549\" target=\"_blank\" rel=\"noopener\">Gizmodo, 19 Nov 2026</a> ·\n      <a href=\"https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/\" target=\"_blank\" rel=\"noopener\">Google, 3 Nov 2026</a> ·\n      <a href=\"https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/\" target=\"_blank\" rel=\"noopener\">TechCrunch, 3 Nov 2026</a> ·\n      <a href=\"https://www.govtech.com/education/k-12/google-reverses-decision-to-turn-off-search-for-schools-not-using-ai\" target=\"_blank\" rel=\"noopener\">GovTech, 4 Nov 2026</a> ·\n      <a href=\"https://www.medianama.com/2026/11/223-google-schools-switch-off-gemini/\" target=\"_blank\" rel=\"noopener\">MediaNama, 4 Nov 2026</a> ·\n      <a href=\"https://www.edweek.org/technology/googles-new-rules-hand-schools-hard-choices-about-ai-and-search/2026/11\" target=\"_blank\" rel=\"noopener\">Education Week, 3 Nov 2026</a> ·\n      <a href=\"https://www.chalkbeat.org/chicago/2026/11/12/chicago-ai-protest-against-google-removal-in-school-classrooms/\" target=\"_blank\" rel=\"noopener\">Chalkbeat, 12 Nov 2026</a> ·\n      <a href=\"https://www.valleynewslive.com/2026/11/05/google-says-it-will-cut-off-search-engine-access-students-schools-that-reject-ai/\" target=\"_blank\" rel=\"noopener\">Associated Press, 5 Nov 2026</a> ·\n      <a href=\"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025\" target=\"_blank\" rel=\"noopener\">ONS, mid-2025 population</a> ·\n      <a href=\"https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/\" target=\"_blank\" rel=\"noopener\">Wharton</a> on\n      <a href=\"https://doi.org/10.1073/pnas.2422633122\" target=\"_blank\" rel=\"noopener\">Bastani et al., PNAS, 2025</a> ·\n      <a href=\"https://www.pbs.org/newshour/nation/googles-ai-search-features-pose-unacceptable-risk-to-children-new-report-finds\" target=\"_blank\" rel=\"noopener\">PBS News, 15 Jul 2026</a> ·\n      <a href=\"https://institute.commonsensemedia.org/risk-assessments/google-search\" target=\"_blank\" rel=\"noopener\">Common Sense Media, Jul 2026</a> ·\n      <a href=\"https://let-students-search.org/\" target=\"_blank\" rel=\"noopener\">let-students-search.org</a> ·\n      <a href=\"https://www.gov.uk/government/news/cma-secures-fairer-deal-for-publishers-and-improves-google-search-services-in-uk\" target=\"_blank\" rel=\"noopener\">CMA, 3 Jun 2026</a> ·\n      <a href=\"https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/\" target=\"_blank\" rel=\"noopener\">NPR, 13 Nov 2026</a> ·\n      <a href=\"https://edtechinnovationhub.com/news/google-takes-guided-learning-global-in-classroom-as-schools-gain-new-ai-controls\" target=\"_blank\" rel=\"noopener\">EdTech Innovation Hub, Nov 2026</a> ·\n      <a href=\"https://www.gov.uk/government/publications/keeping-children-safe-in-education--2\" target=\"_blank\" rel=\"noopener\">DfE, KCSIE 2026</a> ·\n      <a href=\"https://www.edtechinnovationhub.com/news/dfe-publishes-kcsie-2026-with-mobile-phone-free-default-and-ai-safeguarding-rules\" target=\"_blank\" rel=\"noopener\">EdTech Innovation Hub, 8 Jul 2026</a> ·\n      <a href=\"https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-standards-for-schools-and-colleges\" target=\"_blank\" rel=\"noopener\">DfE filtering and monitoring standard</a> ·\n      <a href=\"https://literacytrust.org.uk/research-services/research-reports/young-people-teachers-and-parents-use-of-ai-to-support-literacy-in-2026/\" target=\"_blank\" rel=\"noopener\">National Literacy Trust, 2026</a> ·\n      <a href=\"https://www.gov.uk/government/news/450000-disadvantaged-pupils-could-benefit-from-ai-tutoring-tools\" target=\"_blank\" rel=\"noopener\">DfE, 26 Jan 2026</a> ·\n      <a href=\"https://schoolsweek.co.uk/google-no-longer-helping-government-develop-ai-tutoring-tools-for-schools\" target=\"_blank\" rel=\"noopener\">Schools Week, 9 Sep 2026</a> ·\n      <a href=\"https://www.officeforstudents.org.uk/publications/making-ai-work-for-students-reflections-on-institutional-practice/\" target=\"_blank\" rel=\"noopener\">Office for Students, 11 Nov 2026</a> ·\n      <a href=\"https://www.hepi.ac.uk/2026/07/14/verifiable-judgment-what-ai-actually-demands-of-universities/\" target=\"_blank\" rel=\"noopener\">HEPI, 14 Jul 2026</a>.\n      Chloe Barnes es una lectora ficticia, compuesta a partir de varios perfiles. Las fuentes enlazadas están en inglés."
+  },
+  {
+   "id": "f477c6e0f9",
+   "kind": "text",
+   "src": "Tags",
+   "tr": "Etiquetas"
+  },
+  {
+   "id": "2cc6074fb4",
+   "kind": "text",
+   "src": "#LetStudentsSearch",
+   "tr": "#LetStudentsSearch"
+  },
+  {
+   "id": "bc9c74b30e",
+   "kind": "text",
+   "src": "#AIinEducation",
+   "tr": "#AIinEducation"
+  },
+  {
+   "id": "1ec0d2a682",
+   "kind": "text",
+   "src": "#GoogleForEducation",
+   "tr": "#GoogleForEducation"
+  },
+  {
+   "id": "5c63d4535b",
+   "kind": "text",
+   "src": "#KCSIE",
+   "tr": "#KCSIE"
+  },
+  {
+   "id": "c9697e3bab",
+   "kind": "text",
+   "src": "#Safeguarding",
+   "tr": "#Safeguarding"
+  },
+  {
+   "id": "13f8ea5f25",
+   "kind": "text",
+   "src": "#SchoolGovernors",
+   "tr": "#SchoolGovernors"
+  },
+  {
+   "id": "e4f8bc1bcc",
+   "kind": "text",
+   "src": "#EdTech",
+   "tr": "#EdTech"
+  },
+  {
+   "id": "c4372f9a56",
+   "kind": "text",
+   "src": "#UKSchools",
+   "tr": "#UKSchools"
+  },
+  {
+   "id": "6e2029a403",
+   "kind": "text",
+   "src": "#AISustained",
+   "tr": "#AISustained"
+  },
+  {
+   "id": "13ae33b060",
+   "kind": "text",
+   "src": "<span class=\"wordmark\">AI Sustained.</span> · By Kevin Clubb",
+   "tr": "<span class=\"wordmark\">AI Sustained.</span> · Por Kevin Clubb"
+  },
+  {
+   "id": "db1f085b27",
+   "kind": "attr:aria-label",
+   "src": "Commentary player",
+   "tr": "Reproductor del comentario"
+  },
+  {
+   "id": "cca050582f",
+   "kind": "attr:aria-label",
+   "src": "Pause the commentary",
+   "tr": "Pausar el comentario"
+  },
+  {
+   "id": "df73bb0b0d",
+   "kind": "text",
+   "src": "Commentary",
+   "tr": "Comentario"
+  }
+ ],
+ "script": [
+  {
+   "find": "say(state.gemini ? 'Gemini on. It has its own switch, so that part works.' : 'Gemini off. Search is untouched.');",
+   "replace": "say(state.gemini ? 'Gemini encendido. Tiene su propio interruptor, así que esa parte funciona.' : 'Gemini apagado. El buscador sigue intacto.');"
+  },
+  {
+   "find": "say(state.search ? 'Search is back. So are the AI answers.' : 'AI answers gone. So is Search.');",
+   "replace": "say(state.search ? 'El buscador ha vuelto. Y las respuestas de IA también.' : 'Las respuestas de IA han desaparecido. Y el buscador también.');"
+  },
+  {
+   "find": "say('Nothing left to switch. Search is already off.');",
+   "replace": "say('No queda nada que apagar. El buscador ya está apagado.');"
+  },
+  {
+   "find": "say(tries < 2 ? 'No such switch. AI answers come with Search.' : 'Still no. The only way to lose the AI answers is to switch Search off.');",
+   "replace": "say(tries < 2 ? 'Ese interruptor no existe. Las respuestas de IA vienen con el buscador.' : 'Sigue sin existir. La única forma de quitar las respuestas de IA es apagar el buscador.');"
+  },
+  {
+   "find": "say('Search is on. Now try switching the AI answers off.');",
+   "replace": "say('El buscador está encendido. Ahora intenta apagar las respuestas de IA.');"
+  },
+  {
+   "find": "title: 'Issue 028: The search box became a teacher',",
+   "replace": "title: 'Número 028: El buscador se convirtió en profesor',"
+  }
+ ]
+}

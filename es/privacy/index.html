@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted — it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Opciones de cookies');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Las cookies, tú decides</h2>'
+      +    '<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '
+      +    'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '
+      +    '<a href="' + POLICY + '">Lee el aviso de privacidad</a> (en inglés).</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Aceptar todas</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Rechazar todas</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Elegir qué comparto</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.',true,true)
+      +    row('analytics','Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.',!!current.analytics,false)
+      +    row('recording','Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.',!!current.recording,false)
+      +    row('marketing','Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Guardar mis opciones</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Ocultar opciones';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div — on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacidad';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Opciones de cookies';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener — also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave — they
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- End AI Sustained consent -->
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacidad y cookies | AI Sustained</title>
+<meta name="description" content="Cómo trata AI Sustained tus datos: suscripciones por correo mediante HubSpot, el AI Survival Score, la analítica web con Google Analytics y tus derechos conforme al RGPD del Reino Unido.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ai-sustained.com/es/privacy/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/privacy/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/privacy/">
+<!-- /ais-i18n -->
+<meta name="author" content="Kevin Clubb">
+<meta name="theme-color" content="#1B4332">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332; --paper: #F2ECD9; --acid: #E8FF3A; --mint: #D8F3DC; --ink: #0A0F0C;
+    --paper-06: rgba(242,236,217,0.06); --paper-18: rgba(242,236,217,0.18);
+    --paper-30: rgba(242,236,217,0.30); --paper-60: rgba(242,236,217,0.60);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--forest); color: var(--paper); font-family: 'Inter', sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  /* NAV */
+  nav.brand-nav { background: rgba(27,67,50,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--paper-30); border-top: 4px solid var(--acid); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-brand img.mark { height: 44px; width: auto; display: block; }
+  .nav-brand img.word { height: 44px; width: auto; display: block; }   /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: var(--mint); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: all 0.15s; }
+  .nav-links a:hover { color: var(--acid); border-bottom-color: var(--acid); }
+  @media (max-width: 799px) { .nav-links a.opt { display: none; } }
+  /* Tagline readable on every screen (10 Dec 2026). The wordmark is never hidden now. On phones the brand takes a row
+     of its own and the links sit beneath. Once the page scrolls only the row of links stays pinned: the negative top
+     lets the brand row scroll away. 60 = 4 border + 10 padding + 44 brand + 10 gap, less 8 kept as air above the links. */
+  @media (max-width: 640px) {
+    nav.brand-nav { top: -60px; }
+    .nav-inner { flex-wrap: wrap; row-gap: 10px; padding: 10px 20px; }
+    .nav-brand, .nav-links { flex: 0 0 100%; }
+    .nav-links { flex-wrap: wrap; row-gap: 6px; }
+    .nav-links a { white-space: nowrap; }
+  }
+  /* WRAP */
+  .wrap { max-width: 820px; margin: 0 auto; padding: 64px 32px 40px; }
+  .breadcrumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper-60); margin-bottom: 26px; }
+  .breadcrumb a { color: var(--mint); }
+  .breadcrumb a:hover { color: var(--acid); }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acid); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
+  .kicker::before { content: ''; width: 44px; height: 2px; background: var(--acid); }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.02em; color: var(--paper); margin-bottom: 18px; }
+  h1 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--acid); }
+  .updated { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); margin-bottom: 36px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; color: var(--paper); letter-spacing: -0.01em; margin: 44px 0 14px; padding-top: 28px; border-top: 1px solid var(--paper-30); }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p { color: var(--mint); font-size: 17px; margin-bottom: 16px; }
+  p strong { color: var(--paper); font-weight: 600; }
+  a.inline { color: var(--acid); border-bottom: 1px solid var(--paper-30); }
+  a.inline:hover { border-bottom-color: var(--acid); }
+  ul { list-style: none; margin: 0 0 18px; padding: 0; }
+  li { color: var(--mint); font-size: 17px; margin-bottom: 12px; padding-left: 28px; position: relative; line-height: 1.55; }
+  li::before { content: '\2192'; position: absolute; left: 0; top: 0; color: var(--acid); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  li strong { color: var(--paper); }
+  .note { background: var(--paper-06); border: 1px solid var(--paper-18); border-left: 3px solid var(--acid); border-radius: 4px; padding: 20px 24px; margin: 24px 0; }
+  .note p { font-size: 15px; margin: 0; color: var(--mint); }
+  footer.brand-footer { border-top: 1px solid var(--paper-30); margin-top: 40px; padding: 40px 0; }
+  .footer-inner { max-width: 820px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); }
+  .footer-inner a { color: var(--mint); }
+  .footer-inner a:hover { color: var(--acid); }
+
+/* --- footer link row (added 15 Aug 2026) --- */
+.ais-fl{display:block;margin-bottom:7px;flex-basis:100%}
+.ais-fc{flex-basis:100%}
+.ais-fl a{white-space:nowrap;display:inline-block}
+.ais-fc{display:block}
+@media(max-width:640px){.ais-fl{line-height:2.1}}
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity; background: rgba(27,67,50,0.78); }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+<!-- ais-head:start -->
+<link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
+<meta property="og:title" content="Privacidad y cookies | AI Sustained">
+<meta property="og:description" content="Cómo trata AI Sustained tus datos: suscripciones por correo mediante HubSpot, el AI Survival Score, la analítica web con Google Analytics y tus derechos conforme al RGPD del Reino Unido.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-sustained.com/es/privacy/">
+<meta property="og:image" content="https://ai-sustained.com/og-card.png">
+<meta property="og:site_name" content="AI Sustained">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacidad y cookies | AI Sustained">
+<meta name="twitter:description" content="Cómo trata AI Sustained tus datos: suscripciones por correo mediante HubSpot, el AI Survival Score, la analítica web con Google Analytics y tus derechos conforme al RGPD del Reino Unido.">
+<meta name="twitter:image" content="https://ai-sustained.com/og-card.png">
+<!-- ais-head:end -->
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
+<script src="/assets/js/news-ticker.js?v=4" defer></script>
+<!-- ais-ticker-head:end -->
+<style id="ais-i18n-css">.lang-switch{display:inline-block;border:1px solid currentColor!important;border-radius:4px;padding:1px 6px!important;color:inherit;text-decoration:none;font-weight:600;letter-spacing:.08em}.lang-switch--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9;font:600 12px/1.6 'JetBrains Mono',monospace}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}</style>
+<style id="ais-i18n-css">.lang-switch{display:inline-block;border:1px solid currentColor!important;border-radius:4px;padding:1px 6px!important;color:inherit;text-decoration:none;font-weight:600;letter-spacing:.08em}.lang-switch--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9;font:600 12px/1.6 'JetBrains Mono',monospace}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}</style>
+</head>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="brand-nav">
+  <div class="nav-inner">
+    <a href="/es/" class="nav-brand">
+      <img class="mark" src="/learn/logo_mark_white.png" alt="AI Sustained">
+      <img class="word" src="/learn/wordmark_white.png" alt="AI Sustained. IA que sobrevive al lunes por la mañana.">
+    </a>
+    <div class="nav-links">
+      <a href="/es/#editorial">Editorial</a>
+      <a href="/case-studies/" hreflang="en">Casos prácticos</a>
+      <a href="/learn/" hreflang="en">Aprender</a>
+      <a href="/es/#subscribe" class="opt">Suscríbete</a>
+    <!-- ais-lang --><a class="lang-switch" href="/privacy/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English">EN</a><!-- /ais-lang -->
+    </div>
+  </div>
+</nav>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
+
+<main class="wrap">
+  <div class="breadcrumb"><a href="/es/">Inicio</a> &nbsp;/&nbsp; Privacidad</div>
+  <div class="kicker">Privacidad y cookies</div>
+  <h1>La versión <em>en lenguaje claro</em>.</h1>
+  <div class="updated">Última actualización · 10 de diciembre de 2026</div>
+
+  <p>AI Sustained es un proyecto editorial personal de <strong>Kevin Clubb</strong>. Esta nota explica qué datos se recogen cuando visitas el sitio o te suscribes, por qué, y qué control tienes. Está escrita para que se pueda leer; la versión corta es que recojo lo mínimo posible y nunca lo vendo.</p>
+
+  <h2>Quién es el responsable</h2>
+  <p>El responsable del tratamiento es Kevin Clubb, que opera como AI Sustained (ai-sustained.com), Reino Unido. Puedes escribirme a <a class="inline" href="mailto:kevin@ai-sustained.com">kevin@ai-sustained.com</a> para cualquier cuestión de esta nota.</p>
+
+  <h2>Suscripción por correo (HubSpot)</h2>
+  <p>Cuando te suscribes, tu dirección de correo y cualquier otro dato que decidas introducir se almacenan y se tratan en <strong>HubSpot</strong>, que uso como CRM y plataforma de correo. Lo utilizo para enviarte los nuevos editoriales y casos prácticos cuando se publican, además de novedades, promociones y nuevos productos de forma ocasional. La <strong>base jurídica es tu consentimiento</strong>, que das al enviar el formulario. Puedes retirarlo en cualquier momento con el enlace de baja de cualquier correo o escribiéndome.</p>
+  <p>HubSpot puede instalar cookies para registrar que enviaste un formulario y para medir la interacción con los correos (aperturas y clics). HubSpot, Inc. trata los datos conforme a su propia política de privacidad y a las cláusulas estándar de protección de datos.</p>
+
+  <h2>Haz una pregunta (correo, WhatsApp, chat en directo)</h2>
+  <p>El centro de aprendizaje (ai-sustained.com/learn) te invita a hacerme preguntas de tres maneras. Todas son opcionales y tú eliges cuál usar:</p>
+  <ul>
+    <li><strong>Correo</strong>: si escribes a <a class="inline" href="mailto:kevin@ai-sustained.com">kevin@ai-sustained.com</a>, tu dirección y tu mensaje se guardan en mi bandeja de entrada y en HubSpot junto a tu ficha de contacto, para que pueda responderte y recordar la conversación.</li>
+    <li><strong>WhatsApp</strong>: si escribes al número de WhatsApp de AI Made Simple, veo tu nombre de perfil y tu número de teléfono, y la conversación se guarda en WhatsApp. WhatsApp (Meta) trata tus mensajes conforme a <a class="inline" href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">sus propias condiciones de privacidad</a>. No añado tu número a ninguna lista de marketing.</li>
+    <li><strong>Chat en directo</strong>: el widget de chat funciona con <strong>HubSpot Conversations</strong>. Instala una cookie para que la conversación te siga de una página a otra (se te pide que aceptes antes de empezar el chat), y la transcripción se guarda en HubSpot para que pueda responderte bien. Hacer una pregunta en el chat no te suscribe a nada.</li>
+  </ul>
+  <p>La <strong>base jurídica</strong> de las tres es el interés legítimo: me has hecho una pregunta y necesito tu mensaje y tu dirección de respuesta para contestarla. Escríbeme para que borre cualquier conversación.</p>
+
+  <h2>El AI Survival Score (centro de aprendizaje)</h2>
+  <p>Si haces el <strong>AI Survival Score</strong> en ai-sustained.com/learn/score, tus respuestas se puntúan en tu navegador. Cuando introduces tu nombre y tu correo para ver el desglose, guardo en HubSpot: tu nombre, tu correo, tu puntuación global, tu nivel de resultado y tu pilar más débil. Lo uso para enviarte tu informe pilar por pilar y correos prácticos de seguimiento de AI Sustained.</p>
+  <p>Si <strong>repites el test</strong>, tu última puntuación sustituye a la anterior en tu ficha de contacto. HubSpot conserva el historial de tus puntuaciones entre bastidores; ahora mismo no se muestra al repetir el test, pero puedes escribirme y te lo enviaré si me lo pides. Los datos de puntuación agregados y anonimizados (nunca tu nombre ni tu correo) pueden usarse en el contenido editorial de AI Sustained; por ejemplo, cómo se reparten las puntuaciones entre todos los que lo han hecho. Esa comparación es la que alimenta la parte de «cómo quedas frente a los demás» de tu resultado.</p>
+  <p>La <strong>base jurídica es tu consentimiento</strong>, que das al enviar el formulario. Todos los correos llevan un enlace de baja. También puedes escribirme para que borre por completo tus datos de puntuación.</p>
+
+  <h2>El formulario «Want more details?» (centro de aprendizaje)</h2>
+  <p>Si usas el formulario de registro de la página de aprendizaje, guardo tu nombre y tu correo en HubSpot, con la indicación de que has pedido los detalles de la forma de trabajar de AI Made Simple, y te suscribo a <strong>«AI Made Simple updates»</strong>. Lo uso para enviarte los detalles que pediste y, de forma ocasional, novedades relacionadas, y nada más.</p>
+  <p>La <strong>base jurídica es tu consentimiento</strong>, que das con la casilla del formulario. Todos los correos llevan un enlace de baja, y darte de baja detiene estos correos de inmediato.</p>
+
+  <h2>Reservas y sesiones</h2>
+  <p>Si acordamos una sesión, la reserva se gestiona con <strong>HubSpot Meetings</strong>, que guarda tu nombre, tu correo y los datos de la cita junto a tu ficha de contacto. Las notas de sesión que conservo se limitan a lo necesario para preparar tus sesiones y hacerles seguimiento, y nunca se comparten. Los datos de pago los gestiona el proveedor de pagos indicado al reservar. Nunca veo ni guardo números de tarjeta.</p>
+
+  <h2>No se ejecuta nada hasta que elijas</h2>
+  <p>Cuando llegas por primera vez, un aviso te pregunta qué estás dispuesto a compartir. Hasta que respondas, <strong>todas las cookies y scripts no esenciales están bloqueados</strong> &mdash; algo que se aplica técnicamente mediante Google Consent Mode, no una simple promesa. Rechazarlo todo es cuestión de un clic, en un botón idéntico en tamaño y visibilidad al de aceptar, y el sitio se comporta exactamente igual después.</p>
+  <p>Puedes cambiar de opinión cuando quieras con el enlace <strong>Opciones de cookies</strong> del pie de cada página. Tu decisión se recuerda durante seis meses; después vuelvo a preguntar.</p>
+
+  <h2>Analítica web (Google Analytics)</h2>
+  <p>Con tu consentimiento, este sitio usa <strong>Google Analytics 4</strong> para entender, de forma agregada, qué artículos se leen y cómo llega la gente. Recoge la ubicación aproximada, el dispositivo, el navegador y las páginas que ves. Me ayuda a escribir más de lo que resulta útil y a retirar lo que no. No lo uso para identificarte personalmente, y no se ejecuta en absoluto si lo rechazas.</p>
+
+  <h2>Grabación de sesiones (Microsoft Clarity)</h2>
+  <p>Con tu consentimiento, uso <strong>Microsoft Clarity</strong> para grabar repeticiones de sesión anonimizadas y mapas de calor &mdash; hasta dónde se desplaza la gente, dónde hace clic y dónde deja de leer. El texto que escribes en cualquier campo se oculta antes de salir de tu navegador, así que nunca lo veo. Sirve para saber qué artículos pierden a los lectores a mitad de camino, algo que la analítica agregada no te dice. Si lo rechazas, no se graba nada.</p>
+
+  <h2>Publicidad</h2>
+  <p>Ahora mismo el sitio <strong>no lleva publicidad ni píxeles publicitarios</strong>. Si añado píxeles de TikTok o Meta para medir si las publicaciones en redes traen de verdad a alguien hasta aquí, estarán detrás del interruptor de marketing del aviso de cookies, desactivados por defecto, y esta página se actualizará antes de que se activen. Todo contenido patrocinado irá claramente identificado, y ningún anunciante recibirá tus datos personales. La postura sobre las colaboraciones se explica en la <a class="inline" href="/advertise/" hreflang="en">página de publicidad</a>.</p>
+
+  <h2 id="audio">Comentario de audio y voces de IA</h2>
+  <p>Algunos artículos empiezan con un breve comentario hablado. <strong>La voz está generada por IA.</strong> Escribo yo mismo todos los guiones, y el audio se produce a partir de ese guion con la síntesis de voz de <strong>ElevenLabs</strong>. No es la grabación de una persona leyendo. El guion aparece debajo del reproductor en la misma página, así que puedes leerlo en lugar de escucharlo.</p>
+  <p>El archivo de audio está alojado en este sitio. Al pulsar el botón de reproducción se descarga desde aquí: <strong>no se envía nada a ElevenLabs</strong>, y en la página no se ejecutan cookies ni scripts de ElevenLabs. Si se reprodujo el comentario y, más o menos, hasta dónde se llegó, lo mide Google Analytics con el mismo consentimiento que el resto del sitio, descrito más arriba.</p>
+
+  <h2>Cookies</h2>
+  <p>Cuatro categorías, tres de ellas opcionales:</p>
+  <ul>
+    <li><strong>Estrictamente necesarias</strong>: recuerdan tu elección de cookies y mantienen el sitio seguro. Siempre activas, exentas de consentimiento según la normativa PECR, y no contienen nada que te identifique.</li>
+    <li><strong>Medición de audiencia</strong>: las instala Google Analytics. Opcionales.</li>
+    <li><strong>Grabación de sesiones</strong>: las instala Microsoft Clarity. Opcionales.</li>
+    <li><strong>Marketing</strong>: píxeles publicitarios. Opcionales, y ahora mismo no están activos.</li>
+    <li><strong>Formularios y chat</strong>: las instala HubSpot cuando interactúas con el formulario de suscripción, el AI Survival Score, el formulario &ldquo;Want more details?&rdquo; o las páginas de reserva, y si aceptas iniciar un chat en directo para que la conversación te siga de una página a otra. Se te pregunta antes de instalarlas.</li>
+  </ul>
+  <p>Las páginas de Última hora también guardan dos pequeños ajustes en el almacenamiento de tu propio navegador, que nunca se me envían ni a mí ni a nadie: si has pausado los patrones en movimiento (<code>ais_motion</code>, que se fija al pulsar la tecla de pausa) y, solo si pulsas <strong>Remember my place</strong>, la hora de tu última visita (<code>ais_news_last_visit</code>), para poder marcar las noticias que sean nuevas la próxima vez. <strong>Forget my place</strong> la borra.</p>
+  <p>Los juegos diarios guardan tus propias partidas en el almacenamiento de tu navegador para que un resultado, una racha o un tablero a medias sigan ahí cuando vuelvas: <code>penalty:v1</code>, <code>oneshot:v1</code>, <code>hundred:v1</code>, <code>stoppress:v1</code> y <code>outvoted:v1</code>, además de tu preferencia de sonido. Son necesarios para que los juegos funcionen, se quedan en tu dispositivo y se eliminan al borrar los datos del sitio en tu navegador. Un prompt que tengas a medio escribir y la lista de noticias que hayas abierto desde un juego solo se conservan mientras la pestaña esté abierta.</p>
+  <p>Al terminar una partida también se ofrece una casilla para recibir por correo un recordatorio diario de ese juego y los nuevos números. Es opcional y funciona como el formulario de suscripción de más arriba: la dirección va a HubSpot y no se guarda en tu navegador. El navegador solo recuerda que te apuntaste o que dijiste que no (<code>ais:mail</code>), para no volver a mostrar la casilla.</p>
+  <p>Las páginas de Última hora ofrecen lo mismo en forma de &ldquo;pase de lector&rdquo;: una casilla opcional para recibir un correo cuando se publique un nuevo editorial o caso práctico. Funciona igual: la dirección va a HubSpot y no se guarda en tu navegador, que solo recuerda (<code>ais:mail</code>) que te apuntaste o que dijiste que no.</p>
+  <p>También puedes bloquear o borrar las cookies en los ajustes de tu navegador; el sitio seguirá funcionando.</p>
+
+  <h2>La base jurídica, sin rodeos</h2>
+  <p>Las cookies y tecnologías similares se rigen por el reglamento británico de privacidad y comunicaciones electrónicas (PECR), que exige consentimiento para todo lo que no sea estrictamente necesario. Los datos personales se rigen por el RGPD del Reino Unido. Me baso en el <strong>consentimiento</strong> para la analítica, la grabación de sesiones y cualquier píxel futuro.</p>
+  <p>Existen exenciones limitadas al consentimiento con fines estadísticos. He decidido no acogerme a ellas, porque las herramientas que uso envían datos a terceros que también los tratan para sus propios fines. El consentimiento es la postura honesta.</p>
+
+  <h2>Otros servicios a los que enlazo</h2>
+  <ul>
+    <li><strong>Substack</strong>: los artículos largos y los pódcast están allí, sujetos a las condiciones de privacidad de Substack.</li>
+    <li><strong>Cloudflare</strong>: aloja el sitio y trata registros básicos de peticiones por motivos de seguridad y entrega.</li>
+    <li><strong>Redes sociales</strong>: los enlaces a LinkedIn, TikTok y Facebook te llevan a esas plataformas, que te rastrean conforme a sus propias políticas.</li>
+  </ul>
+
+  <h2>Cuánto tiempo se conservan los datos</h2>
+  <p>Los datos de suscriptores, puntuaciones, consentimientos y chat se conservan en HubSpot hasta que te des de baja o me pidas que los borre. Los correos con preguntas y los mensajes de WhatsApp se conservan el tiempo necesario para atender la conversación. Google Analytics conserva los datos de analítica durante 14 meses y después los borra automáticamente.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Conforme al RGPD del Reino Unido, puedes pedir acceder a los datos personales que tengo sobre ti, corregirlos, exportarlos o borrarlos, y oponerte a su tratamiento o limitarlo. Escribe a <a class="inline" href="mailto:kevin@ai-sustained.com">kevin@ai-sustained.com</a> y lo tramitaré. Si no estás conforme con cómo he tratado tus datos, puedes reclamar ante la <a class="inline" href="https://ico.org.uk/" target="_blank" rel="noopener">Information Commissioner's Office (ICO)</a>, la autoridad británica de protección de datos.</p>
+
+  <div class="note">
+    <p>Esto es un resumen en lenguaje claro de cómo funciona de verdad el sitio, no asesoramiento jurídico formal. Si tu caso es particular, busca tu propio asesoramiento profesional, y avísame si ves algo incorrecto aquí. Esta página es una traducción: en caso de discrepancia, prevalece la versión en inglés.</p>
+  </div>
+</main>
+
+<footer class="brand-footer">
+  <div class="footer-inner">
+    <div class="ais-fl"><a href="/es/">ai-sustained.com</a> · <a href="/learn/" hreflang="en">Aprender</a> · <a href="/learn/terms/" hreflang="en">Condiciones</a> · <a href="/advertise/" hreflang="en">Publicidad</a> · <a href="/es/ai-disclosure/">Cómo usamos la IA</a> · <a href="/es/privacy/">Privacidad</a> · <a href="#" data-ais-reopen>Opciones de cookies</a></div><div class="ais-fc">AI Sustained · Privacidad · 2026</div>
+  </div>
+<p class="i18n-note">Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href="/privacy/" hreflang="en" lang="en">original en inglés</a>.</p>
+</footer>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>

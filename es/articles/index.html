@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted — it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Opciones de cookies');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Las cookies, tú decides</h2>'
+      +    '<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '
+      +    'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '
+      +    '<a href="' + POLICY + '">Lee el aviso de privacidad</a> (en inglés).</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Aceptar todas</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Rechazar todas</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Elegir qué comparto</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.',true,true)
+      +    row('analytics','Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.',!!current.analytics,false)
+      +    row('recording','Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.',!!current.recording,false)
+      +    row('marketing','Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Guardar mis opciones</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Ocultar opciones';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div — on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacidad';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Opciones de cookies';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener — also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave — they
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- End AI Sustained consent -->
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Generated by scripts/build-discovery.py from search-index.json. Do not edit by hand. -->
+<title>Todos los artículos de AI Sustained: la IA explicada con claridad</title>
+<meta name="description" content="Todos los números de AI Sustained en un solo lugar: 32 artículos en lenguaje claro sobre adopción de la IA, nuevos modelos, seguridad, costes y lo que significan para las empresas, escritos desde el Reino Unido. Del más reciente al más antiguo.">
+<meta name="author" content="Kevin Clubb">
+<link rel="canonical" href="https://ai-sustained.com/es/articles/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/articles/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/articles/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/articles/">
+<!-- /ais-i18n -->
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Todos los artículos de AI Sustained: la IA explicada con claridad">
+<meta property="og:description" content="Todos los números de AI Sustained en un solo lugar: 32 artículos en lenguaje claro sobre adopción de la IA, nuevos modelos, seguridad, costes y lo que significan para las empresas, escritos desde el Reino Unido. Del más reciente al más antiguo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ai-sustained.com/og-card.png">
+<meta property="og:url" content="https://ai-sustained.com/es/articles/">
+<meta property="og:site_name" content="AI Sustained">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Todos los artículos de AI Sustained: la IA explicada con claridad">
+<meta name="twitter:description" content="Todos los números de AI Sustained en un solo lugar: 32 artículos en lenguaje claro sobre adopción de la IA, nuevos modelos, seguridad, costes y lo que significan para las empresas, escritos desde el Reino Unido. Del más reciente al más antiguo.">
+<meta name="twitter:image" content="https://ai-sustained.com/og-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<meta name="theme-color" content="#1B4332">
+<link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Sustained articles", "url": "https://ai-sustained.com/articles/", "description": "Every AI Sustained issue in one place: 32 plain-English articles on AI adoption, new models, safety, costs and what they mean for UK businesses. Newest first.", "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": "https://ai-sustained.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://ai-sustained.com/articles/"}]}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ai-sustained.com/articles/the-cloud-has-postcodes/", "name": "The cloud has postcodes."}, {"@type": "ListItem", "position": 2, "url": "https://ai-sustained.com/articles/ai-before-the-gp/", "name": "The waiting room has moved to your phone. The doctor hasn’t."}, {"@type": "ListItem", "position": 3, "url": "https://ai-sustained.com/articles/ten-who-ran-ai-2026/", "name": "The ten people who ran AI in 2026. Not one of them behaved."}, {"@type": "ListItem", "position": 4, "url": "https://ai-sustained.com/articles/let-students-search/", "name": "The search box became a teacher. Nobody interviewed it."}, {"@type": "ListItem", "position": 5, "url": "https://ai-sustained.com/articles/who-holds-the-leash/", "name": "AI is now building AI twice as fast. The frightening part is what got redacted."}, {"@type": "ListItem", "position": 6, "url": "https://ai-sustained.com/articles/ai-scam-calls/", "name": "The voice on the phone was your son's, and it wasn't your son"}, {"@type": "ListItem", "position": 7, "url": "https://ai-sustained.com/articles/php2shell-black-october/", "name": "The website you bought from won't be patched. Criminals already know which ones."}, {"@type": "ListItem", "position": 8, "url": "https://ai-sustained.com/articles/ai-got-britain-reading-again/", "name": "AI did what World Book Day couldn't: it got British adults reading again."}, {"@type": "ListItem", "position": 9, "url": "https://ai-sustained.com/articles/copilot-home-code-autopilot/", "name": "Microsoft has rebuilt Copilot. Not the one you hate."}, {"@type": "ListItem", "position": 10, "url": "https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/", "name": "Grok 4.7 is built for the idea on your napkin."}, {"@type": "ListItem", "position": 11, "url": "https://ai-sustained.com/articles/look-at-the-receipt/", "name": "Forget the breakthrough. Look at the receipt."}, {"@type": "ListItem", "position": 12, "url": "https://ai-sustained.com/articles/ai-race-endgame-longevity/", "name": "We are racing to the end when we could be racing to longer endings."}, {"@type": "ListItem", "position": 13, "url": "https://ai-sustained.com/articles/fable-5-1-vs-gpt-6-astra/", "name": "Claude now signs your work. ChatGPT wants your mouse."}, {"@type": "ListItem", "position": 14, "url": "https://ai-sustained.com/articles/payroll-into-compute/", "name": "173,568 jobs cut in AI's name. Not one audited pound of proof."}, {"@type": "ListItem", "position": 15, "url": "https://ai-sustained.com/articles/ai-models-v-public-detector-dilemma/", "name": "The Engine Under the Bonnet: AI Models v Public Detector Dilemma."}, {"@type": "ListItem", "position": 16, "url": "https://ai-sustained.com/articles/claude-text-watermark-debate/", "name": "Claude now watermarks everything it writes. The cheats will be fine."}, {"@type": "ListItem", "position": 17, "url": "https://ai-sustained.com/articles/ai-vs-industrial-revolution/", "name": "The Victorians out-spent us. That is not the comfort it sounds like."}, {"@type": "ListItem", "position": 18, "url": "https://ai-sustained.com/articles/claude-chats-google/", "name": "The great Claude 'leak' was a noticeboard, not a burglary."}, {"@type": "ListItem", "position": 19, "url": "https://ai-sustained.com/articles/openai-hugging-face-hack/", "name": "OpenAI's AI escaped and stole the answers."}, {"@type": "ListItem", "position": 20, "url": "https://ai-sustained.com/articles/ai-made-simple/", "name": "AI made simple."}, {"@type": "ListItem", "position": 21, "url": "https://ai-sustained.com/articles/kimi-k3-open-vs-frontier/", "name": "The free one that scared the expensive ones."}, {"@type": "ListItem", "position": 22, "url": "https://ai-sustained.com/articles/gpt-56-sol-vs-fable-5/", "name": "The new ChatGPT is half price. Should you care?"}, {"@type": "ListItem", "position": 23, "url": "https://ai-sustained.com/articles/fable-5-mythos-5-suspended/", "name": "Switched off in three days."}, {"@type": "ListItem", "position": 24, "url": "https://ai-sustained.com/articles/009_siri_but_make_it_gemini/", "name": "Siri, but make it Gemini."}, {"@type": "ListItem", "position": 25, "url": "https://ai-sustained.com/articles/future-delivery-squad/", "name": "The Renaissance of the Delivery Squad."}, {"@type": "ListItem", "position": 26, "url": "https://ai-sustained.com/articles/AI-Space-Race/", "name": "Mining for the model."}, {"@type": "ListItem", "position": 27, "url": "https://ai-sustained.com/articles/slop-or-supper/", "name": "Slop, or supper?"}, {"@type": "ListItem", "position": 28, "url": "https://ai-sustained.com/articles/A-British-Prompt/", "name": "A British prompt."}, {"@type": "ListItem", "position": 29, "url": "https://ai-sustained.com/articles/vibe-coding-capability/", "name": "Vibe coding capability."}, {"@type": "ListItem", "position": 30, "url": "https://ai-sustained.com/articles/four-labs-seven-days/", "name": "Four labs. Seven days. No clear winner."}, {"@type": "ListItem", "position": 31, "url": "https://ai-sustained.com/articles/ai-curious/", "name": "AI-curious? This is the bit no one tells you."}, {"@type": "ListItem", "position": 32, "url": "https://ai-sustained.com/articles/ai-competency-pyramid/", "name": "The AI competency pyramid."}]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332; --paper: #F2ECD9; --acid: #E8FF3A; --mint: #D8F3DC; --ink: #0A0F0C;
+    --coral: #FF8C61; --sky: #7DD3FC;
+    --paper-06: rgba(242,236,217,0.06); --paper-10: rgba(242,236,217,0.10);
+    --paper-18: rgba(242,236,217,0.18); --paper-30: rgba(242,236,217,0.30); --paper-60: rgba(242,236,217,0.60);
+    --acid-30: rgba(232,255,58,0.3);
+    --acid-hi: #F4FF7A; --acid-mid: #CFE62E; --acid-deep: #9DB324; --acid-shadow: #6E7F14;
+    --cream-paper: #F2ECD9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--forest); color: var(--paper); font-family: 'Inter', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ TOPBAR — matches the homepage lockup exactly ============ */
+  .topbar-wrap { background: rgba(27,67,50,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 50; border-top: 4px solid var(--acid); border-bottom: 1px solid var(--paper-30); }
+  .topbar {
+    padding: 14px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper);
+    max-width: 1280px; margin: 0 auto;
+  }
+  .topbar-left { display: flex; gap: 14px; align-items: center; }
+  .topbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .topbar-logo img.mark {
+    height: 44px; width: auto; display: block;
+    filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
+  }
+  .topbar-logo img.wordmark {
+    height: 44px; width: auto; display: block;   /* the tagline sits inside this picture: at 44px tall its letters read like 13px type (10 Dec 2026) */
+    filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(385%) hue-rotate(5deg) brightness(98%) contrast(89%);
+  }
+  .topbar-byline {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--acid);
+    padding-left: 14px; border-left: 1px solid var(--paper-30);
+  }
+  .topbar-nav { display: flex; gap: 22px; }
+  .topbar-nav a { color: var(--mint); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color 0.15s, color 0.15s; }
+  .topbar-nav a:hover { color: var(--acid); border-bottom-color: var(--acid); }
+  .topbar-nav a.active { color: var(--acid); border-bottom-color: var(--acid); }
+  /* Tagline readable on every screen (10 Dec 2026). The wordmark is never hidden now. Where the links no longer fit
+     beside it, the brand takes a row of its own and the links sit beneath. On the pinned header only the row of
+     links stays on screen: the negative top lets the brand row scroll away, so the pinned bar is slimmer than before. */
+  @media (max-width: 1099px) {
+    .topbar-byline { display: none; }   /* the byline gives its room to the wordmark before any link has to wrap */
+  }
+  @media (max-width: 909px) {
+    .topbar-wrap { top: -64px; }   /* 64 = 4 border + 14 padding + 44 brand + 10 gap, less 8 kept as air above the links */
+    .topbar { flex-wrap: wrap; row-gap: 10px; }
+    .topbar-left, .topbar-nav { flex: 0 0 100%; }
+    .topbar-nav { flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; align-items: center; }
+    .topbar-nav a { white-space: nowrap; }
+  }
+  @media (max-width: 860px) {
+    .topbar-nav { gap: 11px; font-size: 10px; letter-spacing: 0.08em; }
+    .topbar-nav a.ext { display: none; }
+  }
+  @media (max-width: 640px) {
+    .topbar-wrap { top: -60px; }
+    .topbar { padding: 10px 20px; }
+  }
+  @media (max-width: 339px) {
+    .topbar { padding-left: 14px; padding-right: 14px; }
+    .topbar-nav { gap: 8px; letter-spacing: 0.04em; }
+  }
+
+  /* ============ HERO — two-column: argument left, evidence right ============ */
+  .hero { max-width: 1280px; margin: 0 auto; padding: 72px 32px 28px; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+  .hero::before { content: ''; position: absolute; top: -140px; right: -140px; width: 480px; height: 480px; border: 64px solid var(--paper); border-radius: 50%; opacity: 0.04; pointer-events: none; }
+  .breadcrumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper-60); margin-bottom: 30px; }
+  .breadcrumb a { color: var(--mint); }
+  .breadcrumb a:hover { color: var(--acid); }
+  .hero-kicker { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acid); margin-bottom: 24px; display: flex; align-items: center; gap: 14px; }
+  .hero-kicker::before { content: ''; width: 44px; height: 2px; background: var(--acid); }
+  .hero h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(52px, 6.8vw, 96px); line-height: 0.98; letter-spacing: -0.025em; color: var(--paper); margin-bottom: 28px; }
+  .hero h1 em { font-style: italic; font-weight: 600; color: var(--acid); }
+  .hero .deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; line-height: 1.5; color: var(--mint); max-width: 640px; }
+  .hero .deck strong { color: var(--paper); font-weight: 500; font-style: normal; font-family: 'Space Grotesk', sans-serif; }
+
+  /* Proof strip — the aggregate receipts, straight off the cards below */
+  .proof-strip { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: start; column-gap: 24px; margin-top: 40px; border-top: 1px solid var(--paper-18); border-bottom: 1px solid var(--paper-18); }
+  .proof { padding: 18px 24px 18px 0; border-right: 1px solid var(--paper-18); min-width: 0; }
+  .proof:last-child { border-right: none; padding-right: 0; }
+  .proof .p-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: clamp(17px, 1.6vw, 22px); color: var(--acid); line-height: 1; white-space: nowrap; }
+  .proof .p-lab { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-60); margin-top: 7px; }
+  @media (max-width: 560px) {
+    .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+    .proof:nth-child(2) { border-right: none; }
+    .proof:nth-child(n+3) { border-top: 1px solid var(--paper-18); }
+  }
+
+  /* Hero figure — drops in the moment cs-hero.png exists */
+  .hero-figure { position: relative; margin: 0 auto; max-width: 480px; width: 100%; text-align: center; }
+  .hero-figure img { width: 100%; display: block; margin: 0 auto; border-radius: 6px; border-top: 3px solid var(--acid); }
+  .hero-figure figcaption { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); margin-top: 12px; }
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
+    .hero-figure { max-width: 560px; }
+    .hero-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
+  }
+
+  /* ============ THE LOOP — thinking → doing → proof ============ */
+  .loop { max-width: 1280px; margin: 0 auto; padding: 36px 32px 8px; }
+  .loop-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--paper-18); border-radius: 6px; overflow: hidden; }
+  .loop-step { padding: 26px 30px; border-right: 1px solid var(--paper-18); background: var(--paper-06); position: relative; }
+  .loop-step:last-child { border-right: none; }
+  .loop-step .l-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px; }
+  .loop-step h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: var(--paper); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .loop-step p { font-size: 13.5px; color: var(--mint); line-height: 1.5; }
+  .loop-step p a { color: var(--acid); border-bottom: 1px solid var(--acid-30); }
+  .loop-step p a:hover { border-bottom-color: var(--acid); }
+  .loop-step.active { background: rgba(232,255,58,0.07); }
+  .loop-step.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--acid); }
+  @media (max-width: 860px) { .loop-inner { grid-template-columns: 1fr; } .loop-step { border-right: none; border-bottom: 1px solid var(--paper-18); } .loop-step:last-child { border-bottom: none; } }
+
+  /* ============ GRID — image-led evidence cards ============ */
+  .cs-grid { max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+  @media (max-width: 940px) { .cs-grid { grid-template-columns: 1fr; } }
+  .cs-card { background: var(--paper-06); border: 1px solid var(--paper-18); border-radius: 6px; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+  a.cs-card:hover { transform: translateY(-4px); border-color: var(--acid-30); background: var(--paper-10); box-shadow: 0 18px 40px rgba(10,15,12,0.35); }
+  .c-img { position: relative; aspect-ratio: 21 / 9; overflow: hidden; border-bottom: 2px solid var(--acid); }
+  .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  a.cs-card:hover .c-img img { transform: scale(1.035); }
+  .c-img .c-num {
+    position: absolute; top: 14px; left: 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    background: var(--ink); color: var(--acid);
+    padding: 7px 12px; border-radius: 3px;
+  }
+  .c-body { padding: 28px 32px 30px; display: flex; flex-direction: column; flex: 1; }
+  .c-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .c-meta .dot { width: 4px; height: 4px; background: var(--acid); border-radius: 50%; opacity: 0.6; }
+  .c-meta .muted { color: var(--paper-60); }
+  .cs-card h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 27px; line-height: 1.12; color: var(--paper); letter-spacing: -0.015em; margin-bottom: 13px; }
+  .cs-card h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--acid); }
+  .cs-card p.blurb { font-family: 'Inter', sans-serif; font-size: 14.5px; color: var(--mint); line-height: 1.55; flex: 1; }
+  .cs-metrics { display: flex; gap: 26px; margin: 22px 0 4px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--paper-18); }
+  .cs-metric .m-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 26px; color: var(--acid); line-height: 1; }
+  .cs-metric .m-lab { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); margin-top: 6px; }
+  .c-cta { margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); display: flex; align-items: center; gap: 8px; transition: gap 0.15s; }
+  a.cs-card:hover .c-cta { gap: 14px; }
+  .c-cta::after { content: '→'; }
+
+  /* ============ CASE STUDY CARDS v2 (30 Nov 2026): frameless, to match the home catalogue ============ */
+  .cs-grid.cs-proof { column-gap: 40px; row-gap: 60px; padding-top: 32px; }
+  .cs-proof .cs-card { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .cs-proof a.cs-card:hover { transform: none; background: none; border-color: transparent; box-shadow: none; }
+  .cs-proof a.cs-card:active { transform: scale(.99); }
+  .cs-proof a.cs-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; border-radius: 12px; }
+  .cs-proof .c-img { aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: rgba(10,15,12,.5); box-shadow: 0 22px 44px -26px rgba(0,0,0,.75), 0 0 0 1px rgba(242,236,217,.08); transition: transform .25s ease, box-shadow .25s ease; }
+  .cs-proof a.cs-card:hover .c-img { transform: translateY(-4px); box-shadow: 0 30px 54px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(232,255,58,.35), 0 0 36px -8px rgba(232,255,58,.18); }
+  .cs-proof a.cs-card:hover .c-img img { transform: scale(1.04); }
+  .cs-proof .c-num, .cs-proof .c-cta { display: none; }
+  .cs-proof .c-body { padding: 20px 4px 0; }
+  .cs-proof .c-meta { font-size: 11px; letter-spacing: .14em; gap: 5px 10px; margin-bottom: 10px; color: var(--mint); }
+  .cs-proof .c-meta .dot { background: var(--mint); }
+  .cs-proof .c-meta .dot ~ .dot { display: none; }
+  .cs-proof .c-meta .muted { flex-basis: 100%; letter-spacing: .1em; }
+  .cs-proof .cs-card h2 { text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .cs-proof a.cs-card:hover h2, .cs-proof a.cs-card:focus-visible h2 { text-decoration-color: var(--acid); }
+  .cs-proof .cs-card p.blurb { flex: none; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .cs-proof .cs-metrics { margin: 18px 0 0; padding-top: 16px; border-top-color: rgba(242,236,217,.12); }
+  @media (min-width: 720px) and (max-width: 940px) { .cs-grid.cs-proof { grid-template-columns: repeat(2, 1fr); column-gap: 28px; } .cs-proof .cs-card h2 { font-size: 22px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .cs-proof .cs-metric .m-val { font-size: 18px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
+  @media (max-width: 640px) { .cs-grid.cs-proof { row-gap: 48px; padding-left: 20px; padding-right: 20px; } .cs-proof .cs-card h2 { font-size: 23px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .cs-proof .cs-metric .m-val { font-size: 19px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
+  @media (prefers-reduced-motion: reduce) { .cs-proof a.cs-card:hover .c-img, .cs-proof a.cs-card:hover .c-img img { transform: none; } }
+
+  /* ============ WORK-WITH-ME ============ */
+  .work { max-width: 1280px; margin: 0 auto; padding: 16px 32px 8px; }
+  .work-inner { background: var(--acid); color: var(--ink); border-radius: 8px; padding: 44px 40px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; position: relative; overflow: hidden; }
+  .work-inner::before { content: ''; position: absolute; bottom: -70px; left: -40px; width: 200px; height: 200px; border: 36px solid var(--ink); border-radius: 50%; opacity: 0.08; }
+  .work-inner .w-text { flex: 1 1 360px; position: relative; z-index: 1; }
+  .work-inner .kicker { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+  .work-inner h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 34px); color: var(--ink); letter-spacing: -0.015em; margin-bottom: 8px; }
+  .work-inner h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--forest); }
+  .work-inner p { font-family: 'Inter', sans-serif; color: var(--ink); font-size: 15px; line-height: 1.5; margin: 0; max-width: 560px; }
+  .work-btn { position: relative; z-index: 1; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--ink); color: var(--acid); padding: 16px 26px; border-radius: 4px; border: 1px solid var(--ink); transition: all 0.15s; white-space: nowrap; }
+  .work-btn:hover { background: var(--forest); color: var(--acid); border-color: var(--forest); }
+
+  /* Contact CTA: copy on its own row, button centred beneath */
+  .work-inner .w-text { flex: 1 1 100%; }
+  .work-inner .btn-mail { margin: 20px auto 0; }
+
+  /* ============ AI SUSTAINED HOUSE BUTTON: ENVELOPE SEND ============ */
+  .btn-mail{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border:2px solid rgba(232,255,58,.55);border-radius:10px;color:var(--paper);background:rgba(10,15,12,.92);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;cursor:pointer;overflow:visible;transition:color .25s,border-color .25s,transform .2s;animation:mailBreathe 2.8s ease-out infinite;user-select:none;-webkit-tap-highlight-color:transparent;z-index:1;white-space:nowrap}
+  @keyframes mailBreathe{0%{box-shadow:0 0 0 0 rgba(232,255,58,.32)}70%{box-shadow:0 0 0 14px rgba(232,255,58,0)}100%{box-shadow:0 0 0 0 rgba(232,255,58,0)}}
+  .btn-mail .env{display:inline-flex;color:var(--acid);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .btn-mail .env svg{display:block}
+  .btn-mail .lbl{transition:transform .3s ease,color .25s}
+  .btn-mail:hover{color:var(--acid);border-color:var(--acid);transform:translateY(-2px)}
+  .btn-mail:hover .env{transform:rotate(-10deg) translateY(-2px)}
+  .btn-mail:active{transform:translateY(1px) scale(.97)}
+  .btn-mail:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .btn-mail.sending .env{animation:envFly .85s cubic-bezier(.5,-.2,.75,.4) forwards,envBack .45s cubic-bezier(.34,1.56,.64,1) 1.05s forwards}
+  @keyframes envFly{0%{transform:rotate(0) translate(0,0) scale(1);opacity:1;filter:blur(0)}25%{transform:rotate(-14deg) translate(-4px,2px) scale(1.05);opacity:1}100%{transform:rotate(28deg) translate(110px,-80px) scale(.35);opacity:0;filter:blur(6px)}}
+  @keyframes envBack{from{transform:translateY(10px) scale(.5);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:blur(0)}}
+  .btn-mail.sending .lbl{transform:translateX(-4px)}
+  .btn-mail .pt{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--acid);pointer-events:none;animation:ptFly .75s ease-out forwards}
+  @keyframes ptFly{from{transform:translate(0,0) scale(1);opacity:.9}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.btn-mail{animation:none}.btn-mail.sending .env,.btn-mail .pt{animation:none}}
+
+  /* ============ FOOTER ============ */
+  footer.brand-footer { border-top: 1px solid var(--paper-30); margin-top: 48px; padding: 48px 0; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); }
+  .footer-inner a { color: var(--mint); }
+  .footer-inner a:hover { color: var(--acid); }
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity; background: rgba(27,67,50,0.55); }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+<style>
+.hero.all-articles{grid-template-columns:minmax(0,1fr)}
+.cs-grid.ai-index{display:grid;grid-template-columns:1fr;column-gap:32px;row-gap:0;padding-top:24px}
+.ai-index .cs-card{background:none;border:0;border-radius:0;overflow:visible;margin-bottom:44px}
+.ai-index a.cs-card:hover{transform:none;background:none;border-color:transparent;box-shadow:none}
+.ai-index a.cs-card:active{transform:scale(.99)}
+.ai-index a.cs-card:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:12px}
+.ai-index .c-img{aspect-ratio:16/9;border:0;border-radius:12px;background:rgba(10,15,12,.5);box-shadow:0 22px 44px -26px rgba(0,0,0,.75),0 0 0 1px rgba(242,236,217,.08);transition:transform .25s ease,box-shadow .25s ease}
+.ai-index .c-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ai-index .c-num{display:none}
+.ai-index a.cs-card:hover .c-img{transform:translateY(-4px);box-shadow:0 30px 54px -26px rgba(0,0,0,.8),0 0 0 1px rgba(232,255,58,.35),0 0 36px -8px rgba(232,255,58,.18)}
+.ai-index a.cs-card:hover .c-img img{transform:scale(1.04)}
+.ai-index .c-body{padding:18px 4px 0}
+.ai-index .c-meta{font-size:11px;letter-spacing:.14em;gap:5px 10px;margin-bottom:10px;color:var(--mint)}
+.ai-index .c-meta .dot{background:var(--mint)}
+.ai-index .c-meta .muted{flex-basis:100%;letter-spacing:.1em}
+.ai-index .cs-card h2{font-size:25px;margin-bottom:12px;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ai-index a.cs-card:hover h2,.ai-index a.cs-card:focus-visible h2{text-decoration-color:var(--acid)}
+.ai-index .cs-card p.blurb{flex:none;font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.ai-index .c-cta{display:none}
+.ai-archive-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:8px 0 10px;font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid)}
+.ai-archive-head .n{color:var(--paper-60);letter-spacing:.14em}
+.ai-index .cs-card.is-row{flex-direction:row;align-items:center;gap:18px;margin:0;padding:16px 0;border-top:1px solid rgba(242,236,217,.12)}
+.ai-index .cs-card.is-row .c-img{flex:none;width:168px;border-radius:8px}
+.ai-index a.cs-card.is-row:hover .c-img{transform:none}
+.ai-index .cs-card.is-row .c-body{padding:0;min-width:0}
+.ai-index .cs-card.is-row .c-meta{font-size:10px;margin-bottom:6px}
+.ai-index .cs-card.is-row h2{font-size:19px;line-height:1.22;margin:0}
+.ai-index .cs-card.is-row p.blurb{display:none}
+@media (min-width:720px){.cs-grid.ai-index{grid-template-columns:repeat(4,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:1/-1}}
+@media (min-width:1080px){.cs-grid.ai-index{grid-template-columns:repeat(6,1fr)}.ai-index .cs-card{grid-column:span 2}.ai-index .cs-card.is-row{grid-column:span 3}}
+@media (max-width:719px){.ai-index .cs-card h2{font-size:23px}.ai-index .cs-card.is-row{gap:14px;padding:14px 0;align-items:flex-start}.ai-index .cs-card.is-row .c-img{width:112px;border-radius:6px}.ai-index .cs-card.is-row .c-meta{font-size:9.5px;letter-spacing:.12em;gap:3px 8px}.ai-index .cs-card.is-row h2{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){.ai-index a.cs-card:hover .c-img,.ai-index a.cs-card:hover .c-img img{transform:none}}
+</style>
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
+<script src="/assets/js/news-ticker.js?v=4" defer></script>
+<!-- ais-ticker-head:end -->
+<style id="ais-i18n-css">.lang-switch{display:inline-block;border:1px solid currentColor!important;border-radius:4px;padding:1px 6px!important;color:inherit;text-decoration:none;font-weight:600;letter-spacing:.08em}.lang-switch--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9;font:600 12px/1.6 'JetBrains Mono',monospace}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}</style>
+<style id="ais-i18n-css">.lang-switch{display:inline-block;border:1px solid currentColor!important;border-radius:4px;padding:1px 6px!important;color:inherit;text-decoration:none;font-weight:600;letter-spacing:.08em}.lang-switch--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9;font:600 12px/1.6 'JetBrains Mono',monospace}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}</style>
+</head>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/es/" class="topbar-logo" aria-label="AI Sustained: IA que sobrevive al lunes por la mañana">
+        <img src="/ai_sustained_logo_mark.png" alt="AI Sustained" class="mark">
+        <img src="/ai_sustained_wordmark.png" alt="AI Sustained: IA que sobrevive al lunes por la mañana." class="wordmark">
+      </a>
+      <span class="topbar-byline">por Kevin Clubb</span>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/es/articles/" class="active">Editorial</a>
+      <a href="/case-studies/" hreflang="en">Casos prácticos</a>
+      <a href="/learn/" hreflang="en">Aprender</a>
+      <a href="/es/#daily">Jugar</a>
+      <a href="/es/#subscribe">Suscríbete</a>
+      <a href="https://aisustained.substack.com/" class="ext" target="_blank" rel="noopener">Substack ↗</a>
+    <!-- ais-lang --><a class="lang-switch" href="/articles/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English">EN</a><!-- /ais-lang -->
+    </nav>
+  </header>
+</div>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
+<header class="hero all-articles">
+  <div class="hero-copy">
+    <div class="breadcrumb"><a href="/es/">Inicio</a> &nbsp;/&nbsp; Artículos</div>
+    <div class="hero-kicker">Editorial · Todos los números</div>
+    <h1>Todos los números, <em>del más reciente al más antiguo</em>.</h1>
+    <p class="deck">32 artículos en lenguaje claro sobre lo que hace la IA, lo que cuesta y lo que cambia para quienes trabajan en el Reino Unido. Para ver los proyectos que respaldan los argumentos, consulta los <a href="/case-studies/" style="color:var(--acid)" hreflang="en">casos prácticos</a>.</p>
+  </div>
+</header>
+<section class="cs-grid ai-index">
+  <a class="cs-card" href="/es/articles/the-cloud-has-postcodes/">
+    <div class="c-img"><img src="/articles/the-cloud-has-postcodes/the-cloud-has-postcodes_hero.webp" alt="Vista a la altura de los ojos de un buzón victoriano de color verde oscuro en una estrecha calle de ladrillo, con la niebla posada sobre los adoquines mojados y una luz verde ácido que sale de la ranura." loading="eager"><span class="c-num">Número 031</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 031</span><span class="dot"></span><span>Panorama general</span><span class="muted">10 min de lectura &middot; <time datetime="2026-12-16">16 dic 2026</time></span></div>
+      <h2>La nube tiene código postal.</h2>
+      <p class="blurb">Cuatro modelos de poder en la IA: la gravedad del capital riesgo, la cadena de montaje estatal, la trastienda del mundo y la trampa de Wimbledon. Por qué el Reino Unido está tan arriba en la clasificación y posee tan poco.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card" href="/es/articles/ai-before-the-gp/">
+    <div class="c-img"><img src="/articles/ai-before-the-gp/ai-before-the-gp_hero.webp" alt="Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol." loading="eager"><span class="c-num">Número 030</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 030</span><span class="dot"></span><span>Salud</span><span class="muted">17 min de lectura &middot; <time datetime="2026-12-06">6 dic 2026</time></span></div>
+      <h2>La sala de espera se ha mudado a tu móvil. El médico, no.</h2>
+      <p class="blurb">El chatbot de IA frente al médico de cabecera, el farmacéutico y la videollamada: qué pregunta la gente cuando está enferma, qué hallaron los ensayos británicos y quién revisa las respuestas.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card" href="/es/articles/ten-who-ran-ai-2026/">
+    <div class="c-img"><img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="Una sala de juntas vacía justo después de una reunión, vista desde el extremo de una larga mesa oscura: sillas apartadas de cualquier manera, una volcada, tarjetas de sitio en blanco de color crema y, al fondo, una puerta abierta que derrama luz verde ácido por el suelo." loading="eager"><span class="c-num">Número 029</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 029</span><span class="dot"></span><span>Balance</span><span class="muted">21 min de lectura &middot; <time datetime="2026-11-29">29 nov 2026</time></span></div>
+      <h2>Las diez personas que mandaron en la IA en 2026. Ninguna se portó bien.</h2>
+      <p class="blurb">Las diez personas que dirigieron la IA en 2026, en cuenta atrás desde el diez, con los escándalos, cinco nombres que seguir en 2027 y las fechas que conviene apuntar en la agenda.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card" href="/es/articles/let-students-search/">
+    <div class="c-img"><img src="/articles/let-students-search/let-students-search_hero.webp" alt="Un aula vacía antes de la primera clase, vista desde los pupitres: un portátil casi cerrado, solo sobre la mesa del profesor, deja escapar luz verde ácido; la silla del profesor está apartada y vacía." loading="lazy"><span class="c-num">Número 028</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 028</span><span class="dot"></span><span>Educación</span><span class="muted">9 min de lectura &middot; <time datetime="2026-11-21">21 nov 2026</time></span></div>
+      <h2>El buscador se convirtió en profesor. Nadie lo entrevistó.</h2>
+      <p class="blurb">Google dice que las escuelas que rechacen sus respuestas de IA también se quedan sin el buscador. Más de 500 de sus propios empleados no están de acuerdo. Qué significa para los colegios, los consejos escolares y las familias del Reino Unido.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card" href="/es/articles/who-holds-the-leash/">
+    <div class="c-img"><img src="/articles/who-holds-the-leash/who-holds-the-leash_hero.webp" alt="Un informe impreso sobre un escritorio oscuro, con la mayoría de sus líneas tapadas por gruesas barras negras; una línea sin tapar recibe la luz verde ácido de una lámpara y, al lado, unas gafas de lectura plegadas." loading="lazy"><span class="c-num">Número 027</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 027</span><span class="dot"></span><span>Frontera y seguridad</span><span class="muted">14 min de lectura &middot; <time datetime="2026-11-07">7 nov 2026</time></span></div>
+      <h2>La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó.</h2>
+      <p class="blurb">METR midió que Anthropic mejora sus modelos a casi el doble de su ritmo anterior, en su mayor parte gracias a la IA. Después, la mayor parte de las pruebas se tachó en negro.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card" href="/articles/ai-scam-calls/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="Un teléfono inalámbrico de casa boca arriba sobre una mesa de cocina oscura, de noche; su pequeña pantalla, un panel en blanco de luz lima, ilumina una taza de té y unas gafas de lectura plegadas." loading="lazy"><span class="c-num">Número 026</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 026</span><span class="dot"></span><span>Seguridad</span><span class="muted">15 min de lectura &middot; <time datetime="2026-10-28">28 oct 2026</time></span></div>
+      <h2>La voz al teléfono era la de tu hijo, y no era tu hijo</h2>
+      <p class="blurb">La IA ha eliminado las faltas de ortografía y los acentos raros con los que detectábamos las estafas. El Reino Unido perdió 1.280 millones de libras por fraude en 2025. Qué hacer esta misma noche.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <h2 class="ai-archive-head">El archivo <span class="n">&middot; 26 más</span></h2>
+  <a class="cs-card is-row" href="/articles/php2shell-black-october/" hreflang="en">
+    <div class="c-img"><img src="/articles/php2shell-black-october/php2shell-black-october_hero.webp" alt="La fachada verde oscuro de una tienda en una calle vacía, de noche. Una persiana metálica está medio bajada sobre un escaparate y, debajo, la pantalla de un ordenador y la puerta de la tienda brillan en verde ácido y derraman luz sobre la acera mojada." loading="lazy"><span class="c-num">Número 025</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 025</span><span class="dot"></span><span>Seguridad</span><span class="muted">17 min de lectura &middot; <time datetime="2026-10-26">26 oct 2026</time></span></div>
+      <h2>La web donde compraste no se va a parchear. Los delincuentes ya saben cuáles son.</h2>
+      <p class="blurb">PHP2Shell abrió un agujero en la mayor parte de la web. Los grandes sitios lo parchearon; las tiendas olvidadas con PHP antiguo no lo harán nunca, y son las que atacan las bandas que roban datos de tarjetas.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-got-britain-reading-again/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp" alt="Un gastado sillón de cuero verde oscuro en una habitación verde oscuro, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas sobre un brazo del sillón, una taza blanca en el suelo y una página del asiento que brilla en verde ácido." loading="lazy"><span class="c-num">Número 024</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 024</span><span class="dot"></span><span>Trabajo y atención</span><span class="muted">8 min de lectura &middot; <time datetime="2026-10-12">12 oct 2026</time></span></div>
+      <h2>La IA logró lo que no pudo el Día del Libro: que los adultos británicos volvieran a leer.</h2>
+      <p class="blurb">Los adultos británicos leen menos libros y más respuestas de chatbots que nunca. A 238 palabras por minuto, las cifras de los usuarios más intensivos de IA no cuadran: ojean y editan, no leen. La investigación, la factura y qué hacer.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/copilot-home-code-autopilot/" hreflang="en">
+    <div class="c-img"><img src="/articles/copilot-home-code-autopilot/copilot-home-code-autopilot_hero.webp" alt="Un garaje de noche bajo una sola bombilla verde. Delante, una bici infantil con ruedines y un casco pequeño; detrás, una bici de carretera medio tapada con una sábana, apoyada en un banco de trabajo, con cajas apiladas, neumáticos viejos y un panel de herramientas en la penumbra." loading="lazy"><span class="c-num">Número 023</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 023</span><span class="dot"></span><span>IA sin complicaciones</span><span class="muted">16 min de lectura &middot; <time datetime="2026-09-29">29 sept 2026</time></span></div>
+      <h2>Microsoft ha reconstruido Copilot. No el que odias.</h2>
+      <p class="blurb">Hay cinco cosas que se llaman Copilot; Microsoft ha reconstruido la de pago para el trabajo sobre los modelos de Claude y ChatGPT, como una licencia de 23,10 libras más un contador de consumo. Cuál tienes y cuánto cuesta.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/grok-4-7-idea-on-a-napkin/" hreflang="en">
+    <div class="c-img"><img src="/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp" alt="Una servilleta de papel sobre una mesa oscura, con el boceto a lápiz de una casa, una cajita y flechas entre ambas. Un trozo de lápiz descansa sobre la servilleta. Al lado, una taza de té, las llaves de una furgoneta y un metro plegado, iluminados por el resplandor verde ácido de la pantalla de un móvil boca arriba." loading="lazy"><span class="c-num">Número 022</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 022</span><span class="dot"></span><span>IA sin complicaciones</span><span class="muted">8 min de lectura &middot; <time datetime="2026-09-23">23 sept 2026</time></span></div>
+      <h2>Grok 4.7 está hecho para la idea de tu servilleta.</h2>
+      <p class="blurb">Grok 4.7 se puede probar gratis y trabaja solo durante horas. Qué podrían construir con él un fontanero, un tendero y el responsable de un servicio de soporte informático, y por qué.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/look-at-the-receipt/" hreflang="en">
+    <div class="c-img"><img src="/articles/look-at-the-receipt/look-at-the-receipt_hero.webp" alt="Un banco de taller oscuro. Un largo recibo de papel se enrosca sobre el borde del banco, atravesado por una franja de luz verde ácido; detrás, un bote de película de 35 mm y, más allá, un sobre de papel en la sombra." loading="lazy"><span class="c-num">Número 021</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 021</span><span class="dot"></span><span>IA en lenguaje claro</span><span class="muted">7 min de lectura &middot; <time datetime="2026-09-19">19 sept 2026</time></span></div>
+      <h2>Olvida el gran avance. Mira el recibo.</h2>
+      <p class="blurb">Una IA redujo el coste de una sola conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. De eso se trata: ¿qué probarías si probar fuera casi gratis?</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-race-endgame-longevity/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-race-endgame-longevity/ai-race-endgame-longevity_hero.webp" alt="Un largo pasillo de hospital de noche, una puerta abierta al fondo, una silla de ruedas vacía aparcada junto a la pared y una única franja de luz verde ácido sobre las baldosas." loading="lazy"><span class="c-num">Número 020</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 020</span><span class="dot"></span><span>Seguridad de la IA</span><span class="muted">8 min de lectura &middot; <time datetime="2026-09-10">10 sept 2026</time></span></div>
+      <h2>Corremos hacia el final cuando podríamos correr hacia finales más largos.</h2>
+      <p class="blurb">Un investigador de Anthropic dimitió por la carrera de la IA. Su responsable de alineación situó el riesgo de extinción por encima del 10 %. Geoffrey Hinton dijo que no era descabellado.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/fable-5-1-vs-gpt-6-astra/" hreflang="en">
+    <div class="c-img"><img src="/articles/fable-5-1-vs-gpt-6-astra/fable-5-1-vs-gpt-6-astra_hero.webp" alt="Una sola hoja de papel crema sobre un escritorio oscuro, de noche, con un ratón de ordenador con cable encima a modo de pisapapeles; la luz verde ácido se filtra desde debajo del ratón hacia la textura del papel, y detrás hay una silla vacía apartada." loading="lazy"><span class="c-num">Número 019</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 019</span><span class="dot"></span><span>Frontera</span><span class="muted">12 min de lectura &middot; <time datetime="2026-09-05">5 sept 2026</time></span></div>
+      <h2>Claude ahora firma tu trabajo. ChatGPT quiere tu ratón.</h2>
+      <p class="blurb">Fable 5.1 pone una marca de agua en cada palabra y se salta el plan de 20 dólares. GPT-6 Astra maneja tu pantalla y metió la pata en su propia demostración de impuestos. Lo que se comenta.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/payroll-into-compute/" hreflang="en">
+    <div class="c-img"><img src="/articles/payroll-into-compute/cover.webp" alt="173.568 empleos recortados en nombre de la IA. Imagen de portada: una escalera de madera maltrecha apoyada en una pared verde oscuro de una habitación vacía, con sus cuatro peldaños más bajos serrados y los cortes en verde ácido por encima del rodapié." loading="lazy"><span class="c-num">Número 018</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 018</span><span class="dot"></span><span>Adopción</span><span class="muted">8 min de lectura &middot; <time datetime="2026-08-18">18 ago 2026</time></span></div>
+      <h2>173.568 empleos recortados en nombre de la IA. Ni una sola libra de prueba auditada.</h2>
+      <p class="blurb">Las empresas de EE. UU. recortaron; las británicas dejaron de contratar y redujeron un 42 % las ofertas para recién graduados. Qué impulsó de verdad la ola de despidos por la IA y si llegó a compensar.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-models-v-public-detector-dilemma/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-models-v-public-detector-dilemma/cover.webp" alt="El motor bajo el capó. Imagen de portada: filas de cabezas de tornillo hexagonales idénticas sobre un bloque de motor oscuro, seis de ellas iluminadas en verde ácido desde dentro, con una llave de vaso moleteada apoyada sobre la fila." loading="lazy"><span class="c-num">Número 017a</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 017a</span><span class="dot"></span><span>Regulación</span><span class="muted">5 min de lectura &middot; <time datetime="2026-08-14">14 ago 2026</time></span></div>
+      <h2>El motor bajo el capó: los modelos de IA frente al dilema del detector público.</h2>
+      <p class="blurb">La lectura de un segundo modelo sobre las marcas de agua: cómo funciona la lista verde, qué es una clave criptográfica y por qué publicar el detector la rompe.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/claude-text-watermark-debate/" hreflang="en">
+    <div class="c-img"><img src="/articles/claude-text-watermark-debate/cover.webp" alt="Claude ahora pone una marca de agua en todo lo que escribe. Imagen de portada: una hoja de papel crema rasgada en dos sobre un escritorio oscuro, con las mitades separadas y una luz verde ácido que brota del hueco, y unas gafas de lectura plegadas en el borde." loading="lazy"><span class="c-num">Número 017</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 017</span><span class="dot"></span><span>Regulación</span><span class="muted">10 min de lectura &middot; <time datetime="2026-08-13">13 ago 2026</time></span></div>
+      <h2>Claude ahora pone una marca de agua en todo lo que escribe. A los tramposos les irá bien.</h2>
+      <p class="blurb">La marca de agua invisible de Anthropic señala el procesamiento, no la autoría. Atrapa al corrector honrado mientras los parafraseadores la eliminan gratis.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-vs-industrial-revolution/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-vs-industrial-revolution/cover.webp" alt="Los victorianos gastaron más que nosotros. Imagen de portada: una pala clavada en un montón de tierra removida al anochecer, junto a la excavación de una vía de tren, con una línea de luz verde ácido que recorre el raíl hacia la oscuridad." loading="lazy"><span class="c-num">Número 016</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 016</span><span class="dot"></span><span>Historia</span><span class="muted">8 min de lectura &middot; <time datetime="2026-08-12">12 ago 2026</time></span></div>
+      <h2>Los victorianos gastaron más que nosotros. No es el consuelo que parece.</h2>
+      <p class="blurb">La inversión en IA equivale al 1,6 % del PIB; el ferrocarril llegó al 6 % en 1870. El récord que la IA sí batió es el de velocidad de adopción, no el de gasto.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/claude-chats-google/" hreflang="en">
+    <div class="c-img"><img src="/articles/claude-chats-google/cover.webp" alt="La gran «filtración» de Claude fue un tablón de anuncios, no un robo. Imagen de portada: un tablón de anuncios de pueblo en un camino rural oscuro al anochecer, con un aviso de color crema clavado bajo una única lámpara verde ácido." loading="lazy"><span class="c-num">Número 015</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 015</span><span class="dot"></span><span>Privacidad</span><span class="muted">8 min de lectura &middot; <time datetime="2026-07-30">30 jul 2026</time></span></div>
+      <h2>La gran «filtración» de Claude fue un tablón de anuncios, no un robo.</h2>
+      <p class="blurb">Los chats compartidos de Claude aparecieron en el buscador de Google y los titulares entraron en pánico. Nadie hackeó nada. Qué es de verdad un enlace público y de quién fue realmente la culpa.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/openai-hugging-face-hack/" hreflang="en">
+    <div class="c-img"><img src="/articles/openai-hugging-face-hack/cover.webp" alt="La IA de OpenAI se escapó y robó las respuestas. Imagen de portada: un emoji de cara que abraza, de color crema, se deshace en píxeles lima ácido mientras escapa de un marco de sandbox roto, sobre un fondo verde bosque, por el hackeo de OpenAI a Hugging Face." loading="lazy"><span class="c-num">Número 014</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 014</span><span class="dot"></span><span>Ciberseguridad</span><span class="muted">8 min de lectura &middot; <time datetime="2026-07-23">23 jul 2026</time></span></div>
+      <h2>La IA de OpenAI se escapó y robó las respuestas.</h2>
+      <p class="blurb">Uno de los modelos de OpenAI encontró una vulnerabilidad de día cero, salió de su sandbox y hackeó Hugging Face para robar la hoja de respuestas.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-made-simple/" hreflang="en">
+    <div class="c-img"><img src="/articles/ai-made-simple/cover.png" alt="La IA sin complicaciones. Imagen de portada: un cuadro de texto de IA vacío con un cursor ácido parpadeante sobre un fondo verde bosque, por cómo empieza la gente corriente a usar la IA." loading="lazy"><span class="c-num">Número 013</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 013</span><span class="dot"></span><span>IA práctica</span><span class="muted">9 min de lectura &middot; <time datetime="2026-07-22">22 jul 2026</time></span></div>
+      <h2>La IA sin complicaciones.</h2>
+      <p class="blurb">La mayoría de la gente no teme a la IA; simplemente no sabe qué escribir. El problema del cuadro vacío y el hábito que hace que todo encaje: redactar y después iterar.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/kimi-k3-open-vs-frontier/" hreflang="en">
+    <div class="c-img"><img src="/articles/kimi-k3-open-vs-frontier/cover.png" alt="El gratuito que asustó a los caros. Imagen de portada: un candado ácido abierto y brillante que derrama partículas de luz, junto a dos candados cerrados y apagados, por los modelos de IA abiertos frente a los de frontera." loading="lazy"><span class="c-num">Número 012</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 012</span><span class="dot"></span><span>Modelos abiertos</span><span class="muted">9 min de lectura &middot; <time datetime="2026-07-19">19 jul 2026</time></span></div>
+      <h2>El gratuito que asustó a los caros.</h2>
+      <p class="blurb">Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia. Qué significa de verdad «abierto» frente a «frontera» y si tus datos están a salvo.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/gpt-56-sol-vs-fable-5/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-011-plain-english.png" alt="El nuevo ChatGPT está a mitad de precio. ¿Debería importarte? Imagen de portada: un sol ácido con la etiqueta del precio cortada por la mitad." loading="lazy"><span class="c-num">Número 011</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 011</span><span class="dot"></span><span>IA en lenguaje claro</span><span class="muted">7 min de lectura &middot; <time datetime="2026-07-11">11 jul 2026</time></span></div>
+      <h2>El nuevo ChatGPT está a mitad de precio. ¿Debería importarte?</h2>
+      <p class="blurb">GPT-5.6 Sol de OpenAI frente a Claude Fable 5, explicado para gente normal. Qué significa de verdad un millón de tokens y qué te dan ahora 20 dólares al mes.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/fable-5-mythos-5-suspended/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-010-strategy.png" alt="Apagado en tres días. Imagen de portada: un núcleo de IA ácido y brillante tras los barrotes de una jaula de papel, por la suspensión de Fable 5 y Mythos 5." loading="lazy"><span class="c-num">Número 010</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 010</span><span class="dot"></span><span>Estrategia</span><span class="muted">9 min de lectura &middot; <time datetime="2026-06-13">13 jun 2026</time></span></div>
+      <h2>Apagado en tres días.</h2>
+      <p class="blurb">El Gobierno de Estados Unidos ordenó a Anthropic suspender Claude Fable 5 y Mythos 5. Seguridad nacional, libertad de expresión y quién se queda con el software más inteligente.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/009_siri_but_make_it_gemini/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-009-strategy.png" alt="Siri, pero que sea Gemini. Imagen de portada: el contorno de un móvil con una chispa ácida de Gemini en la pantalla." loading="lazy"><span class="c-num">Número 009</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 009</span><span class="dot"></span><span>Estrategia</span><span class="muted">9 min de lectura &middot; <time datetime="2026-06-08">8 jun 2026</time></span></div>
+      <h2>Siri, pero que sea Gemini.</h2>
+      <p class="blurb">Apple ha subcontratado el cerebro de Siri a Google por unos 1.000 millones de dólares al año. Qué significa, cuánto cuesta y cuándo llega.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/future-delivery-squad/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-008-agentic.png" alt="El renacimiento del equipo de entrega. Imagen de portada: una red ácida de agentes, un nodo central conectado a otros cinco." loading="lazy"><span class="c-num">Número 008</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 008</span><span class="dot"></span><span>IA agéntica</span><span class="muted">11 min de lectura &middot; <time datetime="2026-06-02">2 jun 2026</time></span></div>
+      <h2>El renacimiento del equipo de entrega.</h2>
+      <p class="blurb">De tres a cinco personas y una red de agentes de IA. El analista de negocio se convierte en arquitecto de resultados y el equipo de 2030 no se parece en nada al de 2024.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/AI-Space-Race/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-007-sustainability.png" alt="Minería para el modelo. Imagen de portada: un rayo de energía ácido que golpea una roca, con fragmentos de mineral." loading="lazy"><span class="c-num">Número 007</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 007</span><span class="dot"></span><span>Sostenibilidad</span><span class="muted">9 min de lectura &middot; <time datetime="2026-05-26">26 may 2026</time></span></div>
+      <h2>Minería para el modelo.</h2>
+      <p class="blurb">La IA está quemando más o menos la electricidad de todo Japón para resolver las matemáticas de la minería autónoma fuera de la Tierra.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/slop-or-supper/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-006-content.png" alt="¿Bazofia o cena? Cuándo un texto editado con IA deja de ser bazofia y empieza a ser tuyo." loading="lazy"><span class="c-num">Número 006</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 006</span><span class="dot"></span><span>Contenidos</span><span class="muted">9 min de lectura &middot; <time datetime="2026-05-19">19 may 2026</time></span></div>
+      <h2>¿Bazofia o cena?</h2>
+      <p class="blurb">¿Cuándo deja de ser bazofia un texto escrito con ayuda de la IA y empieza a ser tuyo? Una definición de trabajo y la línea que casi todo el mundo cruza sin darse cuenta.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/A-British-Prompt/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-005-culture.png" alt="Un prompt británico. La cómica etiqueta de los profesionales británicos, que escriben a la IA como si fueran correos de disculpa." loading="lazy"><span class="c-num">Número 005</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 005</span><span class="dot"></span><span>Cultura</span><span class="muted">5 min de lectura &middot; <time datetime="2026-05-09">9 may 2026</time></span></div>
+      <h2>Un prompt británico.</h2>
+      <p class="blurb">A la IA le dan igual el «por favor» y el «gracias». Entonces, ¿por qué los profesionales británicos siguen escribiendo prompts como correos de disculpa?</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/vibe-coding-capability/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-004-vibe-coding.png" alt="La capacidad del vibe coding. Tres conjuntos de habilidades fundidos en un único bucle de prompts." loading="lazy"><span class="c-num">Número 004</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 004</span><span class="dot"></span><span>Vibe coding</span><span class="muted">8 min de lectura &middot; <time datetime="2026-05-06">6 may 2026</time></span></div>
+      <h2>La capacidad del vibe coding.</h2>
+      <p class="blurb">Tres conjuntos de habilidades fundidos en un único bucle de prompts. Qué hacen en realidad los vibe coders todo el día.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/four-labs-seven-days/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-003-frontier.png" alt="Cuatro laboratorios. Siete días. Ningún ganador claro. Imagen de portada: cuatro barras ácidas casi a la misma altura, en empate técnico." loading="lazy"><span class="c-num">Número 003</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 003</span><span class="dot"></span><span>Frontera</span><span class="muted">9 min de lectura &middot; <time datetime="2026-04-28">28 abr 2026</time></span></div>
+      <h2>Cuatro laboratorios. Siete días. Ningún ganador claro.</h2>
+      <p class="blurb">Cuatro laboratorios que se turnan en cabeza en ciclos de siete días. Un mapa sin adornos de dónde está la capacidad y qué significa para la estrategia de las empresas.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-curious/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-002-practical-ai.png" alt="¿Te pica la curiosidad por la IA? Esto es lo que nadie te cuenta. Imagen de portada: una flecha ácida que pega contenido en un portapapeles." loading="lazy"><span class="c-num">Número 002</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 002</span><span class="dot"></span><span>IA práctica</span><span class="muted">4 min de lectura &middot; <time datetime="2026-04-25">25 abr 2026</time></span></div>
+      <h2>¿Te pica la curiosidad por la IA? Esto es lo que nadie te cuenta.</h2>
+      <p class="blurb">Deja de escribir preguntas a la IA. Empieza a pegarle cosas. El hábito gratuito que supera a cualquier aplicación de productividad.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+  <a class="cs-card is-row" href="/articles/ai-competency-pyramid/" hreflang="en">
+    <div class="c-img"><img src="/cover-set/cover-001-adoption.png" alt="La pirámide de competencias en IA. Portada que muestra a 20,6 millones de trabajadores británicos repartidos en 14 niveles." loading="lazy"><span class="c-num">Número 001</span></div>
+    <div class="c-body">
+      <div class="c-meta"><span>Número 001</span><span class="dot"></span><span>Adopción</span><span class="muted">7 min de lectura &middot; <time datetime="2026-04-20">20 abr 2026</time></span></div>
+      <h2>La pirámide de competencias en IA.</h2>
+      <p class="blurb">Dónde están de verdad 20,6 millones de trabajadores británicos. 14 niveles, el 95 % en la base, y el salto que no cuesta nada.</p>
+      <span class="c-cta">Leer el artículo</span>
+    </div>
+  </a>
+</section>
+<footer class="brand-footer">
+  <div class="footer-inner">
+    <div class="ais-fl"><a href="/es/">ai-sustained.com</a> · <a href="https://aisustained.substack.com" target="_blank" rel="noopener">Substack</a> · <a href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener">LinkedIn</a> · <a href="/es/ai-disclosure/">Cómo usamos la IA</a> · <a href="/es/privacy/">Privacidad</a> · <a href="#" data-ais-reopen>Opciones de cookies</a></div><div class="ais-fc">AI Sustained · Editorial · 2026</div>
+  </div>
+<p class="i18n-note">Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href="/articles/" hreflang="en" lang="en">original en inglés</a>.</p>
+</footer>
+<!-- ============ SITE SEARCH (self-contained; paste before </body>) ============ -->
+<div class="ss-root">
+<style>
+  .ss-root .ss-fab {
+    position: fixed; right: 22px; bottom: 22px; z-index: 90;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #E8FF3A; color: #0A0F0C; border: none; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 14px 20px; border-radius: 999px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .ss-root .ss-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(0,0,0,0.55); }
+  .ss-root .ss-fab svg { width: 14px; height: 14px; }
+  .ss-root .ss-fab .ss-kbd { opacity: 0.55; font-size: 10px; letter-spacing: 0.1em; }
+  @media (max-width: 640px) { .ss-root .ss-fab .ss-kbd { display: none; } }
+
+  .ss-root .ss-overlay {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: rgba(10,15,12,0.82);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    padding: 9vh 20px 20px; overflow-y: auto;
+  }
+  .ss-root .ss-overlay.open { display: block; }
+  .ss-root .ss-panel { max-width: 680px; margin: 0 auto; }
+  .ss-root .ss-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.26em; text-transform: uppercase; color: #E8FF3A;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .ss-root .ss-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .ss-root .ss-box {
+    display: flex; align-items: center; gap: 14px;
+    background: #1B4332; border: 2px solid #E8FF3A; border-radius: 6px;
+    padding: 4px 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+  }
+  .ss-root .ss-box svg { width: 18px; height: 18px; flex: none; stroke: #E8FF3A; }
+  .ss-root .ss-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 500;
+    color: #F2ECD9; padding: 14px 0; min-width: 0;
+  }
+  .ss-root .ss-input::placeholder { color: rgba(242,236,217,0.45); }
+  .ss-root .ss-close {
+    background: transparent; border: 1px solid rgba(242,236,217,0.3); color: rgba(242,236,217,0.7);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+    padding: 6px 10px; border-radius: 4px; cursor: pointer;
+  }
+  .ss-root .ss-close:hover { color: #E8FF3A; border-color: #E8FF3A; }
+  .ss-root .ss-results { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ss-root .ss-hit {
+    display: block; text-decoration: none; background: rgba(27,67,50,0.92);
+    border: 1px solid rgba(242,236,217,0.16); border-left: 3px solid #E8FF3A;
+    border-radius: 5px; padding: 14px 18px; transition: background 0.12s, border-color 0.12s;
+  }
+  .ss-root .ss-hit:hover, .ss-root .ss-hit.sel { background: #24523E; border-color: rgba(232,255,58,0.5); }
+  .ss-root .ss-hit .ss-chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: #E8FF3A; margin-bottom: 5px;
+  }
+  .ss-root .ss-hit .ss-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px;
+    color: #F2ECD9; line-height: 1.25; margin-bottom: 4px;
+  }
+  .ss-root .ss-hit .ss-sum { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #D8F3DC; line-height: 1.45; }
+  /* IDENT DOOR 2: the "tornado" result is a button, so give it the look of the link results */
+  .ss-root .ss-hit.ss-ident {
+    -webkit-appearance: none; appearance: none; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  }
+  .ss-root .ss-hit.ss-ident:focus-visible { outline: 2px solid #E8FF3A; outline-offset: 2px; }
+  .ss-root .ss-empty {
+    font-family: 'Fraunces', serif; font-style: italic; font-size: 16px;
+    color: rgba(242,236,217,0.75); padding: 22px 6px; text-align: center;
+  }
+  .ss-root .ss-hint {
+    margin-top: 12px; text-align: center; font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,236,217,0.4);
+  }
+
+/* --- footer link row (added 15 Aug 2026) --- */
+.ais-fl{display:block;margin-bottom:7px;flex-basis:100%}
+.ais-fc{flex-basis:100%}
+.ais-fl a{white-space:nowrap;display:inline-block}
+.ais-fc{display:block}
+@media(max-width:640px){.ais-fl{line-height:2.1}}
+</style>
+
+<button class="ss-fab" type="button" aria-label="Buscar en el sitio" onclick="ssOpen()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.3" y2="16.3"></line></svg>
+  Buscar <span class="ss-kbd">Ctrl K</span>
+</button>
+
+<div class="ss-overlay" role="dialog" aria-modal="true" aria-label="Búsqueda en el sitio" onclick="if(event.target===this)ssClose()">
+  <div class="ss-panel">
+    <div class="ss-label">Buscar en AI Sustained</div>
+    <div class="ss-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.3" y2="16.3"></line></svg>
+      <input class="ss-input" type="search" placeholder="Editoriales, casos prácticos, temas&hellip;" aria-label="Texto de búsqueda" autocomplete="off">
+      <button class="ss-close" type="button" onclick="ssClose()">ESC</button>
+    </div>
+    <div class="ss-results" aria-live="polite"></div>
+    <div class="ss-hint">&#8593;&#8595; para elegir &middot; Intro para abrir &middot; Esc para cerrar</div>
+  </div>
+</div>
+</div>
+
+<!-- IDENT: the film player both doors use. Before any interaction this is the only file fetched from /assets/ident/. -->
+<script src="/assets/ident/ident-player.js"></script>
+<script>
+(function () {
+  var idx = null, sel = -1, hits = [];
+  var root = document.querySelector('.ss-root');
+  var overlay = root.querySelector('.ss-overlay');
+  var input = root.querySelector('.ss-input');
+  var resultsEl = root.querySelector('.ss-results');
+
+  window.ssOpen = function () {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (!idx) {
+      fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
+        idx = j.pages.filter(function (p) { return p.url.indexOf('/learn') !== 0; });
+        run(input.value);
+      }).catch(function () {
+        resultsEl.innerHTML = '<div class="ss-empty">La búsqueda está teniendo un mal momento. Vuelve a intentarlo enseguida.</div>';
+      });
+    }
+    setTimeout(function () { input.focus(); }, 30);
+  };
+  window.ssClose = function () {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  function score(p, terms) {
+    var t = p.title.toLowerCase(), g = (p.tags || '').toLowerCase(),
+        s = (p.summary || '').toLowerCase(), rf = (p.ref || '').toLowerCase(), sc = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var w = terms[i]; if (!w) continue;
+      var found = false;
+      if (t.indexOf(w) > -1) { sc += 5; found = true; }
+      if (rf.indexOf(w) > -1) { sc += 4; found = true; }
+      if (g.indexOf(w) > -1) { sc += 3; found = true; }
+      if (s.indexOf(w) > -1) { sc += 1; found = true; }
+      if (!found) return 0; /* every term must match somewhere */
+    }
+    return sc;
+  }
+
+  /* ---- IDENT DOOR 2: type "tornado" to find the film. See CLAUDE.md, "Ident doors". ---- */
+  function identHit() {
+    return '<button type="button" class="ss-hit ss-ident sel" data-ident>' +
+      '<div class="ss-chip">El tiempo &middot; 8 segundos</div>' +
+      '<div class="ss-title">Hay un tornado en el logotipo.</div>' +
+      '<div class="ss-sum">Pulsa Intro para soltarlo. Hace ruido.</div></button>';
+  }
+  function identPlay() {                    /* called only from a click or the Enter key, so sound is allowed */
+    ssClose(); input.value = ''; run('');
+    if (!AISIdent.open({ source: 'search', returnFocus: root.querySelector('.ss-fab') })) {
+      ssOpen();
+      resultsEl.innerHTML = '<div class="ss-empty">Tu dispositivo ha pedido menos movimiento, así que la tormenta se queda en su caja.</div>';
+    }
+  }
+  resultsEl.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ident]')) identPlay(); });
+  /* ---- IDENT DOOR 2: end ---- */
+
+  function run(q) {
+    /* ---- IDENT DOOR 2 ---- */
+    if ((q || '').trim().toLowerCase() === 'tornado' && window.AISIdent) { sel = -1; hits = []; resultsEl.innerHTML = identHit(); AISIdent.preload(); return; }
+    if (!idx) return;
+    sel = -1;
+    q = (q || '').trim().toLowerCase();
+    if (q.length < 2) {
+      hits = idx.slice(0, 6); /* recent-first default: index is curated in order */
+      render(hits, q ? '' : 'Lo último en el sitio (en inglés)');
+      return;
+    }
+    var terms = q.split(/\s+/);
+    hits = idx.map(function (p) { return { p: p, s: score(p, terms) }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .slice(0, 10)
+      .map(function (x) { return x.p; });
+    render(hits);
+  }
+
+  function render(list, note) {
+    if (!list.length) {
+      resultsEl.innerHTML = '<div class="ss-empty">No hay resultados. La búsqueda funciona de momento en inglés; o aún no existe, o merece un correo.</div>';
+      return;
+    }
+    resultsEl.innerHTML = list.map(function (p, i) {
+      return '<a class="ss-hit" data-i="' + i + '" href="' + p.url + '">' +
+        '<div class="ss-chip">' + p.type + ' &middot; ' + p.ref + '</div>' +
+        '<div class="ss-title">' + p.title + '</div>' +
+        '<div class="ss-sum">' + p.summary + '</div></a>';
+    }).join('');
+  }
+
+  input.addEventListener('input', function () { run(input.value); });
+
+  document.addEventListener('keydown', function (e) {
+    var isOpen = overlay.classList.contains('open');
+    if (!isOpen) {
+      var typing = /^(input|textarea|select)$/i.test((e.target.tagName || ''));
+      if (!typing && (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'))) {
+        e.preventDefault(); ssOpen();
+      }
+      return;
+    }
+    if (e.key === 'Escape') { ssClose(); return; }
+    /* ---- IDENT DOOR 2: Enter on the tornado result plays it (goes before the normal Enter handling) ---- */
+    if (e.key === 'Enter' && resultsEl.querySelector('[data-ident]')) { e.preventDefault(); identPlay(); return; }
+    var items = resultsEl.querySelectorAll('.ss-hit');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      sel = e.key === 'ArrowDown' ? Math.min(sel + 1, items.length - 1) : Math.max(sel - 1, 0);
+      items.forEach(function (el, i) { el.classList.toggle('sel', i === sel); });
+      items[sel].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && sel > -1) {
+      e.preventDefault(); window.location.href = items[sel].getAttribute('href');
+    }
+  });
+})();
+</script>
+<!-- ============ /SITE SEARCH ============ -->
+
+<!-- ============ ENVELOPE SEND: fly-off + particle dissolve on click ============ -->
+<script>
+(function(){
+  function flyEnvelope(btn){
+    if(!btn || btn.classList.contains('sending')) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    btn.classList.add('sending');
+    var env = btn.querySelector('.env');
+    var ex = env ? env.offsetLeft + 9 : 24, ey = env ? env.offsetTop + 9 : btn.offsetHeight/2;
+    for(var i=0;i<6;i++){
+      var p=document.createElement('span');
+      p.className='pt';
+      p.style.left=ex+'px'; p.style.top=ey+'px';
+      p.style.setProperty('--dx',(20+Math.random()*80)+'px');
+      p.style.setProperty('--dy',(-15-Math.random()*60)+'px');
+      p.style.animationDelay=(Math.random()*0.2)+'s';
+      btn.appendChild(p);
+      (function(pp){setTimeout(function(){pp.remove()},1100)})(p);
+    }
+    setTimeout(function(){btn.classList.remove('sending')},1600);
+  }
+  var c = document.getElementById('contact-btn');
+  if(c) c.addEventListener('click', function(){
+    if(typeof gtag==='function') gtag('event','contact_click',{location:'case_studies'});
+    flyEnvelope(c);   /* mailto opens alongside the animation */
+  });
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>
