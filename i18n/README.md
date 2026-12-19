@@ -30,3 +30,35 @@ lists pages whose English changed. Re-run `extract` (kept translations stay), tr
 the new units, `build`. Never edit files under `/es/` by hand: the next build overwrites them.
 
 Put `translate="no"` on any element that must stay as written.
+
+## Headers and the language toggle
+
+The toggle is one more box (about 112px) in a header row, and translated links are longer than the English ones. `languages.json` holds the rules that keep every header whole:
+
+- `css` (all languages, English included): the toggle itself, then one rule per kind of header that lets its row wrap when it is full: `.masthead-right` (issue pages), `.topbar` from 910px (home, articles index), `.nav-inner` from 641px (privacy, AI disclosure). Below those widths each page's own phone layout already wraps.
+- a language's own `css`: widths only that language needs. Spanish switches the privacy-style header to its two-row phone layout up to 699px (its links do not fit beside the wordmark until 700px), so the sticky bar is never two rows tall.
+- the Breaking header is handled in `scripts/news/news.css`: two rows up to 759px, the two optional links from 960px (both sized for Spanish, with a wrap as the fallback). In the two-row layout the toggle sits beside the wordmark (two short keys, one above the other, up to 429px), so the header is no taller than before and the lead story still fits a phone's first screen. A language's own `css` can tighten the links where its words need it (Spanish does at 350 to 359px).
+
+When you add a language, or change a header or the words in one, load every page that has a toggle at widths from 320 to 1600 (include 601 to 1000, where headers are tightest) and check: no sideways scroll, no boxes overlapping, the wordmark not squeezed.
+
+## Generated sections (the Breaking pages)
+
+`/news/` is written by `scripts/build-news.py`, not by hand, so it is translated at the source
+and has no page catalogues. `"generated": ["news/"]` in `languages.json` tells `i18n.py build`
+to leave those pages to their own build. The same run of `python3 scripts/build-news.py` that
+writes `/news/` writes `/es/news/`:
+
+- `content/news/es/<same file name>.md`: one file per translated story. It holds only the words
+  (title, hero, deck, facts, source names, why, explain, next, quote, figure labels, body), with
+  lists in the same order and of the same length as the English. Links, dates, numbers, slugs
+  and switches always come from the English file (`FIXED` in `build-news.py`). An audio
+  recording keeps its language; `audio_words:` (title, voice, chapters) translates its labels.
+- `content/news/es/_timelines.yml`: the shared timelines, same names and number of events.
+- `scripts/news/config.es.json`: the Spanish labels of `config.json` (CTA, reader's pass, filter).
+- `i18n/es/labels/news.json`: the template's own fixed words: exact units, patterns, find/replace
+  pairs for the inline script and the JSON-LD, and how dates are written.
+
+A story with no Spanish file has no Spanish page: its card on `/es/news/` stays English and links
+to the English story. The build prints a note for each, and for any template word that still
+reads the same in both languages (add it to `labels/news.json`, or to its `same` list if it is
+a name). Feeds, `llms.txt`, the search index and the share pictures stay English.

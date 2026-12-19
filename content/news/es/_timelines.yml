@@ -1,0 +1,25 @@
+# Spanish words for the shared timelines in ../_timelines.yml: same names, same number of events, in the same order.
+# Dates and story links come from the English file. Give a date here only where it has no day (ago 2026).
+nvidia-huang:
+  title: "Nvidia y Jensen Huang: la historia hasta ahora"
+  events:
+    - text: "Huang dimite por incumplir el código de conducta de Nvidia, al estallar un escándalo de espionaje. Pierde unos 189 millones de dólares en acciones no consolidadas."
+    - text: "El consejo lo restituye."
+    - text: "Una entrevista a puerta cerrada con dos comités de la Cámara dura unas 12 horas."
+    - text: "Huang dice al Senado de EE. UU. que cree que se están introduciendo de contrabando en China ordenadores con chips de Nvidia."
+    - text: "Las acciones de Nvidia caen en torno a un 7,8 %, lo que borra unos 280.000 millones de dólares, tras conocerse que su informe trimestral llegará tarde."
+    - text: "Dos comités de la Cámara publican la transcripción de su entrevista a puerta cerrada: «no recuerdo», 138 veces."
+    - text: "Nvidia presenta su informe trimestral atrasado. El sueldo de Huang se recorta a 1 dólar al año hasta el ejercicio fiscal 2028."
+    - text: "Las acciones de Nvidia caen un 5,5 % cuando el miedo a la financiación de la IA golpea Wall Street."
+    - text: "Casi tres horas en una audiencia clasificada del Comité de Inteligencia de la Cámara, su tercera comparecencia ante el Congreso este mes. Jim Himes lo llama «una catástrofe de contrainteligencia»."
+    - text: "Reuters informa de que Nvidia ha suspendido los envíos a China de cuatro chips de IA que cumplen las normas de exportación de EE. UU."
+anthropic:
+  title: "Anthropic: la historia hasta ahora"
+  events:
+    - date: "ago 2026"
+      text: "El Informe de riesgos de Anthropic califica de «bajos» los riesgos catastróficos de la desalineación y de que la IA investigue en IA."
+    - text: "Anthropic fija el precio de su salida a bolsa en 83 dólares por acción. Las acciones empiezan a cotizar en el Nasdaq al día siguiente, como ANT."
+    - text: "Dario Amodei dice que el preentrenamiento del próximo modelo se retrasa al menos seis semanas, de noviembre a enero, y que más de 100 empleados adicionales pasan a trabajar en seguridad y protección."
+    - text: "Dos actualizaciones de riesgo: el de desalineación, «bajo» pero al alza, y el de que la IA investigue en IA, «incierto». La causa es Model 7."
+    - text: "TIME nombra a Dario Amodei Persona del Año 2026."
+    - text: "En un avance de 60 Minutes, Amodei dice que las amenazas de la IA que temía «están ocurriendo de verdad». La entrevista completa se emite el 13 de diciembre."

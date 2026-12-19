@@ -12,9 +12,14 @@ A catalogue is i18n/<lang>/<page path with / as __>.json:
   {"page": "index.html", "units": [{"id","kind","src","tr"}], "script": [{"find","replace"}]}
 Units are keyed by a hash of the English source, so an English edit shows up as
 "stale" in check rather than silently shipping old Spanish.
+A section that a build script writes (the Breaking pages, by build-news.py) is
+translated at the source instead: that script builds /<lang>/... from translated
+content and calls generated_page() here for the template's fixed words, the
+links and the language toggle. languages.json lists those folders under "generated".
 See i18n/README.md.
 """
 import sys, os, re, json, hashlib
+from urllib.parse import quote
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -132,6 +137,16 @@ def pages(lang):
     return sorted(json.load(open(os.path.join(d, f)))["page"] for f in os.listdir(d)
                   if f.endswith(".json") and not f.startswith("_"))
 
+def generated(lang):
+    """Pages that another build script writes for this language, found on disk under the
+    folders named in languages.json "generated" (news/ is build-news.py's)."""
+    out = []
+    for prefix in LANGS.get("generated", []):
+        for d, _, files in os.walk(os.path.join(ROOT, lang, prefix)):
+            if "index.html" in files:
+                out.append(os.path.relpath(os.path.join(d, "index.html"), os.path.join(ROOT, lang)).replace(os.sep, "/"))
+    return sorted(out)
+
 def url_of(page, lang=None):
     path = "/" + re.sub(r"index\.html$", "", page)
     return ("/" + lang if lang else "") + path
@@ -216,11 +231,127 @@ def switcher(html, page, here, langs_done):
     if i < 0: return html, False
     return html[:i] + block.replace('class="lang-toggle"', 'class="lang-toggle lang-toggle--float"') + "\n" + html[i:], True
 
+def finish(html, page, lang, done, script=()):
+    """What every translated page needs once its words are in place: the strings inside
+    scripts, lang, links to translated pages, canonical, hreflang, the toggle, CSS and the note."""
+    meta = LANGS["languages"][lang]
+    for r in script:
+        html = html.replace(r["find"], r["replace"])
+    html = re.sub(r"<html([^>]*?)\slang=\"[^\"]*\"", lambda m: "<html" + m.group(1) + ' lang="%s"' % meta["hreflang"], html, count=1)
+    html = localise_links(html, page, lang, done)
+    can = SITE + url_of(page, lang)
+    html = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + can, html, count=1)
+    html = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + can, html, count=1)
+    if 'property="og:locale"' in html:
+        html = re.sub(r'(<meta property="og:locale" content=")[^"]*', lambda m: m.group(1) + meta["og_locale"], html, count=1)
+    html = set_block(html, alternates(page, [lang]))
+    html, ok = switcher(html, page, lang, [lang])
+    if not ok: print("  no top bar nav for the language link in", page)
+    css = '<style id="ais-i18n-css">' + LANGS["css"] + meta.get("css", "") + "</style>"
+    html = html.replace("</head>", css + "\n</head>", 1)
+    note = '<p class="i18n-note">' + meta["note"].replace("{original}", url_of(page)) + "</p>"
+    i = html.rfind("</footer>")
+    return html[:i] + note + "\n" + html[i:] if i > 0 else html
+
+def english(src, page, langs):
+    """The English page with its hreflang links, the language toggle and the toggle's CSS."""
+    en = set_block(src, alternates(page, langs))
+    en, ok = switcher(en, page, None, langs)
+    en = re.sub(r'<style id="ais-i18n-css">.*?</style>\n', "", en, flags=re.S)
+    return en.replace("</head>", '<style id="ais-i18n-css">' + LANGS["css"] + "</style>\n</head>", 1)
+
+def shared_script(lang):
+    sp = os.path.join(ROOT, "i18n", lang, "_shared.json")
+    return (json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}).get("script", [])
+
+# ---- pages a build script generates from translated content (the Breaking pages)
+MONTHS = "January February March April May June July August September October November December".split()
+MON = [m[:3] for m in MONTHS]
+DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+DATE = re.compile(r"\b(?:(%s) )?(\d{1,2}) (%s|%s) (\d{4})\b" % ("|".join(DAYS), "|".join(MONTHS), "|".join(MON)))
+
+def load_labels(lang, name):
+    """i18n/<lang>/labels/<name>.json: the fixed words of a generated section's template.
+    units: exact text -> translation; patterns: a regular expression for text with a number
+    or a date in it; replace: strings inside scripts and data- attributes; dates: month and
+    day names; same: text that is right to leave as it is."""
+    p = os.path.join(ROOT, "i18n", lang, "labels", name + ".json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+def local_dates(html, d):
+    """The generator's English dates (18 Dec 2026, Friday 18 December 2026) in the language's
+    own form. Scripts, styles, tags and an audio transcript are left as they are."""
+    if not d: return html
+    def one(m):
+        day_name, day, month, year = m.groups()
+        long = month in MONTHS and month != "May"
+        name = d["months_long"][MONTHS.index(month)] if long else d["months_short"][MON.index(month[:3])]
+        out = d["long" if long else "short"].format(day=day, month=name, year=year)
+        return d["with_day"].format(weekday=d["weekdays"][DAYS.index(day_name)], date=out) if day_name else out
+    parts = re.split(r'(?is)(<script\b.*?</script>|<style\b.*?</style>|<details class="transcript".*?</details>|<[^<>]*>)', html)
+    for i in range(0, len(parts), 2):
+        parts[i] = DATE.sub(one, parts[i])
+    return "".join(parts)
+
+def apply_labels(html, lab):
+    exact = {u["src"]: u["tr"] for u in lab.get("units", []) if u.get("tr")}
+    pats = [(re.compile(x["match"], re.S), x["to"]) for x in lab.get("patterns", [])]
+    def tr(core):
+        if core in exact: return exact[core]
+        for rx, to in pats:
+            m = rx.fullmatch(core)
+            if m: return m.expand(to)
+    out = []; pos = 0
+    for s, e, k in units_of(html):
+        seg = html[s:e]; t = tr(seg.strip())
+        if t is None: continue
+        lead = seg[:len(seg) - len(seg.lstrip())]; tail = seg[len(seg.rstrip()):]
+        out.append(html[pos:s] + lead + t + tail); pos = e
+    html = "".join(out) + html[pos:]
+    t = re.search(r"<title>(.*?)</title>", html, re.S)
+    if t and tr(t.group(1).strip()) is not None:
+        html = html[:t.start(1)] + tr(t.group(1).strip()) + html[t.end(1):]
+    for r in lab.get("replace", []):
+        html = html.replace(r["find"], r["replace"])
+    return local_dates(html, lab.get("dates"))
+
+def own_urls(html, page, lang, done):
+    """Structured data and share links name pages by their full address: point them at this language's copies."""
+    def fix(m):
+        key = m.group(2).lstrip("/"); key = key + "index.html" if key.endswith("/") or key == "" else key
+        return m.group(1) + ("/" + lang if key in done else "") + m.group(2)
+    ld = lambda m: re.sub(r'("' + re.escape(SITE) + r')(/(?:[^"#?]*/)?)(?=[#"])', fix, m.group(0))
+    html = re.sub(r'(?is)<script type="application/ld\+json">.*?</script>', ld, html)
+    own, new = SITE + url_of(page), SITE + url_of(page, lang)
+    html = html.replace('data-copy="%s"' % own, 'data-copy="%s"' % new)
+    for safe in ("", "/"):
+        html = html.replace(quote(own, safe=safe), quote(new, safe=safe))
+    return html
+
+def generated_page(html, page, lang, done, labels):
+    """A page a build script made from translated content: translate the template's fixed
+    words, then finish it like any other translated page. Returns the page; the caller writes it."""
+    html = apply_labels(html, labels)
+    html = finish(html, page, lang, done, shared_script(lang))
+    return own_urls(html, page, lang, done)
+
+def same_words(english_html, html, labels):
+    """Text that reads the same in the English page and the translated one and is not listed
+    under "same": template words still waiting for a translation, most likely."""
+    ok = set(labels.get("same", []))
+    en = {english_html[s:e].strip() for s, e, k in units_of(english_html)}
+    out = []
+    for s, e, k in units_of(html):
+        core = html[s:e].strip()
+        if core in en and core not in ok and re.search(r"[a-z]{3}", re.sub(r"<[^>]*>", "", core)) and core not in out:
+            out.append(core)
+    return out
+
 def build(lang):
     meta = LANGS["languages"][lang]
     done = set(pages(lang)); tm = load_tm(lang); missing = 0
-    sp = os.path.join(ROOT, "i18n", lang, "_shared.json")
-    shared = json.load(open(sp)) if os.path.exists(sp) else {}
+    made = set(generated(lang))
+    shared = shared_script(lang)
     for page in sorted(done):
         cat = json.load(open(cat_path(lang, page)))
         src = open(os.path.join(ROOT, page), encoding="utf-8").read()
@@ -239,34 +370,15 @@ def build(lang):
         for r in cat.get("script", []):
             if r["find"] not in html: print("  script string not found in", page, ":", r["find"][:60]); missing += 1
             html = html.replace(r["find"], r["replace"])
-        for r in shared.get("script", []):      # strings that recur on many pages (cookie banner, search)
-            html = html.replace(r["find"], r["replace"])
-        html = re.sub(r"<html([^>]*?)\slang=\"[^\"]*\"", lambda m: "<html" + m.group(1) + ' lang="%s"' % meta["hreflang"], html, count=1)
-        html = localise_links(html, page, lang, done)
-        can = SITE + url_of(page, lang)
-        html = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + can, html, count=1)
-        html = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + can, html, count=1)
-        if 'property="og:locale"' in html:
-            html = re.sub(r'(<meta property="og:locale" content=")[^"]*', lambda m: m.group(1) + meta["og_locale"], html, count=1)
-        html = set_block(html, alternates(page, [lang]))
-        html, ok = switcher(html, page, lang, [lang])
-        if not ok: print("  no top bar nav for the language link in", page)
-        css = '<style id="ais-i18n-css">' + LANGS["css"] + meta.get("css", "") + "</style>"
-        html = html.replace("</head>", css + "\n</head>", 1)
-        note = '<p class="i18n-note">' + meta["note"].replace("{original}", url_of(page)) + "</p>"
-        i = html.rfind("</footer>")
-        html = html[:i] + note + "\n" + html[i:] if i > 0 else html
+        html = finish(html, page, lang, done | made, shared)   # shared: strings that recur on many pages (cookie banner, search)
         dest = os.path.join(ROOT, lang, page)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(html)
         # the English page gets the same alternates and a link across
-        en = set_block(src, alternates(page, [lang]))
-        en, ok = switcher(en, page, None, [lang])
-        en = re.sub(r'<style id="ais-i18n-css">.*?</style>\n', "", en, flags=re.S)
-        en = en.replace("</head>", '<style id="ais-i18n-css">' + LANGS["css"] + "</style>\n</head>", 1)
+        en = english(src, page, [lang])
         if en != src: open(os.path.join(ROOT, page), "w", encoding="utf-8").write(en)
         print("built", "/" + lang + url_of(page))
-    sitemap(lang, done)
+    sitemap(lang, done | made)
     print("missing:", missing)
     return missing
 

@@ -334,6 +334,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/news/huang-i-do-not-recall-138-times/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/news/huang-i-do-not-recall-138-times/">
+<!-- /ais-i18n -->
 <meta name="author" content="Kevin Clubb">
 <meta name="theme-color" content="#1B4332">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -418,27 +423,40 @@ button{font:inherit;color:inherit}
 /* brand bar */
 #prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--acid);transform-origin:0 50%;transform:scaleX(0);z-index:70}
 .nav{position:sticky;top:0;z-index:60;background:rgba(27,67,50,.97);color:var(--mint);box-shadow:0 16px 26px -18px rgba(27,67,50,.7)}
-.nav-in{max-width:1180px;margin:0 auto;padding:11px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.nav-brand .mark,.nav-brand .word{height:44px;width:auto}
-.nav-links{display:flex;align-items:center;gap:18px;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 16px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px 14px}
+.nav-brand{display:flex;flex:0 0 auto;align-items:center;gap:11px;text-decoration:none}
+.nav-brand .mark,.nav-brand .word{flex:0 0 auto;height:44px;width:auto}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .nav-links a{text-decoration:none;color:var(--mint);padding:6px 0;white-space:nowrap}
 .nav-links a:hover{color:var(--acid)}
 .nav-links a.on{color:var(--ink);background:linear-gradient(180deg,var(--acid-hi),var(--acid) 62%);padding:6px 11px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #AEC42A,0 10px 14px -8px rgba(232,255,58,.5);transform:translateY(-2px);transition:transform .09s,box-shadow .09s}
 .nav-links a.on:hover{background:linear-gradient(180deg,#F8FF8F,var(--acid) 62%)}
 .nav-links a.on:active{transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #AEC42A,0 4px 8px -6px rgba(232,255,58,.5)}
 .nav-links a:focus-visible{outline-color:var(--acid)}
-@media(max-width:759px){.nav-links a.opt{display:none}.nav-links{gap:14px;letter-spacing:.1em}}
-/* The tagline lives inside the wordmark picture, so the wordmark is never hidden and never under 44px tall (its letters
-   then read like 13px type). On a phone the brand takes a row of its own with the links beneath, and once the page
-   scrolls only the links stay pinned: the negative top lets the brand row slide away.
-   56 = 11 padding + 44 brand + 9 gap, less 8 kept as air above the links. */
-@media(max-width:600px){
+@media(max-width:959px){.nav-links a.opt{display:none}.nav-links{gap:4px 14px;letter-spacing:.1em}}
+/* The tagline lives inside the wordmark picture, so the wordmark is never hidden, never squeezed and never under 44px
+   tall (its letters then read like 13px type). The row holds the brand, the links and the language toggle, and the
+   links are longer in other languages, so the two widths here are set for the longest set of links (Spanish): the two
+   optional links show from 960px, and up to 759px the brand takes a row of its own with the links beneath. There,
+   once the page scrolls only the links stay pinned: the negative top lets the brand row slide away.
+   56 = 11 padding + 44 brand + 9 gap, less 8 kept as air above the links.
+   If a longer language still does not fit beside the brand, the links drop to a second row (flex-wrap) and nothing overlaps. */
+@media(max-width:759px){
   html{scroll-padding-top:64px}
   .nav{top:-56px}
-  .nav-in{flex-wrap:wrap;row-gap:9px}
   .nav-brand,.nav-links{flex:0 0 100%}
-  .nav-links{flex-wrap:wrap;row-gap:4px}
+}
+/* In that two-row layout the language toggle (scripts/i18n.py puts it at the end of the links) sits beside the wordmark:
+   a row of its own would push the lead story's deck off a phone's first screen, and a toggle among the links would stay
+   pinned. Up to 429px it is two short keys, one above the other, 44px tall like the wordmark. Under 350px there is no
+   room beside the wordmark, so it stays with the links. 19 = 11 padding + half of (44 - 28). */
+@media(min-width:350px) and (max-width:759px){
+  .nav-in{position:relative}
+  .nav-links .lang-toggle{position:absolute;top:19px;right:16px}
+}
+@media(min-width:350px) and (max-width:429px){
+  .nav-links .lang-toggle{top:11px;flex-direction:column;align-items:stretch;border-radius:13px}
+  .nav-links .lang-toggle .lang-opt{border-radius:10px;padding:2px 8px 2px 5px!important}
 }
 
 .wrap{max-width:1080px;margin:0 auto;padding:20px 14px 0}
@@ -1049,6 +1067,7 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/#article", "headline": "Jensen Huang said “I do not recall” 138 times under oath", "description": "Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.", "image": ["https://ai-sustained.com/news/huang-i-do-not-recall-138-times/og.jpg"], "datePublished": "2026-12-05T00:50:00Z", "dateModified": "2026-12-05T00:50:00Z", "mainEntityOfPage": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "url": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/", "inLanguage": "en-GB", "isAccessibleForFree": true, "articleSection": "Breaking", "articleBody": "Nvidia’s Jensen Huang said “I do not recall” 138 times under oath. Not a memory chip man, then. That is the tally from two US House committees, which have just published the transcript of his closed-door interview on AI chips and China. Add 122 counts of “I don’t know” and you reach 260 non-answers. Unusually for a hardware company, nothing at all was recalled. The questions were about whether Nvidia’s most advanced AI chips are reaching China despite US export controls. By the committees’ account, Huang acknowledged there is evidence of smuggling. The two chairmen now want export control legislation passed before the end of the year. For a sense of scale, 260 is roughly: One every three minutes, across an interview reported at 11 to 12 hours. The speaking clock gives more away. Four pub quizzes’ worth of blank answer sheets, with change. Presumably the team name was left empty too. One for every desk in a large school exam hall. Same number of blank papers, fewer excuses about the dog. A few years ago Nvidia made graphics cards so video games looked nicer. Now it builds the machines meant to out-think us all, and by the committees’ account its chief executive could not recall whether he holds a US security clearance. Progress.", "author": {"@type": "Person", "name": "Kevin Clubb", "url": "https://kevinclubb.com/", "sameAs": ["https://www.linkedin.com/in/kevin-clubb"]}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".headline h1", ".deck", ".facts"]}, "about": {"@type": "Thing", "name": "Nvidia"}, "keywords": "Nvidia", "citation": [{"@type": "CreativeWork", "name": "NPR (via OPB)", "url": "https://www.opb.org/article/2026/12/05/u-s-house-releases-more-details-of-jensen-huangs-testimony/"}, {"@type": "CreativeWork", "name": "TechCrunch", "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"}, {"@type": "CreativeWork", "name": "ITV News", "url": "https://www.itv.com/news/2026-12-05/nvidias-huang-said-he-did-not-know-or-could-not-recall-more-than-200-times"}], "mentions": [{"@type": "DefinedTerm", "name": "Under oath", "description": "A formal promise to tell the truth. Knowingly lying under oath is a crime, which is one reason witnesses say they do not recall."}, {"@type": "DefinedTerm", "name": "Closed-door interview", "description": "Questioning by committee staff and members in private. The public only sees it if the committee later publishes the transcript, as happened here."}, {"@type": "DefinedTerm", "name": "Export controls", "description": "Government rules on what can be sold abroad and to whom. The US restricts sales of the most advanced AI chips to China."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Breaking", "item": "https://ai-sustained.com/news/"}, {"@type": "ListItem", "position": 3, "name": "Jensen Huang said “I do not recall” 138 times under oath", "item": "https://ai-sustained.com/news/huang-i-do-not-recall-138-times/"}]}]}</script>
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1070,6 +1089,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/case-studies/">Case studies</a>
       <a href="/watch/" class="opt">Watch</a>
       <a href="/learn/" class="opt">Learn</a>
+    <!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no"><span class="lang-opt is-on" aria-current="true" lang="en-GB" translate="no"><i class="lang-flag lang-flag--gb" aria-hidden="true" translate="no"></i>EN</span><a class="lang-opt" href="/es/news/huang-i-do-not-recall-138-times/" hreflang="es" lang="es" translate="no" aria-label="Leer esta página en español"><i class="lang-flag lang-flag--es" aria-hidden="true" translate="no"></i>ES</a></span><!-- /ais-lang -->
     </div>
   </div>
 </nav>

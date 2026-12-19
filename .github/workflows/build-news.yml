@@ -2,6 +2,8 @@
 # Rebuilds the Breaking section when a story file is pushed, and once a day so
 # news-sitemap.xml only ever lists the last 48 hours. The commit to main
 # triggers the normal Cloudflare Pages deploy.
+# The same build writes the translated copies (es/news/): add a new language's
+# folder to the "git add" line below when one is added to i18n/languages.json.
 name: Breaking news pages
 
 on:
@@ -11,6 +13,9 @@ on:
       - "content/news/**"
       - "scripts/build-news.py"
       - "scripts/news/**"
+      - "scripts/i18n.py"
+      - "i18n/languages.json"
+      - "i18n/*/labels/**"
   schedule:
     - cron: "35 5 * * *"
   workflow_dispatch:
@@ -39,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news news-sitemap.xml sitemap.xml llms.txt search-index.json scripts/news/og-state.json content/news/media
+          git add news es/news news-sitemap.xml sitemap.xml llms.txt search-index.json scripts/news/og-state.json content/news/media
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0

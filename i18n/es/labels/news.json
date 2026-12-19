@@ -1,0 +1,546 @@
+{
+ "about": "The fixed words of the Breaking pages' template (scripts/build-news.py), for the Spanish build. Story words live in content/news/es/, the labels of config.json in scripts/news/config.es.json. See i18n/README.md.",
+ "units": [
+  {
+   "src": "Skip to the story",
+   "tr": "Saltar a la noticia"
+  },
+  {
+   "src": "Site",
+   "tr": "Sitio"
+  },
+  {
+   "src": "Breaking",
+   "tr": "Última hora"
+  },
+  {
+   "src": "Editorial",
+   "tr": "Editorial"
+  },
+  {
+   "src": "Case studies",
+   "tr": "Casos prácticos"
+  },
+  {
+   "src": "Watch",
+   "tr": "Vídeos"
+  },
+  {
+   "src": "Learn",
+   "tr": "Aprender"
+  },
+  {
+   "src": "News feed",
+   "tr": "Feed de noticias (en inglés)"
+  },
+  {
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "src": "Pause motion",
+   "tr": "Pausar el movimiento"
+  },
+  {
+   "src": "Breaking: every story",
+   "tr": "Última hora: todas las noticias"
+  },
+  {
+   "src": "Breadcrumb",
+   "tr": "Ruta de navegación"
+  },
+  {
+   "src": "Home",
+   "tr": "Inicio"
+  },
+  {
+   "src": "<i></i>Breaking",
+   "tr": "<i></i>Última hora"
+  },
+  {
+   "src": "<i></i>Developing",
+   "tr": "<i></i>En desarrollo"
+  },
+  {
+   "src": "<i></i>Updated",
+   "tr": "<i></i>Actualizada"
+  },
+  {
+   "src": "<i></i>Settled",
+   "tr": "<i></i>Cerrada"
+  },
+  {
+   "src": "Developing",
+   "tr": "En desarrollo"
+  },
+  {
+   "src": "Updated",
+   "tr": "Actualizada"
+  },
+  {
+   "src": "Settled",
+   "tr": "Cerrada"
+  },
+  {
+   "src": "<i></i>UK",
+   "tr": "<i></i>Reino Unido"
+  },
+  {
+   "src": "By <a href=\"https://kevinclubb.com/\" rel=\"author\">Kevin Clubb</a> · AI Sustained",
+   "tr": "Por <a href=\"https://kevinclubb.com/\" rel=\"author\">Kevin Clubb</a> · AI Sustained"
+  },
+  {
+   "src": "<i></i>Audio",
+   "tr": "<i></i>Audio (en inglés)"
+  },
+  {
+   "src": "<i></i>The short version",
+   "tr": "<i></i>La versión corta"
+  },
+  {
+   "src": "<i></i>The story, as first reported",
+   "tr": "<i></i>La noticia, tal como se contó primero"
+  },
+  {
+   "src": "<i></i>Updates, newest first",
+   "tr": "<i></i>Actualizaciones, la más reciente primero"
+  },
+  {
+   "src": "<i></i>Why it matters",
+   "tr": "<i></i>Por qué importa"
+  },
+  {
+   "src": "<i></i>Watch the film",
+   "tr": "<i></i>Mira el vídeo"
+  },
+  {
+   "src": "<i></i>Jargon buster",
+   "tr": "<i></i>La jerga, explicada"
+  },
+  {
+   "src": "<i></i>The story so far",
+   "tr": "<i></i>La historia hasta ahora"
+  },
+  {
+   "src": "<i></i>What to watch next",
+   "tr": "<i></i>Qué vigilar ahora"
+  },
+  {
+   "src": "<i></i>Sources",
+   "tr": "<i></i>Fuentes (en inglés)"
+  },
+  {
+   "src": "<i></i>Share",
+   "tr": "<i></i>Compartir"
+  },
+  {
+   "src": "<i></i>More breaking",
+   "tr": "<i></i>Más de última hora"
+  },
+  {
+   "src": "<i></i>More stories",
+   "tr": "<i></i>Más noticias"
+  },
+  {
+   "src": "<i></i>Earlier",
+   "tr": "<i></i>Anteriores"
+  },
+  {
+   "src": "<i></i>Since you opened this page",
+   "tr": "<i></i>Desde que abriste esta página"
+  },
+  {
+   "src": "<i></i>Drawn to scale",
+   "tr": "<i></i>Dibujado a escala"
+  },
+  {
+   "src": "<i></i>Where it landed",
+   "tr": "<i></i>Dónde quedó"
+  },
+  {
+   "src": "<i></i>Status board",
+   "tr": "<i></i>Panel de estado"
+  },
+  {
+   "src": "On this page for <span data-clock>0:00</span>",
+   "tr": "En esta página desde hace <span data-clock>0:00</span>"
+  },
+  {
+   "src": "Back",
+   "tr": "Atrás"
+  },
+  {
+   "src": "Pause",
+   "tr": "Pausa"
+  },
+  {
+   "src": "Next",
+   "tr": "Siguiente"
+  },
+  {
+   "src": "Earlier",
+   "tr": "Antes"
+  },
+  {
+   "src": "Later",
+   "tr": "Después"
+  },
+  {
+   "src": "You are here",
+   "tr": "Estás aquí"
+  },
+  {
+   "src": "a second",
+   "tr": "por segundo"
+  },
+  {
+   "src": "Read it",
+   "tr": "Leerla"
+  },
+  {
+   "src": "Updates",
+   "tr": "Actualizaciones"
+  },
+  {
+   "src": "Flip for the meaning",
+   "tr": "Gira para ver qué significa"
+  },
+  {
+   "src": "Play the film",
+   "tr": "Ver el vídeo"
+  },
+  {
+   "src": "Copy link",
+   "tr": "Copiar enlace"
+  },
+  {
+   "src": "Email",
+   "tr": "Correo"
+  },
+  {
+   "src": "Every story",
+   "tr": "Todas las noticias"
+  },
+  {
+   "src": "Read the story",
+   "tr": "Leer la noticia"
+  },
+  {
+   "src": "Read",
+   "tr": "Leer"
+  },
+  {
+   "src": "All",
+   "tr": "Todas"
+  },
+  {
+   "src": "Filter by topic",
+   "tr": "Filtrar por tema"
+  },
+  {
+   "src": "No stories yet.",
+   "tr": "Todavía no hay noticias."
+  },
+  {
+   "src": "Jump to a part",
+   "tr": "Ir a una parte"
+  },
+  {
+   "src": "Read the transcript",
+   "tr": "Leer la transcripción (en inglés)"
+  },
+  {
+   "src": "Play the audio",
+   "tr": "Reproducir el audio"
+  },
+  {
+   "src": "Pause the audio",
+   "tr": "Pausar el audio"
+  },
+  {
+   "src": "Listen",
+   "tr": "Escuchar"
+  },
+  {
+   "src": "Play",
+   "tr": "Reproducir"
+  },
+  {
+   "src": "Position in the audio",
+   "tr": "Posición en el audio"
+  },
+  {
+   "src": "<i class=\"ico\" aria-hidden=\"true\"></i>Hear it",
+   "tr": "<i class=\"ico\" aria-hidden=\"true\"></i>Oírlo"
+  },
+  {
+   "src": "<strong>Single-sourced.</strong> One outlet is reporting this so far. Treat it as unconfirmed until a second source stands it up.",
+   "tr": "<strong>Una sola fuente.</strong> De momento lo cuenta un único medio. Tómalo como no confirmado hasta que una segunda fuente lo respalde."
+  },
+  {
+   "src": "Drafted with AI, then checked and edited by Kevin. <a href=\"/ai-disclosure/\">How we use AI</a>.",
+   "tr": "Redactado con IA; después Kevin lo revisó y lo editó. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>."
+  },
+  {
+   "src": "<span class=\"vh\">Breaking: </span>AI news, <em>the moment it lands.</em>",
+   "tr": "<span class=\"vh\">Última hora: </span>Noticias de IA, <em>en cuanto saltan.</em>"
+  },
+  {
+   "src": "The headline, the one number that matters, the key facts and the sources.<span class=\"sf-more\"> Short reads, newest first. For the long reads, see <a href=\"/articles/\">the editorials</a>.</span>",
+   "tr": "El titular, la cifra que importa, los datos clave y las fuentes.<span class=\"sf-more\"> Lecturas cortas, la más reciente primero. Para las lecturas largas, ve a <a href=\"/articles/\">los editoriales</a>.</span>"
+  },
+  {
+   "src": "Breaking AI news, the moment it lands | AI Sustained",
+   "tr": "Noticias de IA de última hora, en cuanto saltan | AI Sustained"
+  },
+  {
+   "src": "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.",
+   "tr": "Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. Lecturas cortas, la más reciente primero."
+  }
+ ],
+ "patterns": [
+  {
+   "match": "Published (.+)",
+   "to": "Publicada el \\1"
+  },
+  {
+   "match": "Last updated (.+)",
+   "to": "Última actualización: \\1"
+  },
+  {
+   "match": "Fact (\\d+) of (\\d+)",
+   "to": "Dato \\1 de \\2"
+  },
+  {
+   "match": "Key facts, (\\d+) cards",
+   "to": "Datos clave, \\1 tarjetas"
+  },
+  {
+   "match": "Timeline, (\\d+) events",
+   "to": "Cronología, \\1 hechos"
+  },
+  {
+   "match": "(\\d+) min read",
+   "to": "\\1 min de lectura"
+  },
+  {
+   "match": "Hear this part: (.+)",
+   "to": "Oír esta parte: \\1"
+  },
+  {
+   "match": "<i></i>Latest (.+)",
+   "to": "<i></i>Lo último: \\1"
+  },
+  {
+   "match": "<i></i>1 stories",
+   "to": "<i></i>1 noticia"
+  },
+  {
+   "match": "<i></i>(\\d+) stories",
+   "to": "<i></i>\\1 noticias"
+  },
+  {
+   "match": "AI Sustained · Breaking · (\\d{4})",
+   "to": "AI Sustained · Última hora · \\1"
+  },
+  {
+   "match": "(.*) <small>a second</small>",
+   "to": "\\1 <small>por segundo</small>"
+  },
+  {
+   "match": "Go deeper: (<a [^>]*>)read the editorial</a>\\.",
+   "to": "Para profundizar: \\1lee el editorial</a>."
+  },
+  {
+   "match": "(.+): (\\S+) to (\\S+)\\. (.+): (\\S+)\\.",
+   "to": "\\1: de \\2 a \\3. \\4: \\5."
+  },
+  {
+   "match": "(.+): (\\S+) to (\\S+)\\. (.*)",
+   "to": "\\1: de \\2 a \\3. \\4"
+  },
+  {
+   "match": "(\\d+ .+) and (\\d+ .+)",
+   "to": "\\1 y \\2"
+  },
+  {
+   "match": "(\\d+) min (\\d\\d) · (.+)",
+   "to": "\\1 min \\2 s · \\3"
+  },
+  {
+   "match": "(\\d+) sec · (.+)",
+   "to": "\\1 s · \\2"
+  }
+ ],
+ "replace": [
+  {
+   "find": "var say = still ? 'Play motion' : 'Pause motion';",
+   "replace": "var say = still ? 'Reanudar el movimiento' : 'Pausar el movimiento';"
+  },
+  {
+   "find": "toggle.textContent = ended ? 'Replay' : paused ? 'Play' : 'Pause';",
+   "replace": "toggle.textContent = ended ? 'Repetir' : paused ? 'Seguir' : 'Pausa';"
+  },
+  {
+   "find": "b.textContent = 'Copied';",
+   "replace": "b.textContent = 'Copiado';"
+  },
+  {
+   "find": "on ? 'Pause the audio' : 'Play the audio'",
+   "replace": "on ? 'Pausar el audio' : 'Reproducir el audio'"
+  },
+  {
+   "find": "l.textContent = on ? 'Pause' : (au.currentTime > 0.5 ? 'Resume' :",
+   "replace": "l.textContent = on ? 'Pausa' : (au.currentTime > 0.5 ? 'Seguir' :"
+  },
+  {
+   "find": "rel = day === today ? 'Today' : day === yesterday ? 'Yesterday' : ''",
+   "replace": "rel = day === today ? 'Hoy' : day === yesterday ? 'Ayer' : ''"
+  },
+  {
+   "find": "btn.setAttribute('aria-label', 'B: play the news chime');",
+   "replace": "btn.setAttribute('aria-label', 'B: tocar la sintonía de las noticias');"
+  },
+  {
+   "find": "btn.title = 'Play the news chime';",
+   "replace": "btn.title = 'Tocar la sintonía de las noticias';"
+  },
+  {
+   "find": "when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short',",
+   "replace": "when = new Intl.DateTimeFormat('es', { timeZone: 'Europe/London', day: 'numeric', month: 'short',"
+  },
+  {
+   "find": "var m = el.textContent.match(/^(\\D*)(\\d[\\d,]*)(.*)$/);",
+   "replace": "var m = el.textContent.match(/^(\\D*)(\\d[\\d.]*)(.*)$/);"
+  },
+  {
+   "find": "var n = parseInt(m[2].replace(/,/g, ''), 10);",
+   "replace": "var n = parseInt(m[2].replace(/\\./g, ''), 10);"
+  },
+  {
+   "find": "Math.round(n * e).toLocaleString('en-GB')",
+   "replace": "Math.round(n * e).toLocaleString('de-DE')"
+  },
+  {
+   "find": "l.firstChild.nodeValue = l.getAttribute('data-prefix') + v.toFixed(dec);",
+   "replace": "l.firstChild.nodeValue = l.getAttribute('data-prefix') + v.toFixed(dec).replace('.', ',');"
+  },
+  {
+   "find": "data-idle=\"Listen\"",
+   "replace": "data-idle=\"Escuchar\""
+  },
+  {
+   "find": "data-idle=\"Play\"",
+   "replace": "data-idle=\"Reproducir\""
+  },
+  {
+   "find": "data-per=\"since you opened this page\"",
+   "replace": "data-per=\"desde que abriste esta página\""
+  },
+  {
+   "find": "\"inLanguage\": \"en-GB\"",
+   "replace": "\"inLanguage\": \"es\""
+  },
+  {
+   "find": "\"articleSection\": \"Breaking\"",
+   "replace": "\"articleSection\": \"Última hora\""
+  },
+  {
+   "find": "\"name\": \"Home\"",
+   "replace": "\"name\": \"Inicio\""
+  },
+  {
+   "find": "\"name\": \"Breaking\"",
+   "replace": "\"name\": \"Última hora\""
+  },
+  {
+   "find": "\"name\": \"Breaking AI news\"",
+   "replace": "\"name\": \"Noticias de IA de última hora\""
+  },
+  {
+   "find": "\"description\": \"Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.\"",
+   "replace": "\"description\": \"Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. Lecturas cortas, la más reciente primero.\""
+  },
+  {
+   "find": "\"backstory\": \"Single-sourced at the time of writing.\"",
+   "replace": "\"backstory\": \"Una sola fuente en el momento de escribir.\""
+  },
+  {
+   "find": "<meta property=\"article:section\" content=\"Breaking\">",
+   "replace": "<meta property=\"article:section\" content=\"Última hora\">"
+  }
+ ],
+ "dates": {
+  "months_short": [
+   "ene",
+   "feb",
+   "mar",
+   "abr",
+   "may",
+   "jun",
+   "jul",
+   "ago",
+   "sept",
+   "oct",
+   "nov",
+   "dic"
+  ],
+  "months_long": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "weekdays": [
+   "lunes",
+   "martes",
+   "miércoles",
+   "jueves",
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "short": "{day} {month} {year}",
+  "long": "{day} de {month} de {year}",
+  "with_day": "{weekday}, {date}"
+ },
+ "same": [
+  "AI Sustained Breaking",
+  "AI Sustained",
+  "AI Sustained. AI that survives Monday morning.",
+  "ai-sustained.com",
+  "Editorial",
+  "X",
+  "LinkedIn",
+  "WhatsApp",
+  "Bluesky",
+  "Anthropic",
+  "<i></i>Anthropic",
+  "Nvidia",
+  "<i></i>Nvidia",
+  "B",
+  "R",
+  "E",
+  "A",
+  "K",
+  "I",
+  "N",
+  "G"
+ ]
+}

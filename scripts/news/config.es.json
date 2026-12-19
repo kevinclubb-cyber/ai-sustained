@@ -1,0 +1,56 @@
+{
+  "cta_heading": "Publico las noticias de IA en cuanto saltan, en lenguaje claro.",
+  "cta_text": "La noticia sale primero en LinkedIn, en inglés. Las lecturas largas están en los editoriales.",
+  "cta_primary_label": "Seguir en LinkedIn",
+  "cta_secondary_label": "Leer los editoriales",
+  "cta_feed_text": "¿Prefieres un lector de feeds?",
+  "cta_feed_label": "Añade el feed de noticias (en inglés)",
+  "pass": {
+    "tag": "Pase gratis",
+    "stub_big": "Gratis",
+    "stub_small": "Pase de lector",
+    "stub_tiny": "Válido para uno",
+    "heading": "La lectura larga que hay detrás de los titulares, en tu correo.",
+    "text": "Un correo cuando se publica un nuevo editorial o caso práctico. Los correos llegan en inglés.",
+    "perks": [
+      "Apuntarse es gratis",
+      "Llega cuando se publica una pieza",
+      "Te vas cuando quieras"
+    ],
+    "label": "Tu correo electrónico",
+    "placeholder": "tu@ejemplo.com",
+    "button": "Quiero mi pase",
+    "small": "Al apuntarte aceptas recibir correos de AI Sustained, en inglés; puedes darte de baja cuando quieras.",
+    "privacy": "Nota de privacidad",
+    "no": "No, gracias",
+    "nojs_label": "Apúntate en la página de inicio",
+    "bad": "Eso no parece una dirección de correo.",
+    "sending": "Enviando…",
+    "done": "Pase emitido. Revisa tu correo para confirmar.",
+    "fail": "No se ha podido enviar. Inténtalo de nuevo."
+  },
+  "impact_label": "Qué significa",
+  "since": {
+    "remember": "Recordar mi sitio",
+    "forget": "Olvidar mi sitio",
+    "remember_hint": "Guarda la hora de esta visita en este navegador, para marcar la próxima vez las noticias nuevas. No se envía nada a ningún sitio.",
+    "saved": "Hecho. La próxima vez se marcarán las noticias nuevas. La hora de esta visita se guarda solo en este navegador.",
+    "forgotten": "Olvidado. Ya no se guarda nada.",
+    "blocked": "Este navegador no deja que la página guarde nada, así que no puede recordar tu sitio.",
+    "new_tag": "Nueva",
+    "update_tag": "Actualizada",
+    "count_one": "1 nueva desde tu última visita",
+    "count_many": "{n} nuevas desde tu última visita",
+    "count_none": "Estás al día",
+    "line": "Tu última visita"
+  },
+  "filter": {
+    "key": "Temas",
+    "heading": "Filtrar por tema",
+    "all": "Todos los temas",
+    "count_one": "1 noticia",
+    "count_many": "{n} noticias",
+    "clear": "Ver todas"
+  },
+  "filter_none": "Todavía no hay nada más sobre este tema."
+}

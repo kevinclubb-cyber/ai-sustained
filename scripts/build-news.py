@@ -14,6 +14,7 @@ else. It is safe to run repeatedly. It writes:
   - news/feed.xml                RSS feed of the stories
   - news-sitemap.xml             Google News sitemap, last 48 hours
   - sitemap.xml                  adds or refreshes the /news/ entries
+  - <lang>/news/...              the same pages in another language, for stories with a file in content/news/<lang>/
   - llms.txt                     the "Breaking news" section
   - search-index.json            one "Breaking" entry per story
 
@@ -53,6 +54,12 @@ TONES = ["sky", "butter", "mint", "lilac", "peach"]
 PATS = ["dots", "rings", "stripes", "grid"]
 FLUIDS = ["threads", "caustics", "contours", "silk"]   # the moving patterns in scripts/news/fluid.js
 SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800, "year": 31536000}
+# Other languages (scripts/i18n.py, i18n/languages.json). LANG is the one being built: None is English.
+# A language gets its own pages under <lang>/news/ once content/news/<lang>/ holds translated story files.
+LANG = None
+# Front matter that a translation never changes, at any depth: links, dates, numbers, file names and switches.
+FIXED = {"slug", "published", "updated", "status", "single_source", "uk", "tone", "pattern", "image", "audio",
+         "more", "related", "draft", "url", "at", "amount", "per", "prefix", "decimals", "n", "low", "high", "value", "poster", "story"}
 
 with open(os.path.join(HERE, "config.json"), encoding="utf-8") as f:
     CFG = json.load(f)
@@ -314,6 +321,33 @@ def copy_media(name, slug):
 
 
 # ------------------------------------------------------------------- stories
+def lay(en, tr):
+    """A translation laid over the English: words only. A text replaces a text, a list is taken item by item
+    when it is the same length (if not, the English list stays), and the keys in FIXED keep their English value."""
+    if isinstance(en, dict) and isinstance(tr, dict):
+        return {k: (lay(v, tr[k]) if k in tr and k not in FIXED else v) for k, v in en.items()}
+    if isinstance(en, list) and isinstance(tr, list):
+        return [lay(a, b) for a, b in zip(en, tr)] if len(en) == len(tr) else en
+    if isinstance(en, str) and isinstance(tr, str) and tr.strip():
+        return tr
+    return en
+
+
+def translation(name):
+    """A story's translated front matter and body for the language being built: content/news/<lang>/<same file name>.
+    It carries only the words (title, deck, facts and so on, in the same order as the English). None if there is none."""
+    path = os.path.join(SRC, LANG, name)
+    if not os.path.isfile(path):
+        return None
+    m = re.match(r"^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$", read(path))
+    try:
+        fm = yaml.safe_load(m.group(1)) if m else None
+    except yaml.YAMLError as e:
+        print(f"  {path}: front matter does not parse ({e})", file=sys.stderr)
+        return None
+    return (fm, m.group(2)) if isinstance(fm, dict) else None
+
+
 def timelines():
     """Shared running timelines in content/news/_timelines.yml, keyed by name."""
     path = os.path.join(SRC, "_timelines.yml")
@@ -414,6 +448,13 @@ def load():
         except yaml.YAMLError as e:
             print(f"  skipped {name}: front matter does not parse ({e})", file=sys.stderr)
             continue
+        text, tr = m.group(2), translation(name) if LANG else None
+        if tr:
+            # the English file decides what the story is (dates, status, links, files); the translation supplies the words
+            for a, b in ((fm.get(k), tr[0].get(k)) for k in ("facts", "next", "sources", "explain", "updates")):
+                if isinstance(a, list) and isinstance(b, list) and len(a) != len(b):
+                    print(f"  note: {SRC}/{LANG}/{name}: a list is not the same length as the English one, so the English list is shown", file=sys.stderr)
+            fm, text = lay(fm, tr[0]), tr[1] if tr[1].strip() else text
         title = str(fm.get("title") or "").strip()
         if not title or fm.get("draft"):
             if not title:
@@ -436,7 +477,7 @@ def load():
             if isinstance(s, dict) and s.get("url")
         ]
         status = str(fm.get("status") or "developing").strip().lower()
-        html_body, plain = body_html(m.group(2))
+        html_body, plain = body_html(text)
         slug = slugify(fm.get("slug") or (dated.group(2) if dated else title))
         deck = str(fm.get("deck") or "").strip()
         tone = str(fm.get("tone") or "").strip().lower()
@@ -462,6 +503,7 @@ def load():
         stories.append(
             {
                 "file": name,
+                "translated": bool(tr),
                 "title": title,
                 "slug": slug,
                 "url": f"/news/{slug}/",
@@ -505,6 +547,15 @@ def load():
                 "plain": plain,
             }
         )
+        words = tr[0].get("audio_words") if tr else None
+        if isinstance(words, dict) and stories[-1]["audio"]:
+            # the recording stays as it is; its title, the voice line and the names of its parts can be translated (audio_words:)
+            a, labels = stories[-1]["audio"], strs(words.get("chapters"))
+            a["title"] = str(words.get("title") or a["title"]).strip()
+            a["voice"] = str(words.get("voice") or a["voice"]).strip()
+            if len(labels) == len(a["chapters"]):
+                for c, label in zip(a["chapters"], labels):
+                    c["label"] = label
     stories.sort(key=lambda s: s["published"], reverse=True)
     for n, s in enumerate(reversed(stories), 1):
         # Colour and pattern follow the story's place in publish order (oldest is 1), so neighbours never match.
@@ -1657,6 +1708,76 @@ def update_search(stories):
 SITE_HEAD = site_head()
 
 
+def i18n():
+    """scripts/i18n.py as a module, or None where the site has no other language yet."""
+    path = os.path.join("scripts", "i18n.py")
+    if not (os.path.exists(path) and os.path.exists(os.path.join("i18n", "languages.json"))):
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ais_i18n", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def build_language(lang, I18N, english):
+    """The same pages in another language, written to <lang>/news/.
+
+    Stories come from the English files with content/news/<lang>/<same name> laid over them, and the labels in
+    config.json from scripts/news/config.<lang>.json, so everything this script works out from the words (the hero
+    size, key widths, the long-headline class) is worked out from the translated words. The template's own fixed
+    words are then translated by scripts/i18n.py from i18n/<lang>/labels/news.json, which also sets the links,
+    hreflang and the language toggle. A story with no translation file has no page in that language: its card
+    stays in English and links to the English story. `english` maps each page to its English HTML, for the check."""
+    global LANG, CFG, TIMELINES
+    keep, changed = (LANG, CFG, TIMELINES), []
+    links = globals().get("TOPIC_LINKS") if callable(globals().get("list_topics")) else None   # set by the topic menu, where the build has one
+    kept_links = set(links) if links is not None else None
+    try:
+        LANG = lang
+        over = os.path.join(HERE, f"config.{lang}.json")
+        if os.path.exists(over):
+            CFG = lay(CFG, json.loads(read(over)))
+        over = os.path.join(SRC, lang, "_timelines.yml")
+        if os.path.exists(over):
+            TIMELINES = lay(TIMELINES, yaml.safe_load(read(over)) or {})
+        stories = load()
+        if links is not None:
+            # the topic menu and the topic links in a story's hero use this language's own topic names
+            links.clear()
+            menu = list_topics(stories)
+            if len(menu) > 1:
+                links.update(t for t, _ in menu)
+        mine = [s for s in stories if s["translated"]]
+        pages = {f"{OUT}/{s['slug']}/index.html": s for s in mine}
+        done = set(I18N.pages(lang)) | set(pages) | {f"{OUT}/index.html"}
+        labels = I18N.load_labels(lang, "news")
+        made = [(page, tidy(story_page(s, stories))) for page, s in pages.items()] + [(f"{OUT}/index.html", tidy(index_page(stories)))]
+        # words of stories that have no translation yet are English on purpose, so the check below leaves them alone
+        waiting = {show(s[k]) for s in stories if not s["translated"] for k in ("title", "seo_title", "topic", "hero", "hero_label", "deck", "card_deck")}
+        waiting |= {"<i></i>" + x for x in waiting}
+        waiting |= {show(x["name"]) for s in stories for x in s["sources"]} | {show(x["term"]) for s in stories for x in s["explain"]}   # names
+        waiting |= {show(" ".join(c["text"] for c in s["audio"]["captions"])) for s in stories if s["audio"]}   # a recording's transcript stays in its own language
+        same = []
+        for page, text in made:
+            text = I18N.generated_page(text, page, lang, done, labels)
+            same += [x for x in I18N.same_words(english.get(page, ""), text, labels) if x not in same and x not in waiting]
+            if write(os.path.join(lang, page), text):
+                changed.append(os.path.join(lang, page))
+        I18N.sitemap(lang, done | set(I18N.generated(lang)))
+        for s in stories:
+            if not s["translated"]:
+                print(f"  note: {s['file']} has no {lang} translation ({SRC}/{lang}/{s['file']}), so its card stays in English", file=sys.stderr)
+        for x in same:
+            print(f"  note: {lang}: reads the same as the English, add it to i18n/{lang}/labels/news.json: {x[:90]}", file=sys.stderr)
+    finally:
+        LANG, CFG, TIMELINES = keep
+        if links is not None:
+            links.clear()
+            links.update(kept_links)
+    return changed
+
+
 def main():
     stories = load()
     menu = list_topics(stories)
@@ -1682,11 +1803,21 @@ def main():
         for name in [s["audio"]["file"] if s["audio"] else "", s["audio"]["cover"] if s["audio"] else "", s["image"]]:
             if name and copy_media(name, s["slug"]):
                 changed.append(os.path.join(OUT, s["slug"], name))
+    # other languages: a story with a translation file, and the index, get the hreflang links and the language toggle
+    I18N = i18n()
+    langs = [l for l in (I18N.LANGS["languages"] if I18N else {}) if os.path.isdir(os.path.join(SRC, l))]
+    english = {}
+
+    def page_of(page, text, has):
+        english[page] = I18N.english(text, page, has) if has else text
+        return english[page]
+
     for s in stories:
-        if write(os.path.join(OUT, s["slug"], "index.html"), tidy(story_page(s, stories))):
+        has = [l for l in langs if os.path.isfile(os.path.join(SRC, l, s["file"]))]
+        if write(os.path.join(OUT, s["slug"], "index.html"), page_of(f"{OUT}/{s['slug']}/index.html", tidy(story_page(s, stories)), has)):
             changed.append(os.path.join(OUT, s["slug"], "index.html"))
     outputs = [
-        (os.path.join(OUT, "index.html"), tidy(index_page(stories))),
+        (os.path.join(OUT, "index.html"), page_of(f"{OUT}/index.html", tidy(index_page(stories)), langs)),
         (os.path.join(OUT, "feed.xml"), feed(stories)),
         ("news-sitemap.xml", news_sitemap(stories, datetime.datetime.now(UTC))),
         ("sitemap.xml", update_sitemap(stories)),
@@ -1697,6 +1828,8 @@ def main():
     for path, text in outputs:
         if write(path, text):
             changed.append(path)
+    for lang in langs:
+        changed += build_language(lang, I18N, english)
     print(f"{len(stories)} stories; {len(changed)} files written")
     for path in changed:
         print("  ", path)
