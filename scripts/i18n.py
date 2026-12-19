@@ -191,15 +191,20 @@ def set_block(html, block):
     return re.sub(r"(<link rel=\"canonical\"[^>]*>)", lambda m: m.group(1) + "\n" + block, html, count=1)
 
 def switcher(html, page, here, langs_done):
-    """One small link per other language at the end of the top bar's nav."""
+    """A flag toggle at the end of the top bar's nav: one segment per language,
+    the current one lit, the others links to the same page in that language."""
     html = re.sub(r"\s*<!-- ais-lang -->.*?<!-- /ais-lang -->", "", html, flags=re.S)
-    links = []
+    opts = []
     for code in [None] + langs_done:
-        if code == here: continue
         meta = LANGS["default"] if code is None else LANGS["languages"][code]
-        links.append('<a class="lang-switch" href="%s" hreflang="%s" lang="%s" translate="no" aria-label="%s">%s</a>'
-                     % (url_of(page, code), meta["hreflang"], meta["hreflang"], meta["switch_label"], meta["short"]))
-    block = "<!-- ais-lang -->" + "".join(links) + "<!-- /ais-lang -->"
+        inner = '<i class="lang-flag lang-flag--%s" aria-hidden="true" translate="no"></i>%s' % (meta["flag"], meta["short"])
+        if code == here:
+            opts.append('<span class="lang-opt is-on" aria-current="true" lang="%s" translate="no">%s</span>' % (meta["hreflang"], inner))
+        else:
+            opts.append('<a class="lang-opt" href="%s" hreflang="%s" lang="%s" translate="no" aria-label="%s">%s</a>'
+                        % (url_of(page, code), meta["hreflang"], meta["hreflang"], meta["switch_label"], inner))
+    block = ('<!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no">'
+             + "".join(opts) + "</span><!-- /ais-lang -->")
     # the three headers on the site: home top bar, brand nav, article masthead
     for pat in (r'<nav class="topbar-nav"[^>]*>.*?(\s*)</nav>', r'<div class="nav-links"[^>]*>.*?(\s*)</div>',
                 r'<div class="masthead-right"[^>]*>.*?(\s*)</div>'):
@@ -207,9 +212,9 @@ def switcher(html, page, here, langs_done):
         if m:
             cut = m.end() - len(m.group(0)[m.group(0).rindex("</"):]) - len(m.group(1))
             return html[:cut] + "\n    " + block + html[cut:], True
-    i = html.rfind("</body>")       # no known header: a small fixed link, bottom left
+    i = html.rfind("</body>")       # no known header: a small fixed toggle, bottom left
     if i < 0: return html, False
-    return html[:i] + block.replace('class="lang-switch"', 'class="lang-switch lang-switch--float"') + "\n" + html[i:], True
+    return html[:i] + block.replace('class="lang-toggle"', 'class="lang-toggle lang-toggle--float"') + "\n" + html[i:], True
 
 def build(lang):
     meta = LANGS["languages"][lang]
