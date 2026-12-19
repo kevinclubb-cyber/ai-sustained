@@ -60,6 +60,10 @@ CFG.setdefault("impact_label", "What it means")
 CFG.setdefault("cta_feed_text", "Prefer a feed reader?")
 CFG.setdefault("cta_feed_label", "Add the news feed")
 CFG.setdefault("filter_none", "Nothing more on this topic yet.")
+CFG["filter"] = {**{
+    "key": "Topics", "heading": "Filter by topic", "all": "All topics",
+    "count_one": "1 story", "count_many": "{n} stories", "clear": "Show all",
+}, **(CFG.get("filter") or {})}
 CFG["since"] = {**{
     "remember": "Remember my place", "forget": "Forget my place",
     "remember_hint": "Keeps the time of this visit in this browser, so stories that are new next time get marked. Nothing is sent anywhere.",
@@ -738,7 +742,12 @@ def stage(s):
         times += f'<span class="first">{show(s["first_reported"])}</span>'
     if s["updated"]:
         times += f'<time class="upd" datetime="{iso(s["updated"])}">Last updated {uk_time(s["updated"])}</time>'
-    topic = f'<span class="tag" style="--i:3"><i></i>{show(s["topic"])}</span>' if s["topic"] else ""
+    topic = ""
+    if s["topic"] and s["topic"] in TOPIC_LINKS:
+        # the index's topic menu has this topic, so the label opens the list already filtered (/news/#topic=slug)
+        topic = f'<a class="tag tag-link" style="--i:3" href="/news/#topic={slugify(s["topic"])}"><i></i>{show(s["topic"])}</a>'
+    elif s["topic"]:
+        topic = f'<span class="tag" style="--i:3"><i></i>{show(s["topic"])}</span>'
     label = f'<p class="num-label">{show(s["hero_label"])}</p>' if s["hero_label"] else ""
     numwrap = f'<div class="numwrap"><i class="burst" aria-hidden="true"></i>{num(s, count=True)}{label}</div>' if s["hero"] else ""
     deck = f'<p class="deck">{show(s["deck"])}</p>' if s["deck"] else ""
@@ -1192,6 +1201,61 @@ def day_groups(stories):
     return "\n".join(out)
 
 
+TOPIC_LINKS = set()   # topics the index's menu offers; filled by list_topics() before any page is written
+
+
+def list_topics(stories):
+    """Topics of the stories UNDER the headline story, most stories first. The headline story stays put whatever the
+    filter says, so it is not counted: every number in the menu is the number of cards the reader then sees."""
+    topics = {}
+    for s in stories[1:]:
+        if s["topic"]:
+            topics[s["topic"]] = topics.get(s["topic"], 0) + 1
+    return sorted(topics.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def topic_filter(stories):
+    """The topic filter: ONE small key ("Topics") in the "More stories" row that opens a quiet menu, a line per topic
+    with its colour dot, name and story count (Kevin, 19 Dec 2026: the row of keys was "just a whole bunch of
+    buttons", wanted "more discreet"). Every word is in scripts/news/config.json under "filter" and is written
+    here, not in news.js, so a translated page needs no script change. data-filter (the topic as written in the
+    story files) and data-slug (for /news/#topic=slug) are keys: never translate them. Returns (key and menu, the
+    line that names the topic in use)."""
+    topics = list_topics(stories)
+    if len(topics) < 2:
+        return "", ""
+    F = CFG["filter"]
+    total = len(stories) - 1
+    top = topics[0][1]   # the bar behind a line is its share of the biggest topic
+
+    def count(n):
+        return show(F["count_one"] if n == 1 else F["count_many"].replace("{n}", str(n)))
+
+    def opt(value, slug, label, n, tone, on=False):
+        return (
+            f'<button type="button" class="filt-opt{" t-" + tone if tone else ""}" role="menuitemradio" aria-checked="{"true" if on else "false"}" '
+            f'data-filter="{esc(value)}" data-slug="{slug}" data-count="{count(n)}" style="--p:{min(100, max(18, round(100 * n / top)))}%">'
+            f'<i aria-hidden="true"></i><span class="filt-name">{show(label)}</span><b>{n}</b></button>'
+        )
+
+    opts = opt("*", "", F["all"], total, "", on=True) + "".join(
+        opt(t, slugify(t), t, n, tone) for (t, n), tone in zip(topics, ["mint", "lilac", "peach", "sky", "butter"] * 8)
+    )
+    key = (
+        '<div class="filt js-only" data-filt>'
+        f'<button type="button" class="b3d sm alt filt-key" data-filt-key aria-haspopup="true" aria-expanded="false" aria-controls="filt-menu">{show(F["key"])}<i class="filt-caret" aria-hidden="true"></i></button>'
+        f'<div class="filt-menu" id="filt-menu" role="menu" aria-label="{show(F["heading"])}" hidden>'
+        f'<p class="filt-h" aria-hidden="true">{show(F["heading"])}</p>{opts}</div>'
+        "</div>"
+    )
+    now = (
+        '<p class="filt-now" data-filt-now hidden><span class="tag" role="status"><i></i><span data-filt-name></span>'
+        '<span class="filt-sep" aria-hidden="true">&middot;</span><span data-filt-count></span></span>'
+        f'<button type="button" class="filt-clear" data-filt-clear>{show(F["clear"])}</button></p>'
+    )
+    return key, now
+
+
 def since_key():
     """"Remember my place": a key that only appears with script on. Nothing is kept until the reader presses it; then
     the time of the visit stays in their browser (ais_news_last_visit), never sent. Labels: scripts/news/config.json."""
@@ -1246,17 +1310,7 @@ def index_page(stories):
     image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else (image_for(stories[0]) if stories else HOST + "/og-card.png")
     lead = card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>'
     cards = day_groups(stories)
-    topics = {}
-    for s in stories:
-        if s["topic"]:
-            topics[s["topic"]] = topics.get(s["topic"], 0) + 1
-    chips = ""
-    if len(topics) > 1:
-        keys = '<button type="button" class="b3d sm" data-filter="*" aria-current="true">All</button>' + "".join(
-            f'<button type="button" class="b3d sm {tone}" data-filter="{esc(t)}" aria-current="false">{show(t)}</button>'
-            for (t, _), tone in zip(sorted(topics.items(), key=lambda kv: (-kv[1], kv[0])), ["mint", "lilac", "peach", "sky", "butter"] * 4)
-        )
-        chips = f'<div class="track chips" role="group" aria-label="Filter by topic" style="--w:{key_width(list(topics))}px">{keys}</div>'
+    filt_key, filt_now = topic_filter(stories)
     latest = f'<span class="tag live" style="--i:0"><i></i>Latest {uk_short(stories[0]["published"])}</span>' if stories else ""
     count = f'<span class="tag" style="--i:1"><i></i>{len(stories)} stories</span>' if stories else ""
     run = "".join(f"<span>{show(s['title'])}</span>" for s in stories[:8])
@@ -1280,9 +1334,9 @@ def index_page(stories):
 {lead}
   </div>
   <section aria-labelledby="all-h"{'' if len(stories) > 1 else ' hidden'}>
-    {kick("all-h", "More stories", since_key())}
+    {kick("all-h", "More stories", f'<div class="sec-tools">{filt_key}{since_key()}</div>')}
     <p class="since-note" data-since-note role="status"></p>
-    {chips}
+    {filt_now}
     <div class="cards" data-grid>
 {cards}
     </div>
@@ -1605,6 +1659,9 @@ SITE_HEAD = site_head()
 
 def main():
     stories = load()
+    menu = list_topics(stories)
+    if len(menu) > 1:
+        TOPIC_LINKS.update(t for t, _ in menu)
     changed = []
     state_path = os.path.join(HERE, "og-state.json")
     state = json.loads(read(state_path)) if os.path.exists(state_path) else {}

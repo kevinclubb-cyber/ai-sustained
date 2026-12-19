@@ -321,22 +321,76 @@
     $$('[data-since-line]', grid).forEach(function (l) { l.hidden = !all; });
   }
 
-  /* index: topic filter. It sorts the stories under the filter row; the headline story above it stays put. */
-  var chips = $$('[data-filter]');
-  if (chips.length && grid) {
-    var cards = $$('[data-topic]', grid);
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        var f = c.getAttribute('data-filter');
-        chips.forEach(function (o) { o.setAttribute('aria-current', o === c ? 'true' : 'false'); });
-        var any = false;
-        cards.forEach(function (card) { card.hidden = !(f === '*' || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
-        tidyDividers(f === '*');
-        var none = $('[data-none]', grid);
-        if (none) none.hidden = any;
+  /* index: topic filter. One key opens a menu of topics; choosing one sorts the stories under the row, and the
+     headline story above it stays put. The page address carries the choice (/news/#topic=slug), so a topic can be
+     linked to: the topic label on a story page does. Every word comes from the page (config.json), none from here. */
+  (function () {
+    var box = $('[data-filt]'), key = box && $('[data-filt-key]', box), menu = box && $('.filt-menu', box);
+    if (!box || !key || !menu || !grid) return;
+    var opts = $$('[data-filter]', menu), cards = $$('[data-topic]', grid), none = $('[data-none]', grid);
+    var now = $('[data-filt-now]'), nowName = now && $('[data-filt-name]', now), nowCount = now && $('[data-filt-count]', now);
+    var nowTag = now && $('.tag', now), clear = now && $('[data-filt-clear]', now), tone = '';
+    function checked() { return opts.filter(function (o) { return o.getAttribute('aria-checked') === 'true'; })[0] || opts[0]; }
+    function open(focus) {
+      menu.hidden = false;
+      key.setAttribute('aria-expanded', 'true');
+      if (focus) (focus === 'last' ? opts[opts.length - 1] : checked()).focus();
+    }
+    function close(back) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      key.setAttribute('aria-expanded', 'false');
+      if (back) key.focus();
+    }
+    function apply(opt, quiet) {
+      var f = opt.getAttribute('data-filter'), all = f === '*', any = false;
+      opts.forEach(function (o) { o.setAttribute('aria-checked', o === opt ? 'true' : 'false'); });
+      cards.forEach(function (card) { card.hidden = !(all || card.getAttribute('data-topic') === f); any = any || !card.hidden; });
+      tidyDividers(all);
+      if (none) none.hidden = any;
+      key.classList.toggle('is-on', !all);
+      if (now) {
+        now.hidden = all;
+        nowName.textContent = all ? '' : $('.filt-name', opt).textContent;
+        nowCount.textContent = all ? '' : opt.getAttribute('data-count');
+        if (tone) nowTag.classList.remove(tone);
+        tone = (opt.className.match(/\bt-[a-z]+\b/) || [''])[0];
+        if (tone) nowTag.classList.add(tone);
+      }
+      if (!quiet) {
+        try { history.replaceState(null, '', all ? location.pathname + location.search : '#topic=' + opt.getAttribute('data-slug')); } catch (e) {}
+      }
+    }
+    key.addEventListener('click', function () { if (menu.hidden) open(); else close(); });
+    key.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? 'last' : 'first'); }
+    });
+    opts.forEach(function (o, i) {
+      o.tabIndex = -1;
+      o.addEventListener('click', function () { apply(o); close(true); });
+      o.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowDown' ? (i + 1) % opts.length : e.key === 'ArrowUp' ? (i + opts.length - 1) % opts.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 : -1;
+        if (to > -1) { e.preventDefault(); opts[to].focus(); }
+        else if (e.key === 'Tab') close();
       });
     });
-  }
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); } });
+    d.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    if (clear) clear.addEventListener('click', function () { apply(opts[0]); key.focus(); });
+    function fromHash(arrive) {
+      var m = /^#topic=([a-z0-9-]+)$/.exec(location.hash), hit = m && opts.filter(function (o) { return o.getAttribute('data-slug') === m[1]; })[0];
+      if (hit) {
+        apply(hit, true);
+        if (arrive) {
+          var head = d.getElementById('all-h');
+          if (head) setTimeout(function () { head.scrollIntoView({ block: 'start' }); }, 0);
+        }
+      } else if (!arrive && checked() !== opts[0]) apply(opts[0], true);
+    }
+    fromHash(true);
+    window.addEventListener('hashchange', function () { fromHash(false); });
+  })();
 
   /* index: "Remember my place". Nothing is kept until the reader presses the key. Then the time of the visit is
      kept in this browser (ais_news_last_visit, the only thing stored) and never sent anywhere. On the next visit

@@ -38,5 +38,13 @@
     "count_none": "You're up to date",
     "line": "Your last visit"
   },
+  "filter": {
+    "key": "Topics",
+    "heading": "Filter by topic",
+    "all": "All topics",
+    "count_one": "1 story",
+    "count_many": "{n} stories",
+    "clear": "Show all"
+  },
   "filter_none": "Nothing more on this topic yet."
 }
