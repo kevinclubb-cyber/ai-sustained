@@ -631,6 +631,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:719px){.ai-index .cs-card h2{font-size:23px}.ai-index .cs-card.is-row{gap:14px;padding:14px 0;align-items:flex-start}.ai-index .cs-card.is-row .c-img{width:112px;border-radius:6px}.ai-index .cs-card.is-row .c-meta{font-size:9.5px;letter-spacing:.12em;gap:3px 8px}.ai-index .cs-card.is-row h2{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.ai-index a.cs-card:hover .c-img,.ai-index a.cs-card:hover .c-img img{transform:none}}
 </style>
+<style>.arc-tools{max-width:1320px;margin:0 auto;padding:6px 32px 0}.arc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:22px 22px 20px;border-radius:10px;background:linear-gradient(180deg,rgba(10,15,12,.62),rgba(10,15,12,.36));box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 1px 0 rgba(242,236,217,.08)}.arc-key{position:relative;display:block;height:58px;text-decoration:none;font:700 17px/1 'Space Grotesk',sans-serif;letter-spacing:.01em;user-select:none;-webkit-tap-highlight-color:transparent}.arc-key[hidden]{display:none}.arc-key .base{position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,#9DB324,#6E7F14);box-shadow:0 14px 28px rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.3)}.arc-key .face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:#0A0F0C;background:linear-gradient(180deg,#F4FF7A,#E8FF3A 42%,#CFE62E);transform:translateY(-6px);box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -3px 4px rgba(110,127,20,.55);transition:transform .09s cubic-bezier(.4,0,.6,1)}.arc-key:hover .face{background:linear-gradient(180deg,#f8ff8f,#E8FF3A 46%,#CFE62E)}.arc-key:active .face{transform:translateY(-1px)}.arc-key:focus-visible{outline:none}.arc-key:focus-visible .face{outline:2px solid #F2ECD9;outline-offset:3px}.arc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}.arc-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:100px;border:1px solid rgba(242,236,217,.3);background:transparent;color:#F2ECD9;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.arc-chip:hover{border-color:#E8FF3A}.arc-chip[aria-pressed=true]{background:#E8FF3A;border-color:#E8FF3A;color:#0A0F0C}.arc-chip .n{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums;opacity:.65}.arc-chip:focus-visible{outline:2px solid #F2ECD9;outline-offset:3px}.arc-quick[aria-pressed=true]{background:#D8F3DC;border-color:#D8F3DC}.arc-count{margin:20px 0 0;min-height:20px;font:600 11px/20px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,217,.6)}.arc-empty{margin:14px 0 0}.arc-empty[hidden]{display:none}.ai-index .cs-card[hidden],.ai-archive-head[hidden]{display:none}html:not(.arc-js) .arc-filter,html:not(.arc-js) .arc-count,html:not(.arc-js) .arc-empty{display:none}@media(max-width:720px){.arc-tools{padding:0 18px}.arc-keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 14px 12px}.arc-key{font-size:15px}.arc-filter{gap:8px}.arc-chip{padding:0 13px;letter-spacing:.1em}}@media(prefers-reduced-motion:reduce){.arc-key .face,.arc-chip{transition:none}}</style>
+<script>document.documentElement.classList.add('arc-js');</script>
 <!-- ais-ticker-head:start -->
 <link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
 <script src="/assets/js/news-ticker.js?v=4" defer></script>
@@ -686,8 +688,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="deck">32 plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href="/case-studies/" style="color:var(--acid)">case studies</a>.</p>
   </div>
 </header>
-<section class="cs-grid ai-index">
-  <a class="cs-card" href="/articles/the-cloud-has-postcodes/">
+<div class="arc-tools" id="arc-tools" data-quick="7" data-featured="6">
+  <nav class="arc-keys" aria-label="Quick jumps">
+    <a class="arc-key" data-jump="latest" data-issue="031" href="/articles/the-cloud-has-postcodes/"><span class="base"></span><span class="face">Latest</span></a>
+    <a class="arc-key" data-jump="start" data-issue="013" href="/articles/ai-made-simple/"><span class="base"></span><span class="face">Start here</span></a>
+    <a class="arc-key" data-jump="shortest" data-issue="002" href="/articles/ai-curious/"><span class="base"></span><span class="face">Shortest read</span></a>
+    <a class="arc-key" data-jump="surprise" href="/articles/" aria-label="Surprise me: open a random issue" hidden><span class="base"></span><span class="face">Surprise me</span></a>
+  </nav>
+  <div class="arc-filter" role="group" aria-label="Filter issues by topic">
+    <button type="button" class="arc-chip" data-topic="all" aria-pressed="true">All <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="practical" aria-pressed="false">Plain English <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="models" aria-pressed="false">New models <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="security" aria-pressed="false">Security and scams <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="work" aria-pressed="false">Work and jobs <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="rules" aria-pressed="false">Rules and safety <span class="n"></span></button>
+    <button type="button" class="arc-chip" data-topic="society" aria-pressed="false">Big picture <span class="n"></span></button>
+    <button type="button" class="arc-chip arc-quick" id="arc-quick" aria-pressed="false">Quick reads <span class="n"></span></button>
+  </div>
+  <p class="arc-count" id="arc-count" role="status" aria-live="polite"></p>
+  <div class="arc-empty" id="arc-empty" hidden><button type="button" class="arc-chip" id="arc-showall">Show all</button></div>
+  <div id="arc-words" hidden>
+    <span data-w="all">Showing all {n} issues</span>
+    <span data-w="topic1">Showing {n} issue in {topic}</span>
+    <span data-w="topicN">Showing {n} issues in {topic}</span>
+    <span data-w="quick1">Showing {n} quick read, 7 minutes or less</span>
+    <span data-w="quickN">Showing {n} quick reads, 7 minutes or less</span>
+    <span data-w="quickTopic1">Showing {n} quick read in {topic}, 7 minutes or less</span>
+    <span data-w="quickTopicN">Showing {n} quick reads in {topic}, 7 minutes or less</span>
+    <span data-w="none">No issues in {topic} yet</span>
+    <span data-w="noneQuick">No quick reads yet</span>
+    <span data-w="noneQuickTopic">No quick reads in {topic} yet</span>
+    <span data-w="more">&middot; {n} more</span>
+  </div>
+</div>
+<section class="cs-grid ai-index" id="arc-grid">
+  <a class="cs-card" data-issue="031" data-topic="society" data-mins="10" href="/articles/the-cloud-has-postcodes/">
     <div class="c-img"><img src="/articles/the-cloud-has-postcodes/the-cloud-has-postcodes_hero.webp" alt="Eye-level view of a dark green Victorian pillar box in a narrow brick street, with fog settled down to the wet cobbles around it and acid-green light glowing from its posting slot." loading="eager"><span class="c-num">Issue 031</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 031</span><span class="dot"></span><span>Big picture</span><span class="muted">10 min read &middot; <time datetime="2026-12-16">16 Dec 2026</time></span></div>
@@ -696,7 +731,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-before-the-gp/">
+  <a class="cs-card" data-issue="030" data-topic="society" data-mins="17" href="/articles/ai-before-the-gp/">
     <div class="c-img"><img src="/articles/ai-before-the-gp/ai-before-the-gp_hero.webp" alt="Seen through the eyes of someone ill in bed at night: hands in jumper sleeves typing on a laptop whose screen is the only light, an acid-green glow falling on a hot water bottle, a box of tissues, a mug of honey and lemon, a thermometer and a strip of paracetamol." loading="eager"><span class="c-num">Issue 030</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 030</span><span class="dot"></span><span>Health</span><span class="muted">17 min read &middot; <time datetime="2026-12-06">6 Dec 2026</time></span></div>
@@ -705,7 +740,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ten-who-ran-ai-2026/">
+  <a class="cs-card" data-issue="029" data-topic="society" data-mins="21" href="/articles/ten-who-ran-ai-2026/">
     <div class="c-img"><img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="An empty boardroom just after a meeting, seen from the end of a long dark table: chairs pushed back at careless angles, one tipped on its side, blank cream place cards, and an open door at the far end spilling acid-green light across the floor." loading="eager"><span class="c-num">Issue 029</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 029</span><span class="dot"></span><span>Review</span><span class="muted">21 min read &middot; <time datetime="2026-11-29">29 Nov 2026</time></span></div>
@@ -714,7 +749,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/let-students-search/">
+  <a class="cs-card" data-issue="028" data-topic="society" data-mins="9" href="/articles/let-students-search/">
     <div class="c-img"><img src="/articles/let-students-search/let-students-search_hero.webp" alt="An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty." loading="lazy"><span class="c-num">Issue 028</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 028</span><span class="dot"></span><span>Education</span><span class="muted">9 min read &middot; <time datetime="2026-11-21">21 Nov 2026</time></span></div>
@@ -723,7 +758,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/who-holds-the-leash/">
+  <a class="cs-card" data-issue="027" data-topic="rules" data-mins="14" href="/articles/who-holds-the-leash/">
     <div class="c-img"><img src="/articles/who-holds-the-leash/who-holds-the-leash_hero.webp" alt="A printed report on a dark desk, most of its lines covered by heavy black bars, one uncovered line catching acid-green lamplight, folded reading glasses resting beside it." loading="lazy"><span class="c-num">Issue 027</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 027</span><span class="dot"></span><span>Frontier &amp; Safety</span><span class="muted">14 min read &middot; <time datetime="2026-11-07">7 Nov 2026</time></span></div>
@@ -732,7 +767,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card" href="/articles/ai-scam-calls/">
+  <a class="cs-card" data-issue="026" data-topic="security" data-mins="15" href="/articles/ai-scam-calls/">
     <div class="c-img"><img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." loading="lazy"><span class="c-num">Issue 026</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 026</span><span class="dot"></span><span>Security</span><span class="muted">15 min read &middot; <time datetime="2026-10-28">28 Oct 2026</time></span></div>
@@ -741,8 +776,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <h2 class="ai-archive-head">The archive <span class="n">&middot; 26 more</span></h2>
-  <a class="cs-card is-row" href="/articles/php2shell-black-october/">
+  <h2 class="ai-archive-head" id="arc-head">The archive <span class="n">&middot; 26 more</span></h2>
+  <a class="cs-card is-row" data-issue="025" data-topic="security" data-mins="17" href="/articles/php2shell-black-october/">
     <div class="c-img"><img src="/articles/php2shell-black-october/php2shell-black-october_hero.webp" alt="A dark green shopfront on an empty street at night. A metal shutter is pulled half down over one window, and beneath it a computer screen and the shop door glow acid green, spilling light onto the wet pavement." loading="lazy"><span class="c-num">Issue 025</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 025</span><span class="dot"></span><span>Security</span><span class="muted">17 min read &middot; <time datetime="2026-10-26">26 Oct 2026</time></span></div>
@@ -751,7 +786,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-got-britain-reading-again/">
+  <a class="cs-card is-row" data-issue="024" data-topic="society" data-mins="8" href="/articles/ai-got-britain-reading-again/">
     <div class="c-img"><img src="/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp" alt="A worn dark-green leather armchair in a dark green room, lit by a single black desk lamp on a side table. Printed pages are heaped on the seat and strewn across the wooden floor, a pair of glasses rests on one arm, a white mug stands on the floor, and one page on the seat glows acid green." loading="lazy"><span class="c-num">Issue 024</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 024</span><span class="dot"></span><span>Work &amp; Attention</span><span class="muted">8 min read &middot; <time datetime="2026-10-12">12 Oct 2026</time></span></div>
@@ -760,7 +795,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/copilot-home-code-autopilot/">
+  <a class="cs-card is-row" data-issue="023" data-topic="practical" data-mins="16" href="/articles/copilot-home-code-autopilot/">
     <div class="c-img"><img src="/articles/copilot-home-code-autopilot/copilot-home-code-autopilot_hero.webp" alt="A garage at night under a single green bulb. A child’s bike with stabilisers and a small helmet stand at the front; behind them a road bike, half covered by a dust sheet, leans against a workbench, with stacked boxes, old tyres and a tool board in the dark." loading="lazy"><span class="c-num">Issue 023</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 023</span><span class="dot"></span><span>AI Made Simple</span><span class="muted">16 min read &middot; <time datetime="2026-09-29">29 Sep 2026</time></span></div>
@@ -769,7 +804,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/grok-4-7-idea-on-a-napkin/">
+  <a class="cs-card is-row" data-issue="022" data-topic="practical" data-mins="8" href="/articles/grok-4-7-idea-on-a-napkin/">
     <div class="c-img"><img src="/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp" alt="A paper napkin on a dark table, with a pencil sketch of a house, a small box and arrows between them. A stub of pencil rests on the napkin. Beside it, a mug of tea, van keys and a folded tape measure, lit by the acid-green glow of a phone screen lying face up." loading="lazy"><span class="c-num">Issue 022</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 022</span><span class="dot"></span><span>AI Made Simple</span><span class="muted">8 min read &middot; <time datetime="2026-09-23">23 Sep 2026</time></span></div>
@@ -778,7 +813,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/look-at-the-receipt/">
+  <a class="cs-card is-row" data-issue="021" data-topic="practical" data-mins="7" href="/articles/look-at-the-receipt/">
     <div class="c-img"><img src="/articles/look-at-the-receipt/look-at-the-receipt_hero.webp" alt="A dark workshop bench. A long paper receipt curls over the edge of the bench with a bar of acid-green light glowing across it, a 35mm film canister standing behind it, and a paper envelope further along in the shadows." loading="lazy"><span class="c-num">Issue 021</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 021</span><span class="dot"></span><span>Plain English AI</span><span class="muted">7 min read &middot; <time datetime="2026-09-19">19 Sep 2026</time></span></div>
@@ -787,7 +822,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-race-endgame-longevity/">
+  <a class="cs-card is-row" data-issue="020" data-topic="rules" data-mins="8" href="/articles/ai-race-endgame-longevity/">
     <div class="c-img"><img src="/articles/ai-race-endgame-longevity/ai-race-endgame-longevity_hero.webp" alt="A long hospital corridor at night, one door open at the far end, an empty wheelchair parked against the wall, a single band of acid-green light falling across the floor tiles." loading="lazy"><span class="c-num">Issue 020</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 020</span><span class="dot"></span><span>AI Safety</span><span class="muted">8 min read &middot; <time datetime="2026-09-10">10 Sep 2026</time></span></div>
@@ -796,7 +831,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/fable-5-1-vs-gpt-6-astra/">
+  <a class="cs-card is-row" data-issue="019" data-topic="models" data-mins="12" href="/articles/fable-5-1-vs-gpt-6-astra/">
     <div class="c-img"><img src="/articles/fable-5-1-vs-gpt-6-astra/fable-5-1-vs-gpt-6-astra_hero.webp" alt="A single sheet of cream paper on a dark desk at night with a wired computer mouse resting on it like a paperweight, acid-green light bleeding from under the mouse into the grain of the paper, an empty chair pushed back behind." loading="lazy"><span class="c-num">Issue 019</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 019</span><span class="dot"></span><span>Frontier</span><span class="muted">12 min read &middot; <time datetime="2026-09-05">5 Sep 2026</time></span></div>
@@ -805,7 +840,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/payroll-into-compute/">
+  <a class="cs-card is-row" data-issue="018" data-topic="work" data-mins="8" href="/articles/payroll-into-compute/">
     <div class="c-img"><img src="/articles/payroll-into-compute/cover.webp" alt="173,568 jobs cut in AI&#x27;s name. Cover image: a battered wooden ladder leaning against a dark green wall in a bare room, its four lowest rungs sawn out, the raw cut ends showing acid green above the skirting board." loading="lazy"><span class="c-num">Issue 018</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 018</span><span class="dot"></span><span>Adoption</span><span class="muted">8 min read &middot; <time datetime="2026-08-18">18 Aug 2026</time></span></div>
@@ -814,7 +849,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-models-v-public-detector-dilemma/">
+  <a class="cs-card is-row" data-issue="017a" data-topic="rules" data-mins="5" href="/articles/ai-models-v-public-detector-dilemma/">
     <div class="c-img"><img src="/articles/ai-models-v-public-detector-dilemma/cover.webp" alt="The Engine Under the Bonnet. Cover image: rows of identical hexagonal bolt heads across a dark engine block, six of them lit acid green from inside their sockets, a knurled socket key resting over the row." loading="lazy"><span class="c-num">Issue 017a</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 017a</span><span class="dot"></span><span>Policy</span><span class="muted">5 min read &middot; <time datetime="2026-08-14">14 Aug 2026</time></span></div>
@@ -823,7 +858,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/claude-text-watermark-debate/">
+  <a class="cs-card is-row" data-issue="017" data-topic="rules" data-mins="10" href="/articles/claude-text-watermark-debate/">
     <div class="c-img"><img src="/articles/claude-text-watermark-debate/cover.webp" alt="Claude now watermarks everything it writes. Cover image: a sheet of cream paper torn in two on a dark desk, the halves pulled apart with acid-green light blooming up from the gap, folded reading glasses resting at the edge." loading="lazy"><span class="c-num">Issue 017</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 017</span><span class="dot"></span><span>Policy</span><span class="muted">10 min read &middot; <time datetime="2026-08-13">13 Aug 2026</time></span></div>
@@ -832,7 +867,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-vs-industrial-revolution/">
+  <a class="cs-card is-row" data-issue="016" data-topic="society" data-mins="8" href="/articles/ai-vs-industrial-revolution/">
     <div class="c-img"><img src="/articles/ai-vs-industrial-revolution/cover.webp" alt="The Victorians out-spent us. Cover image: a shovel standing in a heap of dug earth at dusk beside a rail excavation, one acid-green line of light running along the rail into the dark." loading="lazy"><span class="c-num">Issue 016</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 016</span><span class="dot"></span><span>History</span><span class="muted">8 min read &middot; <time datetime="2026-08-12">12 Aug 2026</time></span></div>
@@ -841,7 +876,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/claude-chats-google/">
+  <a class="cs-card is-row" data-issue="015" data-topic="security" data-mins="8" href="/articles/claude-chats-google/">
     <div class="c-img"><img src="/articles/claude-chats-google/cover.webp" alt="The great Claude &#x27;leak&#x27; was a noticeboard, not a burglary. Cover image: a village noticeboard on a dark country lane at dusk, one cream notice pinned to it under a single acid-green lamp." loading="lazy"><span class="c-num">Issue 015</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 015</span><span class="dot"></span><span>Privacy</span><span class="muted">8 min read &middot; <time datetime="2026-07-30">30 Jul 2026</time></span></div>
@@ -850,7 +885,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/openai-hugging-face-hack/">
+  <a class="cs-card is-row" data-issue="014" data-topic="security" data-mins="8" href="/articles/openai-hugging-face-hack/">
     <div class="c-img"><img src="/articles/openai-hugging-face-hack/cover.webp" alt="OpenAI&#x27;s AI escaped and stole the answers. Cover image: a cream hugging-face emoji fragmenting into acid-lime pixels as it escapes a broken sandbox frame, on a deep forest background, for the OpenAI Hugging Face hack." loading="lazy"><span class="c-num">Issue 014</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 014</span><span class="dot"></span><span>Cybersecurity</span><span class="muted">8 min read &middot; <time datetime="2026-07-23">23 Jul 2026</time></span></div>
@@ -859,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-made-simple/">
+  <a class="cs-card is-row" data-issue="013" data-topic="practical" data-mins="9" data-start href="/articles/ai-made-simple/">
     <div class="c-img"><img src="/articles/ai-made-simple/cover.png" alt="AI made simple. Cover image: an empty AI prompt box with a blinking acid cursor on a deep forest background, for how ordinary people start using AI." loading="lazy"><span class="c-num">Issue 013</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 013</span><span class="dot"></span><span>Practical AI</span><span class="muted">9 min read &middot; <time datetime="2026-07-22">22 Jul 2026</time></span></div>
@@ -868,7 +903,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/kimi-k3-open-vs-frontier/">
+  <a class="cs-card is-row" data-issue="012" data-topic="models" data-mins="9" href="/articles/kimi-k3-open-vs-frontier/">
     <div class="c-img"><img src="/articles/kimi-k3-open-vs-frontier/cover.png" alt="The free one that scared the expensive ones. Cover image: a bright open acid padlock spilling particles of light, beside two dim locked padlocks, for open vs frontier AI models." loading="lazy"><span class="c-num">Issue 012</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 012</span><span class="dot"></span><span>Open Models</span><span class="muted">9 min read &middot; <time datetime="2026-07-19">19 Jul 2026</time></span></div>
@@ -877,7 +912,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/gpt-56-sol-vs-fable-5/">
+  <a class="cs-card is-row" data-issue="011" data-topic="models" data-mins="7" href="/articles/gpt-56-sol-vs-fable-5/">
     <div class="c-img"><img src="/cover-set/cover-011-plain-english.png" alt="The new ChatGPT is half price. Should you care? Cover image: an acid sun with its price tag snipped in half." loading="lazy"><span class="c-num">Issue 011</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 011</span><span class="dot"></span><span>Plain English AI</span><span class="muted">7 min read &middot; <time datetime="2026-07-11">11 Jul 2026</time></span></div>
@@ -886,7 +921,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/fable-5-mythos-5-suspended/">
+  <a class="cs-card is-row" data-issue="010" data-topic="rules" data-mins="9" href="/articles/fable-5-mythos-5-suspended/">
     <div class="c-img"><img src="/cover-set/cover-010-strategy.png" alt="Switched off in three days. Cover image: a glowing acid AI core behind paper cage bars, for the Fable 5 and Mythos 5 suspension." loading="lazy"><span class="c-num">Issue 010</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 010</span><span class="dot"></span><span>Strategy</span><span class="muted">9 min read &middot; <time datetime="2026-06-13">13 Jun 2026</time></span></div>
@@ -895,7 +930,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/009_siri_but_make_it_gemini/">
+  <a class="cs-card is-row" data-issue="009" data-topic="models" data-mins="9" href="/articles/009_siri_but_make_it_gemini/">
     <div class="c-img"><img src="/cover-set/cover-009-strategy.png" alt="Siri, but make it Gemini. Cover image: a phone outline with an acid Gemini spark on screen." loading="lazy"><span class="c-num">Issue 009</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 009</span><span class="dot"></span><span>Strategy</span><span class="muted">9 min read &middot; <time datetime="2026-06-08">8 Jun 2026</time></span></div>
@@ -904,7 +939,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/future-delivery-squad/">
+  <a class="cs-card is-row" data-issue="008" data-topic="work" data-mins="11" href="/articles/future-delivery-squad/">
     <div class="c-img"><img src="/cover-set/cover-008-agentic.png" alt="The Renaissance of the Delivery Squad. Cover image: an acid agent network, one hub linked to five nodes." loading="lazy"><span class="c-num">Issue 008</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 008</span><span class="dot"></span><span>Agentic</span><span class="muted">11 min read &middot; <time datetime="2026-06-02">2 Jun 2026</time></span></div>
@@ -913,7 +948,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/AI-Space-Race/">
+  <a class="cs-card is-row" data-issue="007" data-topic="society" data-mins="9" href="/articles/AI-Space-Race/">
     <div class="c-img"><img src="/cover-set/cover-007-sustainability.png" alt="Mining for the model. Cover image: an acid energy bolt striking a rock, with mineral shards." loading="lazy"><span class="c-num">Issue 007</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 007</span><span class="dot"></span><span>Sustainability</span><span class="muted">9 min read &middot; <time datetime="2026-05-26">26 May 2026</time></span></div>
@@ -922,7 +957,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/slop-or-supper/">
+  <a class="cs-card is-row" data-issue="006" data-topic="society" data-mins="9" href="/articles/slop-or-supper/">
     <div class="c-img"><img src="/cover-set/cover-006-content.png" alt="Slop, or supper? When AI-edited writing stops being slop and starts being yours." loading="lazy"><span class="c-num">Issue 006</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 006</span><span class="dot"></span><span>Content</span><span class="muted">9 min read &middot; <time datetime="2026-05-19">19 May 2026</time></span></div>
@@ -931,7 +966,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/A-British-Prompt/">
+  <a class="cs-card is-row" data-issue="005" data-topic="society" data-mins="5" href="/articles/A-British-Prompt/">
     <div class="c-img"><img src="/cover-set/cover-005-culture.png" alt="A British prompt. The comical etiquette of British professionals prompting AI like apologetic emails." loading="lazy"><span class="c-num">Issue 005</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 005</span><span class="dot"></span><span>Culture</span><span class="muted">5 min read &middot; <time datetime="2026-05-09">9 May 2026</time></span></div>
@@ -940,7 +975,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/vibe-coding-capability/">
+  <a class="cs-card is-row" data-issue="004" data-topic="practical" data-mins="8" href="/articles/vibe-coding-capability/">
     <div class="c-img"><img src="/cover-set/cover-004-vibe-coding.png" alt="Vibe coding capability. Three skill sets collapsed into one prompting loop." loading="lazy"><span class="c-num">Issue 004</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 004</span><span class="dot"></span><span>Vibe coding</span><span class="muted">8 min read &middot; <time datetime="2026-05-06">6 May 2026</time></span></div>
@@ -949,7 +984,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/four-labs-seven-days/">
+  <a class="cs-card is-row" data-issue="003" data-topic="models" data-mins="9" href="/articles/four-labs-seven-days/">
     <div class="c-img"><img src="/cover-set/cover-003-frontier.png" alt="Four labs. Seven days. No clear winner. Cover image: four near-level acid bars in a dead heat." loading="lazy"><span class="c-num">Issue 003</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 003</span><span class="dot"></span><span>Frontier</span><span class="muted">9 min read &middot; <time datetime="2026-04-28">28 Apr 2026</time></span></div>
@@ -958,7 +993,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-curious/">
+  <a class="cs-card is-row" data-issue="002" data-topic="practical" data-mins="4" href="/articles/ai-curious/">
     <div class="c-img"><img src="/cover-set/cover-002-practical-ai.png" alt="AI-curious? This is the bit no one tells you. Cover image: an acid arrow pasting content into a clipboard." loading="lazy"><span class="c-num">Issue 002</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 002</span><span class="dot"></span><span>Practical AI</span><span class="muted">4 min read &middot; <time datetime="2026-04-25">25 Apr 2026</time></span></div>
@@ -967,7 +1002,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="c-cta">Read the article</span>
     </div>
   </a>
-  <a class="cs-card is-row" href="/articles/ai-competency-pyramid/">
+  <a class="cs-card is-row" data-issue="001" data-topic="work" data-mins="7" href="/articles/ai-competency-pyramid/">
     <div class="c-img"><img src="/cover-set/cover-001-adoption.png" alt="The AI Competency Pyramid. Cover showing 20.6m UK workers across 14 levels." loading="lazy"><span class="c-num">Issue 001</span></div>
     <div class="c-body">
       <div class="c-meta"><span>Issue 001</span><span class="dot"></span><span>Adoption</span><span class="muted">7 min read &middot; <time datetime="2026-04-20">20 Apr 2026</time></span></div>
@@ -977,6 +1012,89 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </a>
 </section>
+<script>(function(){
+  var root=document.documentElement,grid=document.getElementById('arc-grid'),tools=document.getElementById('arc-tools');
+  if(!grid||!tools){root.classList.remove('arc-js');return;}
+  var cards=[].slice.call(grid.querySelectorAll('a.cs-card'));
+  try{init();}catch(err){root.classList.remove('arc-js');cards.forEach(function(c){c.hidden=false;});if(window.console&&console.error)console.error(err);}
+  function init(){
+    var W={};[].forEach.call(tools.querySelectorAll('#arc-words [data-w]'),function(e){W[e.getAttribute('data-w')]=e.textContent;});
+    var chips=[].slice.call(tools.querySelectorAll('.arc-chip[data-topic]')),quickBtn=document.getElementById('arc-quick');
+    var countEl=document.getElementById('arc-count'),emptyEl=document.getElementById('arc-empty'),head=document.getElementById('arc-head');
+    var QUICK=parseInt(tools.getAttribute('data-quick'),10),FEATURED=parseInt(tools.getAttribute('data-featured'),10);
+    var NAMES={};chips.forEach(function(c){NAMES[c.getAttribute('data-topic')]=c.firstChild.textContent.replace(/\s+$/,'');});
+    var items=cards.map(function(c){return{card:c,issue:c.getAttribute('data-issue'),topic:c.getAttribute('data-topic'),mins:parseInt(c.getAttribute('data-mins'),10)};});
+    var state={topic:'all',quick:false};
+    chips.forEach(function(c){var t=c.getAttribute('data-topic');
+      c.querySelector('.n').textContent=items.filter(function(it){return t==='all'||it.topic===t;}).length;});
+    quickBtn.querySelector('.n').textContent=items.filter(function(it){return it.mins<=QUICK;}).length;
+    function send(name,params){if(typeof gtag==='function'){try{gtag('event',name,params);}catch(e){}}}
+    function fill(t,k){return String(t||'').replace('{n}',k).replace('{topic}',NAMES[state.topic]||'');}
+    function matches(it){return(state.topic==='all'||it.topic===state.topic)&&(!state.quick||it.mins<=QUICK);}
+    function summary(k){
+      var t=state.topic!=='all';
+      if(!k)return fill(state.quick?(t?W.noneQuickTopic:W.noneQuick):W.none,k);
+      if(state.quick)return fill(t?(k===1?W.quickTopic1:W.quickTopicN):(k===1?W.quick1:W.quickN),k);
+      return fill(t?(k===1?W.topic1:W.topicN):W.all,k);
+    }
+    function writeAddress(){
+      try{var u=new URL(window.location.href);
+        if(state.topic==='all')u.searchParams.delete('topic');else u.searchParams.set('topic',state.topic);
+        if(state.quick)u.searchParams.set('quick','1');else u.searchParams.delete('quick');
+        history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}
+    }
+    function apply(byReader){
+      var k=0,firstRow=null;
+      items.forEach(function(it){
+        var on=matches(it),row=on&&k>=FEATURED;
+        it.card.hidden=!on;it.card.classList.toggle('is-row',row);
+        if(row&&!firstRow)firstRow=it.card;
+        if(on)k++;
+      });
+      if(head){head.hidden=!firstRow;
+        if(firstRow){head.querySelector('.n').textContent=fill(W.more,k-FEATURED);grid.insertBefore(head,firstRow);}}
+      chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-topic')===state.topic));});
+      quickBtn.setAttribute('aria-pressed',String(state.quick));
+      countEl.textContent=summary(k);
+      emptyEl.hidden=k>0;
+      if(byReader){writeAddress();send('catalogue_filter',{topic:state.topic,quick:state.quick?'on':'off',results:k});}
+    }
+    chips.forEach(function(c){c.addEventListener('click',function(){
+      var t=c.getAttribute('data-topic');if(t===state.topic)return;state.topic=t;apply(true);});});
+    quickBtn.addEventListener('click',function(){state.quick=!state.quick;apply(true);});
+    document.getElementById('arc-showall').addEventListener('click',function(){state.topic='all';state.quick=false;apply(true);chips[0].focus();});
+
+    function opened(it,source){send('select_content',{content_type:'article',content_id:'issue'+it.issue,source:source,position:items.indexOf(it)+1,topic:state.topic});}
+    function onOpen(el,fn){el.addEventListener('click',fn);el.addEventListener('auxclick',function(e){if(e.button===1)fn(e);});}
+    function byIssue(id){for(var i=0;i<items.length;i++)if(items[i].issue===id)return items[i];return null;}
+    onOpen(grid,function(e){var a=e.target.closest?e.target.closest('a.cs-card'):null;if(a)opened(items[cards.indexOf(a)],'grid');});
+    ['latest','start','shortest'].forEach(function(name){
+      var k=tools.querySelector('[data-jump="'+name+'"]');if(!k)return;
+      var it=byIssue(k.getAttribute('data-issue'));if(!it)return;
+      var ref=it.card.querySelector('.c-meta span'),h=it.card.querySelector('h2');
+      if(ref&&h)k.setAttribute('aria-label',k.textContent.trim()+': '+ref.textContent.trim()+', '+h.textContent.trim().replace(/\.$/,''));
+      onOpen(k,function(){opened(it,'key_'+name);});});
+
+    // Surprise me: chosen at the press. Never the newest, never the same one twice running.
+    var surprise=tools.querySelector('[data-jump="surprise"]'),LAST='ais-surprise-last',lastIssue=null,pending=null;
+    function getLast(){try{return sessionStorage.getItem(LAST)||lastIssue;}catch(e){return lastIssue;}}
+    function setLast(v){lastIssue=v;try{sessionStorage.setItem(LAST,v);}catch(e){}}
+    function pool(){var last=getLast(),p=items.slice(1).filter(function(it){return it.issue!==last;});return p.length?p:items.slice(1);}
+    function arm(){if(pending)return;var p=pool();pending=p[Math.floor(Math.random()*p.length)];setLast(pending.issue);surprise.href=pending.card.getAttribute('href');}
+    if(surprise&&items.length>1){
+      var first=pool();surprise.href=first[Math.floor(Math.random()*first.length)].card.getAttribute('href');
+      surprise.hidden=false;
+      surprise.addEventListener('pointerdown',arm);
+      surprise.addEventListener('keydown',function(e){if(e.key==='Enter')arm();});
+      onOpen(surprise,function(){arm();var it=pending;pending=null;opened(it,'key_surprise');});
+    }
+
+    try{var q=new URLSearchParams(window.location.search);
+      if(q.get('topic')!=='all'&&NAMES.hasOwnProperty(q.get('topic')))state.topic=q.get('topic');
+      if(q.get('quick')==='1')state.quick=true;}catch(e){}
+    apply(false);
+  }
+})();</script>
 <footer class="brand-footer">
   <div class="footer-inner">
     <div class="ais-fl"><a href="/">ai-sustained.com</a> · <a href="https://aisustained.substack.com" target="_blank" rel="noopener">Substack</a> · <a href="https://www.linkedin.com/in/kevin-clubb" target="_blank" rel="noopener">LinkedIn</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div><div class="ais-fc">AI Sustained · Editorial · 2026</div>

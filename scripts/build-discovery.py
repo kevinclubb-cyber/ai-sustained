@@ -119,6 +119,8 @@ home, cases = read("index.html"), read("case-studies/index.html")
 
 
 def cover(p):
+    if p.get("card"):   # an issue: its card block in search-index.json is the one source
+        return p["card"]["img"], html.unescape(p["card"]["alt"])
     for source in (home, cases):
         m = re.search(
             r'href="' + re.escape(p["url"]) + r'"[^>]*>[\s\S]{0,400}?<img[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]*)"',
@@ -198,8 +200,88 @@ def content_type(q):
     return "case_study" if q["kind"] == "Case study" else "article"
 
 
-# Read time per piece, from the home page cards (articles only).
-MINS = {u: int(m) for m, u in re.findall(r'<a class="card"[^>]*\bdata-mins="(\d+)"[^>]*\bhref="([^"]+)"', home)}
+# ------------------------------------------------------------- issue cards
+# One source for every issue: the "card" block of its record in search-index.json.
+# The home grid (#editorial-grid), the full archive (/articles/), Read next and
+# Keep reading are all written from it, so publishing an issue is one entry.
+# Text in a card block is HTML (entities allowed), written out as it stands.
+TOPICS = {
+    "practical": "Plain English", "models": "New models", "security": "Security and scams",
+    "work": "Work and jobs", "rules": "Rules and safety", "society": "Big picture",
+}
+QUICK_MAX = 7   # minutes: a "quick read" is this long or shorter (the same figure as the home catalogue script)
+issues = [p for p in items if p["kind"] == "Article"]
+for _p in issues:
+    _c = _p.get("card")
+    if not _c:
+        raise SystemExit(f'{_p["url"]}: no "card" block in search-index.json (see CLAUDE.md, "One entry per issue")')
+    _lost = [k for k in ("topic", "label", "kind", "mins", "deck", "img", "alt") if _c.get(k) in (None, "")]
+    if _lost or _c["topic"] not in TOPICS or not re.fullmatch(r"Issue \d{3}[a-z]?", _p["ref"]):
+        raise SystemExit(f'{_p["url"]}: card block needs {_lost or "a known topic and an Issue NNN ref"}')
+    if not os.path.exists(_c["img"].lstrip("/")):
+        raise SystemExit(f'{_p["url"]}: card image {_c["img"]} is not in the repository')
+if len({p["ref"] for p in issues}) != len(issues):
+    raise SystemExit("two issues share an issue number in search-index.json")
+if sum(1 for p in issues if p["card"].get("start")) > 1:
+    raise SystemExit('more than one issue is marked "start": true')
+
+
+def issue_id(p):
+    return p["ref"].replace("Issue ", "")
+
+
+def card_title(p):
+    return p["card"].get("title") or p["title"]
+
+
+def home_card(i, p):
+    c = p["card"]
+    extra = (f' data-spotlight="{c["pick"]}"' if c.get("pick") else "") + (" data-start" if c.get("start") else "")
+    lazy = "" if i < 4 else 'loading="lazy" '
+    return (
+        f'    <a class="card" data-topic="{c["topic"]}" data-type="{c["kind"]}" data-issue="{issue_id(p)}"'
+        f' data-mins="{c["mins"]}"{extra} href="{p["url"]}">\n'
+        f'      <div class="card-image">\n        <img {lazy}src="{c["img"]}" alt="{c["alt"]}" />\n      </div>\n'
+        f'      <div class="card-body">\n        <div class="card-meta">\n'
+        f'          <span>{p["ref"]}</span>\n          <span class="dot"></span>\n'
+        f'          <span>{c["label"]}</span>\n          <span class="dot"></span>\n'
+        f'          <span class="muted">{c["mins"]} min read &middot; {nice_date(p["date"])}</span>\n'
+        f'        </div>\n        <h3 class="card-title">{card_title(p)}</h3>\n'
+        f'        <p class="card-deck">{c["deck"]}</p>\n        <span class="card-cta">Read</span>\n'
+        f'      </div>\n    </a>'
+    )
+
+
+def inventory(markup, tag):
+    """What a built list of issue links holds, read back from the markup: used to prove nothing was lost."""
+    out = []
+    for attrs in re.findall(r'<a class="' + tag + r'[^"]*"([^>]*)>', markup):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
+        out.append((a.get("href"), a.get("data-issue"), a.get("data-topic"), a.get("data-mins"),
+                    a.get("data-spotlight"), bool(re.search(r"\sdata-start(?=\s|$)", attrs))))
+    return out
+
+
+EXPECTED = [
+    (p["url"], issue_id(p), p["card"]["topic"], str(p["card"]["mins"]),
+     str(p["card"]["pick"]) if p["card"].get("pick") else None, bool(p["card"].get("start")))
+    for p in issues
+]
+if "/^(" + "|".join(TOPICS) + ")$/" not in home:
+    raise SystemExit("index.html: the ais-legacy-filter topic list does not match TOPICS in build-discovery.py")
+GRID = re.compile(r'(<section class="grid" id="editorial-grid">\n)([\s\S]*?)(\n  </section>)')
+_m = GRID.search(home)
+if not _m:
+    raise SystemExit("index.html: #editorial-grid not found")
+_grid = "\n".join(home_card(i, p) for i, p in enumerate(issues))
+if inventory(_grid, "card") != EXPECTED:
+    raise SystemExit("home grid: the built cards do not match the issue records")
+if write("index.html", home[: _m.start(2)] + _grid + home[_m.end(2):]):
+    print("   index.html (issue cards)")
+home = read("index.html")
+
+# Read time per piece (articles only).
+MINS = {p["url"]: p["card"]["mins"] for p in issues}
 
 
 def slab_links(text):
@@ -714,23 +796,21 @@ listing = {
         ],
     },
 }
-# Topic label and read time per issue, from the home page cards (same wording as the home catalogue).
-HOME_META = {}
-for _m, _u, _lab in re.findall(
-        r'<a class="card"[^>]*\bdata-mins="(\d+)"[^>]*\bhref="([^"]+)"[^>]*>[\s\S]*?<div class="card-meta">\s*'
-        r'<span>[^<]*</span>\s*<span class="dot"></span>\s*<span>([^<]*)</span>', home):
-    HOME_META[_u] = (int(_m), _lab.strip())
+# Topic label and read time per issue (same wording as the home catalogue).
+HOME_META = {p["url"]: (p["card"]["mins"], html.unescape(p["card"]["label"])) for p in issues}
 
 FEATURED = 6   # newest issues as full cards; the rest are compact archive rows (matches the home catalogue)
 
 
 def article_card(i, p):
-    mins, label = HOME_META.get(p["url"], (None, ""))
+    c = p["card"]
+    mins, label = c["mins"], html.unescape(c["label"])
     top = f'<span>{esc(p["ref"])}</span>' + (f'<span class="dot"></span><span>{esc(label)}</span>' if label else "")
     when = (f"{mins} min read &middot; " if mins else "") + f'<time datetime="{p["date"]}">{nice_date(p["date"])}</time>'
     row = i >= FEATURED
+    data = f' data-issue="{issue_id(p)}" data-topic="{c["topic"]}" data-mins="{mins}"' + (" data-start" if c.get("start") else "")
     return (
-        f'  <a class="cs-card{" is-row" if row else ""}" href="{p["url"]}">\n'
+        f'  <a class="cs-card{" is-row" if row else ""}"{data} href="{p["url"]}">\n'
         + (
             f'    <div class="c-img"><img src="{p["cover"]}" alt="{esc(p["alt"])}" loading="{"eager" if i < 3 else "lazy"}">'
             f'<span class="c-num">{esc(p["ref"])}</span></div>\n'
@@ -743,12 +823,191 @@ def article_card(i, p):
     )
 
 
+if [p["url"] for p in articles] != [p["url"] for p in issues]:
+    raise SystemExit("archive: the article list and the issue records differ")
 cards = "\n".join(article_card(i, p) for i, p in enumerate(articles[:FEATURED]))
 if len(articles) > FEATURED:
     cards += (
-        f'\n  <h2 class="ai-archive-head">The archive <span class="n">&middot; {len(articles) - FEATURED} more</span></h2>\n'
+        f'\n  <h2 class="ai-archive-head" id="arc-head">The archive <span class="n">&middot; {len(articles) - FEATURED} more</span></h2>\n'
         + "\n".join(article_card(i, p) for i, p in enumerate(articles) if i >= FEATURED)
     )
+if [x[:4] + (None, x[5]) for x in inventory(cards, "cs-card")] != [x[:4] + (None, x[5]) for x in EXPECTED]:
+    raise SystemExit("archive: the built list does not match the issue records")
+
+# The archive's own controls: quick jumps, topic chips and Quick reads, moved here from the home page
+# (19 Dec 2026). Every issue link is in the page as built. The three fixed jumps are ordinary links, so
+# they work with scripts off; the chips, the count and Surprise me need the script, so they only show
+# once it runs (html.arc-js). Counts come from the issue records.
+_start = next((p for p in articles if p["card"].get("start")), None)
+_short = min(articles, key=lambda p: p["card"]["mins"])   # the newest of the shortest
+
+
+def arc_key(name, label, p):
+    if not p:
+        return ""
+    return (
+        f'    <a class="arc-key" data-jump="{name}" data-issue="{issue_id(p)}" href="{p["url"]}">'
+        f'<span class="base"></span><span class="face">{label}</span></a>\n'
+    )
+
+
+def arc_chip(topic, label):
+    # the count is written by the script (the chips only show once it runs), so the wording never changes with it
+    return (
+        f'    <button type="button" class="arc-chip" data-topic="{topic}" aria-pressed="{"true" if topic == "all" else "false"}">'
+        f'{label} <span class="n"></span></button>\n'
+    )
+
+
+ARC_TOOLS = (
+    f'<div class="arc-tools" id="arc-tools" data-quick="{QUICK_MAX}" data-featured="{FEATURED}">\n'
+    '  <nav class="arc-keys" aria-label="Quick jumps">\n'
+    + arc_key("latest", "Latest", articles[0])
+    + arc_key("start", "Start here", _start)
+    + arc_key("shortest", "Shortest read", _short)
+    + '    <a class="arc-key" data-jump="surprise" href="/articles/" aria-label="Surprise me: open a random issue" hidden>'
+    '<span class="base"></span><span class="face">Surprise me</span></a>\n'
+    "  </nav>\n"
+    '  <div class="arc-filter" role="group" aria-label="Filter issues by topic">\n'
+    + arc_chip("all", "All")
+    + "".join(arc_chip(t, lab) for t, lab in TOPICS.items())
+    + '    <button type="button" class="arc-chip arc-quick" id="arc-quick" aria-pressed="false">Quick reads <span class="n"></span></button>\n'
+    "  </div>\n"
+    '  <p class="arc-count" id="arc-count" role="status" aria-live="polite"></p>\n'
+    '  <div class="arc-empty" id="arc-empty" hidden><button type="button" class="arc-chip" id="arc-showall">Show all</button></div>\n'
+    # the sentences the script writes, kept as page text so a translation can change the word order
+    '  <div id="arc-words" hidden>\n'
+    '    <span data-w="all">Showing all {n} issues</span>\n'
+    '    <span data-w="topic1">Showing {n} issue in {topic}</span>\n'
+    '    <span data-w="topicN">Showing {n} issues in {topic}</span>\n'
+    f'    <span data-w="quick1">Showing {{n}} quick read, {QUICK_MAX} minutes or less</span>\n'
+    f'    <span data-w="quickN">Showing {{n}} quick reads, {QUICK_MAX} minutes or less</span>\n'
+    f'    <span data-w="quickTopic1">Showing {{n}} quick read in {{topic}}, {QUICK_MAX} minutes or less</span>\n'
+    f'    <span data-w="quickTopicN">Showing {{n}} quick reads in {{topic}}, {QUICK_MAX} minutes or less</span>\n'
+    '    <span data-w="none">No issues in {topic} yet</span>\n'
+    '    <span data-w="noneQuick">No quick reads yet</span>\n'
+    '    <span data-w="noneQuickTopic">No quick reads in {topic} yet</span>\n'
+    '    <span data-w="more">&middot; {n} more</span>\n'
+    "  </div>\n</div>"
+)
+ARC_CSS = (
+    ".arc-tools{max-width:1320px;margin:0 auto;padding:6px 32px 0}"
+    ".arc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:22px 22px 20px;border-radius:10px;"
+    "background:linear-gradient(180deg,rgba(10,15,12,.62),rgba(10,15,12,.36));box-shadow:inset 0 3px 8px rgba(0,0,0,.45),0 1px 0 rgba(242,236,217,.08)}"
+    ".arc-key{position:relative;display:block;height:58px;text-decoration:none;font:700 17px/1 'Space Grotesk',sans-serif;letter-spacing:.01em;"
+    "user-select:none;-webkit-tap-highlight-color:transparent}"
+    ".arc-key[hidden]{display:none}"
+    ".arc-key .base{position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,#9DB324,#6E7F14);"
+    "box-shadow:0 14px 28px rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.3)}"
+    ".arc-key .face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;"
+    "padding:0 8px;color:#0A0F0C;background:linear-gradient(180deg,#F4FF7A,#E8FF3A 42%,#CFE62E);transform:translateY(-6px);"
+    "box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -3px 4px rgba(110,127,20,.55);transition:transform .09s cubic-bezier(.4,0,.6,1)}"
+    ".arc-key:hover .face{background:linear-gradient(180deg,#f8ff8f,#E8FF3A 46%,#CFE62E)}"
+    ".arc-key:active .face{transform:translateY(-1px)}"
+    ".arc-key:focus-visible{outline:none}.arc-key:focus-visible .face{outline:2px solid #F2ECD9;outline-offset:3px}"
+    ".arc-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}"
+    ".arc-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:100px;border:1px solid rgba(242,236,217,.3);"
+    "background:transparent;color:#F2ECD9;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;"
+    "transition:background .15s,border-color .15s,color .15s}"
+    ".arc-chip:hover{border-color:#E8FF3A}"
+    ".arc-chip[aria-pressed=true]{background:#E8FF3A;border-color:#E8FF3A;color:#0A0F0C}"
+    ".arc-chip .n{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums;opacity:.65}"
+    ".arc-chip:focus-visible{outline:2px solid #F2ECD9;outline-offset:3px}"
+    ".arc-quick[aria-pressed=true]{background:#D8F3DC;border-color:#D8F3DC}"
+    ".arc-count{margin:20px 0 0;min-height:20px;font:600 11px/20px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,217,.6)}"
+    ".arc-empty{margin:14px 0 0}.arc-empty[hidden]{display:none}"
+    ".ai-index .cs-card[hidden],.ai-archive-head[hidden]{display:none}"
+    "html:not(.arc-js) .arc-filter,html:not(.arc-js) .arc-count,html:not(.arc-js) .arc-empty{display:none}"
+    "@media(max-width:720px){.arc-tools{padding:0 18px}.arc-keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 14px 12px}"
+    ".arc-key{font-size:15px}.arc-filter{gap:8px}.arc-chip{padding:0 13px;letter-spacing:.1em}}"
+    "@media(prefers-reduced-motion:reduce){.arc-key .face,.arc-chip{transition:none}}"
+)
+# Filters the list that is already in the page. The address carries the view (?topic=security&quick=1),
+# other parameters are kept, and it is replaced, never added to, so Back leaves the archive in one step.
+# Events are the home catalogue's own (catalogue_filter, select_content): no new names or fields.
+ARC_JS = r"""(function(){
+  var root=document.documentElement,grid=document.getElementById('arc-grid'),tools=document.getElementById('arc-tools');
+  if(!grid||!tools){root.classList.remove('arc-js');return;}
+  var cards=[].slice.call(grid.querySelectorAll('a.cs-card'));
+  try{init();}catch(err){root.classList.remove('arc-js');cards.forEach(function(c){c.hidden=false;});if(window.console&&console.error)console.error(err);}
+  function init(){
+    var W={};[].forEach.call(tools.querySelectorAll('#arc-words [data-w]'),function(e){W[e.getAttribute('data-w')]=e.textContent;});
+    var chips=[].slice.call(tools.querySelectorAll('.arc-chip[data-topic]')),quickBtn=document.getElementById('arc-quick');
+    var countEl=document.getElementById('arc-count'),emptyEl=document.getElementById('arc-empty'),head=document.getElementById('arc-head');
+    var QUICK=parseInt(tools.getAttribute('data-quick'),10),FEATURED=parseInt(tools.getAttribute('data-featured'),10);
+    var NAMES={};chips.forEach(function(c){NAMES[c.getAttribute('data-topic')]=c.firstChild.textContent.replace(/\s+$/,'');});
+    var items=cards.map(function(c){return{card:c,issue:c.getAttribute('data-issue'),topic:c.getAttribute('data-topic'),mins:parseInt(c.getAttribute('data-mins'),10)};});
+    var state={topic:'all',quick:false};
+    chips.forEach(function(c){var t=c.getAttribute('data-topic');
+      c.querySelector('.n').textContent=items.filter(function(it){return t==='all'||it.topic===t;}).length;});
+    quickBtn.querySelector('.n').textContent=items.filter(function(it){return it.mins<=QUICK;}).length;
+    function send(name,params){if(typeof gtag==='function'){try{gtag('event',name,params);}catch(e){}}}
+    function fill(t,k){return String(t||'').replace('{n}',k).replace('{topic}',NAMES[state.topic]||'');}
+    function matches(it){return(state.topic==='all'||it.topic===state.topic)&&(!state.quick||it.mins<=QUICK);}
+    function summary(k){
+      var t=state.topic!=='all';
+      if(!k)return fill(state.quick?(t?W.noneQuickTopic:W.noneQuick):W.none,k);
+      if(state.quick)return fill(t?(k===1?W.quickTopic1:W.quickTopicN):(k===1?W.quick1:W.quickN),k);
+      return fill(t?(k===1?W.topic1:W.topicN):W.all,k);
+    }
+    function writeAddress(){
+      try{var u=new URL(window.location.href);
+        if(state.topic==='all')u.searchParams.delete('topic');else u.searchParams.set('topic',state.topic);
+        if(state.quick)u.searchParams.set('quick','1');else u.searchParams.delete('quick');
+        history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}
+    }
+    function apply(byReader){
+      var k=0,firstRow=null;
+      items.forEach(function(it){
+        var on=matches(it),row=on&&k>=FEATURED;
+        it.card.hidden=!on;it.card.classList.toggle('is-row',row);
+        if(row&&!firstRow)firstRow=it.card;
+        if(on)k++;
+      });
+      if(head){head.hidden=!firstRow;
+        if(firstRow){head.querySelector('.n').textContent=fill(W.more,k-FEATURED);grid.insertBefore(head,firstRow);}}
+      chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-topic')===state.topic));});
+      quickBtn.setAttribute('aria-pressed',String(state.quick));
+      countEl.textContent=summary(k);
+      emptyEl.hidden=k>0;
+      if(byReader){writeAddress();send('catalogue_filter',{topic:state.topic,quick:state.quick?'on':'off',results:k});}
+    }
+    chips.forEach(function(c){c.addEventListener('click',function(){
+      var t=c.getAttribute('data-topic');if(t===state.topic)return;state.topic=t;apply(true);});});
+    quickBtn.addEventListener('click',function(){state.quick=!state.quick;apply(true);});
+    document.getElementById('arc-showall').addEventListener('click',function(){state.topic='all';state.quick=false;apply(true);chips[0].focus();});
+
+    function opened(it,source){send('select_content',{content_type:'article',content_id:'issue'+it.issue,source:source,position:items.indexOf(it)+1,topic:state.topic});}
+    function onOpen(el,fn){el.addEventListener('click',fn);el.addEventListener('auxclick',function(e){if(e.button===1)fn(e);});}
+    function byIssue(id){for(var i=0;i<items.length;i++)if(items[i].issue===id)return items[i];return null;}
+    onOpen(grid,function(e){var a=e.target.closest?e.target.closest('a.cs-card'):null;if(a)opened(items[cards.indexOf(a)],'grid');});
+    ['latest','start','shortest'].forEach(function(name){
+      var k=tools.querySelector('[data-jump="'+name+'"]');if(!k)return;
+      var it=byIssue(k.getAttribute('data-issue'));if(!it)return;
+      var ref=it.card.querySelector('.c-meta span'),h=it.card.querySelector('h2');
+      if(ref&&h)k.setAttribute('aria-label',k.textContent.trim()+': '+ref.textContent.trim()+', '+h.textContent.trim().replace(/\.$/,''));
+      onOpen(k,function(){opened(it,'key_'+name);});});
+
+    // Surprise me: chosen at the press. Never the newest, never the same one twice running.
+    var surprise=tools.querySelector('[data-jump="surprise"]'),LAST='ais-surprise-last',lastIssue=null,pending=null;
+    function getLast(){try{return sessionStorage.getItem(LAST)||lastIssue;}catch(e){return lastIssue;}}
+    function setLast(v){lastIssue=v;try{sessionStorage.setItem(LAST,v);}catch(e){}}
+    function pool(){var last=getLast(),p=items.slice(1).filter(function(it){return it.issue!==last;});return p.length?p:items.slice(1);}
+    function arm(){if(pending)return;var p=pool();pending=p[Math.floor(Math.random()*p.length)];setLast(pending.issue);surprise.href=pending.card.getAttribute('href');}
+    if(surprise&&items.length>1){
+      var first=pool();surprise.href=first[Math.floor(Math.random()*first.length)].card.getAttribute('href');
+      surprise.hidden=false;
+      surprise.addEventListener('pointerdown',arm);
+      surprise.addEventListener('keydown',function(e){if(e.key==='Enter')arm();});
+      onOpen(surprise,function(){arm();var it=pending;pending=null;opened(it,'key_surprise');});
+    }
+
+    try{var q=new URLSearchParams(window.location.search);
+      if(q.get('topic')!=='all'&&NAMES.hasOwnProperty(q.get('topic')))state.topic=q.get('topic');
+      if(q.get('quick')==='1')state.quick=true;}catch(e){}
+    apply(false);
+  }
+})();"""
 
 # Frameless cards like the home catalogue (30 Nov 2026): the cover is the frame, text sits on the field.
 AI_INDEX_CSS = """<style>
@@ -819,6 +1078,8 @@ page = f"""<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 {style}
 {AI_INDEX_CSS}
+<style>{ARC_CSS}</style>
+<script>document.documentElement.classList.add('arc-js');</script>
 </head>
 {topbar}
 <header class="hero all-articles">
@@ -829,9 +1090,11 @@ page = f"""<!DOCTYPE html>
     <p class="deck">{len(articles)} plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href="/case-studies/" style="color:var(--acid)">case studies</a>.</p>
   </div>
 </header>
-<section class="cs-grid ai-index">
+{ARC_TOOLS}
+<section class="cs-grid ai-index" id="arc-grid">
 {cards}
 </section>
+<script>{ARC_JS}</script>
 {tail}"""
 if write("articles/index.html", ticker.ensure_ticker(ensure_ga_guard(page))):
     changed.append("articles/index.html")

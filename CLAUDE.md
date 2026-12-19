@@ -71,13 +71,13 @@ resource/ docs/ privacy/                  _headers         Cloudflare headers
 llms.txt  robots.txt  sitemap.xml
 ```
 
-Adding an article: create `articles/<slug>/`, add `index.html` + optimised cover, add a card to `index.html` **as the first child of `#editorial-grid`** (newest first; nothing else moves, see "Home page catalogue" below), add an entry to `search-index.json`, run `python3 -I scripts/build-discovery.py` (it adds the sitemap entry, feed item, articles index card and related links) (site search reads it; Issue 022 and Case study 007 were missed and back-filled on 29 Sep 2026) and, if it is worth surfacing to crawlers, a line in `llms.txt`. `README.md` tells you to do this through the GitHub web UI — **ignore that**, it predates the local clone. Work locally and push.
+Adding an article (changed 19 Dec 2026, see "One entry per issue" at the foot): create `articles/<slug>/`, add `index.html` + optimised cover, add **one entry with a `card` block** to `search-index.json` (the home card and the archive link are built from it: never hand-write a card in `#editorial-grid`), run `python3 -I scripts/build-discovery.py` (it adds the sitemap entry, feed item, articles index card and related links) (site search reads it; Issue 022 and Case study 007 were missed and back-filled on 29 Sep 2026) and, if it is worth surfacing to crawlers, a line in `llms.txt`. `README.md` tells you to do this through the GitHub web UI — **ignore that**, it predates the local clone. Work locally and push.
 
 ## Home page catalogue (added 26 Nov 2026)
 
 The grid in `index.html` runs **newest first**: Issue 028 is the first card, Issue 001 the last, 017a sits between 018 and 017. Everything above the grid is built from the cards at run time, so **publishing stays one edit**.
 
-**Publishing rule:** a new card goes in as the **first child of `<section class="grid" id="editorial-grid">`**. Nothing else moves. No card carries `featured`; the wide first card is styled by position (`:first-child`, desktop, only when script is off). The first three card images load eagerly; give every other card image `loading="lazy"` (so: add it to the card that drops to fourth place).
+**Publishing rule (superseded 19 Dec 2026: the cards inside `#editorial-grid` are now generated, see "One entry per issue"; the attributes and behaviour below still describe what is built).** A new card went in as the **first child of `<section class="grid" id="editorial-grid">`**. Nothing else moves. No card carries `featured`; the wide first card is styled by position (`:first-child`, desktop, only when script is off). The first three card images load eagerly; give every other card image `loading="lazy"` (so: add it to the card that drops to fourth place).
 
 **Card attributes** (every card has all of these):
 
@@ -92,7 +92,7 @@ The grid in `index.html` runs **newest first**: Issue 028 is the first card, Iss
 
 Topic values and chip labels: `practical` Plain English · `models` New models · `security` Security and scams · `work` Work and jobs · `rules` Rules and safety · `society` Big picture. Adding a topic means a new chip button in `.cat-filter` and an entry in the script's `TOPICS` map.
 
-**Changing the picks:** move the `data-spotlight="n"` attributes (and `data-start`) to other cards. Picks on 26 Nov 2026: 1 = 021, 2 = 025, 3 = 027, 4 = 024; Start here = 013. If the newest card ever carries `data-spotlight`, it is skipped (it is slide 1 already).
+**Changing the picks:** since 19 Dec 2026 set `"pick": n` (and `"start": true`) in the issues' `card` blocks in `search-index.json` and run the build; before that you moved the `data-spotlight="n"` attributes (and `data-start`) to other cards. Picks on 26 Nov 2026: 1 = 021, 2 = 025, 3 = 027, 4 = 024; Start here = 013. If the newest card ever carries `data-spotlight`, it is skipped (it is slide 1 already).
 
 **What is where in `index.html`:** a one-line `cat-js` class script in `<head>` (lets CSS reserve the spotlight's space before the script runs, and hide the catalogue with script off); the `CATALOGUE` style + markup block straight after the `#editorial` header (spotlight shell, the four quick-jump `.btn-key`s, chips, result count); and the `CATALOGUE SCRIPT` just **before** the house-buttons script, so the key-press handler there binds every key the catalogue creates. If the catalogue script throws, it removes `cat-js` and the page falls back to the plain grid.
 
@@ -322,3 +322,32 @@ Two pieces of the site's own coverage can be joined by hand. One record in `cont
 - **Games.** `"allowGame": true` adds one small neutral line linking the Daily block on the home page. It never names a game or an edition, so it cannot give away a puzzle. Leave it off for death, harm, safety incidents and other sensitive coverage.
 - **Spanish.** Labels go in the record's `"es"` block. A target with a Spanish page is linked and titled in Spanish; one without is linked in English and marked "(en inglés)". The block's words are not i18n units, so adding or changing a record needs no `i18n.py extract`.
 - **No new tracking.** The block carries no analytics attributes and stores nothing.
+
+## One entry per issue, and the archive's own controls (added 19 Dec 2026)
+
+**One source.** Every issue is one record in `search-index.json`, and its `card` block holds what used to be typed into the home page card. `build-discovery.py` writes the home grid (`#editorial-grid`), the full archive (`/articles/`), Read next and Keep reading from it. To publish an issue: add the record, run the build sequence (news, discovery, i18n). Nothing else.
+
+```json
+"card": {
+  "topic": "security",              one of practical, models, security, work, rules, society: the filter category
+  "label": "Security",              the words shown on the card: free text, separate from the category
+  "kind": "news",                   news or letter (data-type)
+  "mins": 15,                       read time; 7 or less is a Quick read
+  "title": "...",                   only when the card title differs from the record's title
+  "deck": "...",                    the card's own standfirst (the record's summary is the search and archive text)
+  "img": "/articles/<slug>/<slug>_hero.webp",
+  "alt": "...",
+  "pick": 2,                        optional: editor's pick 1 to 4 (the home spotlight)
+  "start": true                     optional, one issue only: the Start here key
+}
+```
+
+Text in a card block is HTML and is written out as it stands, so write `&amp;` for an ampersand. The issue number comes from `ref` ("Issue 017a" gives `017a`); order is by `date`, newest first. Paths keep their letter case (`/articles/AI-Space-Race/`).
+
+**What stops the build:** an article with no card block, a missing field, an unknown topic, a card image that is not in the repository, two issues with one number, two Start here flags, or a built list that does not read back the same as the records. `python3 -I scripts/catalogue-check.py <git ref>` compares every card and archive link with an earlier commit (address, order, issue number, topic, minutes, pick, start flag, label, title, deck, cover) and exits 1 on any difference: run it before and after changing how cards are built. On 19 Dec 2026 it showed no differences for all 32 issues across the move.
+
+**The archive (`/articles/`, generated; Spanish copy by i18n).** It now carries the jump keys (Latest, Start here, Shortest read, Surprise me), the topic chips and Quick reads, with counts and the "Showing…" line. Every issue link is in the page as built. Latest, Start here and Shortest read are ordinary links chosen at build time. The chips, the count and Surprise me need the script, so they only show once it runs (`html.arc-js`); with scripts off the reader sees all 32 links and three working keys, no dead controls. The view is in the address (`/articles/?topic=security&quick=1`), other parameters are kept, and the address is replaced, never added to. The sentences the script writes sit in `#arc-words` as page text so a translation can change the word order; the counts are written by the script so those units never go stale. Events are the home catalogue's own (`catalogue_filter`, `select_content`), and Surprise me reuses the existing `ais-surprise-last` session key.
+
+**Old shared links.** `/?topic=security`, `/?topic=security&quick=1&src=issue031` and `/?quick=1` (and the same under `/es/`) open the same view on the archive: one same-origin `location.replace` at the very top of the home page head (`ais-legacy-filter`), before analytics, keeping other parameters. An unknown topic is left alone. The home anchors (`#editorial`, `#daily`, `#subscribe`, `#about`) and the Breaking hash filter (`/news/#topic=…`) are untouched. The topic list lives in three places that the build checks against each other: `TOPICS` in `build-discovery.py`, the `ais-legacy-filter` line and the home catalogue script.
+
+The home page still shows every issue and its own filter until the homepage patch.

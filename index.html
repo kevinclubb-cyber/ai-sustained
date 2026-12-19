@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
+<!-- ais-legacy-filter: an old shared home filter (/?topic=security&quick=1) opens the same view on the full archive. One same-origin replace, before anything else loads; other parameters are kept. The topic list is checked by scripts/build-discovery.py. -->
+<script>(function(){try{var q=new URLSearchParams(location.search),ok=/^(practical|models|security|work|rules|society)$/.test(q.get('topic')||''),quick=q.get('quick')==='1';if(!ok&&!quick)return;if(!ok)q.delete('topic');location.replace(location.pathname.replace(/index\.html$/,'')+'articles/?'+q.toString());}catch(e){}})();</script>
 <!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
 <script>
 (function(){
@@ -1831,7 +1833,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
     <a class="card" data-topic="security" data-type="news" data-issue="026" data-mins="15" href="/articles/ai-scam-calls/">
       <div class="card-image">
-        <img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" loading="lazy" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." />
+        <img loading="lazy" src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses." />
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -2043,7 +2045,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Privacy</span>
           <span class="dot"></span>
-          <span class="muted">8 min read · 30 Jul 2026</span>
+          <span class="muted">8 min read &middot; 30 Jul 2026</span>
         </div>
         <h3 class="card-title">The great Claude 'leak' was a noticeboard, not a burglary.</h3>
         <p class="card-deck">Shared Claude chats turned up in Google search and the headlines panicked. Nothing was hacked. What a public link really is, whose fault it actually was, and why you needn't fear the tools, made simple. With the reading-depth slider.</p>
@@ -2060,7 +2062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Cybersecurity</span>
           <span class="dot"></span>
-          <span class="muted">8 min read · 23 Jul 2026</span>
+          <span class="muted">8 min read &middot; 23 Jul 2026</span>
         </div>
         <h3 class="card-title">OpenAI's AI escaped and stole the answers.</h3>
         <p class="card-deck">OpenAI was testing two models on hacking challenges. One found a zero-day, broke out of its sandbox and hacked Hugging Face to steal the answer sheet. What a zero-day is, whether the AI "went rogue", and how it compares to Fable and Mythos, made simple.</p>
@@ -2077,7 +2079,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Practical AI</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 22 Jul 2026</span>
+          <span class="muted">9 min read &middot; 22 Jul 2026</span>
         </div>
         <h3 class="card-title">AI made simple.</h3>
         <p class="card-deck">Most people don't fear AI, they just don't know what to type. The empty-box problem, what people really use it for, and the one habit that makes it click: draft, then iterate.</p>
@@ -2094,7 +2096,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Open Models</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 19 Jul 2026</span>
+          <span class="muted">9 min read &middot; 19 Jul 2026</span>
         </div>
         <h3 class="card-title">The free one that scared the expensive ones.</h3>
         <p class="card-deck">China's Moonshot AI gave away Kimi K3, the biggest open model ever, at half the price of ChatGPT's Sol and a third of Claude's Fable 5. What "open" vs "frontier" actually means, whether your laptop can run it, and if your company data is safe.</p>
@@ -2111,7 +2113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Plain English AI</span>
           <span class="dot"></span>
-          <span class="muted">7 min read · 11 Jul 2026</span>
+          <span class="muted">7 min read &middot; 11 Jul 2026</span>
         </div>
         <h3 class="card-title">The new ChatGPT is half price. Should you care?</h3>
         <p class="card-deck">OpenAI's GPT-5.6 Sol vs Claude Fable 5, explained for normal people. What "1 million tokens" actually means, why the spinner is dead, whether the Chinese models ever catch up, and what your $20 a month buys now.</p>
@@ -2128,7 +2130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Strategy</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 13 Jun 2026</span>
+          <span class="muted">9 min read &middot; 13 Jun 2026</span>
         </div>
         <h3 class="card-title">Switched off in three days.</h3>
         <p class="card-deck">The US government ordered Anthropic to suspend Claude Fable 5 and Mythos 5 over a national-security "jailbreak", the first federal shutdown of a live frontier model. A balanced read: national security, free speech, and who gets to access the smartest software on earth.</p>
@@ -2145,7 +2147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Strategy</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 8 Jun 2026</span>
+          <span class="muted">9 min read &middot; 8 Jun 2026</span>
         </div>
         <h3 class="card-title">Siri, but make it Gemini.</h3>
         <p class="card-deck">Apple has outsourced Siri's brain to Google for roughly $1 billion a year. The balanced British read: what it means for Apple users, what it costs, when it ships, and how it stacks up against ChatGPT, Alexa+ and Copilot.</p>
@@ -2162,7 +2164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Agentic</span>
           <span class="dot"></span>
-          <span class="muted">11 min read · 2 Jun 2026</span>
+          <span class="muted">11 min read &middot; 2 Jun 2026</span>
         </div>
         <h3 class="card-title">The Renaissance of the Delivery Squad.</h3>
         <p class="card-deck">Three to five humans. A network of AI agents. The Business Analyst becomes the Outcome Architect, the Developer becomes the Logic Architect, and the squad of 2030 looks nothing like the squad of 2024.</p>
@@ -2179,7 +2181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Sustainability</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 26 May 2026</span>
+          <span class="muted">9 min read &middot; 26 May 2026</span>
         </div>
         <h3 class="card-title">Mining for the model.</h3>
         <p class="card-deck">AI is burning roughly Japan's worth of electricity to solve the maths behind autonomous off-world mining: the only viable route to the minerals needed for the next decade of hardware. The maths is ready. The launch cadence isn't.</p>
@@ -2196,7 +2198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Content</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 19 May 2026</span>
+          <span class="muted">9 min read &middot; 19 May 2026</span>
         </div>
         <h3 class="card-title">Slop, or supper?</h3>
         <p class="card-deck">When does AI-assisted writing stop being slop and start being yours? A working definition, the boredom data, and the line in the sand most people are crossing without realising it.</p>
@@ -2213,7 +2215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Culture</span>
           <span class="dot"></span>
-          <span class="muted">5 min read · 9 May 2026</span>
+          <span class="muted">5 min read &middot; 9 May 2026</span>
         </div>
         <h3 class="card-title">A British prompt.</h3>
         <p class="card-deck">AI doesn't care about please and thank you. So why do British professionals still write prompts like apologetic emails? A comical look at prompt etiquette, productivity, and our incurable politeness.</p>
@@ -2230,7 +2232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Vibe coding</span>
           <span class="dot"></span>
-          <span class="muted">8 min read · 6 May 2026</span>
+          <span class="muted">8 min read &middot; 6 May 2026</span>
         </div>
         <h3 class="card-title">Vibe coding capability.</h3>
         <p class="card-deck">Three skill sets, collapsed into one prompting loop. What vibe coders actually do all day, and why it sits somewhere between Level 4 and Level 5 on the AI competency pyramid.</p>
@@ -2247,7 +2249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Frontier</span>
           <span class="dot"></span>
-          <span class="muted">9 min read · 28 Apr 2026</span>
+          <span class="muted">9 min read &middot; 28 Apr 2026</span>
         </div>
         <h3 class="card-title">Four labs. Seven days. No clear winner.</h3>
         <p class="card-deck">Six months ago, GPT-5 was the headline. Today, four labs are trading the lead in seven-day cycles. A clear-eyed map of where capability sits in April 2026, and what it means for enterprise strategy.</p>
@@ -2264,7 +2266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Practical AI</span>
           <span class="dot"></span>
-          <span class="muted">4 min read · 25 Apr 2026</span>
+          <span class="muted">4 min read &middot; 25 Apr 2026</span>
         </div>
         <h3 class="card-title">AI-curious? This is the bit no one tells you.</h3>
         <p class="card-deck">Stop typing questions into AI. Start pasting things in. The free habit that beats any productivity app: no subscription, no prompt engineering, no faff.</p>
@@ -2281,7 +2283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Adoption</span>
           <span class="dot"></span>
-          <span class="muted">7 min read · 20 Apr 2026</span>
+          <span class="muted">7 min read &middot; 20 Apr 2026</span>
         </div>
         <h3 class="card-title">The AI competency pyramid.</h3>
         <p class="card-deck">Where 20.6 million UK workers actually sit. 14 levels, 95% at the bottom, and the jump that costs nothing, yet 97% still haven't made.</p>

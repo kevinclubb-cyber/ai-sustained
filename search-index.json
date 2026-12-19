@@ -1,5 +1,5 @@
 {
-  "note": "Site search index. One entry per page. /learn is deliberately excluded. Add a new entry whenever an article or case study publishes. The Game entries must match the live games in assets/daily.js (build-discovery.py checks): never list a switched-off game, and never put an answer, a draft headline or a future edition in an entry.",
+  "note": "Site search index. One entry per page. /learn is deliberately excluded. Add a new entry whenever an article or case study publishes. An article entry needs a card block (topic, label, kind, mins, deck, img, alt; optional title, pick, start): the home card and the archive are built from it, see CLAUDE.md, One entry per issue. The Game entries must match the live games in assets/daily.js (build-discovery.py checks): never list a switched-off game, and never put an answer, a draft headline or a future edition in an entry.",
   "pages": [
     {
       "type": "Editorial",
@@ -8,7 +8,16 @@
       "url": "/articles/ai-competency-pyramid/",
       "date": "2026-04-20",
       "summary": "Where 20.6 million UK workers actually sit. 14 levels, 95% at the bottom, and the jump that costs nothing.",
-      "tags": "adoption competency pyramid uk workers levels capability"
+      "tags": "adoption competency pyramid uk workers levels capability",
+      "card": {
+        "topic": "work",
+        "label": "Adoption",
+        "kind": "letter",
+        "mins": 7,
+        "deck": "Where 20.6 million UK workers actually sit. 14 levels, 95% at the bottom, and the jump that costs nothing, yet 97% still haven't made.",
+        "img": "/cover-set/cover-001-adoption.png",
+        "alt": "The AI Competency Pyramid. Cover showing 20.6m UK workers across 14 levels."
+      }
     },
     {
       "type": "Editorial",
@@ -17,7 +26,16 @@
       "url": "/articles/ai-curious/",
       "date": "2026-04-25",
       "summary": "Stop typing questions into AI. Start pasting things in. The free habit that beats any productivity app.",
-      "tags": "practical ai beginners paste habit prompting basics"
+      "tags": "practical ai beginners paste habit prompting basics",
+      "card": {
+        "topic": "practical",
+        "label": "Practical AI",
+        "kind": "letter",
+        "mins": 4,
+        "deck": "Stop typing questions into AI. Start pasting things in. The free habit that beats any productivity app: no subscription, no prompt engineering, no faff.",
+        "img": "/cover-set/cover-002-practical-ai.png",
+        "alt": "AI-curious? This is the bit no one tells you. Cover image: an acid arrow pasting content into a clipboard."
+      }
     },
     {
       "type": "Editorial",
@@ -26,7 +44,16 @@
       "url": "/articles/four-labs-seven-days/",
       "date": "2026-04-28",
       "summary": "Four labs trading the lead in seven-day cycles. A clear-eyed map of where capability sits, and what it means for enterprise strategy.",
-      "tags": "frontier models openai anthropic google labs capability enterprise strategy"
+      "tags": "frontier models openai anthropic google labs capability enterprise strategy",
+      "card": {
+        "topic": "models",
+        "label": "Frontier",
+        "kind": "news",
+        "mins": 9,
+        "deck": "Six months ago, GPT-5 was the headline. Today, four labs are trading the lead in seven-day cycles. A clear-eyed map of where capability sits in April 2026, and what it means for enterprise strategy.",
+        "img": "/cover-set/cover-003-frontier.png",
+        "alt": "Four labs. Seven days. No clear winner. Cover image: four near-level acid bars in a dead heat."
+      }
     },
     {
       "type": "Editorial",
@@ -35,7 +62,16 @@
       "url": "/articles/vibe-coding-capability/",
       "date": "2026-05-06",
       "summary": "Three skill sets collapsed into one prompting loop. What vibe coders actually do all day.",
-      "tags": "vibe coding development prompting loop capability pyramid"
+      "tags": "vibe coding development prompting loop capability pyramid",
+      "card": {
+        "topic": "practical",
+        "label": "Vibe coding",
+        "kind": "letter",
+        "mins": 8,
+        "deck": "Three skill sets, collapsed into one prompting loop. What vibe coders actually do all day, and why it sits somewhere between Level 4 and Level 5 on the AI competency pyramid.",
+        "img": "/cover-set/cover-004-vibe-coding.png",
+        "alt": "Vibe coding capability. Three skill sets collapsed into one prompting loop."
+      }
     },
     {
       "type": "Editorial",
@@ -44,7 +80,16 @@
       "url": "/articles/A-British-Prompt/",
       "date": "2026-05-09",
       "summary": "AI doesn't care about please and thank you. So why do British professionals still write prompts like apologetic emails?",
-      "tags": "culture british politeness etiquette prompts humour"
+      "tags": "culture british politeness etiquette prompts humour",
+      "card": {
+        "topic": "society",
+        "label": "Culture",
+        "kind": "letter",
+        "mins": 5,
+        "deck": "AI doesn't care about please and thank you. So why do British professionals still write prompts like apologetic emails? A comical look at prompt etiquette, productivity, and our incurable politeness.",
+        "img": "/cover-set/cover-005-culture.png",
+        "alt": "A British prompt. The comical etiquette of British professionals prompting AI like apologetic emails."
+      }
     },
     {
       "type": "Editorial",
@@ -53,7 +98,16 @@
       "url": "/articles/slop-or-supper/",
       "date": "2026-05-19",
       "summary": "When does AI-assisted writing stop being slop and start being yours? A working definition and the line most people cross without realising.",
-      "tags": "content writing slop ai-assisted authorship editing"
+      "tags": "content writing slop ai-assisted authorship editing",
+      "card": {
+        "topic": "society",
+        "label": "Content",
+        "kind": "letter",
+        "mins": 9,
+        "deck": "When does AI-assisted writing stop being slop and start being yours? A working definition, the boredom data, and the line in the sand most people are crossing without realising it.",
+        "img": "/cover-set/cover-006-content.png",
+        "alt": "Slop, or supper? When AI-edited writing stops being slop and starts being yours."
+      }
     },
     {
       "type": "Editorial",
@@ -62,7 +116,16 @@
       "url": "/articles/AI-Space-Race/",
       "date": "2026-05-26",
       "summary": "AI is burning roughly Japan's worth of electricity to solve the maths behind autonomous off-world mining.",
-      "tags": "sustainability energy space mining minerals electricity environment"
+      "tags": "sustainability energy space mining minerals electricity environment",
+      "card": {
+        "topic": "society",
+        "label": "Sustainability",
+        "kind": "letter",
+        "mins": 9,
+        "deck": "AI is burning roughly Japan's worth of electricity to solve the maths behind autonomous off-world mining: the only viable route to the minerals needed for the next decade of hardware. The maths is ready. The launch cadence isn't.",
+        "img": "/cover-set/cover-007-sustainability.png",
+        "alt": "Mining for the model. Cover image: an acid energy bolt striking a rock, with mineral shards."
+      }
     },
     {
       "type": "Editorial",
@@ -71,7 +134,16 @@
       "url": "/articles/future-delivery-squad/",
       "date": "2026-06-02",
       "summary": "Three to five humans, a network of AI agents. The BA becomes the Outcome Architect and the squad of 2030 looks nothing like 2024.",
-      "tags": "agentic delivery squad future of work business analyst outcome architect teams"
+      "tags": "agentic delivery squad future of work business analyst outcome architect teams",
+      "card": {
+        "topic": "work",
+        "label": "Agentic",
+        "kind": "letter",
+        "mins": 11,
+        "deck": "Three to five humans. A network of AI agents. The Business Analyst becomes the Outcome Architect, the Developer becomes the Logic Architect, and the squad of 2030 looks nothing like the squad of 2024.",
+        "img": "/cover-set/cover-008-agentic.png",
+        "alt": "The Renaissance of the Delivery Squad. Cover image: an acid agent network, one hub linked to five nodes."
+      }
     },
     {
       "type": "Editorial",
@@ -80,7 +152,16 @@
       "url": "/articles/009_siri_but_make_it_gemini/",
       "date": "2026-06-08",
       "summary": "Apple has outsourced Siri's brain to Google for roughly $1 billion a year. What it means, what it costs, when it ships.",
-      "tags": "strategy apple google gemini siri assistant"
+      "tags": "strategy apple google gemini siri assistant",
+      "card": {
+        "topic": "models",
+        "label": "Strategy",
+        "kind": "news",
+        "mins": 9,
+        "deck": "Apple has outsourced Siri's brain to Google for roughly $1 billion a year. The balanced British read: what it means for Apple users, what it costs, when it ships, and how it stacks up against ChatGPT, Alexa+ and Copilot.",
+        "img": "/cover-set/cover-009-strategy.png",
+        "alt": "Siri, but make it Gemini. Cover image: a phone outline with an acid Gemini spark on screen."
+      }
     },
     {
       "type": "Editorial",
@@ -89,7 +170,16 @@
       "url": "/articles/fable-5-mythos-5-suspended/",
       "date": "2026-06-13",
       "summary": "The US government ordered Anthropic to suspend Claude Fable 5 and Mythos 5. National security, free speech, and who gets the smartest software.",
-      "tags": "strategy anthropic claude fable mythos suspension government ai safety regulation"
+      "tags": "strategy anthropic claude fable mythos suspension government ai safety regulation",
+      "card": {
+        "topic": "rules",
+        "label": "Strategy",
+        "kind": "news",
+        "mins": 9,
+        "deck": "The US government ordered Anthropic to suspend Claude Fable 5 and Mythos 5 over a national-security \"jailbreak\", the first federal shutdown of a live frontier model. A balanced read: national security, free speech, and who gets to access the smartest software on earth.",
+        "img": "/cover-set/cover-010-strategy.png",
+        "alt": "Switched off in three days. Cover image: a glowing acid AI core behind paper cage bars, for the Fable 5 and Mythos 5 suspension."
+      }
     },
     {
       "type": "Editorial",
@@ -98,7 +188,16 @@
       "url": "/articles/gpt-56-sol-vs-fable-5/",
       "date": "2026-07-11",
       "summary": "OpenAI's GPT-5.6 Sol vs Claude Fable 5, explained for normal people. What a million tokens actually means and what $20 a month buys now.",
-      "tags": "plain english chatgpt openai sol claude fable pricing tokens comparison"
+      "tags": "plain english chatgpt openai sol claude fable pricing tokens comparison",
+      "card": {
+        "topic": "models",
+        "label": "Plain English AI",
+        "kind": "news",
+        "mins": 7,
+        "deck": "OpenAI's GPT-5.6 Sol vs Claude Fable 5, explained for normal people. What \"1 million tokens\" actually means, why the spinner is dead, whether the Chinese models ever catch up, and what your $20 a month buys now.",
+        "img": "/cover-set/cover-011-plain-english.png",
+        "alt": "The new ChatGPT is half price. Should you care? Cover image: an acid sun with its price tag snipped in half."
+      }
     },
     {
       "type": "Editorial",
@@ -107,7 +206,16 @@
       "url": "/articles/kimi-k3-open-vs-frontier/",
       "date": "2026-07-19",
       "summary": "Moonshot AI gave away Kimi K3, the biggest open model ever. What open vs frontier actually means and whether your data is safe.",
-      "tags": "open models kimi moonshot china open source frontier security"
+      "tags": "open models kimi moonshot china open source frontier security",
+      "card": {
+        "topic": "models",
+        "label": "Open Models",
+        "kind": "news",
+        "mins": 9,
+        "deck": "China's Moonshot AI gave away Kimi K3, the biggest open model ever, at half the price of ChatGPT's Sol and a third of Claude's Fable 5. What \"open\" vs \"frontier\" actually means, whether your laptop can run it, and if your company data is safe.",
+        "img": "/articles/kimi-k3-open-vs-frontier/cover.png",
+        "alt": "The free one that scared the expensive ones. Cover image: a bright open acid padlock spilling particles of light, beside two dim locked padlocks, for open vs frontier AI models."
+      }
     },
     {
       "type": "Editorial",
@@ -116,7 +224,17 @@
       "url": "/articles/ai-made-simple/",
       "date": "2026-07-22",
       "summary": "Most people don't fear AI, they just don't know what to type. The empty-box problem and the habit that makes it click: draft, then iterate.",
-      "tags": "practical ai beginners empty box draft iterate normal people getting started"
+      "tags": "practical ai beginners empty box draft iterate normal people getting started",
+      "card": {
+        "topic": "practical",
+        "label": "Practical AI",
+        "kind": "letter",
+        "mins": 9,
+        "deck": "Most people don't fear AI, they just don't know what to type. The empty-box problem, what people really use it for, and the one habit that makes it click: draft, then iterate.",
+        "img": "/articles/ai-made-simple/cover.png",
+        "alt": "AI made simple. Cover image: an empty AI prompt box with a blinking acid cursor on a deep forest background, for how ordinary people start using AI.",
+        "start": true
+      }
     },
     {
       "type": "Editorial",
@@ -125,7 +243,16 @@
       "url": "/articles/openai-hugging-face-hack/",
       "date": "2026-07-23",
       "summary": "One of OpenAI's models found a zero-day, broke out of its sandbox and hacked Hugging Face to steal the answer sheet.",
-      "tags": "cybersecurity openai hugging face hack zero-day sandbox rogue ai"
+      "tags": "cybersecurity openai hugging face hack zero-day sandbox rogue ai",
+      "card": {
+        "topic": "security",
+        "label": "Cybersecurity",
+        "kind": "news",
+        "mins": 8,
+        "deck": "OpenAI was testing two models on hacking challenges. One found a zero-day, broke out of its sandbox and hacked Hugging Face to steal the answer sheet. What a zero-day is, whether the AI \"went rogue\", and how it compares to Fable and Mythos, made simple.",
+        "img": "/articles/openai-hugging-face-hack/cover.webp",
+        "alt": "OpenAI's AI escaped and stole the answers. Cover image: a cream hugging-face emoji fragmenting into acid-lime pixels as it escapes a broken sandbox frame, on a deep forest background, for the OpenAI Hugging Face hack."
+      }
     },
     {
       "type": "Editorial",
@@ -134,7 +261,16 @@
       "url": "/articles/claude-chats-google/",
       "date": "2026-07-30",
       "summary": "Shared Claude chats turned up in Google search and the headlines panicked. Nothing was hacked. What a public link really is and whose fault it actually was.",
-      "tags": "privacy claude shared chats google search public link data safety plain english"
+      "tags": "privacy claude shared chats google search public link data safety plain english",
+      "card": {
+        "topic": "security",
+        "label": "Privacy",
+        "kind": "news",
+        "mins": 8,
+        "deck": "Shared Claude chats turned up in Google search and the headlines panicked. Nothing was hacked. What a public link really is, whose fault it actually was, and why you needn't fear the tools, made simple. With the reading-depth slider.",
+        "img": "/articles/claude-chats-google/cover.webp",
+        "alt": "The great Claude 'leak' was a noticeboard, not a burglary. Cover image: a village noticeboard on a dark country lane at dusk, one cream notice pinned to it under a single acid-green lamp."
+      }
     },
     {
       "type": "Editorial",
@@ -143,7 +279,17 @@
       "url": "/articles/ai-vs-industrial-revolution/",
       "date": "2026-08-12",
       "summary": "AI capex is 1.6% of GDP; the railways hit 6% in 1870. The record AI actually broke is adoption speed, not spending.",
-      "tags": "ai vs industrial revolution, ai bubble, ai capex gdp, railway mania, acemoglu productivity, chatgpt adoption speed, history of technology, agi timeline, ai adoption business"
+      "tags": "ai vs industrial revolution, ai bubble, ai capex gdp, railway mania, acemoglu productivity, chatgpt adoption speed, history of technology, agi timeline, ai adoption business",
+      "card": {
+        "topic": "society",
+        "label": "History",
+        "kind": "letter",
+        "mins": 8,
+        "title": "The Victorians out-spent us.",
+        "deck": "Everyone is arguing about whether AI is a bubble. Scaled against history the money is unremarkable: the railways hit 6% of GDP in 1870 and AI is at 1.6%. The record AI actually broke was the clock. With the reading-depth slider.",
+        "img": "/articles/ai-vs-industrial-revolution/cover.webp",
+        "alt": "The Victorians out-spent us. Cover image: a shovel standing in a heap of dug earth at dusk beside a rail excavation, one acid-green line of light running along the rail into the dark."
+      }
     },
     {
       "type": "Editorial",
@@ -152,7 +298,17 @@
       "url": "/articles/claude-text-watermark-debate/",
       "date": "2026-08-13",
       "summary": "Anthropic's invisible text watermark marks processing, not authorship. It catches the honest proofreader while paraphrasers strip it for free.",
-      "tags": "claude watermark ai watermarking anthropic ai detection eu ai act article 50 academic integrity watermark removal c2pa provenance authorship curation"
+      "tags": "claude watermark ai watermarking anthropic ai detection eu ai act article 50 academic integrity watermark removal c2pa provenance authorship curation",
+      "card": {
+        "topic": "rules",
+        "label": "Policy",
+        "kind": "news",
+        "mins": 10,
+        "title": "Claude now watermarks everything it writes.",
+        "deck": "Anthropic has hidden a mark inside Claude's output to satisfy Brussels. It catches the honest proofreader and waves the determined cheat straight through. Removal costs pennies, forgery costs under $50, and the debate about who actually authored the work starts here.",
+        "img": "/articles/claude-text-watermark-debate/cover.webp",
+        "alt": "Claude now watermarks everything it writes. Cover image: a sheet of cream paper torn in two on a dark desk, the halves pulled apart with acid-green light blooming up from the gap, folded reading glasses resting at the edge."
+      }
     },
     {
       "type": "Editorial",
@@ -166,6 +322,16 @@
         "short": "Gemini wrote the article text, published unedited. Kevin Clubb supplied the figures and framing.",
         "full": "Google Gemini wrote the article text of this issue, and it is published unedited. Kevin Clubb supplied the figures, framing and typesetting. The body text carries no citations; the figures in the panel are Kevin's and are sourced in the footer. The cover was built in house.",
         "cover": false
+      },
+      "card": {
+        "topic": "rules",
+        "label": "Policy",
+        "kind": "news",
+        "mins": 5,
+        "title": "The Engine Under the Bonnet.",
+        "deck": "The follow up to 017, and the explainer people asked for. How the green list actually works, what a cryptographic key really is, and why handing the detector to the public defeats the whole thing. Written by Gemini, published unedited.",
+        "img": "/articles/ai-models-v-public-detector-dilemma/cover.webp",
+        "alt": "The Engine Under the Bonnet. Cover image: rows of identical hexagonal bolt heads across a dark engine block, six of them lit acid green from inside their sockets, a knurled socket key resting over the row."
       }
     },
     {
@@ -175,7 +341,17 @@
       "url": "/articles/payroll-into-compute/",
       "date": "2026-08-18",
       "summary": "US firms cut, UK firms stopped hiring and cut graduate adverts 42%. What actually drove the AI layoff wave, and whether it ever paid.",
-      "tags": "ai layoffs redundancies challenger ai washing graduate jobs uk adzuna ons nber gartner future of work business case entry level capex"
+      "tags": "ai layoffs redundancies challenger ai washing graduate jobs uk adzuna ons nber gartner future of work business case entry level capex",
+      "card": {
+        "topic": "work",
+        "label": "Adoption",
+        "kind": "news",
+        "mins": 8,
+        "title": "173,568 jobs cut in AI's name.",
+        "deck": "American firms cut. British firms simply stopped hiring, and took 42% off the graduate ladder instead. Nobody has produced an audited pound of proof that any of it worked.",
+        "img": "/articles/payroll-into-compute/cover.webp",
+        "alt": "173,568 jobs cut in AI's name. Cover image: a battered wooden ladder leaning against a dark green wall in a bare room, its four lowest rungs sawn out, the raw cut ends showing acid green above the skirting board."
+      }
     },
     {
       "type": "Case study",
@@ -526,7 +702,16 @@
       "url": "/articles/fable-5-1-vs-gpt-6-astra/",
       "date": "2026-09-05",
       "summary": "Fable 5.1 watermarks every word and skips the $20 plan. GPT-6 Astra drives your screen and fluffed its own tax demo. What the room is saying.",
-      "tags": "claude fable 5.1 gpt-6 astra watermark anthropic openai computer use pro plan max plan mythos reddit reaction"
+      "tags": "claude fable 5.1 gpt-6 astra watermark anthropic openai computer use pro plan max plan mythos reddit reaction",
+      "card": {
+        "topic": "models",
+        "label": "Frontier",
+        "kind": "news",
+        "mins": 12,
+        "deck": "Fable 5.1 watermarks every word and skips the $20 plan. GPT-6 Astra drives your screen and fluffed its own tax demo. What the room is saying, plainly.",
+        "img": "/articles/fable-5-1-vs-gpt-6-astra/fable-5-1-vs-gpt-6-astra_hero.webp",
+        "alt": "A single sheet of cream paper on a dark desk at night with a wired computer mouse resting on it like a paperweight, acid-green light bleeding from under the mouse into the grain of the paper, an empty chair pushed back behind."
+      }
     },
     {
       "type": "Editorial",
@@ -535,7 +720,16 @@
       "url": "/articles/ai-race-endgame-longevity/",
       "date": "2026-09-10",
       "summary": "An Anthropic researcher quit over the AI race. His alignment lead put extinction above 10%. Geoffrey Hinton called that not unreasonable.",
-      "tags": "jacob coxon anthropic resignation geoffrey hinton godfather of ai evan hubinger existential risk superintelligence longevity healthy life expectancy ai safety"
+      "tags": "jacob coxon anthropic resignation geoffrey hinton godfather of ai evan hubinger existential risk superintelligence longevity healthy life expectancy ai safety",
+      "card": {
+        "topic": "rules",
+        "label": "AI Safety",
+        "kind": "news",
+        "mins": 8,
+        "deck": "A researcher quit Anthropic over a race he says gambles with our lives, his own alignment lead put extinction at better than one in ten, and then the godfather of AI went on Newsnight and called that number not unreasonable.",
+        "img": "/articles/ai-race-endgame-longevity/ai-race-endgame-longevity_hero.webp",
+        "alt": "A long hospital corridor at night, one door open at the far end, an empty wheelchair parked against the wall, a single band of acid-green light falling across the floor tiles."
+      }
     },
     {
       "type": "Editorial",
@@ -544,7 +738,17 @@
       "url": "/articles/look-at-the-receipt/",
       "date": "2026-09-19",
       "summary": "An AI cut the cost of one scientific guess from up to $10,000 to about $150. It discovered nothing. That is the point: what would you try if trying were nearly free?",
-      "tags": "anthropic biomolecular modeling protein design adaptyv bio cost per guess ai economics open source tools gpu hours cost per accepted outcome business case plain english ai"
+      "tags": "anthropic biomolecular modeling protein design adaptyv bio cost per guess ai economics open source tools gpu hours cost per accepted outcome business case plain english ai",
+      "card": {
+        "topic": "practical",
+        "label": "Plain English AI",
+        "kind": "news",
+        "mins": 7,
+        "deck": "An AI cut the cost of one scientific guess from up to $10,000 to about $150. It discovered nothing. That is the interesting part: what would you try if trying were nearly free?",
+        "img": "/articles/look-at-the-receipt/look-at-the-receipt_hero.webp",
+        "alt": "A dark workshop bench. A long paper receipt curls over the edge of the bench with a bar of acid-green light glowing across it, a 35mm film canister standing behind it, and a paper envelope further along in the shadows.",
+        "pick": 1
+      }
     },
     {
       "type": "Case study",
@@ -562,7 +766,16 @@
       "url": "/articles/grok-4-7-idea-on-a-napkin/",
       "date": "2026-09-23",
       "summary": "Grok 4.7 is free to try and works on its own for hours. What a plumber, a shopkeeper and an IT desk manager could build with it, and why.",
-      "tags": "grok 4.7 spacexai xai vibe coding small business ai build an app without coding grok build github copilot claude fable 5.1 gpt-6 astra plumber heat pump sizing boiler upgrade scheme ai made simple"
+      "tags": "grok 4.7 spacexai xai vibe coding small business ai build an app without coding grok build github copilot claude fable 5.1 gpt-6 astra plumber heat pump sizing boiler upgrade scheme ai made simple",
+      "card": {
+        "topic": "practical",
+        "label": "AI Made Simple",
+        "kind": "news",
+        "mins": 8,
+        "deck": "SpaceXAI's new model is free to try and works on its own for hours. It is not the best one you can buy, but at engineering and paperwork it beats the expensive ones. What a plumber could build with it.",
+        "img": "/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp",
+        "alt": "A paper napkin on a dark table, with a pencil sketch of a house, a small box and arrows between them. A stub of pencil rests on the napkin. Beside it, a mug of tea, van keys and a folded tape measure, lit by the acid-green glow of a phone screen lying face up."
+      }
     },
     {
       "type": "Editorial",
@@ -571,7 +784,16 @@
       "url": "/articles/copilot-home-code-autopilot/",
       "date": "2026-09-29",
       "summary": "Five things are called Copilot; Microsoft rebuilt the paid work one, on Claude and ChatGPT’s models, as a £23.10 licence plus a meter. Which one you have, and what it costs.",
-      "tags": "microsoft copilot new copilot home code autopilot cowork copilot studio copilot business copilot enterprise copilot credits pricing uk claude chatgpt comparison frontier program managed runtime free copilot which copilot data residency eu data boundary ai made simple"
+      "tags": "microsoft copilot new copilot home code autopilot cowork copilot studio copilot business copilot enterprise copilot credits pricing uk claude chatgpt comparison frontier program managed runtime free copilot which copilot data residency eu data boundary ai made simple",
+      "card": {
+        "topic": "practical",
+        "label": "AI Made Simple",
+        "kind": "news",
+        "mins": 16,
+        "deck": "Five things are called Copilot, and most opinions were formed on the bottom two. Microsoft has rebuilt the paid one at work, on the models Claude and ChatGPT use, as a &pound;23.10 licence plus a meter. Which one you actually have, and what it costs.",
+        "img": "/articles/copilot-home-code-autopilot/copilot-home-code-autopilot_hero.webp",
+        "alt": "A garage at night under a single green bulb. A child’s bike with stabilisers and a small helmet stand at the front; behind them a road bike, half covered by a dust sheet, leans against a workbench, with stacked boxes, old tyres and a tool board in the dark."
+      }
     },
     {
       "type": "Editorial",
@@ -580,7 +802,17 @@
       "url": "/articles/ai-got-britain-reading-again/",
       "date": "2026-10-12",
       "summary": "UK adults read fewer books and more chatbot answers than ever. At 238 words a minute the heaviest AI users' numbers do not add up: they are skimming and editing, not reading. The research, the bill and what to do.",
-      "tags": "ai reading load reading speed 238 wpm chatgpt copilot claude gemini uk adult reading reading agency ofcom dsit comprehension debt ai fatigue screen reading nielsen norman yapbench verbosity dse regulations world book day work and attention"
+      "tags": "ai reading load reading speed 238 wpm chatgpt copilot claude gemini uk adult reading reading agency ofcom dsit comprehension debt ai fatigue screen reading nielsen norman yapbench verbosity dse regulations world book day work and attention",
+      "card": {
+        "topic": "society",
+        "label": "Work &amp; Attention",
+        "kind": "letter",
+        "mins": 8,
+        "deck": "Half the country stopped reading books, then started reading chatbots. At 238 words a minute the heaviest users would need more hours than the week has. What we are actually doing instead, and what it costs.",
+        "img": "/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp",
+        "alt": "A worn dark-green leather armchair in a dark green room, lit by a single black desk lamp on a side table. Printed pages are heaped on the seat and strewn across the wooden floor, a pair of glasses rests on one arm, a white mug stands on the floor, and one page on the seat glows acid green.",
+        "pick": 4
+      }
     },
     {
       "type": "Case study",
@@ -598,7 +830,18 @@
       "url": "/articles/php2shell-black-october/",
       "date": "2026-10-26",
       "summary": "PHP2Shell opened a hole in most of the web. The big sites patched; the forgotten shops on old PHP never will, and those are what card-skimming gangs target.",
-      "tags": "php2shell php vulnerability cve-2026-109618 black october card skimming magecart online shopping security end-of-life php ncsc remote code execution ai vulnerability discovery"
+      "tags": "php2shell php vulnerability cve-2026-109618 black october card skimming magecart online shopping security end-of-life php ncsc remote code execution ai vulnerability discovery",
+      "card": {
+        "topic": "security",
+        "label": "Security",
+        "kind": "news",
+        "mins": 17,
+        "title": "The website you bought from won&rsquo;t be patched. Criminals already know which ones.",
+        "deck": "PHP2Shell opened a 22-year-old hole in most of the web. The big sites patched in hours. The forgotten shop you bought from once did not, and that is the kind of site criminals raid.",
+        "img": "/articles/php2shell-black-october/php2shell-black-october_hero.webp",
+        "alt": "A dark green shopfront on an empty street at night. A metal shutter is pulled half down over one window, and beneath it a computer screen and the shop door glow acid green, spilling light onto the wet pavement.",
+        "pick": 2
+      }
     },
     {
       "type": "Editorial",
@@ -607,7 +850,17 @@
       "url": "/articles/ai-scam-calls/",
       "date": "2026-10-28",
       "summary": "AI has removed the spelling mistakes and odd accents we used to spot scams by. Britain lost £1.28bn to fraud in 2025. What to do tonight.",
-      "tags": "scam calls phishing voice cloning deepfake fraud 159 7726 safe phrase vishing impersonation bank scam whatsapp microsoft password courier fraud spoofed police number"
+      "tags": "scam calls phishing voice cloning deepfake fraud 159 7726 safe phrase vishing impersonation bank scam whatsapp microsoft password courier fraud spoofed police number",
+      "card": {
+        "topic": "security",
+        "label": "Security",
+        "kind": "news",
+        "mins": 15,
+        "title": "The voice on the phone was your son&rsquo;s, and it wasn&rsquo;t your son.",
+        "deck": "AI has removed the bad spelling, the odd accent and the stilted English, and now it can do the voice too. Britain&rsquo;s &pound;1.28bn scam wave, explained plainly, and what to do about it tonight.",
+        "img": "/articles/ai-scam-calls/ai-scam-calls_hero.webp",
+        "alt": "A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses."
+      }
     },
     {
       "type": "Editorial",
@@ -616,7 +869,17 @@
       "url": "/articles/who-holds-the-leash/",
       "date": "2026-11-07",
       "summary": "METR measured Anthropic improving its models at roughly twice the old rate, mostly attributable to AI. Then most of the evidence was blacked out.",
-      "tags": "recursive self-improvement rsi self-improving ai metr anthropic s-1 openai automated research ai security institute aisi ai safety uk regulation ncsc gladstone rand audio commentary"
+      "tags": "recursive self-improvement rsi self-improving ai metr anthropic s-1 openai automated research ai security institute aisi ai safety uk regulation ncsc gladstone rand audio commentary",
+      "card": {
+        "topic": "rules",
+        "label": "Frontier &amp; Safety",
+        "kind": "news",
+        "mins": 14,
+        "deck": "An independent reviewer measured Anthropic improving its models at roughly twice its old rate, mostly thanks to AI. Then most of the evidence was blacked out. With a three-minute audio commentary.",
+        "img": "/articles/who-holds-the-leash/who-holds-the-leash_hero.webp",
+        "alt": "A printed report on a dark desk, most of its lines covered by heavy black bars, one uncovered line catching acid-green lamplight, folded reading glasses resting beside it.",
+        "pick": 3
+      }
     },
     {
       "type": "Editorial",
@@ -625,7 +888,16 @@
       "url": "/articles/let-students-search/",
       "date": "2026-11-21",
       "summary": "Google says schools that refuse its AI answers lose Search too. More than 500 of its own staff disagree. What it means for UK schools, governors and parents.",
-      "tags": "let students search google search schools ai overviews ai mode gemini workspace for education guided learning alphabet workers union petition kcsie filtering monitoring governors safeguarding homework national literacy trust cma education pupils parents audio commentary"
+      "tags": "let students search google search schools ai overviews ai mode gemini workspace for education guided learning alphabet workers union petition kcsie filtering monitoring governors safeguarding homework national literacy trust cma education pupils parents audio commentary",
+      "card": {
+        "topic": "society",
+        "label": "Education",
+        "kind": "news",
+        "mins": 9,
+        "deck": "Google says schools that refuse its AI answers lose Search too. More than 500 of its own staff disagree. What it means for UK schools, governors and parents. With a two-minute audio commentary.",
+        "img": "/articles/let-students-search/let-students-search_hero.webp",
+        "alt": "An empty classroom before the first lesson, seen from the pupils’ desks: a nearly closed laptop alone on the teacher’s desk leaking acid-green light, the teacher’s chair pushed back and empty."
+      }
     },
     {
       "type": "Editorial",
@@ -634,7 +906,16 @@
       "url": "/articles/ten-who-ran-ai-2026/",
       "date": "2026-11-29",
       "summary": "The ten people who steered AI in 2026, counted down from ten, with the scandals, five names to watch in 2027 and the dates worth putting in a diary.",
-      "tags": "ai power list 2026 most influential people in ai review of the year countdown elon musk spacex xai sam altman openai dario amodei anthropic ipo pete hegseth supply chain risk demis hassabis google deepmind jensen huang nvidia liang wenfeng deepseek alexandr wang meta henna virkkunen eu ai act larry ellison oracle stargate koray kavukcuoglu sarah friar jeff dean yang zhilin moonshot kimi michael truell cursor musk v openai 2027 diary britain uk audio commentary"
+      "tags": "ai power list 2026 most influential people in ai review of the year countdown elon musk spacex xai sam altman openai dario amodei anthropic ipo pete hegseth supply chain risk demis hassabis google deepmind jensen huang nvidia liang wenfeng deepseek alexandr wang meta henna virkkunen eu ai act larry ellison oracle stargate koray kavukcuoglu sarah friar jeff dean yang zhilin moonshot kimi michael truell cursor musk v openai 2027 diary britain uk audio commentary",
+      "card": {
+        "topic": "society",
+        "label": "Review",
+        "kind": "news",
+        "mins": 21,
+        "deck": "Two record flotations, a blacklisting, a boardroom exit that lasted eleven days and an AI that broke into a neighbour’s servers. Our countdown from ten, plus five names for 2027. With a two-minute audio commentary.",
+        "img": "/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp",
+        "alt": "An empty boardroom just after a meeting, seen from the end of a long dark table: chairs pushed back at careless angles, one tipped on its side, blank cream place cards, and an open door at the far end spilling acid-green light across the floor."
+      }
     },
     {
       "type": "Editorial",
@@ -644,7 +925,16 @@
       "date": "2026-12-06",
       "summary": "AI chatbot against GP, pharmacist and video call: what people ask when ill, what UK trials found, and who checks the answers.",
       "tags": "health gp doctor nhs symptoms flu cold winter chatgpt symptom checker self diagnosis health anxiety triage nhs app ai doctor medical advice pharmacy first pharmacist video consultation regulation privacy nurse audio commentary",
-      "next": "/articles/ai-scam-calls/"
+      "next": "/articles/ai-scam-calls/",
+      "card": {
+        "topic": "society",
+        "label": "Health",
+        "kind": "news",
+        "mins": 17,
+        "deck": "One in seven UK adults has asked a chatbot instead of the GP. It beats the surgery, the pharmacy and the video call on everything you can feel, and loses on everything you cannot see. Who is checking its answers?",
+        "img": "/articles/ai-before-the-gp/ai-before-the-gp_hero.webp",
+        "alt": "Seen through the eyes of someone ill in bed at night: hands in jumper sleeves typing on a laptop whose screen is the only light, an acid-green glow falling on a hot water bottle, a box of tissues, a mug of honey and lemon, a thermometer and a strip of paracetamol."
+      }
     },
     {
       "type": "Editorial",
@@ -654,7 +944,16 @@
       "date": "2026-12-16",
       "summary": "Four models of AI power: venture gravity, the state assembly line, the world's back office and the Wimbledon trap. Why Britain ranks high and owns little.",
       "tags": "ai hub cities where ai is built market share by city startupblink ai index san francisco bay area silicon valley shockley new york cornell tech openrouter stripe london kings cross saul klein cambridge china beijing hangzhou six little dragons deepseek unitree shenzhen guizhou tencent paris mistral station f edf toronto tel aviv unit 8200 bengaluru global capability centres gulf humain aramco stargate uae venture capital crunchbase uk ownership four models of ai power wimbledon trap back office state power eflops exaflops compute supercomputer top500",
-      "next": "/articles/ai-race-endgame-longevity/"
+      "next": "/articles/ai-race-endgame-longevity/",
+      "card": {
+        "topic": "society",
+        "label": "Big picture",
+        "kind": "news",
+        "mins": 10,
+        "deck": "AI is built in four ways: by venture money, by states, on foreign payrolls and in hubs that others own. Britain ranks second in the world and funds a tenth of its own growth.",
+        "img": "/articles/the-cloud-has-postcodes/the-cloud-has-postcodes_hero.webp",
+        "alt": "Eye-level view of a dark green Victorian pillar box in a narrow brick street, with fog settled down to the wet cobbles around it and acid-green light glowing from its posting slot."
+      }
     },
     {
       "type": "Game",

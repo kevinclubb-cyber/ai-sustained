@@ -146,6 +146,168 @@
    "tr": "32 artículos en lenguaje claro sobre lo que hace la IA, lo que cuesta y lo que cambia para quienes trabajan en el Reino Unido. Para ver los proyectos que respaldan los argumentos, consulta los <a href=\"/case-studies/\" style=\"color:var(--acid)\">casos prácticos</a>."
   },
   {
+   "id": "e8623b52d7",
+   "kind": "attr:aria-label",
+   "src": "Quick jumps",
+   "tr": "Accesos rápidos"
+  },
+  {
+   "id": "a81e215f52",
+   "kind": "text",
+   "src": "Latest",
+   "tr": "Lo último"
+  },
+  {
+   "id": "99704eb25e",
+   "kind": "text",
+   "src": "Start here",
+   "tr": "Empieza aquí"
+  },
+  {
+   "id": "43ef1f26ae",
+   "kind": "text",
+   "src": "Shortest read",
+   "tr": "La lectura más corta"
+  },
+  {
+   "id": "09b159c8e3",
+   "kind": "attr:aria-label",
+   "src": "Surprise me: open a random issue",
+   "tr": "Sorpréndeme: abre un número al azar"
+  },
+  {
+   "id": "b2905370f8",
+   "kind": "text",
+   "src": "Surprise me",
+   "tr": "Sorpréndeme"
+  },
+  {
+   "id": "07cfb38728",
+   "kind": "attr:aria-label",
+   "src": "Filter issues by topic",
+   "tr": "Filtrar los números por tema"
+  },
+  {
+   "id": "7744f5da81",
+   "kind": "text",
+   "src": "All <span class=\"n\"></span>",
+   "tr": "Todos <span class=\"n\"></span>"
+  },
+  {
+   "id": "9dd43ebead",
+   "kind": "text",
+   "src": "Plain English <span class=\"n\"></span>",
+   "tr": "Lenguaje claro <span class=\"n\"></span>"
+  },
+  {
+   "id": "c9de0c2d51",
+   "kind": "text",
+   "src": "New models <span class=\"n\"></span>",
+   "tr": "Nuevos modelos <span class=\"n\"></span>"
+  },
+  {
+   "id": "4a61e2cbc3",
+   "kind": "text",
+   "src": "Security and scams <span class=\"n\"></span>",
+   "tr": "Seguridad y estafas <span class=\"n\"></span>"
+  },
+  {
+   "id": "8762419dab",
+   "kind": "text",
+   "src": "Work and jobs <span class=\"n\"></span>",
+   "tr": "Trabajo y empleo <span class=\"n\"></span>"
+  },
+  {
+   "id": "7712682d70",
+   "kind": "text",
+   "src": "Rules and safety <span class=\"n\"></span>",
+   "tr": "Normas y seguridad <span class=\"n\"></span>"
+  },
+  {
+   "id": "d31c3c56e1",
+   "kind": "text",
+   "src": "Big picture <span class=\"n\"></span>",
+   "tr": "Panorama general <span class=\"n\"></span>"
+  },
+  {
+   "id": "ff186a2028",
+   "kind": "text",
+   "src": "Quick reads <span class=\"n\"></span>",
+   "tr": "Lecturas rápidas <span class=\"n\"></span>"
+  },
+  {
+   "id": "bbf4532da0",
+   "kind": "text",
+   "src": "Show all",
+   "tr": "Mostrar todo"
+  },
+  {
+   "id": "420cfd9c5c",
+   "kind": "text",
+   "src": "Showing all {n} issues",
+   "tr": "Mostrando los {n} números"
+  },
+  {
+   "id": "736874da80",
+   "kind": "text",
+   "src": "Showing {n} issue in {topic}",
+   "tr": "Mostrando {n} número en {topic}"
+  },
+  {
+   "id": "b08671cc6f",
+   "kind": "text",
+   "src": "Showing {n} issues in {topic}",
+   "tr": "Mostrando {n} números en {topic}"
+  },
+  {
+   "id": "c9fc4a8c20",
+   "kind": "text",
+   "src": "Showing {n} quick read, 7 minutes or less",
+   "tr": "Mostrando {n} lectura rápida, de 7 minutos o menos"
+  },
+  {
+   "id": "18ba1c92e2",
+   "kind": "text",
+   "src": "Showing {n} quick reads, 7 minutes or less",
+   "tr": "Mostrando {n} lecturas rápidas, de 7 minutos o menos"
+  },
+  {
+   "id": "c9c2f53725",
+   "kind": "text",
+   "src": "Showing {n} quick read in {topic}, 7 minutes or less",
+   "tr": "Mostrando {n} lectura rápida en {topic}, de 7 minutos o menos"
+  },
+  {
+   "id": "593498357b",
+   "kind": "text",
+   "src": "Showing {n} quick reads in {topic}, 7 minutes or less",
+   "tr": "Mostrando {n} lecturas rápidas en {topic}, de 7 minutos o menos"
+  },
+  {
+   "id": "30ef1eb0a1",
+   "kind": "text",
+   "src": "No issues in {topic} yet",
+   "tr": "Aún no hay números en {topic}"
+  },
+  {
+   "id": "87f06f42fd",
+   "kind": "text",
+   "src": "No quick reads yet",
+   "tr": "Aún no hay lecturas rápidas"
+  },
+  {
+   "id": "fdffe91d91",
+   "kind": "text",
+   "src": "No quick reads in {topic} yet",
+   "tr": "Aún no hay lecturas rápidas en {topic}"
+  },
+  {
+   "id": "378b244162",
+   "kind": "text",
+   "src": "&middot; {n} more",
+   "tr": "&middot; {n} más"
+  },
+  {
    "id": "c3992fe5bb",
    "kind": "attr:alt",
    "src": "Eye-level view of a dark green Victorian pillar box in a narrow brick street, with fog settled down to the wet cobbles around it and acid-green light glowing from its posting slot.",

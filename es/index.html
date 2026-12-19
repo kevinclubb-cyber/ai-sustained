@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<!-- ais-legacy-filter: an old shared home filter (/?topic=security&quick=1) opens the same view on the full archive. One same-origin replace, before anything else loads; other parameters are kept. The topic list is checked by scripts/build-discovery.py. -->
+<script>(function(){try{var q=new URLSearchParams(location.search),ok=/^(practical|models|security|work|rules|society)$/.test(q.get('topic')||''),quick=q.get('quick')==='1';if(!ok&&!quick)return;if(!ok)q.delete('topic');location.replace(location.pathname.replace(/index\.html$/,'')+'articles/?'+q.toString());}catch(e){}})();</script>
 <!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
 <script>
 (function(){
@@ -1831,7 +1833,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
     <a class="card" data-topic="security" data-type="news" data-issue="026" data-mins="15" href="/es/articles/ai-scam-calls/">
       <div class="card-image">
-        <img src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" loading="lazy" alt="Un teléfono inalámbrico de casa boca arriba sobre una mesa de cocina oscura, de noche; su pequeña pantalla, un panel en blanco de luz lima, ilumina una taza de té y unas gafas de lectura plegadas." />
+        <img loading="lazy" src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="Un teléfono inalámbrico de casa boca arriba sobre una mesa de cocina oscura, de noche; su pequeña pantalla, un panel en blanco de luz lima, ilumina una taza de té y unas gafas de lectura plegadas." />
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -2043,7 +2045,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Privacidad</span>
           <span class="dot"></span>
-          <span class="muted">8 min de lectura · 30 jul 2026</span>
+          <span class="muted">8 min de lectura &middot; 30 jul 2026</span>
         </div>
         <h3 class="card-title">La gran «filtración» de Claude fue un tablón de anuncios, no un robo.</h3>
         <p class="card-deck">Los chats compartidos de Claude aparecieron en el buscador de Google y los titulares entraron en pánico. Nadie hackeó nada. Qué es de verdad un enlace público, de quién fue realmente la culpa y por qué no hay que temer a las herramientas, explicado de forma sencilla. Con el control deslizante de profundidad de lectura.</p>
@@ -2060,7 +2062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Ciberseguridad</span>
           <span class="dot"></span>
-          <span class="muted">8 min de lectura · 23 jul 2026</span>
+          <span class="muted">8 min de lectura &middot; 23 jul 2026</span>
         </div>
         <h3 class="card-title">La IA de OpenAI se escapó y robó las respuestas.</h3>
         <p class="card-deck">OpenAI estaba probando dos modelos en retos de hacking. Uno encontró una vulnerabilidad de día cero, salió de su sandbox y hackeó Hugging Face para robar la hoja de respuestas. Qué es un día cero, si la IA «se rebeló» y cómo se compara con Fable y Mythos, explicado de forma sencilla.</p>
@@ -2077,7 +2079,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>IA práctica</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 22 jul 2026</span>
+          <span class="muted">9 min de lectura &middot; 22 jul 2026</span>
         </div>
         <h3 class="card-title">La IA sin complicaciones.</h3>
         <p class="card-deck">La mayoría de la gente no teme a la IA; simplemente no sabe qué escribir. El problema del cuadro vacío, para qué la usa la gente en realidad y el único hábito que hace que todo encaje: redactar y después iterar.</p>
@@ -2094,7 +2096,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Modelos abiertos</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 19 jul 2026</span>
+          <span class="muted">9 min de lectura &middot; 19 jul 2026</span>
         </div>
         <h3 class="card-title">El gratuito que asustó a los caros.</h3>
         <p class="card-deck">La china Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia, a la mitad de precio que Sol de ChatGPT y a un tercio de Fable 5 de Claude. Qué significa de verdad «abierto» frente a «frontera», si tu portátil puede ejecutarlo y si los datos de tu empresa están a salvo.</p>
@@ -2111,7 +2113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>IA en lenguaje claro</span>
           <span class="dot"></span>
-          <span class="muted">7 min de lectura · 11 jul 2026</span>
+          <span class="muted">7 min de lectura &middot; 11 jul 2026</span>
         </div>
         <h3 class="card-title">El nuevo ChatGPT está a mitad de precio. ¿Debería importarte?</h3>
         <p class="card-deck">GPT-5.6 Sol de OpenAI frente a Claude Fable 5, explicado para gente normal. Qué significa de verdad «1 millón de tokens», por qué ha muerto el icono de carga, si los modelos chinos llegarán a alcanzarlos y qué te dan ahora tus 20 dólares al mes.</p>
@@ -2128,7 +2130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Estrategia</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 13 jun 2026</span>
+          <span class="muted">9 min de lectura &middot; 13 jun 2026</span>
         </div>
         <h3 class="card-title">Apagado en tres días.</h3>
         <p class="card-deck">El Gobierno de Estados Unidos ordenó a Anthropic suspender Claude Fable 5 y Mythos 5 por un «jailbreak» de seguridad nacional, el primer cierre federal de un modelo de frontera en activo. Una lectura equilibrada: seguridad nacional, libertad de expresión y quién puede acceder al software más inteligente del planeta.</p>
@@ -2145,7 +2147,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Estrategia</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 8 jun 2026</span>
+          <span class="muted">9 min de lectura &middot; 8 jun 2026</span>
         </div>
         <h3 class="card-title">Siri, pero que sea Gemini.</h3>
         <p class="card-deck">Apple ha subcontratado el cerebro de Siri a Google por unos 1.000 millones de dólares al año. La lectura británica y equilibrada: qué significa para los usuarios de Apple, cuánto cuesta, cuándo llega y cómo queda frente a ChatGPT, Alexa+ y Copilot.</p>
@@ -2162,7 +2164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>IA agéntica</span>
           <span class="dot"></span>
-          <span class="muted">11 min de lectura · 2 jun 2026</span>
+          <span class="muted">11 min de lectura &middot; 2 jun 2026</span>
         </div>
         <h3 class="card-title">El renacimiento del equipo de entrega.</h3>
         <p class="card-deck">De tres a cinco personas. Una red de agentes de IA. El analista de negocio se convierte en arquitecto de resultados, el desarrollador en arquitecto de lógica, y el equipo de 2030 no se parece en nada al de 2024.</p>
@@ -2179,7 +2181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Sostenibilidad</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 26 may 2026</span>
+          <span class="muted">9 min de lectura &middot; 26 may 2026</span>
         </div>
         <h3 class="card-title">Minería para el modelo.</h3>
         <p class="card-deck">La IA está quemando más o menos la electricidad de todo Japón para resolver las matemáticas de la minería autónoma fuera de la Tierra: la única vía viable hacia los minerales que hacen falta para la próxima década de hardware. Las matemáticas están listas. El ritmo de lanzamientos, no.</p>
@@ -2196,7 +2198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Contenidos</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 19 may 2026</span>
+          <span class="muted">9 min de lectura &middot; 19 may 2026</span>
         </div>
         <h3 class="card-title">¿Bazofia o cena?</h3>
         <p class="card-deck">¿Cuándo deja de ser bazofia un texto escrito con ayuda de la IA y empieza a ser tuyo? Una definición de trabajo, los datos sobre el aburrimiento y la línea roja que casi todo el mundo cruza sin darse cuenta.</p>
@@ -2213,7 +2215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Cultura</span>
           <span class="dot"></span>
-          <span class="muted">5 min de lectura · 9 may 2026</span>
+          <span class="muted">5 min de lectura &middot; 9 may 2026</span>
         </div>
         <h3 class="card-title">Un prompt británico.</h3>
         <p class="card-deck">A la IA le dan igual el «por favor» y el «gracias». Entonces, ¿por qué los profesionales británicos siguen escribiendo prompts como correos de disculpa? Una mirada cómica a la etiqueta de los prompts, la productividad y nuestra incurable cortesía.</p>
@@ -2230,7 +2232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Vibe coding</span>
           <span class="dot"></span>
-          <span class="muted">8 min de lectura · 6 may 2026</span>
+          <span class="muted">8 min de lectura &middot; 6 may 2026</span>
         </div>
         <h3 class="card-title">La capacidad del vibe coding.</h3>
         <p class="card-deck">Tres conjuntos de habilidades, fundidos en un único bucle de prompts. Qué hacen en realidad los vibe coders todo el día y por qué eso queda entre el nivel 4 y el nivel 5 de la pirámide de competencias en IA.</p>
@@ -2247,7 +2249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Frontera</span>
           <span class="dot"></span>
-          <span class="muted">9 min de lectura · 28 abr 2026</span>
+          <span class="muted">9 min de lectura &middot; 28 abr 2026</span>
         </div>
         <h3 class="card-title">Cuatro laboratorios. Siete días. Ningún ganador claro.</h3>
         <p class="card-deck">Hace seis meses, GPT-5 era el titular. Hoy, cuatro laboratorios se turnan en cabeza en ciclos de siete días. Un mapa sin adornos de dónde está la capacidad en abril de 2026 y qué significa para la estrategia de las empresas.</p>
@@ -2264,7 +2266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>IA práctica</span>
           <span class="dot"></span>
-          <span class="muted">4 min de lectura · 25 abr 2026</span>
+          <span class="muted">4 min de lectura &middot; 25 abr 2026</span>
         </div>
         <h3 class="card-title">¿Te pica la curiosidad por la IA? Esto es lo que nadie te cuenta.</h3>
         <p class="card-deck">Deja de escribir preguntas a la IA. Empieza a pegarle cosas. El hábito gratuito que supera a cualquier aplicación de productividad: sin suscripción, sin ingeniería de prompts, sin complicaciones.</p>
@@ -2281,7 +2283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="dot"></span>
           <span>Adopción</span>
           <span class="dot"></span>
-          <span class="muted">7 min de lectura · 20 abr 2026</span>
+          <span class="muted">7 min de lectura &middot; 20 abr 2026</span>
         </div>
         <h3 class="card-title">La pirámide de competencias en IA.</h3>
         <p class="card-deck">Dónde están de verdad 20,6 millones de trabajadores británicos. 14 niveles, el 95 % en la base, y el salto que no cuesta nada y que el 97 % aún no ha dado.</p>
