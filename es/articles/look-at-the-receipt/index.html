@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- AI Sustained cookie consent + Google Consent Mode v2 (must precede GTM/GA4) -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted: it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Opciones de cookies');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Las cookies, tú decides</h2>'
+      +    '<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '
+      +    'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '
+      +    '<a href="' + POLICY + '">Lee el aviso de privacidad</a> (en inglés).</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Aceptar todas</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Rechazar todas</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Elegir qué comparto</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.',true,true)
+      +    row('analytics','Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.',!!current.analytics,false)
+      +    row('recording','Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.',!!current.recording,false)
+      +    row('marketing','Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Guardar mis opciones</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Ocultar opciones';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div: on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacidad';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Opciones de cookies';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener, also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave. They
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+
+<!-- Google Analytics — site-wide ID, leave as-is -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+
+<title>Olvida el gran avance. Mira el recibo. | AI Sustained</title>
+<meta name="description" content="Una IA redujo el coste de una conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. De eso se trata: ¿qué probarías si probar fuera casi gratis?">
+<meta name="keywords" content="plain english ai, ai economics, cost of trying, ai in science, protein design, anthropic biomolecular modeling, open-source biology tools, adaptyv competition, ai business case, ai adoption uk, business analysis, evidence review, cost per accepted outcome">
+<meta name="author" content="Kevin Clubb">
+<link rel="canonical" href="https://ai-sustained.com/es/articles/look-at-the-receipt/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/articles/look-at-the-receipt/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/articles/look-at-the-receipt/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/articles/look-at-the-receipt/">
+<!-- /ais-i18n -->
+<meta property="og:title" content="Olvida el gran avance. Mira el recibo.">
+<meta property="og:description" content="Una IA redujo el coste de una conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. De eso se trata: ¿qué probarías si probar fuera casi gratis?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-sustained.com/es/articles/look-at-the-receipt/">
+<meta property="og:image" content="https://ai-sustained.com/articles/look-at-the-receipt/look-at-the-receipt_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Olvida el gran avance. Mira el recibo.">
+<meta name="twitter:description" content="Una IA redujo el coste de una conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. De eso se trata: ¿qué probarías si probar fuera casi gratis?">
+<meta name="twitter:image" content="https://ai-sustained.com/articles/look-at-the-receipt/look-at-the-receipt_hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Forget the breakthrough. Look at the receipt.",
+  "author": { "@type": "Person", "name": "Kevin Clubb" },
+  "datePublished": "2026-09-19",
+  "dateModified": "2026-09-19",
+  "url": "https://ai-sustained.com/articles/look-at-the-receipt/",
+  "description": "An AI cut the cost of one scientific guess from up to $10,000 to about $150. It discovered nothing. That is the point: what would you try if trying were nearly free?",
+  "keywords": "plain english ai, ai economics, cost of trying, ai in science, protein design, anthropic biomolecular modeling, open-source biology tools, adaptyv competition, ai business case, ai adoption uk, business analysis, evidence review, cost per accepted outcome",
+  "image": "https://ai-sustained.com/articles/look-at-the-receipt/look-at-the-receipt_hero.jpg",
+  "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/",
+  "publisher": { "@type": "Organization", "name": "AI Sustained", "logo": { "@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png" } }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332;
+    --ink: #0A0F0C;
+    --ink-soft: #2A3530;
+    --paper: #F2ECD9;
+    --paper-2: #E8E1CB;
+    --acid: #E8FF3A;
+    --coral: #FF5A3C;
+    --moss: #2D6A4F;
+    --sage: #74C69D;
+    --mint: #D8F3DC;
+    --muted: #8FA398;
+    --rule: rgba(242,236,217,0.16);
+    --rule-soft: rgba(242,236,217,0.09);
+    --panel: rgba(242,236,217,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--forest);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    border-top: 3px solid var(--acid);
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 28px 48px; }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    padding: 14px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-left, .masthead-right { display: flex; gap: 18px; align-items: baseline; }
+  .wordmark { color: var(--acid); font-weight: 600; }
+
+  /* ============ HERO (centred) ============ */
+  .hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+  }
+  .kicker::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--acid);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(46px, 7vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin: 0 auto 26px;
+    max-width: 14ch;
+  }
+  .hero h1 .accent { font-style: italic; color: var(--acid); }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--paper-2);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .deck .accent { color: var(--acid); font-weight: 500; }
+
+  /* ============ HERO FIGURE (cover art) ============ */
+  .hero-figure { margin: 44px 0 10px; }
+  .hero-figure img {
+    width: 100%; height: auto; display: block;
+    border-top: 3px solid var(--acid);
+    border-radius: 4px;
+  }
+  .hero-figure figcaption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px;
+  }
+
+  /* ============ STAT GRID ============ */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 44px 0 48px;
+  }
+  .stat-box {
+    background: var(--panel);
+    padding: 22px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    border-bottom: 3px solid var(--acid);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px; font-weight: 600;
+    color: var(--acid); line-height: 1; display: block;
+  }
+  .stat-value .unit { font-size: 14px; font-weight: 500; color: var(--sage); margin-left: 3px; }
+  .stat-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; font-family: 'Inter', sans-serif; }
+
+  /* ============ BODY CONTENT ============ */
+  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: none; margin: 48px 0; }
+  .content p { margin-bottom: 20px; }
+  .content p strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
+  .content p em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
+  .content a { color: var(--acid); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 33px; line-height: 1.15;
+    color: var(--paper); margin: 52px 0 20px; letter-spacing: -0.01em;
+  }
+  .content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 19px; color: var(--paper); margin: 32px 0 10px;
+  }
+  .content ul, .content ol { margin: 16px 0 24px 24px; }
+  .content li { margin-bottom: 10px; }
+  .content li::marker { color: var(--acid); }
+
+  .inline-highlight { color: var(--acid); font-weight: 500; }
+
+  /* ============ PULL QUOTE ============ */
+  .pull-quote {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 30px; line-height: 1.3; color: var(--paper);
+    margin: 60px auto; padding: 40px 0;
+    border-top: 1px solid var(--acid); border-bottom: 1px solid var(--acid);
+    text-align: center; max-width: 720px; letter-spacing: -0.01em;
+  }
+  .pull-quote::before {
+    content: '"'; display: block; font-size: 56px; color: var(--acid);
+    line-height: 0.5; margin-bottom: 14px; font-family: 'Fraunces', serif;
+  }
+
+  /* ============ TACTICAL TAKEAWAY (ink panel — signature) ============ */
+  .takeaway {
+    background: var(--ink); color: var(--paper);
+    padding: 44px 40px; border-radius: 4px; margin: 72px 0 48px;
+    position: relative; overflow: hidden;
+  }
+  .takeaway::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--acid);
+    border-radius: 50%; opacity: 0.14;
+  }
+  .takeaway-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .takeaway-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .takeaway h2 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
+    font-size: 32px; line-height: 1.22; color: var(--paper);
+    margin-bottom: 26px; position: relative; z-index: 1; letter-spacing: -0.01em;
+  }
+  .takeaway h2 em { color: var(--acid); font-style: italic; }
+  .takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; z-index: 1; }
+  .takeaway-point { border-top: 1px solid rgba(232,255,58,0.4); padding-top: 14px; }
+  .takeaway-point-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 8px;
+  }
+  .takeaway-point-text {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 16px; line-height: 1.45; color: var(--paper-2);
+  }
+  .takeaway-point-text strong { color: var(--paper); font-weight: 600; font-style: normal; font-family: 'Space Grotesk', sans-serif; }
+
+  /* ============ TOC ============ */
+  .toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 22px 26px; margin: 32px 0 48px; }
+  .toc-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 6px 0; font-family: 'Inter', sans-serif; font-size: 15px; }
+  .toc a { color: var(--paper); text-decoration: none; border-bottom: 1px solid transparent; }
+  .toc a:hover { border-bottom-color: var(--acid); color: var(--acid); }
+  .toc .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acid); margin-right: 10px; }
+
+  /* ============ SUBSCRIBE SLAB ============ */
+  /* The one deliberate acid fill in the page. It works because nothing else does it. */
+  .cta-slab {
+    background: var(--acid); color: var(--ink);
+    border-radius: 4px; padding: 44px 40px; margin: 64px 0 8px;
+    position: relative; overflow: hidden;
+  }
+  .cta-slab::before {
+    content: ''; position: absolute; bottom: -70px; left: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--ink);
+    border-radius: 50%; opacity: 0.08;
+  }
+  .cta-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.72; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .cta-slab h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 32px; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 14px; position: relative; z-index: 1;
+  }
+  .cta-slab h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+  .cta-slab p {
+    font-size: 16px; line-height: 1.6; color: var(--ink); opacity: 0.84;
+    max-width: 540px; margin-bottom: 26px; position: relative; z-index: 1;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border-radius: 3px;
+    border: 1.5px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-btn span { transition: transform 0.15s ease; }
+  .cta-btn:hover { background: rgba(10,15,12,0.08); transform: translateY(-2px); }
+  .cta-btn:hover span { transform: translateX(4px); }
+  .cta-btn.primary { background: var(--ink); color: var(--acid); animation: ctaPulse 2.6s ease-out infinite; }
+  .cta-btn.primary:hover { background: #000; box-shadow: 0 10px 28px rgba(10,15,12,0.35); }
+  @keyframes ctaPulse {
+    0% { box-shadow: 0 0 0 0 rgba(10,15,12,0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(10,15,12,0); }
+    100% { box-shadow: 0 0 0 0 rgba(10,15,12,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn.primary { animation: none; }
+    .cta-btn:hover, .cta-btn:hover span { transform: none; }
+  }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: 36px 0 24px; border-top: 1px solid var(--rule); margin-top: 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .footer-left { flex: 1; min-width: 280px; }
+  .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
+  .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule, rgba(242,236,217,0.14)); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted, #8FA398); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper, #F2ECD9); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid, #E8FF3A); font-size: 14px; line-height: 1; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid, #E8FF3A); }
+  .sources-n { color: var(--muted, #8FA398); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted, #8FA398); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid, #E8FF3A); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
+
+  .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
+  .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .hashtag-list { font-size: 12px; line-height: 1.75; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .hashtag-list span { font-weight: 500; }
+
+  .colophon { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--acid); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .colophon .wordmark { color: var(--acid); font-weight: 600; }
+
+  /* ============ AI SLIDER (optional) ============ */
+  .depth {
+    background: var(--ink);
+    border: 2px solid var(--acid);
+    border-radius: 6px;
+    padding: 26px 28px 22px;
+    margin: 44px 0 48px;
+    position: relative;
+    overflow: hidden;
+    animation: depthGlow 3.2s ease-in-out infinite alternate;
+  }
+  .depth::before {
+    content: ''; position: absolute; top: -46px; right: -46px;
+    width: 170px; height: 170px; border: 30px solid var(--acid);
+    border-radius: 50%; opacity: 0.12; pointer-events: none;
+  }
+  @keyframes depthGlow {
+    from { box-shadow: 0 10px 30px rgba(10,15,12,0.3); }
+    to   { box-shadow: 0 10px 30px rgba(10,15,12,0.3), 0 0 30px 2px rgba(232,255,58,0.22); }
+  }
+  .depth-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--acid); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .depth-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .depth-sub {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 15px; color: var(--paper-2); margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .ticks {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .tick {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 12px 8px; border-radius: 4px;
+    border: 2px solid rgba(232,255,58,0.35);
+    background: transparent; color: var(--paper-2);
+    cursor: pointer; text-align: center; width: 100%;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .tick:hover { border-color: var(--acid); color: var(--acid); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(232,255,58,0.18); }
+  .tick[aria-pressed="true"] {
+    background: var(--acid); color: var(--ink);
+    border-color: var(--acid);
+    box-shadow: 0 8px 24px rgba(232,255,58,0.3);
+  }
+  .tick:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+  @media (max-width: 720px) {
+    .ticks { grid-template-columns: repeat(2, 1fr); }
+    .depth { padding: 22px 20px 18px; }
+  }
+  .depth-range {
+    width: 100%; margin: 16px 0 12px;
+    -webkit-appearance: none; appearance: none;
+    height: 3px; background: rgba(232,255,58,0.25); cursor: pointer;
+    position: relative; z-index: 1; border-radius: 2px;
+  }
+  .depth-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--acid); border: none; cursor: pointer;
+    box-shadow: 0 0 12px rgba(232,255,58,0.5);
+  }
+  .depth-range::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--acid); border: none; cursor: pointer;
+    box-shadow: 0 0 12px rgba(232,255,58,0.5);
+  }
+  .depth-range:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+  .reading-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); position: relative; z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .depth { animation: none; }
+    .tick:hover { transform: none; }
+  }
+  #reading { transition: opacity 0.19s ease; }
+  #reading.swapping { opacity: 0; }
+
+  /* ============ BACK NAV ============ */
+  .backnav {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    text-decoration: none; display: inline-block; padding: 10px 0 4px;
+  }
+  .backnav:hover { color: var(--acid); }
+
+  /* ============ DISCLOSURE STRIP ============ */
+  .disclosure {
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--panel);
+    padding: 12px 18px; margin: 28px auto 0; max-width: 620px;
+    display: flex; gap: 14px; align-items: baseline; justify-content: center;
+    flex-wrap: wrap; text-align: left;
+  }
+  .disclosure-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid);
+  }
+  .disclosure p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
+
+  /* ============ FEATURED QUOTE (acid marker sweep) ============ */
+  /* For quoted people. The .pull-quote stays for the house voice, so the two
+     never read as the same device. */
+  .fquote {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--acid);
+    border-radius: 4px;
+    padding: 28px 30px 24px;
+    margin: 44px 0;
+  }
+  .fquote p {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 25px; line-height: 1.36; color: var(--paper);
+    margin: 0 0 16px; letter-spacing: -0.01em;
+  }
+  .fquote .sweep {
+    background-image: linear-gradient(rgba(232,255,58,0.92), rgba(232,255,58,0.92));
+    background-repeat: no-repeat;
+    background-position: 0 0.06em;
+    background-size: 0% 92%;
+    transition: background-size 0.75s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease 0.35s;
+    padding: 0 3px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .fquote .sweep.lit { background-size: 100% 92%; color: var(--ink); }
+  .fquote cite {
+    font-family: 'JetBrains Mono', monospace; font-style: normal;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--sage); display: block;
+    padding-top: 12px; border-top: 1px solid var(--rule-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fquote .sweep { transition: none; background-size: 100% 92%; color: var(--ink); }
+  }
+
+  /* Attribution line under a house pull-quote, as Issue 019 does it. */
+  .pull-quote cite {
+    display: block; margin-top: 18px;
+    font-family: 'JetBrains Mono', monospace; font-style: normal;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ============ WHAT THE ROOM IS SAYING ============ */
+  .room { margin: 64px 0 8px; }
+  .room-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .room-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .room h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px;
+    line-height: 1.15; color: var(--paper); margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .room-sub { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+  .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .room-card {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--muted);
+    border-radius: 4px; padding: 20px 22px; text-decoration: none; display: block;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .room-card:hover { transform: translateY(-2px); background: rgba(242,236,217,0.07); }
+  .room-card.pos { border-left-color: var(--sage); }
+  .room-card.neg { border-left-color: var(--coral); }
+  .room-card.neu { border-left-color: var(--muted); }
+  .room-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted);
+  }
+  .room-card.pos .room-tag { color: var(--sage); }
+  .room-card.neg .room-tag { color: var(--coral); }
+  .room-quote { font-size: 16px; line-height: 1.5; color: var(--paper); margin: 0 0 12px; }
+  .room-src {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5;
+    letter-spacing: 0.06em; color: var(--muted); display: block;
+  }
+
+  /* ============ PAST, PRESENT, NEXT ============ */
+  .ppn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 0; }
+  .ppn-col { border-top: 2px solid var(--acid); padding-top: 14px; }
+  .ppn-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
+  }
+  .ppn-col p { font-size: 15px; line-height: 1.6; color: var(--paper-2); margin: 0; }
+  .ppn-col a { color: var(--acid); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ============ ARGUE ABOUT THIS AT LUNCH ============ */
+  .debate {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--acid);
+    border-radius: 4px;
+    padding: 36px 34px 30px;
+    margin: 60px 0 8px;
+  }
+  .debate-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .debate-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .debate h2 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
+    font-size: 27px; line-height: 1.25; color: var(--paper);
+    margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .debate ol { list-style: none; margin: 0; padding: 0; }
+  .debate-item { border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 22px; }
+  .debate-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
+  }
+  .debate-claim {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 19px; line-height: 1.45; color: var(--paper); margin: 0 0 10px;
+  }
+  .debate-claim em { color: var(--acid); font-style: italic; }
+  .debate-counter {
+    font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6;
+    color: var(--muted); margin: 0;
+  }
+  .debate-counter span {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage);
+    margin-right: 10px;
+  }
+
+  /* ============ FOOTER LINK ROW ============ */
+  .footer-links {
+    margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--acid); }
+
+  @media (max-width: 720px) {
+    .debate { padding: 26px 22px 22px; }
+    .debate h2 { font-size: 22px; }
+    .fquote { padding: 22px 20px 18px; }
+    .fquote p { font-size: 20px; }
+    .ppn { grid-template-columns: 1fr; }
+    .room h2 { font-size: 24px; }
+  }
+
+  @media (max-width: 720px) {
+    .takeaway-grid { grid-template-columns: 1fr; gap: 18px; }
+    .takeaway { padding: 32px 26px; }
+    .pull-quote { font-size: 22px; padding: 28px 0; }
+    .hero h1 { font-size: 44px; }
+    .deck { font-size: 19px; }
+    .cta-slab { padding: 32px 26px; }
+    .cta-slab h2 { font-size: 26px; }
+    .cta-btn { width: 100%; justify-content: space-between; }
+  }
+
+  @media print {
+    @page { size: A3; margin: 14mm; }
+    body { background: var(--forest); padding: 0; }
+    .page { max-width: none; padding: 0; }
+    .stat-box, .takeaway-point, .pull-quote, .takeaway, .cta-slab { page-break-inside: avoid; break-inside: avoid; }
+  }
+
+  /* Sources block carries links this week; without this they fall through to
+     browser-default blue, which is the trap documented in CLAUDE.md. */
+  .sources a { color: var(--sage, #74C69D); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
+  .sources a:hover { color: var(--acid, #E8FF3A); border-bottom-color: var(--acid, #E8FF3A); }
+
+  /* ============ CROSS-REFERENCE LINKS (issue 021) ============ */
+  /* Internal links to other AI Sustained work carry a mono badge so they read
+     as "more of this site", not as another citation heading off-platform. */
+  .content a.xref, .ppn-col a.xref {
+    color: var(--acid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,255,58,0.45);
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .content a.xref::before, .ppn-col a.xref::before {
+    content: 'AIS';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--ink); background: var(--acid);
+    padding: 2px 5px; border-radius: 2px; margin-right: 7px;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .content a.xref:hover, .ppn-col a.xref:hover { color: var(--paper); border-bottom-color: var(--paper); }
+
+  /* ============ WORKSHEET (issue 021) ============ */
+  .worksheet { margin: 34px 0 28px; border: 1px solid var(--rule); border-top: 3px solid var(--acid); border-radius: 4px; background: var(--panel); overflow: hidden; }
+  .worksheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 22px 12px; border-bottom: 1px solid var(--rule); }
+  .worksheet-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .worksheet-flag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); white-space: nowrap; }
+  .worksheet table { width: 100%; border-collapse: collapse; }
+  .worksheet th, .worksheet td { text-align: left; vertical-align: top; padding: 12px 22px; border-bottom: 1px solid var(--rule-soft); font-size: 14.5px; line-height: 1.5; }
+  .worksheet tr:last-child th, .worksheet tr:last-child td { border-bottom: none; }
+  .worksheet th { width: 34%; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); padding-top: 14px; }
+  .worksheet td { color: var(--paper-2); font-family: 'Inter', sans-serif; }
+  .worksheet td .num { font-family: 'JetBrains Mono', monospace; color: var(--acid); font-weight: 600; font-size: 13.5px; }
+  .worksheet tr.decision th { color: var(--acid); }
+  .worksheet tr.decision td { color: var(--paper); font-weight: 500; }
+  .worksheet-foot { padding: 12px 22px 14px; font-size: 12px; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--rule-soft); }
+
+  @media (max-width: 720px) {
+    .worksheet th { width: 42%; }
+    .worksheet th, .worksheet td { padding: 10px 14px; font-size: 13.5px; }
+    .worksheet-head { padding: 14px 14px 10px; flex-direction: column; gap: 6px; }
+    .worksheet-foot { padding: 12px 14px 14px; }
+  }
+
+  @media print {
+    .worksheet, .debate-item, .room-card { page-break-inside: avoid; break-inside: avoid; }
+  }
+
+  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity;
+    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 424px), rgba(27,67,50,0) calc(50% + 580px)); }
+  @media (max-width: 1000px) { .fx__veil { background: rgba(27,67,50,0.80); } }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+<!-- ais-head:start -->
+<link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
+<meta property="og:site_name" content="AI Sustained">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://ai-sustained.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Forget the breakthrough. Look at the receipt.", "item": "https://ai-sustained.com/articles/look-at-the-receipt/"}]}</script>
+<!-- ais-head:end -->
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
+<script src="/assets/js/news-ticker.js?v=4" defer></script>
+<!-- ais-ticker-head:end -->
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}</style>
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
+</head>
+<body>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<article class="page">
+
+  <a class="backnav" href="/es/">&#8592; Todos los artículos</a>
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="wordmark">AI Sustained.</span>
+      <span>Número 021</span>
+    </div>
+    <div class="masthead-right">
+      <span>19 SEPT 2026</span>
+      <span>IA en lenguaje claro</span>
+    <!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no"><a class="lang-opt" href="/articles/look-at-the-receipt/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English"><i class="lang-flag lang-flag--gb" aria-hidden="true" translate="no"></i>EN</a><span class="lang-opt is-on" aria-current="true" lang="es" translate="no"><i class="lang-flag lang-flag--es" aria-hidden="true" translate="no"></i>ES</span></span><!-- /ais-lang -->
+    </div>
+  </header>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--page" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
+<!-- ais-ai:start -->
+<aside class="ais-ai" role="note" aria-label="Uso de la IA">
+<style>.ais-ai{box-sizing:border-box;width:calc(100% - 32px);max-width:1100px;margin:14px auto 6px;padding:12px 16px 12px 14px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}.ais-ai *{box-sizing:border-box}.ais-ai p{margin:0;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#F2ECD9}.ais-ai-k{display:inline-block;margin-right:8px;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}.ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45);white-space:nowrap}.ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:640px){.ais-ai{width:calc(100% - 24px);margin:10px auto 4px}.ais-ai p{font-size:13px}}@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}</style>
+<p><span class="ais-ai-k">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href="/es/ai-disclosure/">Cómo usamos la IA</a></p>
+</aside>
+<!-- ais-ai:end -->
+
+  <section class="hero">
+    <div class="kicker">IA en lenguaje claro &middot; La economía de intentarlo</div>
+    <h1>Olvida el gran avance. Mira <span class="accent">el recibo</span>.</h1>
+    <p class="deck">Una IA acaba de reducir el coste de una conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. Esa es la parte interesante. Piensa en lo que probarías si <span class="accent">probar fuera casi gratis</span>.</p>
+    <div class="disclosure">
+      <span class="disclosure-label">Transparencia</span>
+      <p>Escrito por Claude Opus 5. Selección, verificación y edición de Kevin Clubb.</p>
+    </div>
+  </section>
+
+  <figure class="hero-figure">
+    <img src="/articles/look-at-the-receipt/look-at-the-receipt_hero.webp" width="1920" height="1071"
+         alt="Un banco de taller oscuro. Un largo recibo de papel se enrosca sobre el borde del banco, atravesado por una franja de luz verde ácido; detrás, un bote de película de 35 mm y, más allá, un sobre de papel en la sombra.">
+    <figcaption>Portada &middot; AI Sustained</figcaption>
+  </figure>
+
+  <section class="stat-grid" aria-label="Cifras principales">
+    <div class="stat-box">
+      <div class="stat-label">Una conjetura, antes</div>
+      <span class="stat-value">$10.000</span>
+      <div class="stat-note">El tope por proteína diana, en tiempo de cálculo. Unas 2.500 horas de GPU H100. Más o menos lo que cuesta un Ford Fiesta de segunda mano.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Una conjetura, después</div>
+      <span class="stat-value">~$150</span>
+      <div class="stat-note">Gasto conjunto en GPU y tokens para una puntuación por ordenador comparable, de media en dieciséis dianas. Más o menos unas zapatillas decentes.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Lo que tardó</div>
+      <span class="stat-value">4<span class="unit">sem.</span></span>
+      <div class="stat-note">Algo menos. Una IA, dos científicos supervisando y más de treinta herramientas de código abierto afinadas.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Prueba en el mundo real</div>
+      <span class="stat-value">5.000<span class="unit">+</span></span>
+      <div class="stat-note">Diseños reservados para un laboratorio de verdad. Veredicto previsto para el 15 de diciembre, en un calendario marcado como sujeto a cambios.</div>
+    </div>
+  </section>
+
+  <section class="depth" aria-label="Nivel de lectura">
+    <div class="depth-label">Nivel de lectura</div>
+    <p class="depth-sub">¿Hasta dónde quieres profundizar? Elige un nivel y el artículo se reescribe solo.</p>
+    <div class="ticks" role="group" aria-label="Elige el nivel de lectura">
+      <button class="tick" type="button" aria-pressed="false">Como si tuviera 5 años</button>
+      <button class="tick" type="button" aria-pressed="true">Curioso</button>
+      <button class="tick" type="button" aria-pressed="false">Profesional</button>
+      <button class="tick" type="button" aria-pressed="false">Experto</button>
+    </div>
+    <input id="depth-range" class="depth-range" type="range"
+           min="0" max="3" step="1" value="1" aria-label="Nivel de lectura">
+    <div class="reading-meta" id="reading-meta">Curioso &middot; &asymp;2.100 palabras en el original &middot; 10 min</div>
+  </section>
+
+  <div id="reading">
+
+    <nav class="toc" aria-label="Índice">
+      <div class="toc-label">En este número</div>
+      <ol>
+        <li><span class="toc-num">01</span><a href="#albums">Los álbumes de fotos de tus abuelos</a></li>
+        <li><span class="toc-num">02</span><a href="#mechanic">Dos científicos y un mecánico muy rápido</a></li>
+        <li><span class="toc-num">03</span><a href="#cheap">Lo que se abarata se intenta</a></li>
+        <li><span class="toc-num">04</span><a href="#smallprint">Ahora, la letra pequeña</a></li>
+        <li><span class="toc-num">05</span><a href="#mechanics">Mandad a los mecánicos adonde hacen falta</a></li>
+        <li><span class="toc-num">06</span><a href="#drawer">Todo el mundo tiene un cajón</a></li>
+        <li><span class="toc-num">07</span><a href="#envelope">Las cuentas, en el dorso de un sobre</a></li>
+        <li><span class="toc-num">08</span><a href="#december">Diciembre</a></li>
+        <li><span class="toc-num">09</span><a href="#room">Directo de las fuentes</a></li>
+        <li><span class="toc-num">10</span><a href="#next">Pasado, presente, futuro</a></li>
+      </ol>
+    </nav>
+
+    <section class="content" id="section-1">
+
+      <h2 id="albums">Los álbumes de fotos de tus abuelos.</h2>
+
+      <p>Piensa en la última fotografía que hiciste. Tu comida, probablemente. O el contador del gas. O una captura de un billete de tren que no vas a volver a mirar.</p>
+
+      <p>Ahora piensa en los álbumes de tus abuelos. Una boda. Un bautizo. Una semana borrosa en una caravana en Skegness. No les interesaba su vida menos que a ti la tuya. Cada fotografía costaba dinero: el carrete, el viaje a la tienda para revelarlo, la semana de espera para descubrir que en la mitad salía un dedo. Así que solo apuntaban la cámara a cosas que seguro que iban a importar.</p>
+
+      <p>Luego las fotografías se volvieron gratis, y no hicimos las mismas fotos más baratas. Hicimos fotos completamente distintas. <em>Nadie fotografiaba su comida cuando el carrete costaba dinero.</em></p>
+
+      <p>Quédate con esa idea. Es toda la historia de esta semana sobre la IA y la biología, y la historia no va en realidad de biología.</p>
+
+      <h2 id="mechanic">Dos científicos y un mecánico muy rápido.</h2>
+
+      <p>El 17 de septiembre, Anthropic publicó un <a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" target="_blank" rel="noopener">trabajo de investigación</a> con un título nada vistoso y un recibo notable.</p>
+
+      <p>Las proteínas son las máquinas diminutas que hacen casi todo en tu cuerpo. Diseñar una nueva, por ejemplo una que se agarre a un virus y le impida funcionar, supone adivinar una forma que encaje en otra forma que apenas puedes ver. Los ordenadores se han vuelto buenos en ese adivinar, y los biólogos usan para ello un conjunto de herramientas gratuitas de código abierto. Pero cada conjetura cuesta tiempo de cálculo, y hasta esta semana costaba muchísimo.</p>
+
+      <p>Así que Anthropic apuntó uno de sus modelos de IA a esas herramientas. Una versión interna de investigación de Claude, no la de la aplicación. No a la biología: <strong>a las herramientas</strong>. Durante algo menos de cuatro semanas repasó más de treinta, haciendo que funcionaran más rápido. Lo supervisaron dos científicos de Anthropic. Los dos conocían bien las herramientas de biología. Ninguno, según la propia empresa, había hecho nunca el tipo de ingeniería de bajo nivel que estaba haciendo la IA.</p>
+
+      <p>No condujo el coche. Afinó el motor.</p>
+
+      <p>Los resultados, tal como los cuenta Anthropic: las herramientas funcionaron unas <span class="inline-highlight">cuatro veces más rápido</span> de media si aceptas diferencias minúsculas de redondeo en las respuestas, y <span class="inline-highlight">casi el doble de rápido</span> si exiges que las respuestas sean idénticas. Luego llegó el recibo. En campañas anteriores, Anthropic había dejado que su IA gastara hasta <span class="inline-highlight">10.000 dólares</span> de tiempo de cálculo por cada proteína diana. Ahora un solo modelo, en un solo chip, durante un día, obtuvo puntuaciones por ordenador de calidad comparable por unos <span class="inline-highlight">150 dólares</span> de cálculo y uso de IA, de media en dieciséis dianas.</p>
+
+      <figure class="fquote">
+        <p>De media en 16 dianas &hellip; con un gasto conjunto de <span class="sweep">unos 150 dólares en GPU y tokens</span>, podemos lograr un rendimiento in silico equivalente al de nuestras campañas anteriores.</p>
+        <cite>Anthropic &middot; How Claude is uplifting biomolecular modeling &middot; 17 sept 2026</cite>
+      </figure>
+
+      <p>De un Fiesta de segunda mano a un par de zapatillas.</p>
+
+      <h2 id="cheap">Lo que se abarata se intenta.</h2>
+
+      <p>Aquí es donde entran los álbumes de fotos, y aquí es donde paso de informar a argumentar.</p>
+
+      <p>Todos los titulares sobre la IA en la ciencia hablan de capacidad. Descubrió. Resolvió. Curó. Aquí no se descubrió nada. No existe ninguna proteína nueva gracias a este trabajo. Lo que cambió fue el precio de una conjetura, y Anthropic cifra la caída en horas de cálculo en unas cien veces.</p>
+
+      <p>Eso importa porque el precio decide quién puede jugar. Diez mil dólares de tiempo de cálculo por diana es, como señala la propia Anthropic, más de lo que la inmensa mayoría de los diseñadores de proteínas podría conseguir jamás.</p>
+
+      <figure class="fquote">
+        <p>&hellip; más recursos de los que tendría a su alcance <span class="sweep">la inmensa mayoría de los diseñadores de proteínas</span>.</p>
+        <cite>Anthropic &middot; sobre el tope de 10.000 dólares por diana &middot; 17 sept 2026</cite>
+      </figure>
+
+      <p>Ciento cincuenta dólares van a la tarjeta del departamento sin una reunión. Un doctorando puede lanzar una. Un laboratorio pequeño puede lanzar veinte. Un equipo de un país sin superordenador puede probar suerte.</p>
+
+      <p>Y cuando el precio de una conjetura se hunde, no haces las mismas conjeturas más baratas. Haces las que nunca tuvieron presupuesto. La diana improbable. Veinte variaciones en lugar de una. La comprobación que siempre te saltabas porque no valía lo que costaba.</p>
+
+      <p>Anthropic ha puesto en línea, gratis, las herramientas aceleradas y, junto con una empresa de laboratorio llamada Adaptyv Bio, organiza una <a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026" target="_blank" rel="noopener">competición abierta</a>. Está abierta a todo el mundo y participar es gratis, con créditos de IA para los equipos seleccionados que se apunten antes del 24 de septiembre. Después se fabricarán y se probarán de verdad más de cinco mil diseños, en un laboratorio real, con un millón de dólares de ensayos pagados y otro millón en créditos de IA. No hay premio en metálico. El premio es descubrir si tu conjetura era correcta.</p>
+
+      <blockquote class="pull-quote">A tus abuelos no les interesaba menos su vida. Cada fotografía costaba dinero.
+        <cite>Todo el argumento, en dos frases</cite>
+      </blockquote>
+
+      <h2 id="smallprint">Ahora, la letra pequeña.</h2>
+
+      <p>Antes de que nadie se entusiasme, cuatro cosas que conviene tener presentes. Ninguna hace que la historia sea falsa. Todas la hacen más pequeña que el titular.</p>
+
+      <p><strong>Los 150 dólares compran una conjetura, no una proteína.</strong> Compran la estimación que hace un ordenador de lo bien que la proteína diseñada se agarraría a su diana. Anthropic cita pruebas de que esa estimación suele predecir los resultados reales, y puede que tenga razón. Pero una predicción no es un resultado. Los resultados saldrán de ese laboratorio, y están previstos para el 15 de diciembre, en un calendario marcado como sujeto a cambios. Hasta entonces, esto es Anthropic corrigiéndose sus propios deberes.</p>
+
+      <p><strong>«Cuatro veces más rápido» tiene dos velocidades.</strong> La cifra grande implica diferencias minúsculas de redondeo en las respuestas, que según Anthropic quedan dentro de la variación natural de las propias herramientas de una ejecución a otra. Si quieres respuestas idénticas, obtienes casi el doble de velocidad. Alguien tiene que elegir, y la elección no es gratis.</p>
+
+      <p><strong>Esto no fue una suscripción a Claude.</strong> La IA era un modelo interno de investigación, trabajando dentro de Anthropic y supervisado por especialistas. Nadie reproduce esto desde la aplicación en un portátil.</p>
+
+      <p><strong>Y el código se ha dejado en la puerta.</strong> El <a href="https://github.com/anthropics/uplifting-biomolecular-modeling" target="_blank" rel="noopener">repositorio público</a> de Anthropic con las herramientas aceleradas se describe a sí mismo, con sus propias palabras, como no mantenido y cerrado a contribuciones. Se ofrece tal cual, sin actualizaciones previstas. Eso no prueba que tenga nada malo. Es un recordatorio de que los 150 dólares no incluyen un mecánico de guardia. Tampoco incluyen las cuatro semanas de afinado, los dos científicos ni los experimentos anteriores, mucho más caros, que dieron la vara de medir. <em>El último kilómetro se abarató porque alguien pagó los noventa y nueve primeros.</em></p>
+
+      <p>Hay también una objeción justa, planteada por un puñado de comentaristas bajo la publicación de la propia Anthropic en LinkedIn. Las conjeturas baratas quizá solo produzcan una cola más larga a la puerta del laboratorio caro. Si un laboratorio puede probar cinco mil diseños por temporada y ahora puedes permitirte generar cincuenta mil, el cuello de botella no ha desaparecido. Se ha movido. Muestra pequeña, pregunta correcta.</p>
+
+      <h2 id="mechanics">Mandad a los mecánicos adonde hacen falta.</h2>
+
+      <p>Aléjate del recibo y mira quién lo escribió. Una empresa. Dos empleados. Un modelo. Cuatro semanas. Apuntado a un rincón de la biología porque alguien dentro de un laboratorio de vanguardia decidió que merecía la pena. Nadie les obligó.</p>
+
+      <p>Ahora mira lo que la misma empresa <a href="https://www.anthropic.com/news/accenture-embedded-evaluation" target="_blank" rel="noopener">anunció al día siguiente</a>: ella y Accenture esperan poner cada una al menos mil millones de dólares en cinco años en evaluación integrada, el trabajo de comprobar que los modelos de vanguardia se comportan. Bien. La seguridad, la privacidad y el control son justo donde quieres el dinero serio. Pero fíjate en la forma de la semana. El gasto en seguridad tuvo una nota de prensa y una cifra de diez dígitos. La ciencia tuvo una entrada de investigación y un repositorio que la empresa dice que no va a mantener.</p>
+
+      <p>Este es el argumento que les plantearía a los tres laboratorios de vanguardia, OpenAI, Google y Anthropic, y a los gobiernos y grandes instituciones que les compran.</p>
+
+      <p><strong>Destinad allí a los expertos.</strong> No dos empleados sino doscientos: biólogos, epidemiólogos, científicos de materiales, modelizadores del clima, integrados con la gente que afina estos modelos, con un solo encargo. Bajar el precio de una conjetura en los campos que ayudan a las personas y de los que nadie saca beneficio rápido. <strong>Y luego publicad el recibo.</strong> La propia Anthropic dice que el dinero para la evaluación de seguridad debería venir con el tiempo de fuentes mancomunadas o públicas, para no corregirse sus propios deberes.</p>
+
+      <figure class="fquote">
+        <p>A largo plazo, creemos que la financiación debería venir de <span class="sweep">fuentes mancomunadas o públicas</span>.</p>
+        <cite>Anthropic &middot; sobre la financiación de la evaluación integrada &middot; 18 sept 2026</cite>
+      </figure>
+
+      <p>La misma lógica vale para la ciencia. Si en estas empresas entra dinero público o confianza pública, deberían decirnos a qué problemas se apunta y cuánto cuesta después un intento.</p>
+
+      <p><em>El coste debería decidir qué hoja de cálculo se automatiza. Nunca debería decidir si se estudia una enfermedad.</em> Cuando el precio de una conjetura es lo que impide a un laboratorio intentarlo, ese precio es una decisión, y alguien la tomó.</p>
+
+      <h2 id="drawer">Todo el mundo tiene un cajón.</h2>
+
+      <p>Nadie que lea esto diseña proteínas, y la mayoría no dirigimos un laboratorio de vanguardia. Pero todo el que lea esto tiene un cajón.</p>
+
+      <p>Es la carpeta de cosas que harías si cada intento fuera barato. El informe que haces cada mes y harías cada semana si no se comiera dos días. La comprobación que haces sobre una muestra, porque hacerla entera cuesta una semana de la única persona que sabe cómo. La idea que te encantaría probar pero no puedes justificar, porque un solo intento cuesta más de lo que valen sus probabilidades de salir bien.</p>
+
+      <p>Nada de lo que hay en ese cajón es una mala idea. Cada cosa perdió una discusión sobre el precio de un solo intento.</p>
+
+      <p>Durante dos años, la conversación sobre la IA en las empresas ha ido del trabajo que ya haces y de cuántas horas puede recortarle una máquina. Ese argumento tiene ya un largo historial de auditoría, y es desigual; el <a class="xref" href="/articles/payroll-into-compute/" hreflang="en">número 018</a> lo repasó. Esta es otra pregunta. No <em>¿qué podemos hacer más barato?</em> sino <em>¿qué dejamos de hacer porque era demasiado caro intentarlo, y se ha movido el precio?</em></p>
+
+      <p>La unidad que importa no son las horas ahorradas. Es lo que cuesta de verdad un buen resultado, todo incluido, con la comprobación dentro.</p>
+
+      <blockquote class="pull-quote">150 dólares compran una conjetura muy buena. Diciembre nos dirá si era correcta.
+        <cite>Investigación de Anthropic, 17 sept 2026 &middot; Resultados de Adaptyv previstos para el 15 dic</cite>
+      </blockquote>
+
+      <h2 id="envelope">Las cuentas, en el dorso de un sobre.</h2>
+
+      <p>Así que aquí va un experimento para el lunes. Saca una cosa del cajón y pásala por diez preguntas. El ejemplo de abajo es inventado; lo que importa son las preguntas.</p>
+
+      <div class="worksheet" role="table" aria-label="Hoja de cálculo del coste por resultado aceptado">
+        <div class="worksheet-head">
+          <span class="worksheet-label">Diez preguntas &middot; Lo que cuesta de verdad un buen resultado</span>
+          <span class="worksheet-flag">Ejemplo inventado</span>
+        </div>
+        <table>
+          <tbody>
+            <tr><th>¿Cuál es el trabajo?</th><td>Un paquete de informes mensual para 40 clientes. Empresa inventada, cifras inventadas.</td></tr>
+            <tr><th>¿Cuántos, y cada cuánto?</th><td><span class="num">40</span> paquetes al mes, <span class="num">2,5</span> horas cada uno, revisión incluida.</td></tr>
+            <tr><th>¿Qué calidad tiene hoy?</th><td><span class="num">35 de 40</span> aceptados a la primera. Cinco vuelven para corregir.</td></tr>
+            <tr><th>¿Cuánto cuesta hoy un buen resultado?</th><td><span class="num">100 h &times; 45&nbsp;&pound; = 4.500&nbsp;&pound;</span>, repartidas entre 35 paquetes buenos. Unas <span class="num">129&nbsp;&pound;</span> cada uno.</td></tr>
+            <tr><th>¿Qué cambiaría?</th><td>La IA redacta el comentario a partir de las cifras. El analista comprueba cada cifra y edita.</td></tr>
+            <tr><th>¿Quién lo comprueba, y puede decir que no?</th><td>Un analista sénior que no construyó el prompt. La prueba de apto o no apto es suya.</td></tr>
+            <tr><th>¿Qué pasó en la prueba?</th><td>20 paquetes: <span class="num">18</span> aceptados a la primera, a <span class="num">50 min</span> cada uno. Los dos fallos se debieron a una tabla de consulta desactualizada, no a la IA.</td></tr>
+            <tr><th>¿Cuánto costó montarlo?</th><td>Tres días de trabajo de construcción, una sola vez. Unas <span class="num">1.800&nbsp;&pound;</span>.</td></tr>
+            <tr><th>¿Quién lo cuida, para siempre?</th><td>Un responsable con nombre, <span class="num">2 h</span> al mes. Cada cambio en el prompt o en el modelo se vuelve a probar.</td></tr>
+            <tr class="decision"><th>¿Qué haces con el ahorro?</th><td>Si un paquete bueno se mantiene por debajo de <span class="num">50&nbsp;&pound;</span> durante tres meses, financia los paquetes semanales aparcados en 2024. No te limites a embolsarte las horas.</td></tr>
+          </tbody>
+        </table>
+        <div class="worksheet-foot">Todas las cifras son inventadas a modo de ilustración; nada de esto lo promete la aceleración del estudio. Para que conste, los diez campos son: proceso; volumen actual; calidad de partida; coste por resultado aceptado; cambio propuesto; revisor técnico; resultado de la prueba; coste de implantación; responsable a largo plazo; decisión de reinversión.</div>
+      </div>
+
+      <p>Tres reglas. Deja por escrito la situación de partida antes de tocar nada, o nunca sabrás qué cambió. Entrega la prueba de apto o no apto a alguien que no gane nada con que se apruebe. Y cuenta el tiempo de quien comprueba como parte del coste, porque lo es; el <a class="xref" href="/case-studies/working-is-not-shipped/" hreflang="en">caso práctico 006</a> lo trata como es debido.</p>
+
+      <p>La última fila es de la que trata este número. También es la que la mayoría de los casos de negocio no tiene.</p>
+
+      <h2 id="december">Diciembre.</h2>
+
+      <p>La ciencia tendrá su veredicto en diciembre, de un laboratorio, no de un gabinete de prensa. Tu cajón no tiene por qué esperar tanto.</p>
+
+      <p>Tus abuelos no dejaron de fotografiar sus martes porque los martes fueran aburridos. Cada foto costaba dinero, así que lo gastaban en certezas. ¿Qué hay en tu cajón, y qué probarías si un intento costara la décima parte de lo que cuesta ahora?</p>
+
+    </section>
+
+  </div>
+
+  <section class="room" aria-label="Directo de las fuentes">
+    <div class="room-label">Directo de las fuentes</div>
+    <h2 id="room">Seis citas, cuatro documentos.</h2>
+    <p class="room-sub">Esta semana, sin comentarios y sin resumen de reacciones. Cada tarjeta es una cita literal, traducida del inglés, de una fuente primaria, y enlaza a ella.</p>
+    <div class="room-grid">
+      <a class="room-card pos" href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" target="_blank" rel="noopener">
+        <div class="room-tag">La afirmación &middot; Qué se hizo</div>
+        <p class="room-quote">«optimizó más de 30 de estos modelos en algo menos de cuatro semanas»</p>
+        <span class="room-src">Entrada de investigación de Anthropic, 17 sept 2026</span>
+      </a>
+      <a class="room-card neu" href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" target="_blank" rel="noopener">
+        <div class="room-tag">La aceleración &middot; Dos cifras, no una</div>
+        <p class="room-quote">«unas 4 veces sacrificando una cantidad mínima de precisión, y casi 2 veces con resultados idénticos»</p>
+        <span class="room-src">Entrada de investigación de Anthropic, 17 sept 2026</span>
+      </a>
+      <a class="room-card pos" href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" target="_blank" rel="noopener">
+        <div class="room-tag">Quién estaba en la sala</div>
+        <p class="room-quote">«supervisado por dos miembros del equipo técnico de Anthropic con experiencia en modelado biomolecular pero sin experiencia previa en optimización de inferencia ni en ingeniería de kernels»</p>
+        <span class="room-src">Entrada de investigación de Anthropic, 17 sept 2026</span>
+      </a>
+      <a class="room-card neg" href="https://github.com/anthropics/uplifting-biomolecular-modeling" target="_blank" rel="noopener">
+        <div class="room-tag">La letra pequeña &middot; El repositorio</div>
+        <p class="room-quote">«no mantenido y cerrado a contribuciones &hellip; se ofrece tal cual»</p>
+        <span class="room-src">README de GitHub, anthropics/uplifting-biomolecular-modeling</span>
+      </a>
+      <a class="room-card neu" href="https://proteinbase.com/competitions/anthropic-adaptyv-2026" target="_blank" rel="noopener">
+        <div class="room-tag">El premio &middot; Qué ganas</div>
+        <p class="room-quote">«La competición no tendrá premio en metálico, pero habrá premios especiales no monetarios»</p>
+        <span class="room-src">Proteinbase, competición Anthropic &times; Adaptyv</span>
+      </a>
+      <a class="room-card neg" href="https://proteinbase.com/competitions/anthropic-adaptyv-2026" target="_blank" rel="noopener">
+        <div class="room-tag">El veredicto &middot; Cuándo lo sabremos</div>
+        <p class="room-quote">«15 DIC Publicación de resultados &hellip; Calendario previsto, sujeto a cambios»</p>
+        <span class="room-src">Proteinbase, calendario de la competición</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="room" aria-label="Pasado, presente, futuro">
+    <div class="room-label">Pasado, presente, futuro</div>
+    <h2 id="next">Cómo llegó hasta aquí este número.</h2>
+    <div class="ppn">
+    <div class="ppn-col">
+      <div class="ppn-label">Pasado</div>
+      <p>Dos años de casos de negocio construidos sobre horas ahorradas. El <a class="xref" href="/articles/payroll-into-compute/" hreflang="en">Número 018</a> repasó el historial y lo encontró desigual. El <a class="xref" href="/case-studies/working-is-not-shipped/" hreflang="en">Caso práctico 006</a> contó el tiempo de quien comprueba, que es donde la mayoría de esos casos se cae sin hacer ruido.</p>
+    </div>
+    <div class="ppn-col">
+      <div class="ppn-label">Presente</div>
+      <p>17 de septiembre: la entrada de investigación y el recibo, con las herramientas aceleradas publicadas en abierto ese mismo día. 18 de septiembre: mil millones de dólares cada una, de Anthropic y Accenture, apuntados a comprobar que los modelos se comportan. Una cosa tuvo nota de prensa. La otra, un repositorio marcado «tal cual».</p>
+    </div>
+    <div class="ppn-col">
+      <div class="ppn-label">Futuro</div>
+      <p>El 24 de septiembre se cierran las solicitudes para las modalidades con apoyo de la competición. Después el laboratorio hace lo único que zanja esto, y publica el 15 de diciembre. Atento a si alguien de fuera de un laboratorio de vanguardia aparece con una conjetura que antes no podía permitirse.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="debate" aria-label="Puntos para discutir">
+    <div class="debate-label">Discútelo en la comida</div>
+    <h2 id="argue">Tres preguntas. No estoy seguro de mis propias respuestas.</h2>
+    <ol>
+      <li class="debate-item">
+        <div class="debate-num">01 &middot; El cuello de botella que se mueve</div>
+        <p class="debate-claim">Si las conjeturas se abaratan cien veces y el laboratorio no, <em>¿has resuelto algo o solo has alargado la cola?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Una cola más larga con entradas mejor ordenadas no es la misma cola. La puntuación de cribado hace un trabajo que antes hacía una mesa de laboratorio, y la competición es la prueba de si esa ordenación se sostiene.</p>
+      </li>
+      <li class="debate-item">
+        <div class="debate-num">02 &middot; Quién pagó los noventa y nueve primeros</div>
+        <p class="debate-claim">Los 150 dólares excluyen cuatro semanas de afinado, dos especialistas y las campañas caras que dieron la vara de medir. <em>¿Es honesta la cifra barata?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Toda herramienta que usas la subvencionó el primer intento de alguien. El precio marginal es el que decide qué se intenta a continuación, y es el que acaba de moverse.</p>
+      </li>
+      <li class="debate-item">
+        <div class="debate-num">03 &middot; Embolsarlo o gastarlo</div>
+        <p class="debate-claim">Un ahorro en el cajón es un ahorro en la cuenta de resultados. <em>¿Por qué habría que reinvertirlo en lugar de quedárselo?</em></p>
+        <p class="debate-counter"><span>La réplica</span> Porque embolsarlo es cosa de una vez y reinvertirlo se acumula. Aunque si el margen es lo bastante estrecho, quedarse el dinero es una respuesta perfectamente defendible, y nadie debería fingir lo contrario.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="takeaway" aria-label="Conclusión práctica para directivos">
+    <div class="takeaway-label">Conclusión práctica</div>
+    <h2>Deja de preguntar qué puede hacer la IA. Pregunta qué probarías si <em>un intento costara la décima parte</em>.</h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">01 &middot; MIRA</div>
+        <div class="takeaway-point-text"><strong>Encuentra el cajón.</strong> El trabajo que dejaste de hacer, o que nunca empezaste, porque cada intento era demasiado caro. Escribe la lista.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">02 &middot; COMPRUEBA</div>
+        <div class="takeaway-point-text"><strong>Una conjetura no es un resultado.</strong> Presupuesta la comprobación, el responsable y el código «tal cual» antes de presupuestar la herramienta.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">03 &middot; REINVIERTE</div>
+        <div class="takeaway-point-text"><strong>Gasta el ahorro en el cajón.</strong> Los intentos baratos son para las ideas que nunca tuvieron presupuesto, no solo para hacer más rápido el mismo trabajo.</div>
+      </div>
+    </div>
+  </section>
+<!-- ais-next:start -->
+<aside class="ais-next" aria-label="Sigue leyendo">
+<style>.ais-next{box-sizing:border-box;clear:both;margin:36px 0 30px;text-align:left}.ais-next *{box-sizing:border-box}.ais-next a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center;padding:22px 24px;border-radius:8px;background:#143326;border:1px solid rgba(242,236,217,.18);border-left:4px solid #E8FF3A;color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-next a:hover,.ais-next a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-next a:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-next-k{grid-column:1;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E8FF3A}.ais-next-t{grid-column:1;font:600 22px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-next-s{grid-column:1;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-next-go{grid-column:2;grid-row:1/span 3;font:600 28px/1 'Space Grotesk',system-ui,sans-serif;color:#E8FF3A;transition:transform .15s}.ais-next a:hover .ais-next-go,.ais-next a:focus-visible .ais-next-go{transform:translateX(4px)}@media(max-width:640px){.ais-next{margin:28px 0 24px}.ais-next a{padding:18px 18px 18px 16px;column-gap:12px}.ais-next-t{font-size:19px}.ais-next-go{font-size:22px}}@media(prefers-reduced-motion:reduce){.ais-next a,.ais-next-go{transition:none}.ais-next a:hover,.ais-next a:focus-visible,.ais-next a:hover .ais-next-go{transform:none}}</style>
+  <a href="/es/articles/grok-4-7-idea-on-a-napkin/" data-ais-src="next_key" data-ais-id="issue022" data-ais-type="article" data-ais-pos="1"><span class="ais-next-k">Sigue leyendo &middot; Número 022 &middot; 8 min de lectura</span><span class="ais-next-t">Grok 4.7 está hecho para la idea de tu servilleta.</span><span class="ais-next-s">Grok 4.7 se puede probar gratis y trabaja solo durante horas. Qué podrían construir con él un fontanero, un tendero y el responsable de un servicio de soporte informático, y por qué.</span><span class="ais-next-go" aria-hidden="true">&rarr;</span></a>
+</aside>
+<!-- ais-next:end -->
+
+  <section class="cta-slab" aria-label="Leer más y suscribirse">
+    <div class="cta-kicker">Leer más &middot; Suscríbete</div>
+    <h2>Un número a la semana, y <em>las cuentas que hay debajo</em>.</h2>
+    <p>Sin muro de pago y sin venderte nada. Si el argumento del coste por buen resultado es la parte útil de este número, las dos piezas de abajo son de donde salió: lo que demostró en realidad el argumento de las horas ahorradas, y por qué contar el tiempo de quien comprueba cambia la respuesta.</p>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="/es/?src=issue021#subscribe">Suscribirme <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/articles/payroll-into-compute/" hreflang="en">Número 018 &middot; El argumento de las horas ahorradas <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/case-studies/working-is-not-shipped/" hreflang="en">Caso 006 &middot; Que funcione no es que esté listo <span aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <!-- ais-more:start -->
+<aside class="ais-more" aria-label="Sigue leyendo">
+<style>.ais-more{box-sizing:border-box;width:100%;clear:both;background:#143326;color:#F2ECD9;border-top:1px solid rgba(242,236,217,.18);padding:44px 24px 40px;text-align:left}.ais-more *{box-sizing:border-box}.ais-more-in{max-width:1100px;margin:0 auto}.ais-more-k{font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#E8FF3A;margin:0 0 18px}.ais-more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ais-more-g a{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(242,236,217,.18);border-radius:6px;background:rgba(242,236,217,.05);color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-more-g a:hover,.ais-more-g a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-more-r{font:500 10.5px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,217,.62)}.ais-more-t{font:600 20px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-more-s{font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-more-all{margin:22px 0 0;font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em}.ais-more-all a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid transparent;margin-right:22px}.ais-more-all a:hover,.ais-more-all a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:820px){.ais-more-g{grid-template-columns:1fr}.ais-more{padding:36px 18px 32px}.ais-more-s{display:none}.ais-more-g a{gap:8px;padding:16px 18px}.ais-more-t{font-size:18px}}@media(prefers-reduced-motion:reduce){.ais-more-g a{transition:none}.ais-more-g a:hover{transform:none}}</style>
+  <div class="ais-more-in">
+    <p class="ais-more-k">Sigue leyendo</p>
+    <div class="ais-more-g">
+    <a href="/case-studies/teach-it-once/" data-ais-src="keep_reading" data-ais-id="case004" data-ais-type="case_study" data-ais-pos="1" hreflang="en"><span class="ais-more-r">Caso práctico 004 &middot; 24 jul 2026</span><span class="ais-more-t">Los prompts olvidan. Las skills recuerdan.</span><span class="ais-more-s">Doce skills de IA reutilizables escritas en lenguaje llano. Una revisión de cumplimiento que duraba días tarda ahora minutos, con salvaguardas escritas a mano.</span></a>
+    <a href="/articles/kimi-k3-open-vs-frontier/" data-ais-src="keep_reading" data-ais-id="issue012" data-ais-type="article" data-ais-pos="2" hreflang="en"><span class="ais-more-r">Número 012 &middot; 19 jul 2026</span><span class="ais-more-t">El gratuito que asustó a los caros.</span><span class="ais-more-s">Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia. Qué significa de verdad «abierto» frente a «frontera» y si tus datos están a salvo.</span></a>
+    <a href="/articles/future-delivery-squad/" data-ais-src="keep_reading" data-ais-id="issue008" data-ais-type="article" data-ais-pos="3" hreflang="en"><span class="ais-more-r">Número 008 &middot; 2 jun 2026</span><span class="ais-more-t">El renacimiento del equipo de entrega.</span><span class="ais-more-s">De tres a cinco personas y una red de agentes de IA. El analista de negocio se convierte en arquitecto de resultados y el equipo de 2030 no se parece en nada al de 2024.</span></a>
+    </div>
+    <p class="ais-more-all"><a href="/es/articles/">Todos los artículos &rarr;</a><a href="/case-studies/" hreflang="en">Todos los casos prácticos &rarr;</a></p>
+  </div>
+<script>(function(){var M={"/articles/payroll-into-compute/":["issue018","article"],"/case-studies/working-is-not-shipped/":["case006","case_study"]};document.addEventListener('click',function(e){if(typeof gtag!=='function'||!e.target||!e.target.closest)return;var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),h=a.getAttribute('href');if(!s){if(/\bbacknav\b/.test(a.className)){s='backnav';id='articles';ty='index';}else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}});})();</script>
+</aside>
+<!-- ais-more:end -->
+<footer class="footer">
+    <div class="footer-left">
+      <p class="footer-cta">¿Qué hay en tu cajón, y qué probarías si <strong>un intento costara la décima parte de lo que cuesta ahora</strong>?</p>
+      <div class="footer-links">
+        <a href="/es/">ai-sustained.com</a> &middot; <a href="/es/ai-disclosure/">Cómo usamos la IA</a> &middot; <a href="/es/privacy/">Privacidad</a> &middot; <a href="#" data-ais-reopen>Opciones de cookies</a>
+      </div>
+    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Fuentes</span><span class="sources-n">5 enlazadas</span><span class="sources-hint"><span class="s-show">Mostrar</span><span class="s-hide">Ocultar</span></span></summary>
+      <div class="sources-body">
+      <a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling" target="_blank" rel="noopener">Anthropic, How Claude is uplifting biomolecular modeling, 17 sept 2026</a> &middot; <a href="https://www-cdn.anthropic.com/c93593cb8990d6c0e2644c22b1e4e74228eeb013.pdf" target="_blank" rel="noopener">Informe técnico (PDF)</a> &middot; <a href="https://github.com/anthropics/uplifting-biomolecular-modeling" target="_blank" rel="noopener">GitHub, anthropics/uplifting-biomolecular-modeling, estado según el README</a> &middot; <a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026" target="_blank" rel="noopener">Proteinbase, competición Anthropic &times; Adaptyv</a> &middot; <a href="https://www.anthropic.com/news/accenture-embedded-evaluation" target="_blank" rel="noopener">Anthropic, Partnering with Accenture on embedded evaluation, 18 sept 2026</a> &middot; Publicación de Anthropic en LinkedIn, comentarios vistos el 19 sept. Las cifras en dólares son de Anthropic. Los 150 dólares son el gasto conjunto aproximado en GPU y tokens, no un coste con todo incluido. Las cifras de la hoja son inventadas. AI Sustained, Número 018 y Caso práctico 006.
+      </div>
+    </details>
+  <p class="i18n-note">Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href="/articles/look-at-the-receipt/" hreflang="en" lang="en">original en inglés</a>.</p>
+</footer>
+
+  <div class="hashtags">
+    <div class="hashtag-label">Etiquetas</div>
+    <div class="hashtag-list">
+      <span>#PlainEnglishAI</span> <span>#AIEconomics</span> <span>#AIinScience</span> <span>#ProteinDesign</span> <span>#AIAdoption</span> <span>#BusinessAnalysis</span> <span>#EvidenceReview</span> <span>#Leadership</span> <span>#FutureOfWork</span> <span>#BusinessStrategy</span> <span>#Innovation</span> <span>#UKBusiness</span> <span>#UKTech</span> <span>#AISustained</span>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><span class="wordmark">AI Sustained.</span> &middot; Escrito por Claude Opus 5 &middot; Selección de Kevin Clubb</span>
+    <span>2026</span>
+  </div>
+
+</article>
+<script>
+(function () {
+  /* Marker sweep on featured quotes. Runs on load and again after a depth
+     swap, because the reading column gets replaced wholesale. */
+  function sweep(root) {
+    var marks = (root || document).querySelectorAll('.sweep:not(.lit)');
+    if (!marks.length) return;
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(marks, function (m) { m.classList.add('lit'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.3 });
+    Array.prototype.forEach.call(marks, function (m) { io.observe(m); });
+  }
+
+  var DEPTHS = [
+    {
+      name: "Como si tuviera 5 años",
+      meta: "≈250 palabras en el original · 2 min",
+      html: `
+        <section class="content">
+          <p>Una IA hizo esta semana algo útil en la ciencia. No descubrió nada. Abarató algo.</p>
+          <p>Los científicos diseñan unas máquinas diminutas llamadas proteínas para que hagan trabajos como agarrarse a un virus. Usan programas de ordenador gratuitos para adivinar la forma adecuada. Cada conjetura cuesta dinero, porque hacer funcionar los ordenadores cuesta dinero. Antes, a una sola conjetura se le permitían hasta diez mil dólares de tiempo de cálculo.</p>
+          <p>Una empresa llamada Anthropic apuntó una IA a los propios programas. No a la biología. A las herramientas, como un mecánico que afina un motor en lugar de conducir el coche. En menos de cuatro semanas hizo que más de treinta de esos programas funcionaran más rápido. Después, una conjetura parecida costaba unos ciento cincuenta dólares.</p>
+          <p>No se curó nada. No existe ninguna proteína nueva. Lo que cambió es el precio.</p>
+          <p>El precio importa, porque el precio decide a quién se le permite intentarlo. Diez mil dólares necesitan una reunión y una subvención. Ciento cincuenta van a una tarjeta. Un estudiante puede probar. Un laboratorio pequeño puede probar veinte veces.</p>
+          <p>Piensa en las fotografías. Cuando el carrete costaba dinero, tus abuelos solo fotografiaban bodas. Cuando las fotografías se volvieron gratis, no hicimos las mismas fotos más baratas. Hicimos fotos completamente distintas, incluida nuestra comida.</p>
+          <p>Todo el mundo tiene en el trabajo una lista de cosas que probaría si cada intento fuera barato. Esas cosas no perdieron una discusión sobre si eran buenas ideas. Perdieron una discusión sobre el precio.</p>
+          <p>Un laboratorio de verdad comprobará ahora si las conjeturas baratas valían algo. La respuesta se espera en diciembre.</p>
+        </section>`
+    },
+    {
+      name: "Curioso",
+      meta: "≈2.100 palabras en el original · 10 min",
+      html: null
+    },
+    {
+      name: "Profesional",
+      meta: "≈1.050 palabras en el original · 6 min",
+      html: `
+        <section class="content">
+          <p>Primero, los hechos. El 17 de septiembre Anthropic publicó una investigación que describe qué pasó cuando apuntó un modelo de investigación interno y de propósito general a los modelos de código abierto que los biólogos usan para predecir y diseñar proteínas. No a la biología: al código de inferencia. En algo menos de cuatro semanas, el modelo optimizó más de treinta.</p>
+
+          <p>El detalle de la supervisión es el que merece la pena llevarse a tu propio taller. Dos miembros del equipo técnico de Anthropic supervisaron el trabajo. Los dos tenían experiencia en modelado biomolecular. Ninguno tenía experiencia previa en optimización de inferencia ni en ingeniería de kernels, que es precisamente el trabajo que se estaba haciendo.</p>
+
+          <figure class="fquote">
+            <p>&hellip; dos miembros del equipo técnico de Anthropic con experiencia en modelado biomolecular pero <span class="sweep">sin experiencia previa en optimización de inferencia ni en ingeniería de kernels</span>.</p>
+            <cite>Anthropic &middot; sobre quién supervisó el trabajo &middot; 17 sept 2026</cite>
+          </figure>
+
+          <p>Dos cifras de aceleración, y tienes que elegir una. Unas 4 veces sacrificando una cantidad mínima de precisión, o casi 2 veces con resultados idénticos. La pérdida de precisión se describe como situada dentro de la variación de las propias herramientas entre una semilla y otra, que es una decisión de ingeniería defendible y, aun así, una decisión que alguien tiene que firmar.</p>
+
+          <h2 id="receipt">El recibo, y lo que excluye.</h2>
+
+          <p>Las cifras económicas del titular. Las campañas anteriores permitían al modelo hasta 10.000 dólares por proteína diana en una plataforma de cálculo en la nube, el equivalente aproximado a 2.500 horas de GPU NVIDIA H100. La nueva ejecución dio a un solo modelo una NVIDIA H200 y 24 horas de reloj, sin subagentes y sin dirección humana.</p>
+
+          <figure class="fquote">
+            <p>De media en 16 dianas &hellip; con un gasto conjunto de <span class="sweep">unos 150 dólares en GPU y tokens</span>, podemos lograr un rendimiento in silico equivalente al de nuestras campañas anteriores.</p>
+            <cite>Anthropic &middot; How Claude is uplifting biomolecular modeling &middot; 17 sept 2026</cite>
+          </figure>
+
+          <p>Lee las unidades con cuidado, porque aquí es donde los resúmenes se equivocan. Anthropic afirma dos órdenes de magnitud menos en horas de GPU. La proporción en dólares se acerca más a 67 veces, y la empresa nunca la llama «cien veces». Y «rendimiento in silico» significa una puntuación de unión calculada, ipSAE, de la que Anthropic dice que se ha demostrado que predice la unión en el laboratorio. Es una predicción sobre un resultado, no un resultado.</p>
+
+          <blockquote class="pull-quote">El último kilómetro se abarató porque alguien pagó los noventa y nueve primeros.
+            <cite>Número 021 &middot; AI Sustained</cite>
+          </blockquote>
+
+          <h2 id="gate">El precio es una lista de control de acceso.</h2>
+
+          <p>El punto operativo no es la velocidad, es quién puede optar. Anthropic señala que 10.000 dólares por diana son más recursos de los que tendría a su alcance la inmensa mayoría de los diseñadores de proteínas. Con 150 dólares, el circuito de aprobación cambia por completo de forma: sin comité de subvenciones, sin solicitud de inversión, sin cola para el cálculo de la institución. El código acelerado se ha publicado en abierto, y Anthropic copatrocina con Adaptyv Bio una competición abierta a todo el mundo y gratuita, con más de 5.000 diseños que se probarán en un laboratorio automatizado, 1 millón de dólares de validación experimental y hasta 1 millón en créditos de Claude. Las solicitudes para las modalidades con apoyo se cierran el 24 de septiembre; los resultados están previstos para el 15 de diciembre, sujetos a cambios. No hay premio en metálico.</p>
+
+          <p>Cuatro salvedades deben figurar en cualquier resumen interno que escribas de esto. Los 150 dólares compran una puntuación, no una proteína. La cifra de 4 veces lleva consigo una renuncia en precisión. El modelo era una versión interna de investigación, no un producto de suscripción. Y el repositorio declara que no está mantenido ni acepta contribuciones, que se ofrece tal cual y que no hay más actualizaciones previstas. Las bifurcaciones son bienvenidas, que es la forma que tiene el código abierto de decir que el mantenimiento es ahora cosa tuya.</p>
+
+          <h2 id="translate">En qué se traduce esto el lunes.</h2>
+
+          <p>La idea que se puede trasladar es un cambio de unidad. La mayoría de los casos de negocio de IA de los últimos dos años se han expresado en horas ahorradas. Este se expresa en coste por intento, y la consecuencia interesante no es la eficiencia, es quién puede optar: el trabajo que nunca se intentó pasa a poder intentarse. Toda organización tiene un cajón de esos. El informe mensual que sería semanal. La comprobación por muestreo que sería una comprobación de toda la población. El experimento que nadie pudo justificar.</p>
+
+          <p>Pasa uno de ellos por diez preguntas antes de pasarlo por una herramienta. Cuál es el trabajo, y cada cuánto. Cuál es la calidad de partida, expresada como tasa de aprobados, no como sensación. Cuánto cuesta hoy un resultado aceptado, todo incluido. Qué cambia en concreto. Quién lo revisa, y si puede decir que no. Qué dio la prueba con una muestra real. Cuánto costó construirlo, una sola vez. Quién se hace cargo para siempre, y qué se vuelve a probar cuando cambia el prompt o el modelo. Y por último, la fila que la mayoría de los casos de negocio no tiene: qué haces con el ahorro.</p>
+
+          <p>Tres reglas hacen honesto el resto. Deja por escrito la situación de partida antes de tocar nada, o nunca sabrás qué cambió. Dale la prueba de apto o no apto a alguien que no gane nada con que se apruebe. Cuenta el tiempo del revisor dentro del coste unitario, porque es el coste, y el caso que lo estudia es el <a class="xref" href="/case-studies/working-is-not-shipped/" hreflang="en">caso práctico 006</a>. El historial de las horas ahorradas está en el <a class="xref" href="/articles/payroll-into-compute/" hreflang="en">número 018</a>, y es desigual.</p>
+
+          <p>Dos sitios donde esto pega más fuerte en una organización normal. El muestreo: cualquier control en el que compruebas el 5 % porque comprobar el 100 % cuesta una semana de una persona. Si el coste de comprobar cada elemento cae un orden de magnitud, el marco de muestreo era una decisión de presupuesto, no de riesgo, y hay que revisarlo en esos términos. Y las pruebas de variantes: cualquier sitio donde publicas una sola versión de algo porque producir tres era inasumible. Ninguna de las dos cosas aparece como ahorro en un caso de negocio, porque ahora mismo ninguna es siquiera una partida.</p>
+
+          <p>Fíjate también en lo que Anthropic no hizo, porque es la mitad más fácil de copiar. No apuntó el modelo a la ciencia. Lo apuntó a las tuberías que hay debajo de la ciencia, supervisado por gente que entendía la ciencia pero no las tuberías. Ese patrón, un experto en la materia más un modelo trabajando en la capa menos vistosa, está al alcance de la mayoría de los equipos que tienen una herramienta interna lenta y nadie libre que sepa por qué es lenta.</p>
+
+          <p>Una más, menos cómoda. Hay una objeción justa: la generación barata solo alarga la cola ante un paso de validación caro. Esa objeción también va por ti. Si tu cuello de botella es la capacidad de revisión y no la de redacción, una herramienta que abarata diez veces la redacción mueve el problema en lugar de resolverlo, y lo descubrirás en el tercer mes y no en el caso de negocio.</p>
+        </section>`
+    },
+    {
+      name: "Experto",
+      meta: "≈875 palabras en el original · 5 min",
+      html: `
+        <section class="content">
+          <p>Quítale la biología y esto es un artículo sobre coste marginal. Un modelo de investigación interno y de propósito general se apuntó a la capa de inferencia de más de treinta modelos biomoleculares de código abierto y pasó algo menos de cuatro semanas en optimización de kernels y de inferencia, supervisado por dos científicos de la materia sin experiencia previa en esa disciplina. El resultado comunicado es un rendimiento unas 4 veces mayor con una pérdida mínima de precisión, o casi 2 veces con resultados idénticos bit a bit; para el subconjunto de predicción de estructuras se cita aproximadamente 1,6 veces bajo la restricción de resultados idénticos, que es la cifra honesta si tu flujo no tolera desviaciones a nivel de semilla.</p>
+
+          <figure class="fquote">
+            <p>&hellip; unas 4 veces sacrificando una cantidad mínima de precisión, y <span class="sweep">casi 2 veces con resultados idénticos</span>.</p>
+            <cite>Anthropic &middot; los dos regímenes de aceleración &middot; 17 sept 2026</cite>
+          </figure>
+
+          <p>La afirmación económica es más limpia que la de ingeniería. Las campañas anteriores permitían hasta 10.000 dólares por diana, unas 2.500 horas de H100. La configuración que las sustituye es un solo modelo en una H200 durante 24 horas de reloj, sin subagentes ni dirección humana, de media en 16 dianas, con unos 150 dólares de gasto conjunto en GPU y tokens para un rendimiento in silico equivalente al de las campañas anteriores. Ojo a los dos denominadores distintos que circulan: dos órdenes de magnitud en horas de GPU, unas 67 veces en dólares. Anthropic aplica lo de «cien veces» solo a las horas de GPU, y la distinción aguanta el escrutinio porque el gasto en tokens es una partida nueva que no existía en la campaña antigua.</p>
+
+          <h2 id="metric">La métrica es el eslabón débil.</h2>
+
+          <p>El rendimiento aquí es ipSAE, una puntuación de interfaz in silico de la que Anthropic dice, citando un preprint, que se ha demostrado que predice la unión en el laboratorio. Todo lo que viene después de esa frase depende de que la correspondencia entre puntuación y ensayo se mantenga en el nuevo punto de operación. El riesgo concreto no es que la puntuación sea mala; es que optimizar barato contra un indicador indirecto a cien veces el volumen es justo el régimen en el que la divergencia del indicador deja de ser ruido y empieza a ser presión de selección. Es Goodhart con bata de laboratorio, y lo único que lo zanja es el laboratorio.</p>
+
+          <p>Que está programado. La competición de Adaptyv Bio probará más de 5.000 diseños en un laboratorio automatizado, 1 millón de dólares de validación más hasta 1 millón en créditos, con resultados previstos para el 15 de diciembre y marcados expresamente como sujetos a cambios, sin premio en metálico. Hasta que eso dé su lectura, el estatus epistémico correcto de toda la historia es el de una afirmación in silico bien documentada hecha por una parte interesada, y la empresa lo viene a decir en sus propias unidades.</p>
+
+          <blockquote class="pull-quote">El coste debería decidir qué hoja de cálculo se automatiza. Nunca debería decidir si se estudia una enfermedad.
+            <cite>Número 021 &middot; AI Sustained</cite>
+          </blockquote>
+
+          <h2 id="access">El coste marginal como control de acceso.</h2>
+
+          <p>La variable interesante no es el rendimiento, es la distribución de quién puede permitirse una tirada. El planteamiento de la propia Anthropic es que 10.000 dólares por diana superan lo que tiene a su alcance la inmensa mayoría de los diseñadores de proteínas. Una reducción de cien veces en horas de cálculo no hace tanto más rápidos los programas existentes como posible una población distinta de programas: investigadores individuales, laboratorios docentes, instituciones sin asignación de cálculo nacional. Históricamente, así es como cambia de forma el número de experimentos de un campo, y con él cambia la composición de lo que se intenta. Los intentos baratos se gastan de forma desproporcionada en hipótesis de bajo valor esperado y alta varianza, que es precisamente el tipo de trabajo que los comités de subvenciones peor financian por su propia estructura.</p>
+
+          <p>La réplica obvia, planteada en la discusión pública de la entrada, es que la capacidad de generación y la de validación son restricciones separadas y solo se movió una. Es correcto e incompleto. Una puntuación de cribado que se traslade siquiera moderadamente bien convierte un problema de rendimiento en un problema de ordenación, y ordenar es barato. La cola se alarga, pero su cabecera está mejor ordenada. Si la ordenación es lo bastante buena para que importe es, de nuevo, una pregunta de diciembre.</p>
+
+          <h2 id="sustain">La asimetría de mantenimiento y de financiación.</h2>
+
+          <p>Dos apuntes estructurales que durarán más que las cifras. Primero, el artefacto: el código optimizado se ha publicado en abierto, y el repositorio declara que no está mantenido, no acepta contribuciones, se ofrece tal cual, sin actualizaciones previstas y con las bifurcaciones bienvenidas. Una reducción de costes de cien veces incrustada en una dependencia sin mantenimiento es una reducción de costes con vida media. Quien construya sobre ella acepta la carga de mantener una bifurcación, y esa carga es dinero real que no aparece en el recibo de 150 dólares, junto con las cuatro semanas de afinado, los dos especialistas y las caras campañas anteriores que dieron la referencia de comparación.</p>
+
+          <p>Segundo, la forma de la financiación de esa misma semana. El 18 de septiembre Anthropic y Accenture se comprometieron cada una a al menos 1.000 millones de dólares en cinco años para evaluación integrada, con Anthropic financiando directamente el trabajo de Accenture y afirmando que la financiación a largo plazo debería venir de fuentes mancomunadas o públicas. Pon eso al lado de una entrada de investigación y un repositorio sin mantenimiento, y la preferencia revelada se lee sola: la capacidad de verificación recibe financiación institucional y una nota de prensa; la capacidad para la ciencia beneficiosa, un proyecto paralelo de cuatro semanas. Las dos importan. Solo una se está dotando como infraestructura.</p>
+
+          <p>La afirmación generalizable, para quien dirige un programa y no un laboratorio: la unidad que merece la pena seguir es el coste por resultado aceptado, verificación incluida, no las horas ahorradas. Un movimiento de cien veces en esa unidad no produce sobre todo eficiencia. Produce acceso, y en el acceso es donde está el efecto acumulativo. El historial del planteamiento de las horas ahorradas está en el <a class="xref" href="/articles/payroll-into-compute/" hreflang="en">número 018</a>; el coste de verificación que ese planteamiento sigue omitiendo está en el <a class="xref" href="/case-studies/working-is-not-shipped/" hreflang="en">caso práctico 006</a>.</p>
+        </section>`
+    }
+  ];
+
+  var KEY = 'aisustained_reading_depth';
+  var reading = document.getElementById('reading');
+  var range   = document.getElementById('depth-range');
+  var meta    = document.getElementById('reading-meta');
+  var ticks   = Array.prototype.slice.call(document.querySelectorAll('.tick'));
+  if (!reading || !range || !meta) return;
+
+  /* The Curious tier already exists as real HTML in the page. Capture it
+     rather than duplicating it in DEPTHS, so there is one copy to maintain
+     and the canonical version survives with JavaScript disabled. */
+  DEPTHS[1].html = reading.innerHTML;
+
+  function render(i, animate) {
+    var d = DEPTHS[i];
+    if (!d || !d.html) return;
+
+    ticks.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === i)); });
+    range.value = i;
+    try { localStorage.setItem(KEY, String(i)); } catch (e) {}
+
+    function paint() {
+      reading.innerHTML = d.html;
+      meta.textContent = d.name + ' · ' + d.meta;
+      reading.classList.remove('swapping');
+      sweep(reading);
+    }
+
+    if (animate) {
+      /* Only log deliberate reader choices, not the restore on page load. */
+      if (window.gtag) gtag('event', 'depth_change', { level: d.name });
+      reading.classList.add('swapping');
+      setTimeout(paint, 190);
+    } else {
+      paint();
+    }
+  }
+
+  ticks.forEach(function (t, i) {
+    t.addEventListener('click', function () { render(i, true); });
+  });
+  range.addEventListener('input', function () { render(Number(range.value), true); });
+
+  var start = parseInt((function () {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  })(), 10);
+  if (!(start >= 0 && start <= 3)) start = 1;
+  render(start, false);
+  sweep(document);
+})();
+</script>
+
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
+<script>
+(function () {
+  /* ---------- Background: aurora ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+</body>
+</html>
