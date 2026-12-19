@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- AI Sustained cookie consent + Google Consent Mode v2 (must precede GTM/GA4) -->
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------
+     AI Sustained cookie consent + Google Consent Mode v2
+     Self-contained: sets consent defaults, injects banner CSS + DOM.
+     MUST load before the GTM and GA4 snippets.
+     ------------------------------------------------------------------ */
+
+  var STORE   = 'ais_consent_v1';
+  var MAXAGE  = 1000*60*60*24*182;           /* 6 months, then re-ask */
+  /* Both sites serve /privacy/ (the consulting site ships privacy.html plus a
+     byte-identical privacy/index.html), so one root-absolute path covers both
+     and there is no hostname sniffing to go wrong. */
+  var POLICY  = '/privacy/';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* ---------- read any stored decision ---------- */
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && o.t && (Date.now() - o.t) < MAXAGE) saved = o;
+    }
+  } catch(e){}
+
+  var DENIED = {
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    analytics_storage:'denied', functionality_storage:'denied',
+    personalization_storage:'denied', security_storage:'granted',
+    wait_for_update: 500
+  };
+
+  /* Defaults are DENIED for everything non-essential. Nothing fires until
+     the visitor chooses. security_storage stays granted: it is strictly
+     necessary and exempt under PECR. */
+  gtag('consent','default', DENIED);
+
+  function stateFrom(c){
+    return {
+      ad_storage:            c.marketing ? 'granted':'denied',
+      ad_user_data:          c.marketing ? 'granted':'denied',
+      ad_personalization:    c.marketing ? 'granted':'denied',
+      analytics_storage:     c.analytics ? 'granted':'denied',
+      functionality_storage: c.recording ? 'granted':'denied',
+      personalization_storage: c.recording ? 'granted':'denied',
+      security_storage:      'granted'
+    };
+  }
+
+  /* ---------- keep link scanners out of the numbers ----------
+     Scanners follow shared links and press Accept. Two guards:
+     1. a browser that says it is automated, or names itself as a crawler,
+        never has anything switched on;
+     2. after a fresh Accept, consent is passed to Google at the visitor's
+        next real movement, tap, key press or scroll, not at the press itself.
+     A returning visitor's stored choice is applied straight away. */
+  var AUTOMATED = !!navigator.webdriver ||
+    /bot\/|bot;|crawler|spider|facebookexternalhit|facebot|meta-external|headlesschrome|lighthouse|phantomjs/i
+      .test(navigator.userAgent || '');
+  var HUMAN = ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'];
+  var HUMAN_AFTER = 1500;                    /* ignore the press itself */
+  var stopWaiting = null;
+
+  function send(c){
+    gtag('consent','update', stateFrom(c));
+    dataLayer.push({
+      event: 'consent_update',
+      consent_analytics:  !!c.analytics,
+      consent_recording:  !!c.recording,
+      consent_marketing:  !!c.marketing
+    });
+  }
+
+  function whenHuman(fn){
+    var since = Date.now(), opts = { capture:true, passive:true };
+    function seen(e){
+      if (!e.isTrusted || Date.now() - since < HUMAN_AFTER) return;
+      stopWaiting();
+      fn();
+    }
+    stopWaiting = function(){
+      HUMAN.forEach(function(n){ window.removeEventListener(n, seen, opts); });
+      stopWaiting = null;
+    };
+    HUMAN.forEach(function(n){ window.addEventListener(n, seen, opts); });
+  }
+
+  function apply(c, isNew){
+    if (stopWaiting) stopWaiting();          /* a newer choice replaces a waiting one */
+    if (isNew){
+      try { localStorage.setItem(STORE, JSON.stringify({
+        t: Date.now(), analytics: !!c.analytics,
+        recording: !!c.recording, marketing: !!c.marketing
+      })); } catch(e){}
+    }
+    var wants = c.analytics || c.recording || c.marketing;
+    if (wants && AUTOMATED) return;
+    if (wants && isNew){ whenHuman(function(){ send(c); }); return; }
+    send(c);
+  }
+
+  if (saved) apply(saved, false);
+
+  /* Current state drives the toggles, so reopening shows what you actually
+     chose rather than a fresh set of defaults. */
+  var current = saved || { analytics:false, recording:false, marketing:false };
+
+  /* ---------- styles ---------- */
+  var CSS = ''
+  + '@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap");'
+  + '.ais-cc,.ais-cc *{box-sizing:border-box}'
+  + '.ais-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#102C21;color:#F2ECD9;'
+  + 'border-top:2px solid #E8FF3A;font-family:Inter,system-ui,sans-serif;'
+  + 'box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:aisUp .35s cubic-bezier(.34,1.2,.64,1)}'
+  + '@keyframes aisUp{from{transform:translateY(100%)}to{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.ais-cc{animation:none}}'
+  + '.ais-cc-in{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}'
+  + '.ais-cc-copy{flex:1 1 420px;min-width:280px}'
+  + '.ais-cc h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin:0 0 8px;color:#E8FF3A;letter-spacing:.01em}'
+  + '.ais-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#F2ECD9;opacity:.94}'
+  + '.ais-cc a{color:#E8FF3A;text-decoration:underline;text-underline-offset:2px}'
+  + '.ais-cc-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
+  /* Accept and Reject are deliberately IDENTICAL in size, colour and weight. */
+  + '.ais-b{position:relative;display:inline-flex;align-items:center;justify-content:center;'
+  + 'min-width:150px;padding:14px 24px;border:2px solid rgba(232,255,58,.55);border-radius:10px;'
+  + 'color:#F2ECD9;background:rgba(10,15,12,.92);font-family:"Space Grotesk",sans-serif;'
+  + 'font-weight:700;font-size:15.5px;cursor:pointer;transition:color .2s,border-color .2s,transform .18s;'
+  + '-webkit-tap-highlight-color:transparent}'
+  + '.ais-b:hover{color:#E8FF3A;border-color:#E8FF3A;transform:translateY(-2px)}'
+  + '.ais-b:active{transform:translateY(1px) scale(.98)}'
+  + '.ais-b:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '.ais-link{background:none;border:none;color:#F2ECD9;font-family:Inter,sans-serif;font-size:14px;'
+  + 'text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;opacity:.9}'
+  + '.ais-link:hover{color:#E8FF3A;opacity:1}'
+  + '.ais-cc-panel{width:100%;border-top:1px solid rgba(242,236,217,.18);margin-top:6px;padding-top:16px;display:none}'
+  + '.ais-cc-panel.open{display:block}'
+  + '.ais-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}'
+  + '.ais-row+.ais-row{border-top:1px solid rgba(242,236,217,.1)}'
+  + '.ais-row .t{flex:1}'
+  + '.ais-row strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:14.5px;margin-bottom:3px}'
+  + '.ais-row span{font-size:13.5px;line-height:1.5;opacity:.85}'
+  + '.ais-sw{position:relative;flex:0 0 auto;width:50px;height:28px;border-radius:99px;border:none;'
+  + 'background:rgba(242,236,217,.22);cursor:pointer;transition:background .2s}'
+  + '.ais-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;'
+  + 'background:#F2ECD9;transition:transform .2s}'
+  + '.ais-sw[aria-checked="true"]{background:#E8FF3A}'
+  + '.ais-sw[aria-checked="true"]::after{transform:translateX(22px);background:#0A0F0C}'
+  + '.ais-sw[disabled]{opacity:.5;cursor:not-allowed}'
+  + '.ais-sw:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}'
+  + '@media(max-width:640px){.ais-cc-in{padding:18px 16px;gap:16px}.ais-cc-btns{width:100%}'
+  + '.ais-b{flex:1 1 100%;min-width:0}}';
+
+  /* ---------- banner ---------- */
+  function build(reopen){
+    if (document.querySelector('.ais-cc')) return;
+
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    var w = document.createElement('div');
+    w.className = 'ais-cc';
+    w.setAttribute('role','dialog');
+    w.setAttribute('aria-live','polite');
+    w.setAttribute('aria-label','Opciones de cookies');
+    w.innerHTML =
+      '<div class="ais-cc-in">'
+      +  '<div class="ais-cc-copy">'
+      +    '<h2>Las cookies, tú decides</h2>'
+      +    '<p>Uso unas pocas cookies para ver qué artículos funcionan y dónde se deja de leer. '
+      +    'No se activa nada hasta que elijas. Si las rechazas, el sitio funciona exactamente igual. '
+      +    '<a href="' + POLICY + '">Lee el aviso de privacidad</a> (en inglés).</p>'
+      +  '</div>'
+      +  '<div class="ais-cc-btns">'
+      +    '<button type="button" class="ais-b" data-a="accept">Aceptar todas</button>'
+      +    '<button type="button" class="ais-b" data-a="reject">Rechazar todas</button>'
+      +    '<button type="button" class="ais-link" data-a="manage" aria-expanded="false">Elegir qué comparto</button>'
+      +  '</div>'
+      +  '<div class="ais-cc-panel" id="ais-panel">'
+      +    row('essential','Estrictamente necesarias','Mantienen el sitio en funcionamiento y seguro. Siempre activas y exentas de consentimiento según la normativa británica PECR.',true,true)
+      +    row('analytics','Medición de audiencia','Google Analytics. Qué páginas se leen y, a grandes rasgos, de dónde llegan los visitantes.',!!current.analytics,false)
+      +    row('recording','Grabación de sesiones','Microsoft Clarity. Repeticiones anonimizadas y mapas de calor que muestran hasta dónde se desplaza la gente y dónde se detiene. El texto que escribes se oculta.',!!current.recording,false)
+      +    row('marketing','Marketing','Píxeles publicitarios de TikTok y Meta. Ahora mismo no están activos; figuran aquí para que este aviso siga siendo honesto cuando lo estén.',!!current.marketing,false)
+      +    '<div class="ais-cc-btns" style="margin-top:14px">'
+      +      '<button type="button" class="ais-b" data-a="save">Guardar mis opciones</button>'
+      +    '</div>'
+      +  '</div>'
+      + '</div>';
+    document.body.appendChild(w);
+
+    function row(k,title,desc,on,lock){
+      return '<div class="ais-row"><div class="t"><strong>'+title+'</strong><span>'+desc+'</span></div>'
+        + '<button type="button" class="ais-sw" data-k="'+k+'" role="switch" aria-label="'+title+'" aria-checked="'
+        + (on?'true':'false') + '"' + (lock?' disabled':'') + '></button></div>';
+    }
+
+    w.addEventListener('click', function(e){
+      var sw = e.target.closest('.ais-sw');
+      if (sw && !sw.disabled){
+        sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true' ? 'false':'true');
+        return;
+      }
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+
+      if (a === 'manage'){
+        var p = w.querySelector('#ais-panel');
+        var open = p.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true':'false');
+        b.textContent = open ? 'Ocultar opciones' : 'Elegir qué comparto';
+        return;
+      }
+      if (a === 'accept') return close({analytics:1,recording:1,marketing:1});
+      if (a === 'reject') return close({analytics:0,recording:0,marketing:0});
+      if (a === 'save'){
+        var g = function(k){
+          var el = w.querySelector('.ais-sw[data-k="'+k+'"]');
+          return el && el.getAttribute('aria-checked')==='true' ? 1 : 0;
+        };
+        return close({analytics:g('analytics'), recording:g('recording'), marketing:g('marketing')});
+      }
+    });
+
+    function close(c){ current = c; apply(c, true); w.remove(); }
+
+    /* Reopened from the footer: show the detail panel straight away, so the
+       visitor can see and change what they previously chose. */
+    if (reopen){
+      w.querySelector('#ais-panel').classList.add('open');
+      var mb = w.querySelector('[data-a="manage"]');
+      mb.setAttribute('aria-expanded','true');
+      mb.textContent = 'Ocultar opciones';
+    }
+  }
+
+  /* Drop a "Cookie choices" link into the existing footer, so consent can be
+     withdrawn from any page without editing 50 footers by hand. */
+  function footerLink(){
+    var f = document.querySelector('footer');
+    if (!f) return;
+
+    /* If the page already hard-codes a reopen link (so the footer layout can be
+       controlled in markup rather than injected), just wire it up and stop. */
+    var existing = document.querySelectorAll('[data-ais-reopen]');
+    if (existing.length){
+      Array.prototype.forEach.call(existing, function(el){
+        el.style.cursor = 'pointer';
+        el.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+      });
+      return;
+    }
+
+    /* Footer markup varies page to page, so target the LAST div: on every
+       template that is the links / colophon column, not the brand block. */
+    var divs = f.querySelectorAll('div');
+    var host = divs.length ? divs[divs.length-1] : f;
+
+    var wrap = document.createElement('span');
+    wrap.setAttribute('data-ais-footer','1');
+    wrap.style.cssText = 'display:inline-block;margin-top:6px';
+
+    var onPolicy = /^\/privacy(\.html|\/|$)/.test(location.pathname);
+    if (!onPolicy){
+      var pv = document.createElement('a');
+      pv.href = POLICY;
+      pv.textContent = 'Privacidad';
+      wrap.appendChild(document.createTextNode(' · '));
+      wrap.appendChild(pv);
+    }
+
+    var a = document.createElement('a');
+    a.href = '#';
+    a.setAttribute('data-ais-reopen','1');
+    a.textContent = 'Opciones de cookies';
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){ e.preventDefault(); window.AISConsent.open(); };
+    wrap.appendChild(document.createTextNode(' · '));
+    wrap.appendChild(a);
+
+    host.appendChild(wrap);
+  }
+
+  /* Public re-opener, also usable directly:
+     <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
+  window.AISConsent = {
+    open: function(){
+      /* Deliberately does NOT clear the stored choice. Reopening the banner
+         must never silently revoke consent the visitor already gave. They
+         revoke it by choosing, not by looking. */
+      var ex = document.querySelector('.ais-cc');
+      if (ex) ex.remove();
+      build(true);
+    }
+  };
+
+  function init(){ footerLink(); if (!saved) build(false); }
+
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
+<script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
+
+<!-- Google Analytics — site-wide ID, leave as-is -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L3WZNV09BB');
+</script>
+<title>La IA logró lo que el Día Mundial del Libro no pudo: que los adultos británicos vuelvan a leer | AI Sustained</title>
+<meta name="description" content="Los adultos británicos leen menos libros y más respuestas de chatbot que nunca. A 238 palabras por minuto, las cifras de los usuarios intensivos no cuadran. Qué estamos haciendo en realidad.">
+<meta name="keywords" content="AI reading load, ChatGPT reading, Copilot, Claude, Gemini, UK adult reading, comprehension debt, AI fatigue, screen reading, Ofcom AI use, reading speed 238 wpm, World Book Day, The Reading Agency, DSE regulations, AI Sustained">
+<meta name="author" content="Kevin Clubb">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#1B4332">
+<link rel="canonical" href="https://ai-sustained.com/es/articles/ai-got-britain-reading-again/">
+<!-- ais-i18n -->
+<link rel="alternate" hreflang="en-GB" href="https://ai-sustained.com/articles/ai-got-britain-reading-again/">
+<link rel="alternate" hreflang="es" href="https://ai-sustained.com/es/articles/ai-got-britain-reading-again/">
+<link rel="alternate" hreflang="x-default" href="https://ai-sustained.com/articles/ai-got-britain-reading-again/">
+<!-- /ais-i18n -->
+<meta property="og:title" content="La IA logró lo que el Día Mundial del Libro no pudo: que los adultos británicos vuelvan a leer">
+<meta property="og:description" content="Medio país dejó de leer libros y luego empezó a leer chatbots. La aritmética de lo que leen cada semana los usuarios intensivos de IA no cuadra.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-sustained.com/es/articles/ai-got-britain-reading-again/">
+<meta property="og:image" content="https://ai-sustained.com/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="669">
+<meta property="og:image:alt" content="Un sillón gastado de cuero verde oscuro en una habitación verde oscura, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas descansan en un brazo, una taza blanca está en el suelo y una página del asiento brilla en verde ácido.">
+<meta property="og:site_name" content="AI Sustained">
+<meta property="og:locale" content="es_ES">
+<meta property="article:published_time" content="2026-10-12T07:00:00+01:00">
+<meta property="article:author" content="Kevin Clubb">
+<meta property="article:section" content="Work &amp; Attention">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La IA logró lo que el Día Mundial del Libro no pudo: que los adultos británicos vuelvan a leer">
+<meta name="twitter:description" content="Medio país dejó de leer libros y luego empezó a leer chatbots. La aritmética de lo que leen cada semana los usuarios intensivos de IA no cuadra.">
+<meta name="twitter:image" content="https://ai-sustained.com/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.jpg">
+<meta name="twitter:image:alt" content="Un sillón gastado de cuero verde oscuro en una habitación verde oscura, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas descansan en un brazo, una taza blanca está en el suelo y una página del asiento brilla en verde ácido.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI did what World Book Day couldn't: it got British adults reading again",
+  "author": { "@type": "Person", "name": "Kevin Clubb", "url": "https://www.linkedin.com/in/kevin-clubb" },
+  "datePublished": "2026-10-12",
+  "dateModified": "2026-10-12",
+  "url": "https://ai-sustained.com/articles/ai-got-britain-reading-again/",
+  "description": "UK adults read fewer books and more chatbot answers than ever. At 238 words a minute the heavy users' numbers don't add up. What we're really doing.",
+  "keywords": "AI reading load, ChatGPT reading, Copilot, Claude, Gemini, UK adult reading, comprehension debt, AI fatigue, screen reading, Ofcom AI use, reading speed 238 wpm, World Book Day, The Reading Agency, DSE regulations, AI Sustained",
+  "inLanguage": "en-GB",
+  "articleSection": "Work & Attention",
+  "wordCount": 1900,
+  "image": { "@type": "ImageObject", "url": "https://ai-sustained.com/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.jpg", "width": 1200, "height": 669 },
+  "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/",
+  "publisher": { "@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com", "logo": { "@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png" } },
+  "mainEntityOfPage": "https://ai-sustained.com/articles/ai-got-britain-reading-again/"
+}
+</script>
+<script>document.documentElement.className += " js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332;
+    --ink: #0A0F0C;
+    --ink-soft: #2A3530;
+    --paper: #F2ECD9;
+    --paper-2: #E8E1CB;
+    --acid: #E8FF3A;
+    --acid-hi: #F4FF7A;
+    --coral: #FF5A3C;
+    --moss: #2D6A4F;
+    --sage: #74C69D;
+    --mint: #D8F3DC;
+    --muted: #8FA398;
+    --rule: rgba(242,236,217,0.16);
+    --rule-soft: rgba(242,236,217,0.09);
+    --panel: rgba(242,236,217,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--forest);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    border-top: 3px solid var(--acid);
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 28px 48px; }
+
+  /* ============ BACK NAV ============ */
+  .backnav {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    text-decoration: none; display: inline-block; padding: 10px 0 4px;
+  }
+  .backnav:hover { color: var(--acid); }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    padding: 14px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-left, .masthead-right { display: flex; gap: 18px; align-items: baseline; }
+  .wordmark { color: var(--acid); font-weight: 600; }
+
+  /* ============ HERO (centred) ============ */
+  .hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+  }
+  .kicker::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--acid);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6.2vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin: 0 auto 26px;
+    max-width: 17ch;
+  }
+  .hero h1 .accent { font-style: italic; color: var(--acid); }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--paper-2);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .deck .accent { color: var(--acid); font-weight: 500; }
+  .reading-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    margin-top: 22px;
+  }
+
+  /* ============ HERO FIGURE (cover art) ============ */
+  .hero-figure { margin: 44px 0 10px; }
+  .hero-figure img {
+    width: 100%; height: auto; display: block;
+    border-top: 3px solid var(--acid);
+    border-radius: 4px;
+  }
+  .hero-figure figcaption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px;
+  }
+
+  /* ============ STAT GRID ============ */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 44px 0 48px;
+  }
+  .stat-box {
+    background: var(--panel);
+    padding: 22px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    border-bottom: 3px solid var(--acid);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 10px;
+  }
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 30px; font-weight: 600;
+    color: var(--acid); line-height: 1; display: block;
+  }
+  .stat-value .unit { font-size: 14px; font-weight: 500; color: var(--sage); margin-left: 3px; }
+  .stat-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; font-family: 'Inter', sans-serif; }
+
+  /* ============ BODY CONTENT ============ */
+  /* Text runs the full page width so paragraphs share a right edge with the callouts and cards (Kevin, 29 Nov 2026). */
+  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: none; margin: 48px 0; }
+  .content p { margin-bottom: 20px; }
+  .content p strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
+  .content p em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
+  .content a { color: var(--acid); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 33px; line-height: 1.15;
+    color: var(--paper); margin: 52px 0 20px; letter-spacing: -0.01em;
+  }
+  .content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 19px; color: var(--paper); margin: 32px 0 10px;
+  }
+  .content ul, .content ol { margin: 16px 0 24px 24px; }
+  .content li { margin-bottom: 10px; }
+  .content li::marker { color: var(--acid); }
+
+  .inline-highlight { color: var(--acid); font-weight: 500; }
+
+  /* ============ CROSS-REFERENCE LINKS ============ */
+  /* Internal links to other AI Sustained work carry a mono badge so they read
+     as "more of this site", not as another citation heading off-platform. */
+  .content a.xref {
+    color: var(--acid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,255,58,0.45);
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .content a.xref::before {
+    content: 'AIS';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--ink); background: var(--acid);
+    padding: 2px 5px; border-radius: 2px; margin-right: 7px;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .content a.xref:hover { color: var(--paper); border-bottom-color: var(--paper); }
+
+  /* ============ PULL QUOTE ============ */
+  .pull-quote {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 30px; line-height: 1.3; color: var(--paper);
+    margin: 60px auto; padding: 40px 0;
+    border-top: 1px solid var(--acid); border-bottom: 1px solid var(--acid);
+    text-align: center; max-width: 720px; letter-spacing: -0.01em;
+  }
+  .pull-quote::before {
+    content: '"'; display: block; font-size: 56px; color: var(--acid);
+    line-height: 0.5; margin-bottom: 14px; font-family: 'Fraunces', serif;
+  }
+
+  /* ============ TACTICAL TAKEAWAY (ink panel — signature) ============ */
+  .takeaway {
+    background: var(--ink); color: var(--paper);
+    padding: 44px 40px; border-radius: 4px; margin: 72px 0 48px;
+    position: relative; overflow: hidden;
+  }
+  .takeaway::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--acid);
+    border-radius: 50%; opacity: 0.14;
+  }
+  .takeaway-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .takeaway-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .takeaway h2 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
+    font-size: 32px; line-height: 1.22; color: var(--paper);
+    margin-bottom: 26px; position: relative; z-index: 1; letter-spacing: -0.01em;
+  }
+  .takeaway h2 em { color: var(--acid); font-style: italic; }
+  .takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; z-index: 1; }
+  .takeaway-point { border-top: 1px solid rgba(232,255,58,0.4); padding-top: 14px; }
+  .takeaway-point-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); margin-bottom: 8px;
+  }
+  .takeaway-point-text {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 16px; line-height: 1.45; color: var(--paper-2);
+  }
+  .takeaway-point-text strong { color: var(--paper); font-weight: 600; font-style: normal; font-family: 'Space Grotesk', sans-serif; }
+
+  /* ============ TOC ============ */
+  .toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 22px 26px; margin: 32px 0 48px; }
+  .toc-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 6px 0; font-family: 'Inter', sans-serif; font-size: 15px; }
+  .toc a { color: var(--paper); text-decoration: none; border-bottom: 1px solid transparent; }
+  .toc a:hover { border-bottom-color: var(--acid); color: var(--acid); }
+  .toc .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acid); margin-right: 10px; }
+
+  /* ============ SUBSCRIBE SLAB ============ */
+  /* The one deliberate acid fill in the page. It works because nothing else does it. */
+  .cta-slab {
+    background: var(--acid); color: var(--ink);
+    border-radius: 4px; padding: 44px 40px; margin: 64px 0 8px;
+    position: relative; overflow: hidden;
+  }
+  .cta-slab::before {
+    content: ''; position: absolute; bottom: -70px; left: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--ink);
+    border-radius: 50%; opacity: 0.08;
+  }
+  .cta-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.72; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .cta-slab h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 32px; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 14px; position: relative; z-index: 1;
+  }
+  .cta-slab h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+  .cta-slab p {
+    font-size: 16px; line-height: 1.6; color: var(--ink); opacity: 0.84;
+    max-width: 540px; margin-bottom: 26px; position: relative; z-index: 1;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border-radius: 3px;
+    border: 1.5px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-btn span { transition: transform 0.15s ease; }
+  .cta-btn:hover { background: rgba(10,15,12,0.08); transform: translateY(-2px); }
+  .cta-btn:hover span { transform: translateX(4px); }
+  .cta-btn.primary { background: var(--ink); color: var(--acid); animation: ctaPulse 2.6s ease-out infinite; }
+  .cta-btn.primary:hover { background: #000; box-shadow: 0 10px 28px rgba(10,15,12,0.35); }
+  @keyframes ctaPulse {
+    0% { box-shadow: 0 0 0 0 rgba(10,15,12,0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(10,15,12,0); }
+    100% { box-shadow: 0 0 0 0 rgba(10,15,12,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn.primary { animation: none; }
+    .cta-btn:hover, .cta-btn:hover span { transform: none; }
+  }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: 36px 0 24px; border-top: 1px solid var(--rule); margin-top: 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .footer-left { flex: 1; min-width: 280px; }
+  .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
+  .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid); font-size: 14px; line-height: 1; transition: transform .25s ease; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .sources-n { color: var(--muted); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
+  /* Sources block carries links; without this they fall through to
+     browser-default blue. */
+  .sources a { color: var(--sage, #74C69D); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
+  .sources a:hover { color: var(--acid, #E8FF3A); border-bottom-color: var(--acid, #E8FF3A); }
+
+  /* ============ FOOTER LINK ROW ============ */
+  .footer-links {
+    margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--acid); }
+
+  .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
+  .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .hashtag-list { font-size: 12px; line-height: 1.75; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .hashtag-list span { font-weight: 500; }
+
+  .colophon { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--acid); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .colophon .wordmark { color: var(--acid); font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .takeaway-grid { grid-template-columns: 1fr; gap: 18px; }
+    .takeaway { padding: 32px 26px; }
+    .pull-quote { font-size: 22px; padding: 28px 0; }
+    .hero h1 { font-size: 40px; }
+    .deck { font-size: 19px; }
+    .cta-slab { padding: 32px 26px; }
+    .cta-slab h2 { font-size: 26px; }
+    .cta-btn { width: 100%; justify-content: space-between; }
+  }
+
+  @media print {
+    @page { size: A3; margin: 14mm; }
+    body { background: var(--forest); padding: 0; }
+    .page { max-width: none; padding: 0; }
+    .stat-box, .takeaway-point, .pull-quote, .takeaway, .cta-slab { page-break-inside: avoid; break-inside: avoid; }
+  }
+
+  /* ============ ISSUE 024 MOTION ============ */
+  /* Same kit as Issue 023: reading bar, hero entrance, scroll reveal, count-up.
+     The lamp glow sits where the lamp actually is in this cover, and the pool
+     sits on the one lit page on the chair. */
+  .readbar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--acid);
+    transform: scaleX(0); transform-origin: 0 50%; z-index: 60; pointer-events: none;
+    box-shadow: 0 0 12px rgba(232,255,58,0.55); }
+
+  .hero-photo { position: relative; overflow: hidden; border-top: 3px solid var(--acid); border-radius: 4px; background: #0A0F0C; }
+  .hero-photo img { border-top: 0; border-radius: 0; transform-origin: 50% 30%; animation: heroDrift 28s ease-in-out infinite alternate; }
+  .hero-bulb { position: absolute; left: 59.5%; top: 22%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(232,255,58,0.28) 0%, rgba(232,255,58,0.09) 24%, rgba(232,255,58,0) 58%);
+    animation: bulbBreathe 5.6s ease-in-out infinite; }
+  .hero-pool { position: absolute; left: 50.5%; top: 49%; width: 30%; height: 20%; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(ellipse, rgba(232,255,58,0.18) 0%, rgba(232,255,58,0) 65%);
+    animation: bulbBreathe 5.6s ease-in-out infinite; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.05); } }
+  @keyframes bulbBreathe { 0%, 100% { opacity: .55; } 38% { opacity: 1; } 44% { opacity: .72; } 50% { opacity: 1; } 78% { opacity: .8; } }
+
+  .hero .kicker, .hero h1, .hero .deck, .hero .reading-meta, .hero-figure, .backnav, .masthead {
+    animation: heroIn .9s cubic-bezier(.2,.7,.2,1) both; }
+  .backnav { animation-delay: 0s; } .masthead { animation-delay: .04s; }
+  .hero .kicker { animation-delay: .08s; } .hero h1 { animation-delay: .18s; }
+  .hero .deck { animation-delay: .32s; } .hero .reading-meta { animation-delay: .44s; }
+  .hero-figure { animation-delay: .4s; animation-duration: 1.1s; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* scroll reveal: only once JS has confirmed it can run, so nothing is ever hidden without it */
+  html.js .rv { opacity: 0; transform: translateY(20px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+  html.js .rv.in { opacity: 1; transform: none; will-change: auto; }
+  html.js .content h2.rv { transform: translateX(-14px); }
+  html.js .content h2.rv.in { transform: none; }
+  html.js .content h2.rv::after { content: ''; display: block; width: 0; height: 2px; background: var(--acid); margin-top: 10px; transition: width .9s cubic-bezier(.2,.7,.2,1) .25s; }
+  html.js .content h2.rv.in::after { width: 56px; }
+  html.js .rv.pull-quote { transition-duration: 1s; }
+  .stat-value .num-anim { display: inline-block; min-width: 1ch; font-variant-numeric: tabular-nums; }
+  html.js .takeaway-point.rv, html.js .stat-box.rv { transform: translateY(26px); }
+  html.js .takeaway-point.rv.in, html.js .stat-box.rv.in { transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .readbar { display: none; }
+    .hero-photo img, .hero-bulb, .hero-pool, .hero .kicker, .hero h1, .hero .deck, .hero .reading-meta, .hero-figure, .backnav, .masthead { animation: none; }
+    html.js .rv, html.js .content h2.rv { opacity: 1; transform: none; transition: none; }
+    html.js .content h2.rv::after { width: 56px; transition: none; }
+  }
+  @media print { .readbar { display: none; } html.js .rv { opacity: 1; transform: none; } .hero-bulb, .hero-pool { display: none; } }
+
+  /* ============ BACKGROUND: AURORA (house background, from Issue 029) ============ */
+  /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
+     replaces the fields when script and WebGL are available (html[data-fx="gl"]).
+     A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
+  .fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  .fx > * { position: absolute; inset: 0; }
+  .fx__base { background:
+      radial-gradient(60% 55% at 86% 6%, rgba(64,145,108,0.36), transparent 70%),
+      radial-gradient(52% 46% at 6% 32%, rgba(45,106,79,0.60), transparent 72%),
+      radial-gradient(75% 60% at 50% 112%, rgba(10,15,12,0.60), transparent 70%),
+      linear-gradient(180deg, #1F4D3A 0%, #1B4332 40%, #153627 100%); }
+  /* Fallback light fields: three soft discs that drift on transform only (compositor work, no repaint). */
+  .fx__field { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform; }
+  .fx__field--a { left: -22vmax; top: -28vmax; background: radial-gradient(closest-side, rgba(82,183,136,0.30), rgba(82,183,136,0) 72%); animation: fxA 38s ease-in-out infinite alternate; }
+  .fx__field--b { right: -28vmax; top: 14vh; background: radial-gradient(closest-side, rgba(232,255,58,0.11), rgba(232,255,58,0) 70%); animation: fxB 47s ease-in-out infinite alternate; }
+  .fx__field--c { left: 6vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(10,15,12,0.55), rgba(10,15,12,0) 72%); animation: fxC 53s ease-in-out infinite alternate; }
+  @keyframes fxA { to { transform: translate3d(20vw, 16vh, 0) scale(1.16); } }
+  @keyframes fxB { to { transform: translate3d(-18vw, 22vh, 0) scale(0.9); } }
+  @keyframes fxC { to { transform: translate3d(24vw, -18vh, 0) scale(1.1); } }
+  .fx__gl { display: none; width: 100%; height: 100%; }
+  html[data-fx="gl"] .fx__gl { display: block; }
+  html[data-fx="gl"] .fx__fields { display: none; }
+  /* Reading veil: clear in the margins, forest behind the text column. Its opacity rises after the hero. */
+  .fx__veil { opacity: 0.5; will-change: opacity;
+    background: linear-gradient(90deg, rgba(27,67,50,0) calc(50% - 580px), rgba(27,67,50,0.86) calc(50% - 424px), rgba(27,67,50,0.86) calc(50% + 424px), rgba(27,67,50,0) calc(50% + 580px)); }
+  @media (max-width: 1000px) { .fx__veil { background: rgba(27,67,50,0.80); } }
+  @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
+  @media print { .fx { display: none !important; } }
+</style>
+<!-- ais-head:start -->
+<link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://ai-sustained.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "AI did what World Book Day couldn't: it got British adults reading again.", "item": "https://ai-sustained.com/articles/ai-got-britain-reading-again/"}]}</script>
+<!-- ais-head:end -->
+<!-- ais-ticker-head:start -->
+<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
+<script src="/assets/js/news-ticker.js?v=4" defer></script>
+<!-- ais-ticker-head:end -->
+<style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="readbar" aria-hidden="true"></div>
+<!-- Background: aurora. Decorative; the page reads the same without it. -->
+<div class="fx" aria-hidden="true">
+  <div class="fx__base"></div>
+  <div class="fx__fields"><i class="fx__field fx__field--a"></i><i class="fx__field fx__field--b"></i><i class="fx__field fx__field--c"></i></div>
+  <canvas class="fx__gl"></canvas>
+  <div class="fx__veil"></div>
+</div>
+<article class="page">
+
+  <a class="backnav" href="/es/">&#8592; Todos los artículos</a>
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="wordmark">AI Sustained.</span>
+      <span>Número 024</span>
+    </div>
+    <div class="masthead-right">
+      <span>12 OCT 2026</span>
+      <span>Trabajo y atención</span>
+    <!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no"><a class="lang-opt" href="/articles/ai-got-britain-reading-again/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English"><i class="lang-flag lang-flag--gb" aria-hidden="true" translate="no"></i>EN</a><span class="lang-opt is-on" aria-current="true" lang="es" translate="no"><i class="lang-flag lang-flag--es" aria-hidden="true" translate="no"></i>ES</span></span><!-- /ais-lang -->
+    </div>
+  </header>
+<!-- ais-ticker:start -->
+<section class="ai-ticker ai-ticker--page" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
+  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
+  <div class="ai-ticker__viewport"></div>
+  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+</section>
+<noscript><style>#ai-ticker{display:none}</style></noscript>
+<!-- ais-ticker:end -->
+<!-- ais-ai:start -->
+<aside class="ais-ai" role="note" aria-label="Uso de la IA">
+<style>.ais-ai{box-sizing:border-box;width:calc(100% - 32px);max-width:1100px;margin:14px auto 6px;padding:12px 16px 12px 14px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}.ais-ai *{box-sizing:border-box}.ais-ai p{margin:0;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#F2ECD9}.ais-ai-k{display:inline-block;margin-right:8px;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}.ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45);white-space:nowrap}.ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:640px){.ais-ai{width:calc(100% - 24px);margin:10px auto 4px}.ais-ai p{font-size:13px}}@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}</style>
+<p><span class="ais-ai-k">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href="/es/ai-disclosure/">Cómo usamos la IA</a></p>
+</aside>
+<!-- ais-ai:end -->
+
+  <section class="hero">
+    <div class="kicker">La carga de lectura</div>
+    <h1>La IA logró lo que el Día Mundial del Libro no pudo: que los adultos británicos <span class="accent">vuelvan a leer.</span></h1>
+    <p class="deck">Solo que la aritmética dice que no puede ser. A 238 palabras por minuto, los usuarios más intensivos necesitarían más horas de las que tiene la semana. Entonces, ¿qué <span class="accent">estamos haciendo en realidad?</span> Para Hannah, Sanjay y Tomasz, y para cualquiera a quien su óptico haya empezado a mirar de otra manera.</p>
+    <div class="reading-meta">&asymp;1.900 palabras en el original &middot; 8 min a 238 palabras por minuto</div>
+  </section>
+
+  <figure class="hero-figure">
+    <div class="hero-photo">
+      <img src="/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp" width="1376" height="768" fetchpriority="high" decoding="async"
+           alt="Un gastado sillón de cuero verde oscuro en una habitación verde oscuro, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas sobre un brazo del sillón, una taza blanca en el suelo y una página del asiento que brilla en verde ácido.">
+      <span class="hero-bulb" aria-hidden="true"></span>
+      <span class="hero-pool" aria-hidden="true"></span>
+    </div>
+    <figcaption>Portada &middot; AI Sustained &middot; Tres Shakespeares a la semana y una página que sí leíste.</figcaption>
+  </figure>
+
+  <section class="stat-grid" aria-label="Cifras principales">
+    <div class="stat-box">
+      <div class="stat-label">Velocidad de lectura adulta</div>
+      <span class="stat-value"><span class="num-anim" data-count="238" data-dp="0">238</span><span class="unit">ppm</span></span>
+      <div class="stat-note">Lectura en silencio, no ficción. Metaanálisis de 190 estudios (Brysbaert, 2019).</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Adultos británicos que usan herramientas de IA</div>
+      <span class="stat-value"><span class="num-anim" data-count="54" data-dp="0">54</span><span class="unit">%</span></span>
+      <div class="stat-note">Frente al 31 % de un año antes. Ofcom, abril de 2026, 7.533 adultos.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Adultos británicos que leen con regularidad</div>
+      <span class="stat-value"><span class="num-anim" data-count="53" data-dp="0">53</span><span class="unit">%</span></span>
+      <div class="stat-note">Frente al 58 % de 2015. The Reading Agency, 2025.</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Horas necesarias a 50 veces</div>
+      <span class="stat-value"><span class="num-anim" data-count="175" data-dp="0">175</span><span class="unit">h</span></span>
+      <div class="stat-note">Para leer 2,5 millones de palabras a la semana a 238 palabras por minuto. Una semana tiene 168.</div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="Índice">
+    <div class="toc-label">En este número</div>
+    <ol>
+      <li><span class="toc-num">01</span><a href="#stopped-reading">Medio país dejó de leer. Luego empezó a teclear.</a></li>
+      <li><span class="toc-num">02</span><a href="#arithmetic">La aritmética.</a></li>
+      <li><span class="toc-num">03</span><a href="#no-name">Lo que haces en su lugar aún no tiene nombre.</a></li>
+      <li><span class="toc-num">04</span><a href="#good-news">La buena noticia, que es real.</a></li>
+      <li><span class="toc-num">05</span><a href="#the-bill">La factura.</a></li>
+      <li><span class="toc-num">06</span><a href="#uk">Y qué supone para el Reino Unido.</a></li>
+    </ol>
+  </nav>
+
+  <section class="content">
+    <p>Según mi propia cuenta aproximada, ahora leo entre <strong>diez y cincuenta veces más palabras a la semana</strong> que antes de que ChatGPT, Claude, Gemini y Copilot aparecieran en mi portátil. Especificaciones, borradores, resúmenes de los borradores, el segundo borrador, la explicación de por qué el segundo borrador difiere del primero. Mi óptica no ha dicho nada. Ha empezado a mirarme de otra manera.</p>
+
+    <p>Di por hecho que eso me hacía raro. Luego hice la cuenta, y la cuenta dice algo más extraño: en lo alto de ese rango no estoy leyendo en absoluto. No en ningún sentido que reconocería un investigador de la lectura. Y si eso vale para mí, vale para todos los usuarios intensivos de IA del país, que ya son un grupo sorprendentemente grande.</p>
+
+    <h2 id="stopped-reading">Medio país dejó de leer. Luego empezó a teclear.</h2>
+
+    <p>Dos encuestas, con un año de diferencia, cuentan la historia entre las dos. En abril de 2025 <a href="https://worldbooknight.org/news/nation-of-interrupted-readers" target="_blank" rel="noopener">The Reading Agency</a> informó de que solo el 53 % de los adultos británicos lee con regularidad, frente al 58 % de 2015. Casi la mitad (46 %) dijo que las distracciones le impiden leer. Casi una cuarta parte de los jóvenes de 16 a 24 años dijo que nunca había sido lectora.</p>
+
+    <p>En abril de 2026 <a href="https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/passive-social-media-use-ai-companionship-and-online-side-hustles-uk-adults-media-and-online-lives-revealed" target="_blank" rel="noopener">Ofcom</a> (el regulador británico de las comunicaciones) informó de que el 54 % de los adultos británicos usa ya herramientas de IA como ChatGPT, Copilot o Gemini, frente al 31 % del año anterior. Tres cuartas partes de los adultos con internet leen, al menos de vez en cuando, los resúmenes de búsqueda generados por IA. La <a href="https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026" target="_blank" rel="noopener">encuesta del DSIT</a> (el ministerio británico de ciencia y tecnología), hecha a 30.698 personas, sitúa el uso de la IA generativa en el 59 % en los tres meses anteriores.</p>
+
+    <p>Cada una de esas interacciones termina en texto. Un chatbot no contesta encogiéndose de hombros. Contesta con cuatro párrafos, una lista con viñetas y la oferta de seguir. El país que no era capaz de acabar una novela ha vuelto a leer, sin que nadie lo planeara, a escala industrial. El Día Mundial del Libro lleva intentándolo desde finales de los noventa y se habría conformado con una fracción.</p>
+
+    <h2 id="arithmetic">La aritmética.</h2>
+
+    <p>La cifra más fiable sobre la lectura adulta en silencio sale del <a href="https://reader.ku.edu/sites/reader/files/2024-01/How%20many%20words%20do%20we%20read%20per%20minute%20(1).pdf" target="_blank" rel="noopener">metaanálisis de Marc Brysbaert</a> de 190 estudios: <span class="inline-highlight">238 palabras por minuto</span> en no ficción, 260 en ficción. Más lento de lo que casi todo el mundo supone, y de eso se trata.</p>
+
+    <p>Toma a un lector típico de media hora al día. Son unas 7.000 palabras diarias, o unas 50.000 a la semana. Multiplica por mi rango. Diez veces son 500.000 palabras, que a 238 palabras por minuto llevan 35 horas. Cincuenta veces son 2,5 millones de palabras, que llevan <span class="inline-highlight">175 horas</span>. Una semana tiene 168. En lo alto del rango necesitaría leer durante más tiempo del que existe, y en lo bajo necesitaría un segundo trabajo a jornada completa para que me cupiera.</p>
+
+    <p>Para hacerse una idea, las obras completas de Shakespeare suman unas 884.000 palabras. Dos millones y medio de palabras a la semana son algo menos de tres de ellas, cada semana, sin descanso y sin helado en el entreacto. Son estimaciones, y he redondeado sin complejos, pero la forma del problema sobrevive a cualquier redondeo. Algo tiene que ceder, y no es la semana.</p>
+
+    <h2 id="no-name">Lo que haces en su lugar aún no tiene nombre.</h2>
+
+    <p>Lo que cede es la lectura. No el volumen de texto que tenemos delante, que es real, sino el acto de asimilarlo línea a línea. Ya sabíamos que la gente no lee las páginas web: el <a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">Nielsen Norman Group</a> calculó hace años que un visitante lee como mucho el 28 % de las palabras de una página, más probablemente el 20 %, en un barrido con forma de F. El panel de un chatbot es una página web que se rellena sola.</p>
+
+    <p>La investigación sobre pantallas apunta en la misma dirección. <a href="https://doi.org/10.1016/j.edurev.2018.09.003" target="_blank" rel="noopener">Delgado y sus colegas</a> reunieron 54 estudios y unos 170.000 participantes y hallaron una penalización pequeña pero constante al leer texto informativo en pantalla en vez de en papel, peor con prisas. El hallazgo más preocupante está debajo: quienes leen en pantalla están más seguros de haber entendido que quienes leen en papel, y aciertan menos.</p>
+
+    <p>Luego está lo que la IA le hace al trabajo de leer. <a href="https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf" target="_blank" rel="noopener">Microsoft Research y Carnegie Mellon</a> encuestaron a 319 trabajadores del conocimiento que usan ChatGPT o Copilot al menos una vez por semana y recogieron 936 ejemplos reales. Su conclusión fue que el pensamiento no desaparece, se desplaza: de hacer la tarea a <strong>verificar, integrar y custodiar</strong> lo que produjo la herramienta. Cuanto más se fiaba la gente de la herramienta, menos lo hacía.</p>
+
+    <p>Así que este es mi nombre provisional para lo que de verdad hacen los usuarios intensivos. Leemos como correctores de prensa. Buscamos la frase que importa y la frase que está mal, y nos saltamos el resto. <strong>Hannah Clarke</strong>, la técnica de recursos humanos que acabó siendo el servicio de asistencia de IA no oficial de su edificio, lo hace con lo que le da su <a class="xref" href="/articles/copilot-home-code-autopilot/" hreflang="en">Copilot</a> y luego con lo de todos los demás. <strong>Sanjay Mistry</strong> lo hace de cincuenta en cincuenta descripciones de producto. <strong>Tomasz Wiśniewski</strong> lo hace con cada correo que pule antes de mandárselo a su jefe. A ninguno lo formaron para eso. A ninguno le pagan por eso.</p>
+
+    <blockquote class="pull-quote">No estás leyendo más. Estás editando más, sin que nadie te haya contratado nunca de editor.</blockquote>
+
+    <h2 id="good-news">La buena noticia, que es real.</h2>
+
+    <p>El volumen de lectura es una de las pocas cosas de la investigación educativa que se comporta. <a href="https://www.nhps.net/cms/lib/CT50000447/Centricity/Domain/29/what%20reading%20does.pdf" target="_blank" rel="noopener">Cunningham y Stanovich</a> demostraron en 1998 que cuánto lee una persona predice su vocabulario, su cultura general y su capacidad verbal, y que el efecto se mantiene después de descontar la inteligencia bruta y la destreza lectora. El mecanismo es la exposición. Más palabras que entran, más palabras disponibles.</p>
+
+    <p>Lo cual significa que quienes usan bien estas herramientas, quienes hacen preguntas precisas, leen la respuesta como es debido y replican cuando está mal, reciben algo que el sistema escolar nunca dio a la mayoría: una ración diaria de prosa estructurada, editada y gramaticalmente limpia sobre justo el tema que les importa. Tomasz lee más inglés formal corregido a la semana del que podría ofrecerle una clase nocturna. Hannah, que es disléxica y descubrió que la IA era la primera herramienta que hacía justa la redacción de informes, lee ahora más que nadie en su edificio, a su manera, a su ritmo y con la tipografía que eligió.</p>
+
+    <p>Incluso <strong>Chloe Barnes</strong>, la profesora de Lengua de cuarto de secundaria que probó ChatGPT solo para ver lo que ven sus alumnos, tiene aquí una palanca que no esperaba. Sus alumnos leen más palabras que ninguna promoción anterior. Solo que no las que ella mandó. La destreza que nadie les enseña, leer prosa de máquina con una ceja levantada, es la que ella está en mejor posición de enseñar. Es lectura atenta. Lleva años haciéndola con Priestley.</p>
+
+    <p>Hay además un efecto acumulativo. Mejores preguntas producen mejores respuestas, y las mejores respuestas merecen leerse bien, lo que produce mejores preguntas. Los que seleccionan se alejan de los que leen por encima, no porque la herramienta sea distinta, sino porque lo es lo que leen.</p>
+
+    <h2 id="the-bill">La factura.</h2>
+
+    <p>Empieza por las propias palabras. Una prueba de referencia publicada en enero de 2026, <a href="https://arxiv.org/abs/2601.00624" target="_blank" rel="noopener">YapBench</a>, midió cuánto dicen los modelos asistentes más allá de lo que pide la pregunta y halló una diferencia de unas diez veces entre los escuetos y los habladores. El relleno son preguntas repetidas, salvedades genéricas y arranques de plantilla. Un <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">estudio aparte</a> sobre conversaciones de varios turnos halló que las respuestas más largas iban con peores respuestas en cinco tareas de seis. Una buena parte de la carga de lectura es texto que nunca debió escribirse.</p>
+
+    <blockquote class="pull-quote">Nadie se ha quejado jamás de que la respuesta de un chatbot fuera demasiado corta. El coste de eso cae sobre el lector, y el lector eres tú.</blockquote>
+
+    <p>Luego está lo que los ingenieros han empezado a llamar <a href="https://addyosmani.com/blog/comprehension-debt/" target="_blank" rel="noopener">deuda de comprensión</a>: la distancia entre cuánto código contiene un sistema y cuánto entiende alguien de verdad, que se acumula en la fase de revisión, porque el volumen desborda al revisor. Cambia «código» por «política», «propuesta» o «ficha de producto» y describe todas las oficinas del país. La política redactada que Hannah aprobó a las cinco y diez. La ficha que Sanjay dio por buena en una tanda. Limpias, bien formateadas, correctas en apariencia.</p>
+
+    <p>Un estudio del MIT Media Lab con 54 estudiantes, <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">«Your Brain on ChatGPT»</a>, halló que los participantes que escribieron redacciones con el modelo tenían dificultades para citarlas minutos después y decían sentir menos suyo el trabajo. Es un estudio pequeño, solo 18 personas hicieron el seguimiento, y midió la escritura, no la lectura. Tómalo como un indicio y no como un veredicto. El indicio es que hacer pasar un texto por ti no es lo mismo que quedártelo.</p>
+
+    <p>Y la gente está cansada. Una encuesta de febrero de 2026 a 1.250 empleados de empresas estadounidenses halló que el <span class="inline-highlight">37 %</span> declaraba fatiga de IA y el <span class="inline-highlight">31 %</span> decía que su carga de trabajo había crecido desde que llegaron las herramientas, frente al 16 % que decía que había bajado. Son cifras de EE. UU., encargadas por una web de empleo, así que tómalas con pinzas. Pero a nadie que se gane la vida revisando lo que produce Copilot le sorprenderán.</p>
+
+    <h2 id="uk">Y qué supone para el Reino Unido.</h2>
+
+    <p>El Reino Unido mide la lectura adulta en libros. The Reading Agency, el National Literacy Trust y el Día Mundial del Libro cuentan todos lo mismo, y ninguno cuenta el panel de Copilot. El mayor cambio en los hábitos de lectura adulta en una generación es invisible para los organismos cuyo trabajo es la lectura adulta. Alguien debería pedirle a Ofcom que meta un recuento de palabras en la encuesta del año que viene.</p>
+
+    <p>Las empresas tienen un problema más afilado y, cosa rara, una ley ya a mano. El <a href="https://www.hse.gov.uk/msd/dse/" target="_blank" rel="noopener">reglamento británico sobre pantallas de visualización (DSE)</a> obliga a las empresas del Reino Unido desde 1992 a evaluar los puestos de trabajo, planificar descansos y pagar revisiones de la vista al personal que usa pantallas. Multiplicar por diez las palabras leídas a la semana es un cambio a efectos del DSE. Hannah puede llevárselo a informática y a su consejo sin necesitar antes una política de IA, lo cual viene bien, porque su asociación de vivienda sigue sin escribirla.</p>
+
+    <p>Para la <strong>doctora Nadia Rahman</strong> y cualquiera que construya estos sistemas, la longitud de las respuestas es una partida de coste que no es de nadie. Los equipos controlan los tokens gastados y los segundos de latencia, y nunca los minutos que una persona pasa leyendo el resultado. Una evaluación que puntúa una respuesta solo por si es correcta seguirá premiando cuatro párrafos donde bastaba uno. Nadia puede arreglarlo en una tarde de trabajo con prompts y evaluaciones. La mayoría de los equipos no lo hará nunca, porque quien paga el coste no está en la sala.</p>
+
+    <p>Las escuelas, lo último. Los alumnos de Chloe leen más prosa de máquina que ninguna promoción anterior, y ninguna parte del currículo de Lengua les pide leerla con espíritu crítico. Ese hueco no lo cerrará una prohibición. Lo cerrará una profesora que ponga una respuesta de ChatGPT en la pizarra y pregunte a la clase dónde le faltó valor a quien la escribió.</p>
+  </section>
+
+  <section class="takeaway" aria-label="Conclusión práctica para directivos">
+    <div class="takeaway-label">Conclusión práctica</div>
+    <h2 id="takeaway">Cuenta las palabras y luego <em>lee menos, pero bien</em>.</h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">01 &middot; Capacidad &middot; para Hannah y Tomasz</div>
+        <div class="takeaway-point-text">Durante una semana, apunta cuántas respuestas lees hasta el final. Luego fija una instrucción permanente: <strong>«Responde en menos de 150 palabras salvo que te pida más».</strong> La longitud de la respuesta es el único mando que recorta tu carga de lectura en origen.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">02 &middot; Riesgo &middot; para Sanjay y Nadia</div>
+        <div class="takeaway-point-text">No apruebes lo que no puedas explicar. Antes de que una política, una ficha o un flujo redactados entren en producción, di en dos frases por qué están bien <strong>sin mirarlos</strong>. Si no puedes, los leíste por encima.</div>
+      </div>
+      <div class="takeaway-point">
+        <div class="takeaway-point-num">03 &middot; Oportunidad &middot; para Chloe y Hannah</div>
+        <div class="takeaway-point-text">Trata el volumen como entrenamiento, no como ruido. <strong>Veinte minutos al día de lectura lineal</strong>, una respuesta de principio a fin con una pregunta al final, es de donde salen el vocabulario y el criterio.</div>
+      </div>
+    </div>
+  </section>
+<!-- ais-next:start -->
+<aside class="ais-next" aria-label="Sigue leyendo">
+<style>.ais-next{box-sizing:border-box;clear:both;margin:36px 0 30px;text-align:left}.ais-next *{box-sizing:border-box}.ais-next a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center;padding:22px 24px;border-radius:8px;background:#143326;border:1px solid rgba(242,236,217,.18);border-left:4px solid #E8FF3A;color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-next a:hover,.ais-next a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-next a:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-next-k{grid-column:1;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E8FF3A}.ais-next-t{grid-column:1;font:600 22px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-next-s{grid-column:1;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-next-go{grid-column:2;grid-row:1/span 3;font:600 28px/1 'Space Grotesk',system-ui,sans-serif;color:#E8FF3A;transition:transform .15s}.ais-next a:hover .ais-next-go,.ais-next a:focus-visible .ais-next-go{transform:translateX(4px)}@media(max-width:640px){.ais-next{margin:28px 0 24px}.ais-next a{padding:18px 18px 18px 16px;column-gap:12px}.ais-next-t{font-size:19px}.ais-next-go{font-size:22px}}@media(prefers-reduced-motion:reduce){.ais-next a,.ais-next-go{transition:none}.ais-next a:hover,.ais-next a:focus-visible,.ais-next a:hover .ais-next-go{transform:none}}</style>
+  <a href="/articles/fable-5-1-vs-gpt-6-astra/" data-ais-src="next_key" data-ais-id="issue019" data-ais-type="article" data-ais-pos="1" hreflang="en"><span class="ais-next-k">Sigue leyendo &middot; Número 019 &middot; 12 min de lectura</span><span class="ais-next-t">Claude ahora firma tu trabajo. ChatGPT quiere tu ratón.</span><span class="ais-next-s">Fable 5.1 pone una marca de agua en cada palabra y se salta el plan de 20 dólares. GPT-6 Astra maneja tu pantalla y metió la pata en su propia demostración de impuestos. Lo que se comenta.</span><span class="ais-next-go" aria-hidden="true">&rarr;</span></a>
+</aside>
+<!-- ais-next:end -->
+
+  <section class="cta-slab" aria-label="Leer más y suscribirse">
+    <div class="cta-kicker">Leer más &middot; Suscríbete</div>
+    <h2 id="subscribe-slab">Un número a la semana, y <em>las cuentas que hay debajo</em>.</h2>
+    <p>Sin muro de pago y sin venderte nada. Debajo de este hay dos números anteriores: cuál de los cinco Copilot es el que de verdad le escribe a Hannah lo que lee, y qué le pasa a la escritura cuando ha pasado por un modelo.</p>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="/es/?src=issue024#subscribe">Suscribirme <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/articles/copilot-home-code-autopilot/" hreflang="en">Número 023 &middot; Qué Copilot tienes <span aria-hidden="true">&#8594;</span></a>
+      <a class="cta-btn" href="/articles/claude-text-watermark-debate/" hreflang="en">Número 017 &middot; Claude pone marca de agua a su prosa <span aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <!-- ais-more:start -->
+<aside class="ais-more" aria-label="Sigue leyendo">
+<style>.ais-more{box-sizing:border-box;width:100%;clear:both;background:#143326;color:#F2ECD9;border-top:1px solid rgba(242,236,217,.18);padding:44px 24px 40px;text-align:left}.ais-more *{box-sizing:border-box}.ais-more-in{max-width:1100px;margin:0 auto}.ais-more-k{font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#E8FF3A;margin:0 0 18px}.ais-more-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ais-more-g a{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(242,236,217,.18);border-radius:6px;background:rgba(242,236,217,.05);color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-more-g a:hover,.ais-more-g a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-more-r{font:500 10.5px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,217,.62)}.ais-more-t{font:600 20px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-more-s{font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-more-all{margin:22px 0 0;font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em}.ais-more-all a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid transparent;margin-right:22px}.ais-more-all a:hover,.ais-more-all a:focus-visible{border-bottom-color:#E8FF3A}@media(max-width:820px){.ais-more-g{grid-template-columns:1fr}.ais-more{padding:36px 18px 32px}.ais-more-s{display:none}.ais-more-g a{gap:8px;padding:16px 18px}.ais-more-t{font-size:18px}}@media(prefers-reduced-motion:reduce){.ais-more-g a{transition:none}.ais-more-g a:hover{transform:none}}</style>
+  <div class="ais-more-in">
+    <p class="ais-more-k">Sigue leyendo</p>
+    <div class="ais-more-g">
+    <a href="/case-studies/the-tool-reads-the-data/" data-ais-src="keep_reading" data-ais-id="case008" data-ais-type="case_study" data-ais-pos="1" hreflang="en"><span class="ais-more-r">Caso práctico 008 &middot; 17 oct 2026</span><span class="ais-more-t">¿Tienes que lidiar con la residencia de datos?</span><span class="ais-more-s">Los datos que deben quedarse en el Reino Unido no tienen sitio en un chatbot. Pídele al modelo una herramienta, pruébala con datos falsos y ejecútala donde viven los datos.</span></a>
+    <a href="/es/articles/ai-before-the-gp/" data-ais-src="keep_reading" data-ais-id="issue030" data-ais-type="article" data-ais-pos="2"><span class="ais-more-r">Número 030 &middot; 6 dic 2026</span><span class="ais-more-t">La sala de espera se ha mudado a tu móvil. El médico, no.</span><span class="ais-more-s">El chatbot de IA frente al médico de cabecera, el farmacéutico y la videollamada: qué pregunta la gente cuando está enferma, qué hallaron los ensayos británicos y quién revisa las respuestas.</span></a>
+    <a href="/es/articles/let-students-search/" data-ais-src="keep_reading" data-ais-id="issue028" data-ais-type="article" data-ais-pos="3"><span class="ais-more-r">Número 028 &middot; 21 nov 2026</span><span class="ais-more-t">El buscador se convirtió en profesor. Nadie lo entrevistó.</span><span class="ais-more-s">Google dice que las escuelas que rechacen sus respuestas de IA también se quedan sin el buscador. Más de 500 de sus propios empleados no están de acuerdo. Qué significa para los colegios, los consejos escolares y las familias del Reino Unido.</span></a>
+    </div>
+    <p class="ais-more-all"><a href="/es/articles/">Todos los artículos &rarr;</a><a href="/case-studies/" hreflang="en">Todos los casos prácticos &rarr;</a></p>
+  </div>
+<script>(function(){var M={"/articles/copilot-home-code-autopilot/":["issue023","article"],"/articles/claude-text-watermark-debate/":["issue017","article"]};document.addEventListener('click',function(e){if(typeof gtag!=='function'||!e.target||!e.target.closest)return;var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),h=a.getAttribute('href');if(!s){if(/\bbacknav\b/.test(a.className)){s='backnav';id='articles';ty='index';}else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}});})();</script>
+</aside>
+<!-- ais-more:end -->
+<footer class="footer">
+    <div class="footer-left">
+      <p class="footer-cta">La semana pasada leíste el equivalente a tres Shakespeares de prosa de máquina. <strong>¿Qué línea recuerdas?</strong></p>
+      <div class="footer-links">
+        <a href="/es/">ai-sustained.com</a> &middot; <a href="/es/ai-disclosure/">Cómo usamos la IA</a> &middot; <a href="/es/privacy/">Privacidad</a> &middot; <a href="#" data-ais-reopen>Opciones de cookies</a>
+      </div>
+    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Fuentes</span><span class="sources-n">13 enlazadas</span><span class="sources-hint"><span class="s-show">Mostrar</span><span class="s-hide">Ocultar</span></span></summary>
+      <div class="sources-body">
+      <a href="https://reader.ku.edu/sites/reader/files/2024-01/How%20many%20words%20do%20we%20read%20per%20minute%20(1).pdf" target="_blank" rel="noopener">Brysbaert, Journal of Memory and Language 2019</a> &middot; <a href="https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-adults/passive-social-media-use-ai-companionship-and-online-side-hustles-uk-adults-media-and-online-lives-revealed" target="_blank" rel="noopener">Ofcom, Adults' Media Use and Attitudes 2026</a> &middot; <a href="https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026" target="_blank" rel="noopener">DSIT, Public Engagement Survey 2025/26</a> &middot; <a href="https://worldbooknight.org/news/nation-of-interrupted-readers" target="_blank" rel="noopener">The Reading Agency, State of the Nation 2025</a> &middot; <a href="https://doi.org/10.1016/j.edurev.2018.09.003" target="_blank" rel="noopener">Delgado et al., Educational Research Review 2018</a> &middot; <a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">Nielsen Norman Group, How Little Do Users Read 2008</a> &middot; <a href="https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf" target="_blank" rel="noopener">Lee et al., CHI 2025</a> &middot; <a href="https://www.nhps.net/cms/lib/CT50000447/Centricity/Domain/29/what%20reading%20does.pdf" target="_blank" rel="noopener">Cunningham &amp; Stanovich, American Educator 1998</a> &middot; <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">Kosmyna et al., MIT Media Lab 2025</a> &middot; <a href="https://addyosmani.com/blog/comprehension-debt/" target="_blank" rel="noopener">Osmani, Comprehension Debt 2026</a> &middot; <a href="https://arxiv.org/abs/2601.00624" target="_blank" rel="noopener">YapBench, arXiv 2026</a> &middot; <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban et al., arXiv 2025</a> &middot; Encuesta de ResumeTemplates, febrero de 2026 &middot; <a href="https://www.hse.gov.uk/msd/dse/" target="_blank" rel="noopener">HSE, reglamento DSE de 1992</a> &middot; Las cifras de tiempo de lectura y de recuento de palabras son estimaciones redondeadas. AI Sustained, Número 017 y Número 023.
+      </div>
+    </details>
+  <p class="i18n-note">Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href="/articles/ai-got-britain-reading-again/" hreflang="en" lang="en">original en inglés</a>.</p>
+</footer>
+
+  <div class="hashtags">
+    <div class="hashtag-label">Etiquetas</div>
+    <div class="hashtag-list">
+      <span>#ReadingLoad</span> <span>#ChatGPT</span> <span>#Copilot</span> <span>#Claude</span> <span>#Gemini</span> <span>#ComprehensionDebt</span> <span>#AIFatigue</span> <span>#UKAI</span> <span>#AISustained</span>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span><span class="wordmark">AI Sustained.</span> &middot; Por Kevin Clubb</span>
+    <span>2026</span>
+  </div>
+
+</article>
+<script>
+(function () {
+  /* ---------- Issue 024 motion: reveal, count-up, reading bar ---------- */
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RV_SEL = '.stat-box, .content h2, .pull-quote, .takeaway-point, .takeaway h2, .cta-slab, .toc';
+  var rvIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      rvIO.unobserve(e.target);
+      countUp(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function fmt(n, dp) {
+    var s = n.toFixed(dp);
+    return dp === 0 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function countUp(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('.num-anim:not(.done)'), function (el) {
+      el.classList.add('done');
+      var target = parseFloat(el.getAttribute('data-count'));
+      var dp = parseInt(el.getAttribute('data-dp') || '0', 10);
+      var prefix = el.getAttribute('data-prefix') || '';
+      if (REDUCED || isNaN(target) || !('requestAnimationFrame' in window)) return;
+      var t0 = null, dur = 1500;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur);
+        el.textContent = prefix + fmt(target * ease(k), dp);
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function reveal(root) {
+    var els = (root || document).querySelectorAll(RV_SEL);
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var p = el.parentNode, i = 0, sib = el;
+      while ((sib = sib.previousElementSibling)) i++;
+      if (p && (p.classList.contains('stat-grid') || p.classList.contains('takeaway-grid'))) {
+        el.style.transitionDelay = ((i % 6) * 90) + 'ms';
+      }
+      if (rvIO) rvIO.observe(el); else { el.classList.add('in'); countUp(el); }
+    });
+  }
+
+  var readbar = document.querySelector('.readbar');
+  if (readbar && !REDUCED) {
+    var ticking = false;
+    function paintBar() {
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - doc.clientHeight) || 1;
+      var p = Math.min(1, Math.max(0, (window.pageYOffset || doc.scrollTop) / max));
+      readbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paintBar); } }, { passive: true });
+    window.addEventListener('resize', paintBar);
+    paintBar();
+  }
+
+  reveal();
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Background: aurora (house background from Issue 029) ----------
+     One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
+     Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
+     Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
+     resolution, fewer lines on phones, held still mid-scroll on phones, stopped when the tab is hidden.
+     No WebGL, a lost context or reduced motion all fall back to the CSS light fields. Nothing here touches layout. */
+  'use strict';
+  var root = document.documentElement;
+  var fx = document.querySelector('.fx');
+  if (!fx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var phone = matchMedia('(pointer: coarse)').matches;
+  var glCanvas = fx.querySelector('.fx__gl'), veil = fx.querySelector('.fx__veil');
+  window.__fxDraws = 0;
+
+  /* ---- Reading veil: lighter over the hero, fuller once the reading starts. Written on the veil only. ---- */
+  var vraf = 0, lastV = -1;
+  function onScroll() {
+    if (vraf) return;
+    vraf = requestAnimationFrame(function () {
+      vraf = 0;
+      var v = Math.round(Math.min(1, window.scrollY / (window.innerHeight * 0.7)) * 50) / 50;
+      if (v !== lastV) { lastV = v; veil.style.opacity = (0.5 + v * 0.5).toFixed(2); }
+    });
+  }
+  if (veil) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  var VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  function frag(lines) {
+    return [
+      'precision highp float;',
+      'uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_energy; uniform float u_scroll;',
+      'uniform vec3 u_bg; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3; uniform vec3 u_c4; uniform vec3 u_line;',
+      'uniform float u_strength; uniform float u_add; uniform float u_lineMix; uniform float u_lineAlpha; uniform float u_glow;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+      'float blob(vec2 p, vec2 c, float r){ vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }',
+      'vec3 pal(float h){ h = fract(h) * 4.0; float f = smoothstep(0.0, 1.0, fract(h));',
+      '  if (h < 1.0) return mix(u_c1, u_c2, f); if (h < 2.0) return mix(u_c2, u_c3, f);',
+      '  if (h < 3.0) return mix(u_c3, u_c4, f); return mix(u_c4, u_c1, f); }',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x / u_res.y; vec2 p = vec2(uv.x * aspect, uv.y);',
+      '  float t = u_time * 0.16; vec3 col = u_bg; float s = u_strength;',
+      '  vec2 c1 = vec2(aspect * (0.78 + 0.12 * sin(t * 1.1)), 0.72 + 0.12 * cos(t * 0.9));',
+      '  vec2 c2 = vec2(aspect * (0.50 + 0.18 * cos(t * 0.7)), 0.16 + 0.10 * sin(t * 1.3));',
+      '  vec2 c3 = vec2(aspect * (0.98 + 0.08 * sin(t * 0.8 + 2.0)), 0.30 + 0.16 * sin(t * 0.6));',
+      '  vec2 c5 = vec2(aspect * (0.18 + 0.10 * sin(t * 0.5 + 1.0)), 0.85 + 0.08 * cos(t * 0.7));',
+      '  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);',
+      '  vec2 c4 = mix(vec2(aspect * 0.62, 0.55), m, 0.85);',
+      '  float k = clamp(aspect, 0.5, 1.0);',
+      '  float b1 = blob(p, c1, 0.44 * k), b2 = blob(p, c2, 0.40 * k), b3 = blob(p, c3, 0.36 * k), b5 = blob(p, c5, 0.30 * k);',
+      '  float b4 = blob(p, c4, (0.22 + 0.08 * u_energy) * k) * (0.35 + 0.55 * u_energy);',
+      '  col = mix(col, u_c1, b1 * 0.85 * s); col = mix(col, u_c2, b2 * 0.80 * s); col = mix(col, u_c3, b3 * 0.75 * s);',
+      '  col = mix(col, u_c4, b5 * 0.55 * s); col = mix(col, u_c4, b4 * s);',
+      '  col += (u_c1 * b1 + u_c2 * b2 + u_c3 * b3 + u_c4 * (b4 + b5 * 0.6)) * u_add * k * k;',
+      '  const int N = ' + lines + '; float px = 1.0 / u_res.y;',
+      '  for (int i = 0; i < N; i++) {',
+      '    float fi = float(i); float base = 0.06 + fi / float(N - 1) * 0.88; float x = p.x;',
+      '    float amp = 1.0 + u_scroll * 1.2 + 0.35 * sin(t * 0.9 + fi);',
+      '    float y = base + sin(x * 1.5 + t * 2.6 + fi * 0.55) * 0.034 * amp + sin(x * 3.7 - t * 3.4 + fi * 1.9) * 0.012 * amp + sin(x * 0.6 + t * 1.1 + fi * 0.3) * 0.022;',
+      '    float d = distance(vec2(x, base), m);',
+      '    y += exp(-d * d * 12.0) * (m.y - base) * 0.5 * u_energy;',
+      '    float dist = abs(p.y - y); float line = smoothstep(px * 1.6, 0.0, dist); float halo = exp(-dist / px * 0.11) * u_glow;',
+      '    float packet = smoothstep(0.06, 0.0, abs(fract(x * 0.2 - u_time * 0.05 + fi * 0.21) - 0.5));',
+      '    vec3 lc = mix(pal(fi * 0.17 + x * 0.12 - t * 0.45), u_line, u_lineMix);',
+      '    float a = line * (u_lineAlpha + packet * 0.55) + halo * (1.0 + packet * 2.5);',
+      '    col = mix(col, lc, clamp(a, 0.0, 1.0));',
+      '  }',
+      '  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
+  }
+  function rgb(hex) { var n = parseInt(hex.replace('#', ''), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+
+  function mountAurora() {
+    var gl = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+    var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag(phone ? 8 : 12)));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var U = function (n) { return gl.getUniformLocation(prog, n); };
+    gl.uniform3fv(U('u_bg'), rgb('#1B4332'));
+    gl.uniform3fv(U('u_c1'), rgb('#2D6A4F'));    // emerald
+    gl.uniform3fv(U('u_c2'), rgb('#0E2A20'));    // deep forest, for depth
+    gl.uniform3fv(U('u_c3'), rgb('#40916C'));    // jade
+    gl.uniform3fv(U('u_c4'), rgb('#74C69D'));    // sage: the field that follows the pointer
+    gl.uniform3fv(U('u_line'), rgb('#E8FF3A'));  // acid signal lines
+    gl.uniform1f(U('u_strength'), 0.72);
+    gl.uniform1f(U('u_add'), 0.07);
+    gl.uniform1f(U('u_lineMix'), 0.6);
+    gl.uniform1f(U('u_lineAlpha'), 0.2);
+    gl.uniform1f(U('u_glow'), 0.045);
+    var uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uEnergy = U('u_energy'), uScroll = U('u_scroll');
+    var target = { x: 0.7, y: 0.55, e: 0 }, cur = { x: 0.7, y: 0.55, e: 0 };
+    var raf = 0, last = 0, clock = Math.random() * 40, scrolling = 0, rz = 0, active = performance.now(), dead = false, shown = false;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
+      var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (glCanvas.width !== w || glCanvas.height !== h) { glCanvas.width = w; glCanvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h);
+    }
+    function onResize() { clearTimeout(rz); rz = setTimeout(resize, 160); }
+    function onMove(ev) { target.x = ev.clientX / window.innerWidth; target.y = 1 - ev.clientY / window.innerHeight; target.e = 1; active = performance.now(); }
+    function onLeave() { target.e = 0; }
+    function onScrollHold() { scrolling = active = performance.now(); }
+    function frame(now) {
+      raf = 0;
+      if (dead || document.hidden) return;
+      var gap = now - active > 15000 ? 49 : 31;                       // 30 fps; 20 fps once the reader has been still for 15 s
+      if (now - last < gap || (phone && now - scrolling < 140)) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now; clock += dt;
+      cur.x += (target.x - cur.x) * 0.09; cur.y += (target.y - cur.y) * 0.09; cur.e += (target.e - cur.e) * 0.06;
+      gl.uniform1f(uTime, clock);
+      gl.uniform2f(uMouse, cur.x, cur.y);
+      gl.uniform1f(uEnergy, cur.e);
+      gl.uniform1f(uScroll, Math.min(1, window.scrollY / window.innerHeight) * 0.25);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      window.__fxDraws++;
+      if (!shown) { shown = true; root.setAttribute('data-fx', 'gl'); }   // show the canvas only once it holds a frame, so no black flash
+      raf = requestAnimationFrame(frame);
+    }
+    function resume() { if (!raf && !dead && !document.hidden) { last = performance.now() - 60; raf = requestAnimationFrame(frame); } }
+    glCanvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dead = true; root.removeAttribute('data-fx'); });
+    resize();
+    addEventListener('resize', onResize);
+    addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+    addEventListener('scroll', onScrollHold, { passive: true });
+    document.addEventListener('visibilitychange', resume);
+    resume();
+    return true;
+  }
+  if (!reduce && glCanvas) { try { mountAurora(); } catch (x) { root.removeAttribute('data-fx'); } }
+
+})();
+</script>
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
