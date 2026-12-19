@@ -86,78 +86,6 @@
    "tr": "Seguridad"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
-   "id": "b1eb1c071d",
-   "kind": "text",
-   "src": "Subscribe &middot; Free",
-   "tr": "Suscríbete &middot; Gratis"
-  },
-  {
-   "id": "35568abf7b",
-   "kind": "text",
-   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
-   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
-  },
-  {
-   "id": "6fbca183a4",
-   "kind": "text",
-   "src": "Email address",
-   "tr": "Correo electrónico"
-  },
-  {
-   "id": "5e80ccf954",
-   "kind": "attr:placeholder",
-   "src": "Your email",
-   "tr": "Tu correo"
-  },
-  {
-   "id": "1701b37285",
-   "kind": "text",
-   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
-   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
-  },
-  {
-   "id": "51510c3f26",
-   "kind": "text",
-   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
-   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
-  },
-  {
    "id": "74dbcf8667",
    "kind": "text",
    "src": "Black October · PHP2Shell",
@@ -176,6 +104,18 @@
    "tr": "Un agujero de 22 años llamado PHP2Shell recorre la mayor parte de la web. Los grandes sitios lo arreglaron en horas. La tienda olvidada que usaste una vez no, y ese es el tipo de sitio que los delincuentes llevan años saqueando. Esto es para <span class=\"accent\">Adaeze, Sanjay, Fiona, Craig y Marcus</span>, y para cualquiera que alguna vez tecleó su tarjeta en una web pequeña y siguió con su vida."
   },
   {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dc946fa37",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>AI drafted this article. Kevin Clubb edited it and checked the facts. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo lo redactó una IA. Kevin Clubb lo editó y comprobó los datos. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
    "id": "4027ca4378",
    "kind": "text",
    "src": "&asymp;4,100 words &middot; 17 min at 238 wpm",
@@ -188,10 +128,10 @@
    "tr": "La fachada verde oscuro de una tienda en una calle vacía, de noche. Una persiana metálica está medio bajada sobre un escaparate y, debajo, la pantalla de un ordenador y la puerta de la tienda brillan en verde ácido y derraman luz sobre la acera mojada."
   },
   {
-   "id": "d4b0eafbfc",
+   "id": "aa2a4fd0fb",
    "kind": "text",
-   "src": "Cover &middot; AI Sustained &middot; Shutters down, and the screen left running.",
-   "tr": "Portada &middot; AI Sustained &middot; Persianas bajadas y la pantalla encendida."
+   "src": "Cover &middot; AI Sustained &middot; Shutters down, and the screen left running. <span class=\"ais-ai-media\">&middot; AI-generated image</span>",
+   "tr": "Portada &middot; AI Sustained &middot; Persianas bajadas y la pantalla encendida. <span class=\"ais-ai-media\">&middot; imagen generada con IA</span>"
   },
   {
    "id": "2cfa4a3301",
@@ -782,10 +722,64 @@
    "tr": "OpenAI dice que hallazgos como PHP2Shell van a «aumentar con fuerza en los próximos meses». Cada número llega el día en que se publica: qué ha pasado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin venderte nada."
   },
   {
+   "id": "b1eb1c071d",
+   "kind": "text",
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
+  },
+  {
    "id": "f921411647",
    "kind": "text",
    "src": "Issue 014 &middot; The agent that broke out <span aria-hidden=\"true\">&#8594;</span>",
    "tr": "Número 014 &middot; El agente que se escapó <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

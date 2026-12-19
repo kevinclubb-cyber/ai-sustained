@@ -68,42 +68,6 @@
    "tr": "IA en lenguaje claro"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
    "id": "2737c4eda2",
    "kind": "text",
    "src": "Plain English AI &middot; The economics of trying",
@@ -120,6 +84,18 @@
    "kind": "text",
    "src": "An AI just cut the cost of one scientific guess from up to $10,000 to about $150. It discovered nothing. That is the interesting part. Think about what you would try if <span class=\"accent\">trying were nearly free</span>.",
    "tr": "Una IA acaba de reducir el coste de una conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. Esa es la parte interesante. Piensa en lo que probarías si <span class=\"accent\">probar fuera casi gratis</span>."
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dc946fa37",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>AI drafted this article. Kevin Clubb edited it and checked the facts. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo lo redactó una IA. Kevin Clubb lo editó y comprobó los datos. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
   },
   {
    "id": "d9cded20e0",
@@ -140,10 +116,10 @@
    "tr": "Un banco de taller oscuro. Un largo recibo de papel se enrosca sobre el borde del banco, atravesado por una franja de luz verde ácido; detrás, un bote de película de 35 mm y, más allá, un sobre de papel en la sombra."
   },
   {
-   "id": "510d6990e5",
+   "id": "75db4b7fda",
    "kind": "text",
-   "src": "Cover &middot; AI Sustained",
-   "tr": "Portada &middot; AI Sustained"
+   "src": "Cover &middot; AI Sustained <span class=\"ais-ai-media\">&middot; AI-generated image</span>",
+   "tr": "Portada &middot; AI Sustained <span class=\"ais-ai-media\">&middot; imagen generada con IA</span>"
   },
   {
    "id": "2cfa4a3301",
@@ -1152,6 +1128,24 @@
    "kind": "text",
    "src": "Case 006 &middot; Working is not shipped <span aria-hidden=\"true\">&#8594;</span>",
    "tr": "Caso 006 &middot; Que funcione no es que esté listo <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

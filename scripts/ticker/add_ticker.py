@@ -24,6 +24,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 
 EXCLUDE = re.compile(
     r"^(learn/|penalty/|one-shot/|article-score-cta-snippet\.html$|case-studies/ifg-data-platform/)"
+    # Articles and case studies open with the editorial, not other publishers' headlines (19 Dec 2026).
+    r"|^(es/)?(articles|case-studies)/[^/]+/"
     r"|/(cover-source|[a-z_]+_cover|[a-z_]+_feed|pilot-competency-pyramid-index)\.html$"
 )
 

@@ -80,78 +80,6 @@
    "tr": "Panorama general"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
-   "id": "b1eb1c071d",
-   "kind": "text",
-   "src": "Subscribe &middot; Free",
-   "tr": "Suscríbete &middot; Gratis"
-  },
-  {
-   "id": "35568abf7b",
-   "kind": "text",
-   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
-   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
-  },
-  {
-   "id": "6fbca183a4",
-   "kind": "text",
-   "src": "Email address",
-   "tr": "Correo electrónico"
-  },
-  {
-   "id": "5e80ccf954",
-   "kind": "attr:placeholder",
-   "src": "Your email",
-   "tr": "Tu correo"
-  },
-  {
-   "id": "1701b37285",
-   "kind": "text",
-   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
-   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
-  },
-  {
-   "id": "51510c3f26",
-   "kind": "text",
-   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
-   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
-  },
-  {
    "id": "ea6c3f7150",
    "kind": "text",
    "src": "The map &middot; December 2026",
@@ -170,6 +98,18 @@
    "tr": "La IA se vende como algo ingrávido y sin fronteras. Se construye en unas diez ciudades, moldeadas por quién vivía allí, por lo que cuesta la electricidad y por <span class=\"accent\">quién firmó el cheque</span>."
   },
   {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dc946fa37",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>AI drafted this article. Kevin Clubb edited it and checked the facts. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo lo redactó una IA. Kevin Clubb lo editó y comprobó los datos. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
    "id": "ff31483177",
    "kind": "text",
    "src": "<strong>In short:</strong> There is no official map of where AI is built, and the usual league tables see only part of it. In 2025 about 60% of the world&rsquo;s AI venture money went to the San Francisco Bay Area. China and the Gulf build AI through the state, and much of the world&rsquo;s corporate AI is built in Bengaluru on foreign payrolls, where venture tables cannot see it. Britain ranks second in the world for AI startups, with London third among cities, but one leading London investor says only about 10% of his portfolio&rsquo;s next $2bn of later-stage money is coming from UK investors. Britain is building AI companies that others will own.",
@@ -186,6 +126,12 @@
    "kind": "text",
    "src": "Download the commentary (MP3, 1.9MB)",
    "tr": "Descargar el comentario (MP3, 1,9 MB, en inglés)"
+  },
+  {
+   "id": "24c5ee4e65",
+   "kind": "text",
+   "src": "Read by an AI voice. The script is under the player.",
+   "tr": "Leído por una voz de IA, en inglés. El guion está bajo el reproductor."
   },
   {
    "id": "a88973ef1c",
@@ -296,10 +242,10 @@
    "tr": "Vista a la altura de los ojos de un buzón victoriano de color verde oscuro en una estrecha calle de ladrillo, con la niebla posada sobre los adoquines mojados y una luz verde ácido que sale de la ranura."
   },
   {
-   "id": "ca5f18ca0e",
+   "id": "b449d7a658",
    "kind": "text",
-   "src": "Cover &middot; AI Sustained &middot; The cloud has postcodes.",
-   "tr": "Portada &middot; AI Sustained &middot; La nube tiene código postal."
+   "src": "Cover &middot; AI Sustained &middot; The cloud has postcodes. <span class=\"ais-ai-media\">&middot; AI-generated image</span>",
+   "tr": "Portada &middot; AI Sustained &middot; La nube tiene código postal. <span class=\"ais-ai-media\">&middot; imagen generada con IA</span>"
   },
   {
    "id": "6d97e44353",
@@ -1412,16 +1358,64 @@
    "tr": "Cada número llega el día en que se publica: qué ha cambiado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin discurso de ventas."
   },
   {
-   "id": "ef61602c1f",
+   "id": "b1eb1c071d",
    "kind": "text",
-   "src": "Subscribe &#8594;",
-   "tr": "Suscribirme &#8594;"
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
   },
   {
    "id": "106286bdd5",
    "kind": "text",
    "src": "Issue 029 &middot; Who ran AI in 2026 &#8594;",
    "tr": "Número 029 &middot; Quién mandó en la IA en 2026 &#8594;"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

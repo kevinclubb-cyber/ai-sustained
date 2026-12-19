@@ -80,78 +80,6 @@
    "tr": "Educación"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
-   "id": "b1eb1c071d",
-   "kind": "text",
-   "src": "Subscribe &middot; Free",
-   "tr": "Suscríbete &middot; Gratis"
-  },
-  {
-   "id": "35568abf7b",
-   "kind": "text",
-   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
-   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
-  },
-  {
-   "id": "6fbca183a4",
-   "kind": "text",
-   "src": "Email address",
-   "tr": "Correo electrónico"
-  },
-  {
-   "id": "5e80ccf954",
-   "kind": "attr:placeholder",
-   "src": "Your email",
-   "tr": "Tu correo"
-  },
-  {
-   "id": "1701b37285",
-   "kind": "text",
-   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
-   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
-  },
-  {
-   "id": "51510c3f26",
-   "kind": "text",
-   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
-   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
-  },
-  {
    "id": "9551856b4e",
    "kind": "text",
    "src": "Who holds the switch",
@@ -170,6 +98,18 @@
    "tr": "Más de 500 empleados de Google han pedido a sus propios jefes que dejen a las escuelas desactivar las respuestas de IA y conservar el buscador. La disputa trata de <span class=\"accent\">quién decide qué lee primero un alumno</span>."
   },
   {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dc946fa37",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>AI drafted this article. Kevin Clubb edited it and checked the facts. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo lo redactó una IA. Kevin Clubb lo editó y comprobó los datos. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
    "id": "efe984f514",
    "kind": "text",
    "src": "<strong>In short:</strong> From early 2027, Google is switching off Gemini and Search for school pupil accounts until a school turns them on — but a school that keeps AI off loses Search as well, because, in Google’s words, “Search and AI are deeply integrated.” More than 500 Google staff have signed a petition asking for a switch to turn the AI answers off and keep Search. In England, governors are responsible for filtering, and must review it every year.",
@@ -186,6 +126,12 @@
    "kind": "text",
    "src": "Download the commentary (MP3, 1.9MB)",
    "tr": "Descargar el comentario (MP3, 1,9 MB, en inglés)"
+  },
+  {
+   "id": "24c5ee4e65",
+   "kind": "text",
+   "src": "Read by an AI voice. The script is under the player.",
+   "tr": "Leído por una voz de IA, en inglés. El guion está bajo el reproductor."
   },
   {
    "id": "a88973ef1c",
@@ -296,10 +242,10 @@
    "tr": "Un aula vacía antes de la primera clase, vista desde los pupitres: un portátil casi cerrado, solo sobre la mesa del profesor, deja escapar luz verde ácido; la silla del profesor está apartada y vacía. Un hilo de vapor sube de una taza a su lado."
   },
   {
-   "id": "741712c595",
+   "id": "98a1126647",
    "kind": "text",
-   "src": "Cover &middot; AI Sustained &middot; First question of the day.",
-   "tr": "Portada &middot; AI Sustained &middot; La primera pregunta del día."
+   "src": "Cover &middot; AI Sustained &middot; First question of the day. <span class=\"ais-ai-media\">&middot; AI-generated image</span>",
+   "tr": "Portada &middot; AI Sustained &middot; La primera pregunta del día. <span class=\"ais-ai-media\">&middot; imagen generada con IA</span>"
   },
   {
    "id": "77d7e0bdbf",
@@ -980,16 +926,64 @@
    "tr": "Cada número llega el día en que se publica: qué ha cambiado, qué significa en el Reino Unido y qué hacer al respecto. Sin muro de pago y sin discurso de ventas."
   },
   {
-   "id": "ef61602c1f",
+   "id": "b1eb1c071d",
    "kind": "text",
-   "src": "Subscribe &#8594;",
-   "tr": "Suscribirme &#8594;"
+   "src": "Subscribe &middot; Free",
+   "tr": "Suscríbete &middot; Gratis"
+  },
+  {
+   "id": "35568abf7b",
+   "kind": "text",
+   "src": "Never miss an article or case study. <em>Straight to your inbox.</em>",
+   "tr": "No te pierdas ningún artículo ni caso práctico. <em>Directo a tu bandeja de entrada.</em>"
+  },
+  {
+   "id": "6fbca183a4",
+   "kind": "text",
+   "src": "Email address",
+   "tr": "Correo electrónico"
+  },
+  {
+   "id": "5e80ccf954",
+   "kind": "attr:placeholder",
+   "src": "Your email",
+   "tr": "Tu correo"
+  },
+  {
+   "id": "1701b37285",
+   "kind": "text",
+   "src": "Subscribe <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Suscribirme <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "51510c3f26",
+   "kind": "text",
+   "src": "By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href=\"/privacy/\">Privacy note</a>.",
+   "tr": "Al suscribirte aceptas recibir correos de AI Sustained, en inglés. Puedes darte de baja cuando quieras. <a href=\"/privacy/\">Nota de privacidad</a>."
   },
   {
    "id": "877a8853d5",
    "kind": "text",
    "src": "Issue 024 &middot; Reading again &#8594;",
    "tr": "Número 024 &middot; Volver a leer &#8594;"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

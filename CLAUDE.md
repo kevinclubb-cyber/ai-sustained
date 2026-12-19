@@ -130,6 +130,19 @@ Article and case study pages move readers on with two **generated** blocks, both
 
 **Analytics hostname guard (`ais-ga-guard`).** All 49 pages that load GA4 carry, just before the Tag Manager snippet and outside the consent block, a one-line script that sets `window['ga-disable-G-L3WZNV09BB'] = true` unless the host is `ai-sustained.com` or `www.ai-sustained.com`. Previews on `pages.dev` and local servers send nothing to GA4 (Tag Manager and gtag.js still load). `build-discovery.py` adds it to any page it touches that lacks it; a new page outside the script's reach needs it added. Before 28 Nov 2026, `localhost` and `pages.dev` hits did reach the live property, so filter old reports on `hostName = ai-sustained.com`.
 
+## Editorial first (19 Dec 2026)
+
+An article or case study opens with its own headline. `build-discovery.py` enforces it on every run, so a new issue written from the older template is put right by the usual build:
+
+- **No outside-headline ticker** on articles and case studies (`add_ticker.py` EXCLUDE). The home page and the indexes still carry it.
+- **AI credit, two places.** One short line straight under the headline and standfirst (`<!-- ais-ai -->`: "AI drafted this article. Kevin Clubb edited it and checked the facts. How we use AI"), and the full note at the foot (`<!-- ais-ai-foot -->`) with the editor link and the corrections address from `/ai-disclosure/`. Both are in the page's HTML and need no script.
+- **A page made differently says so.** Its `search-index.json` entry carries `"credit": {"short": "...", "full": "...", "cover": false}` and that replaces the standard words at both ends. Issue 017a (Gemini's text, unedited) is the one case today. Never let the standard credit stand on a page whose own text contradicts it.
+- **AI-made media is labelled where it is met** (`ais-ai-media`): "AI-generated image" on a cover caption that does not already say how the picture was made, and "Read by an AI voice" on the commentary player.
+- **One sign-up, at the end.** Issues 025 onward were written with a `.sub-bar` above the headline. The build moves it into the closing `.cta-slab` in place of that slab's Subscribe link (`<!-- ais-sub -->`). The bar's markup, consent line and script are unchanged; the script finds it by id.
+- Translated pages follow from the English: run `python3 -I scripts/i18n.py extract es <page>` for a page whose credit changed, fill the new units, then build.
+
+**Site search (19 Dec 2026).** The four live games are in `search-index.json` as `"type": "Game"` entries with the page's public description. `build-discovery.py` stops if those entries do not match the live games in `assets/daily.js`, so a switched-off game is never offered and a new one is not forgotten. A page asked for by its name comes first (`score()` in the SITE SEARCH block of `index.html` and `case-studies/index.html`). `/learn/` stays out of search, as before. The sitemap keeps the translated pages inside the `ais-i18n` markers: `build-discovery.py` no longer copies them into the main list (each run used to list them once more).
+
 ## Watch: short films (added 5 Dec 2026)
 
 `/watch/` is the hub and each film has its own folder: `watch/<slug>/index.html`, `<slug>.mp4`, `poster.webp`, `og.jpg` (1200x630). The pages were made by cloning `ai-disclosure/index.html` (consent, GTM, GA4, ticker, aurora, footer) and swapping the head tags and `<main>`; the `WATCH` CSS block sits at the end of the main `<style>`. They are not in `build-discovery.py`'s loop, so the social tags, `VideoObject` structured data, sitemap entries, `llms.txt` line and search entry (`"type": "Page"`, `"ref": "Watch"`) are written by hand.

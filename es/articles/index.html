@@ -1118,7 +1118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.body.style.overflow = '';
   };
 
-  function score(p, terms) {
+  function score(p, terms, q) {
     var t = p.title.toLowerCase(), g = (p.tags || '').toLowerCase(),
         s = (p.summary || '').toLowerCase(), rf = (p.ref || '').toLowerCase(), sc = 0;
     for (var i = 0; i < terms.length; i++) {
@@ -1130,6 +1130,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (s.indexOf(w) > -1) { sc += 1; found = true; }
       if (!found) return 0; /* every term must match somewhere */
     }
+    /* a page asked for by name comes before pages that only mention the words */
+    var name = t.replace(/[.?!]+$/, '');
+    if (name === q || rf === q) sc += 100;
+    else if (q.length > 3 && (name.indexOf(q) === 0 || t.indexOf(q) > -1)) sc += 20;
     return sc;
   }
 
@@ -1157,12 +1161,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     sel = -1;
     q = (q || '').trim().toLowerCase();
     if (q.length < 2) {
-      hits = idx.slice(0, 6); /* recent-first default: index is curated in order */
+      /* newest first by date; pages with no date (the games) are left out of this list */
+      hits = idx.filter(function (p) { return p.date; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 6);
       render(hits, q ? '' : 'Lo último en el sitio (en inglés)');
       return;
     }
     var terms = q.split(/\s+/);
-    hits = idx.map(function (p) { return { p: p, s: score(p, terms) }; })
+    hits = idx.map(function (p) { return { p: p, s: score(p, terms, q.replace(/\s+/g, ' ')) }; })
       .filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
       .slice(0, 10)

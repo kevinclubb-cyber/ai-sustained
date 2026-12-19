@@ -80,42 +80,6 @@
    "tr": "Trabajo y atención"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
    "id": "e0e1fe7cee",
    "kind": "text",
    "src": "The reading load",
@@ -134,6 +98,18 @@
    "tr": "Solo que la aritmética dice que no puede ser. A 238 palabras por minuto, los usuarios más intensivos necesitarían más horas de las que tiene la semana. Entonces, ¿qué <span class=\"accent\">estamos haciendo en realidad?</span> Para Hannah, Sanjay y Tomasz, y para cualquiera a quien su óptico haya empezado a mirar de otra manera."
   },
   {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dc946fa37",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>AI drafted this article. Kevin Clubb edited it and checked the facts. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo lo redactó una IA. Kevin Clubb lo editó y comprobó los datos. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
    "id": "58bf3cf4f7",
    "kind": "text",
    "src": "&asymp;1,900 words &middot; 8 min at 238 wpm",
@@ -146,10 +122,10 @@
    "tr": "Un gastado sillón de cuero verde oscuro en una habitación verde oscuro, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas sobre un brazo del sillón, una taza blanca en el suelo y una página del asiento que brilla en verde ácido."
   },
   {
-   "id": "51965f7659",
+   "id": "b747e88d86",
    "kind": "text",
-   "src": "Cover &middot; AI Sustained &middot; Three Shakespeares a week, and one page you actually read.",
-   "tr": "Portada &middot; AI Sustained &middot; Tres Shakespeares a la semana y una página que sí leíste."
+   "src": "Cover &middot; AI Sustained &middot; Three Shakespeares a week, and one page you actually read. <span class=\"ais-ai-media\">&middot; AI-generated image</span>",
+   "tr": "Portada &middot; AI Sustained &middot; Tres Shakespeares a la semana y una página que sí leíste. <span class=\"ais-ai-media\">&middot; imagen generada con IA</span>"
   },
   {
    "id": "2cfa4a3301",
@@ -540,6 +516,24 @@
    "kind": "text",
    "src": "Issue 017 &middot; Claude watermarks its prose <span aria-hidden=\"true\">&#8594;</span>",
    "tr": "Número 017 &middot; Claude pone marca de agua a su prosa <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

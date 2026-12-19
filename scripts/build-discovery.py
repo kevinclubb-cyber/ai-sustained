@@ -15,8 +15,15 @@ and, inside every article and case study, between marker comments:
   - a "Read next" link straight after the takeaway (ais-next)
   - a "Keep reading" block of three related pieces, before the footer, with
     the click tracking for all onward links (ais-more)
-  - the AI disclosure note under the news bar, linking to /ai-disclosure/
-    (ais-ai), plus publishingPrinciples in the Article structured data
+  - the AI credit: one short line under the headline and standfirst (ais-ai)
+    and the full note at the foot (ais-ai-foot), both linking to
+    /ai-disclosure/, plus publishingPrinciples in the Article structured data.
+    A page whose own text says something different (Issue 017a) carries a
+    "credit" in its search-index.json entry, and that wins at both ends
+  - labels on AI-made media where a reader meets it (ais-ai-media)
+  - on issues that had a subscribe bar above the headline, the bar is moved
+    into the closing invitation, so the page opens with the editorial (ais-sub)
+Articles and case studies carry no outside-headline ticker (19 Dec 2026).
   - breadcrumb structured data, the feed link and any missing social tags
 It also adds the analytics hostname guard (ais-ga-guard) to any page it
 touches that loads GA4 without one.
@@ -116,6 +123,22 @@ def words(p):
     text = f"{p['title']} {p.get('tags', '')} {p.get('tags', '')} {p['summary']}".lower()
     return {w for w in re.findall(r"[a-z0-9]{3,}", text) if w not in STOP}
 
+
+# Site search lists the games by name. The register in assets/daily.js is the
+# one place that says which games are live, so the entries must match it: a
+# live game without an entry cannot be found, and a switched-off one must not
+# be offered. Entries carry the page's public description only, never an
+# answer, a draft or a future edition.
+_reg = re.findall(r"\{\s*id:\s*'(\w+)'[^}]*?url:\s*'([^']+)'[^}]*?live:\s*(true|false)", read("assets/daily.js"))
+_live = {u for _i, u, on in _reg if on == "true"}
+_listed = {p["url"] for p in index if p.get("type") == "Game"}
+if not _reg:
+    raise SystemExit("could not read the games register in assets/daily.js")
+if _listed != _live:
+    raise SystemExit(
+        "search-index.json Game entries do not match the live games in assets/daily.js: "
+        f"missing {sorted(_live - _listed)}, not live {sorted(_listed - _live)}"
+    )
 
 for p in items:
     p["words"] = words(p)
@@ -368,39 +391,159 @@ def head_block(text, url, title, desc, image, kind, crumbs, article=None):
     return "\n".join(lines)
 
 
-# AI disclosure. Every article and case study says, near the top and in plain
-# words, that the prose is drafted with AI and who is accountable for it. The
-# full policy lives at /ai-disclosure/. Structured data points there too.
+# AI disclosure. Every article and case study says, in plain words and before
+# the body text, that the prose is drafted with AI and who checked it; the
+# full note sits at the foot. The policy lives at /ai-disclosure/, and the
+# structured data points there too.
+#
+# The words describe the usual way a piece is made. A page made differently
+# says so in its search-index.json entry and that wins at both ends:
+#     "credit": {"short": "...", "full": "...", "cover": false}
+# "short" is the line under the headline, "full" the note at the foot, and
+# "cover": false leaves the cover caption alone. Never let the standard words
+# stand on a page whose own text contradicts them (Issue 017a did until
+# 19 Dec 2026).
 AI_POLICY = HOST + "/ai-disclosure/"
+CORRECTIONS = "kevin@ai-sustained.com"   # the address /ai-disclosure/ gives for corrections
 AI_CSS = (
-    ".ais-ai{box-sizing:border-box;width:calc(100% - 32px);max-width:1100px;margin:14px auto 6px;"
-    "padding:12px 16px 12px 14px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;"
+    ".ais-ai{box-sizing:border-box;display:block;max-width:100%;margin:18px 0 0;"
+    "padding:9px 14px 9px 12px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;"
     "border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}"
     ".ais-ai *{box-sizing:border-box}"
-    ".ais-ai p{margin:0;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#F2ECD9}"
-    ".ais-ai-k{display:inline-block;margin-right:8px;font:600 11px/1.4 'JetBrains Mono',monospace;"
+    ".ais-ai p{margin:0;max-width:none;font:400 13.5px/1.55 'Inter',system-ui,sans-serif;font-style:normal;"
+    "letter-spacing:0;text-transform:none;color:#F2ECD9;overflow-wrap:break-word}"
+    ".ais-ai-k{display:inline-block;margin-right:8px;font:600 10.5px/1.4 'JetBrains Mono',monospace;"
     "letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}"
-    ".ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45);white-space:nowrap}"
+    ".ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45)}"
     ".ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}"
-    "@media(max-width:640px){.ais-ai{width:calc(100% - 24px);margin:10px auto 4px}.ais-ai p{font-size:13px}}"
+    ".ais-ai--foot{width:calc(100% - 32px);max-width:1100px;margin:40px auto 28px;padding:14px 18px 14px 16px}"
+    ".ais-ai--foot p{font-size:14px}.ais-ai--foot p+p{margin-top:8px}"
+    ".ais-ai-media{display:block;margin:6px 0 0;font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;"
+    "text-transform:none;color:rgba(242,236,217,.72)}"
+    "figcaption .ais-ai-media{display:inline;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}"
+    "@media(max-width:640px){.ais-ai{margin-top:14px}.ais-ai p{font-size:13px}"
+    ".ais-ai--foot{width:calc(100% - 24px);margin:32px auto 22px}}"
     "@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}"
 )
+AI_LINK = '<a href="/ai-disclosure/">How we use AI</a>'
+
+
+def credit(p):
+    c = p.get("credit")
+    return c if isinstance(c, dict) else {}
 
 
 def ai_block(p):
+    """The line under the headline: who drafted, who checked, and the policy link."""
+    kind = "case study" if p["kind"] == "Case study" else "article"
+    line = credit(p).get("short") or f"AI drafted this {kind}. Kevin Clubb edited it and checked the facts."
+    return (
+        f'<aside class="ais-ai" role="note" aria-label="AI disclosure">\n<style>{AI_CSS}</style>\n'
+        f'<p><span class="ais-ai-k">AI disclosure</span>{esc(line)} {AI_LINK}</p>\n</aside>'
+    )
+
+
+def ai_foot_block(p):
+    """The full note at the foot, with the editor and the corrections address."""
     kind = "case study" if p["kind"] == "Case study" else "article"
     source = (
         "from Kevin Clubb's notes on real project work, client details generalised"
         if kind == "case study"
         else "from Kevin Clubb's brief, sources and house style"
     )
-    return (
-        f'<aside class="ais-ai" role="note" aria-label="AI disclosure">\n<style>{AI_CSS}</style>\n'
-        f'<p><span class="ais-ai-k">AI disclosure</span>This {kind} was drafted with AI tools '
-        f"(ChatGPT, Claude and Gemini) {source}. Kevin directed, edited and fact-checked it, and is "
-        f"responsible for every word. Cover images are AI-generated. "
-        f'<a href="/ai-disclosure/">How we use AI</a></p>\n</aside>'
+    full = esc(credit(p)["full"]) if credit(p).get("full") else (
+        f"This {kind} was drafted with AI tools (ChatGPT, Claude and Gemini) {source}. Kevin directed, edited and "
+        "fact-checked it, and is responsible for every word. Cover images are AI-generated."
     )
+    return (
+        '<aside class="ais-ai ais-ai--foot" role="note" aria-label="AI disclosure in full">\n'
+        f'<p><span class="ais-ai-k">AI disclosure</span>{full} {AI_LINK}</p>\n'
+        f'<p>Edited by <a href="/#about">Kevin Clubb</a>. Spotted an error? Email '
+        f'<a href="mailto:{CORRECTIONS}">{CORRECTIONS}</a> and the page will be corrected.</p>\n</aside>'
+    )
+
+
+# AI-made media is labelled where the reader meets it: the cover caption and
+# the audio player. Both are wrapped in an ais-ai-media element so a re-run
+# replaces them. A caption that already says how its picture was made, and a
+# page whose credit sets "cover": false, are left alone.
+MEDIA_RE = re.compile(r'\s*<(span|p) class="ais-ai-media">[\s\S]*?</\1>')
+COVER_SAID = re.compile(r"(?i)generated|built in house|photograph")
+
+
+def label_media(text, p):
+    text = MEDIA_RE.sub("", text)
+    if credit(p).get("cover", True):
+        def cap(m):
+            if COVER_SAID.search(m.group(2)) or "AI Sustained" not in m.group(2):
+                return m.group(0)
+            return f'{m.group(1)}{m.group(2).rstrip()} <span class="ais-ai-media">&middot; AI-generated image</span>{m.group(3)}'
+        text = re.sub(
+            r'(<figure class="hero-figure"[\s\S]*?<figcaption>)([\s\S]*?)(</figcaption>)', cap, text, count=1
+        )
+    # The commentary player: the label goes straight after the native <audio>, inside the listen block.
+    m = re.search(r'<div class="listen"[^>]*>[\s\S]*?<audio\b[\s\S]*?</audio>', text)
+    if m:
+        text = (
+            text[: m.end()]
+            + '\n      <p class="ais-ai-media">Read by an AI voice. The script is under the player.</p>'
+            + text[m.end():]
+        )
+    return text
+
+
+# Subscribe bar. Issues 025 onward were written with a sign-up bar above the
+# headline. It now lives inside the closing invitation (the .cta-slab), in
+# place of that slab's Subscribe link, so the page opens with the editorial
+# and still asks once. The bar's markup, consent line and script are untouched:
+# the script finds it by id wherever it sits.
+SUB_CSS = (
+    ".cta-slab .sub-bar{background:rgba(10,15,12,.08);box-shadow:none;animation:none;margin:6px 0 22px;"
+    "padding:14px 16px 12px;position:relative;z-index:1}"
+    ".cta-slab .sub-bar::before{display:none}"
+    ".cta-slab .sub-bar-copy{display:none}"
+    ".cta-slab .sub-bar-action{flex:1 1 100%}"
+    ".cta-slab .sub-bar-form{flex-wrap:wrap}"
+    ".cta-slab .sub-bar-form input{flex:1 1 190px;min-width:0;min-height:44px}"
+    ".cta-slab .sub-bar-form .sub-bar-btn{flex:0 1 auto;min-height:44px}"
+    "@media(max-width:520px){.cta-slab .sub-bar-form .sub-bar-btn{flex:1 1 100%;justify-content:center}}"
+    ".cta-slab .sub-bar p{max-width:none;margin:7px 0 0;font-size:11px;line-height:1.45}"
+    ".cta-slab .sub-bar p.sub-bar-status{font-size:13px}"
+)
+
+
+def move_sub_bar(text):
+    bar = re.search(r'[ \t]*<aside class="sub-bar" id="sub-top"[\s\S]*?</aside>\n?', text)
+    slab = re.search(r'<section\b[^>]*class="cta-slab"[\s\S]*?</section>', text)
+    if bar and slab and slab.start() <= bar.start() <= slab.end():
+        # already moved: only keep its styles up to date
+        return re.sub(r"(<!-- ais-sub:[^>]*-->\n\s*<style>)[\s\S]*?(</style>)", lambda m: m.group(1) + SUB_CSS + m.group(2), text, count=1)
+    if not bar or not slab:
+        return text
+    block = (
+        "    <!-- ais-sub: the sign-up bar, moved here from above the headline by build-discovery.py -->\n"
+        f"    <style>{SUB_CSS}</style>\n" + bar.group(0).rstrip("\n") + "\n"
+    )
+    body = slab.group(0)
+    # drop the slab's own Subscribe link: the form replaces it
+    body = re.sub(r'[ \t]*<a\b[^>]*href="[^"]*#subscribe"[^>]*>[\s\S]*?</a>\n?', "", body, count=1)
+    dock = re.search(r'[ \t]*<div class="cta-(?:dock|row)"', body)
+    if not dock:
+        return text
+    body = body[: dock.start()] + block + body[dock.start():]
+    text = text[: slab.start()] + body + text[slab.end():]
+    return text[: bar.start()] + text[bar.end():]
+
+
+def headline_end(text):
+    """Index just after the headline and its standfirst (the <p> that follows the <h1>), or None."""
+    b = text.find("<body")
+    m = re.search(r"</h1>", text[b:])
+    if not m:
+        return None
+    at = b + m.end()
+    deck = re.match(r"\s*<p\b[^>]*>[\s\S]*?</p>", text[at:])
+    return at + deck.end() if deck else at
 
 
 def ensure_principles(text):
@@ -417,7 +560,8 @@ def ensure_principles(text):
 
 def strip_markers(text):
     text = re.sub(r"\n<!-- ais-next:start -->[\s\S]*?<!-- ais-next:end -->", "", text)
-    return re.sub(r"<!-- ais-(head|more|ai):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
+    text = re.sub(r"\n<!-- ais-ai:start -->[\s\S]*?<!-- ais-ai:end -->", "", text)
+    return re.sub(r"<!-- ais-(head|more|ai-foot|ai):start -->[\s\S]*?<!-- ais-\1:end -->\n?", "", text)
 
 
 changed = []
@@ -467,10 +611,17 @@ for p in items:
     if nxt:
         text = text[:after] + f"\n<!-- ais-next:start -->\n{next_block(nxt)}\n<!-- ais-next:end -->" + text[after:]
     picks = related(p, skip=set(slab) | ({nxt["url"]} if nxt else set()))
+    text = between(text, "ais-ai-foot", ai_foot_block(p), r"<footer\b", last=True)
     text = between(text, "ais-more", more_block(p, picks, slab), r"<footer\b", last=True)
-    text = ticker.ensure_ticker(text)
-    # AI disclosure straight under the news bar, so it sits above the headline.
-    text = between(text, "ais-ai", ai_block(p), r"<!-- ais-ticker:end -->\n?", before=False)
+    # The editorial comes first: no outside-headline ticker, no sign-up bar above the headline.
+    text = ticker.MARKS.sub("", text)
+    text = move_sub_bar(text)
+    # AI credit straight under the headline and standfirst, before any body text.
+    at = headline_end(text)
+    if at is None:
+        raise SystemExit(f"no <h1> in {path}: cannot place the AI credit")
+    text = text[:at] + f"\n<!-- ais-ai:start -->\n{ai_block(p)}\n<!-- ais-ai:end -->" + text[at:]
+    text = label_media(text, p)
     text = ensure_principles(text)
     if write(path, text):
         changed.append(path)
@@ -687,10 +838,19 @@ def last_changed(path):
 
 
 sitemap = read("sitemap.xml")
-entries = re.findall(r"<url>([\s\S]*?)</url>", sitemap)
+# Translated pages are listed by scripts/i18n.py between its own markers. Keep
+# those blocks exactly as they are and never copy their entries into the main
+# list: before 19 Dec 2026 every run of this script followed by the i18n build
+# listed each translated page once more.
+I18N_BLOCK = re.compile(r"[ \t]*<!-- ais-i18n:([\w-]+) -->[\s\S]*?<!-- /ais-i18n:\1 -->\n?")
+i18n_blocks = [m.group(0) for m in I18N_BLOCK.finditer(sitemap)]
+in_blocks = set(re.findall(r"<loc>([^<]+)</loc>", "".join(i18n_blocks)))
+entries = re.findall(r"<url>([\s\S]*?)</url>", I18N_BLOCK.sub("", sitemap))
 rows, seen = [], set()
 for entry in entries:
     loc = re.search(r"<loc>([^<]+)</loc>", entry).group(1)
+    if loc in seen or loc in in_blocks:
+        continue   # one entry per address
     freq = re.search(r"<changefreq>([^<]+)", entry)
     prio = re.search(r"<priority>([^<]+)", entry)
     rows.append((loc, freq.group(1) if freq else "monthly", prio.group(1) if prio else "0.7"))
@@ -712,6 +872,7 @@ for loc, freq, prio in rows:
         f"    <priority>{prio}</priority>",
         "  </url>",
     ]
+out += [b.rstrip("\n") for b in i18n_blocks]
 out.append("</urlset>\n")
 if write("sitemap.xml", "\n".join(out)):
     changed.append("sitemap.xml")

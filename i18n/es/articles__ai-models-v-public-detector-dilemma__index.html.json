@@ -74,42 +74,6 @@
    "tr": "AI Made Simple &middot; Regulación"
   },
   {
-   "id": "4f7d8b2a1d",
-   "kind": "attr:aria-label",
-   "src": "Today's top AI news",
-   "tr": "Las principales noticias de IA de hoy"
-  },
-  {
-   "id": "b58cebc32c",
-   "kind": "text",
-   "src": "AI today",
-   "tr": "IA hoy"
-  },
-  {
-   "id": "4a9e0c1714",
-   "kind": "attr:aria-label",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "834c85bb7a",
-   "kind": "attr:title",
-   "src": "Pause the news ticker",
-   "tr": "Pausar el teletipo de noticias"
-  },
-  {
-   "id": "30ddebb684",
-   "kind": "attr:aria-label",
-   "src": "AI disclosure",
-   "tr": "Uso de la IA"
-  },
-  {
-   "id": "8dfbfea33e",
-   "kind": "text",
-   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
-   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
-  },
-  {
    "id": "f9e3d3f2e8",
    "kind": "text",
    "src": "The Debate &middot; Second Opinion",
@@ -126,6 +90,18 @@
    "kind": "text",
    "src": "Exploring AI's version of prohibition, the mechanics of cryptographic keys, and how everyday users can avoid <span class=\"accent\">the AI proofreading trap</span>.",
    "tr": "Un repaso a la «ley seca» de la IA, a cómo funcionan las claves criptográficas y a cómo puede un usuario corriente evitar <span class=\"accent\">la trampa de corregir con IA</span>."
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "e88123bace",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>Gemini wrote the article text, published unedited. Kevin Clubb supplied the figures and framing. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Gemini escribió el texto del artículo, publicado sin editar en el original. Kevin Clubb aportó las cifras y el enfoque. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
   },
   {
    "id": "ab1ce7f9ff",
@@ -540,6 +516,24 @@
    "kind": "text",
    "src": "All articles",
    "tr": "Todos los artículos"
+  },
+  {
+   "id": "c7e83da42b",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure in full",
+   "tr": "Uso de la IA, nota completa"
+  },
+  {
+   "id": "a47dcf48c9",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>Google Gemini wrote the article text of this issue, and it is published unedited. Kevin Clubb supplied the figures, framing and typesetting. The body text carries no citations; the figures in the panel are Kevin&#x27;s and are sourced in the footer. The cover was built in house. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Google Gemini escribió el texto de este número, que se publica sin editar en el original. Kevin Clubb aportó las cifras, el enfoque y la maquetación. El cuerpo del texto no lleva citas; las cifras del panel son de Kevin y sus fuentes están en el pie. La portada se hizo en casa. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "c1075785ec",
+   "kind": "text",
+   "src": "Edited by <a href=\"/#about\">Kevin Clubb</a>. Spotted an error? Email <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and the page will be corrected.",
+   "tr": "Edición: <a href=\"/#about\">Kevin Clubb</a>. ¿Has visto un error? Escribe a <a href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y se corregirá la página."
   },
   {
    "id": "e95f47a5bf",

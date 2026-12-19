@@ -1197,6 +1197,7 @@ def story_page(s, stories):
   </div>
   <article class="page">
     {stage(s)}
+    <p class="ai-note ai-note--top">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
     {listen_panel}
     {reel(s)}
     <section class="panel story{' has-shot' if shot else ''}" aria-labelledby="story-h" data-rv>

@@ -1,5 +1,5 @@
 {
-  "note": "Site search index. One entry per page. /learn is deliberately excluded. Add a new entry whenever an article or case study publishes.",
+  "note": "Site search index. One entry per page. /learn is deliberately excluded. Add a new entry whenever an article or case study publishes. The Game entries must match the live games in assets/daily.js (build-discovery.py checks): never list a switched-off game, and never put an answer, a draft headline or a future edition in an entry.",
   "pages": [
     {
       "type": "Editorial",
@@ -161,7 +161,12 @@
       "url": "/articles/ai-models-v-public-detector-dilemma/",
       "date": "2026-08-14",
       "summary": "A second model's read on watermarking: how the green list works, what a cryptographic key is, and why publishing the detector breaks it.",
-      "tags": "green list cryptographic key watermark detector spoofing forgery eu ai act proofreading gemini explainer"
+      "tags": "green list cryptographic key watermark detector spoofing forgery eu ai act proofreading gemini explainer",
+      "credit": {
+        "short": "Gemini wrote the article text, published unedited. Kevin Clubb supplied the figures and framing.",
+        "full": "Google Gemini wrote the article text of this issue, and it is published unedited. Kevin Clubb supplied the figures, framing and typesetting. The body text carries no citations; the figures in the panel are Kevin's and are sourced in the footer. The cover was built in house.",
+        "cover": false
+      }
     },
     {
       "type": "Editorial",
@@ -650,6 +655,38 @@
       "summary": "Four models of AI power: venture gravity, the state assembly line, the world's back office and the Wimbledon trap. Why Britain ranks high and owns little.",
       "tags": "ai hub cities where ai is built market share by city startupblink ai index san francisco bay area silicon valley shockley new york cornell tech openrouter stripe london kings cross saul klein cambridge china beijing hangzhou six little dragons deepseek unitree shenzhen guizhou tencent paris mistral station f edf toronto tel aviv unit 8200 bengaluru global capability centres gulf humain aramco stargate uae venture capital crunchbase uk ownership four models of ai power wimbledon trap back office state power eflops exaflops compute supercomputer top500",
       "next": "/articles/ai-race-endgame-longevity/"
+    },
+    {
+      "type": "Game",
+      "ref": "Daily",
+      "title": "Penalty",
+      "url": "/penalty/",
+      "summary": "Get the AI goalkeeper to say the banned word. Five shots, new keeper every day.",
+      "tags": "penalty game daily play keeper goalkeeper banned word shots football"
+    },
+    {
+      "type": "Game",
+      "ref": "Daily",
+      "title": "Rate My Prompt",
+      "url": "/one-shot/",
+      "summary": "Write one prompt for the day's task; the AI runs it and marks it out of 100.",
+      "tags": "rate my prompt game daily play one shot oneshot prompt writing marked score"
+    },
+    {
+      "type": "Game",
+      "ref": "Daily",
+      "title": "Asked 100 Times",
+      "url": "/100/",
+      "summary": "We asked the AI the same question 100 times, each time as a different person. Guess its top five answers before you run out of lives.",
+      "tags": "asked 100 times hundred game daily play top five answers survey guess"
+    },
+    {
+      "type": "Game",
+      "ref": "Daily",
+      "title": "Stop Press",
+      "url": "/stop-press/",
+      "summary": "Three headlines are about to go to print and one word in each is wrong. Tap the word you would change.",
+      "tags": "stop press stoppress game daily play headlines wrong word spot"
     }
   ]
 }
