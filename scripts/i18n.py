@@ -275,6 +275,7 @@ def finish(html, page, lang, done, script=()):
     html, ok = switcher(html, page, lang, [lang])
     if not ok: print("  no top bar nav for the language link in", page)
     css = '<style id="ais-i18n-css">' + LANGS["css"] + meta.get("css", "") + "</style>"
+    html = re.sub(r'<style id="ais-i18n-css">.*?</style>\n', "", html, flags=re.S)   # the English page's own copy
     html = html.replace("</head>", css + "\n</head>", 1)
     note = '<p class="i18n-note">' + meta["note"].replace("{original}", url_of(page)) + "</p>"
     i = html.rfind("</footer>")
