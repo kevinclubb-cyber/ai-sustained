@@ -1,0 +1,743 @@
+{
+ "page": "articles/ai-models-v-public-detector-dilemma/index.html",
+ "units": [
+  {
+   "id": "d13f448aff",
+   "kind": "title",
+   "src": "The Engine Under the Bonnet: AI Models v Public Detector Dilemma | AI Sustained",
+   "tr": "El motor bajo el capó: los modelos de IA frente al dilema del detector público | AI Sustained"
+  },
+  {
+   "id": "66008fb3aa",
+   "kind": "text",
+   "src": "The Engine Under the Bonnet: AI Models v Public Detector Dilemma | AI Sustained",
+   "tr": "El motor bajo el capó: los modelos de IA frente al dilema del detector público | AI Sustained"
+  },
+  {
+   "id": "4634258b1c",
+   "kind": "meta",
+   "src": "Exploring AI's version of prohibition, the mechanics of cryptographic keys, and how everyday users can avoid the AI proofreading trap.",
+   "tr": "Un repaso a la «ley seca» de la IA, a cómo funcionan las claves criptográficas y a cómo puede un usuario corriente evitar la trampa de corregir con IA."
+  },
+  {
+   "id": "91848c13ab",
+   "kind": "meta",
+   "src": "The Engine Under the Bonnet: AI Models v Public Detector Dilemma",
+   "tr": "El motor bajo el capó: los modelos de IA frente al dilema del detector público"
+  },
+  {
+   "id": "7115283829",
+   "kind": "meta",
+   "src": "AI's version of prohibition, the mechanics of cryptographic keys, and how to avoid the AI proofreading trap. Issue 017a, written by Gemini.",
+   "tr": "La «ley seca» de la IA, cómo funcionan las claves criptográficas y cómo evitar la trampa de corregir con IA. Número 017a, escrito por Gemini."
+  },
+  {
+   "id": "a0125f1f20",
+   "kind": "attr:title",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "6809c8baa2",
+   "kind": "meta",
+   "src": "AI Sustained",
+   "tr": "AI Sustained"
+  },
+  {
+   "id": "06bb8c61bf",
+   "kind": "text",
+   "src": "&#8592; All articles",
+   "tr": "&#8592; Todos los artículos"
+  },
+  {
+   "id": "e1914179f6",
+   "kind": "text",
+   "src": "AI Sustained.",
+   "tr": "AI Sustained."
+  },
+  {
+   "id": "0e36c4cbbd",
+   "kind": "text",
+   "src": "Issue 017a",
+   "tr": "Número 017a"
+  },
+  {
+   "id": "38e3319384",
+   "kind": "text",
+   "src": "14 AUG 2026",
+   "tr": "14 AGO 2026"
+  },
+  {
+   "id": "4f8623088e",
+   "kind": "text",
+   "src": "AI Made Simple &middot; Policy",
+   "tr": "AI Made Simple &middot; Regulación"
+  },
+  {
+   "id": "4f7d8b2a1d",
+   "kind": "attr:aria-label",
+   "src": "Today's top AI news",
+   "tr": "Las principales noticias de IA de hoy"
+  },
+  {
+   "id": "b58cebc32c",
+   "kind": "text",
+   "src": "AI today",
+   "tr": "IA hoy"
+  },
+  {
+   "id": "4a9e0c1714",
+   "kind": "attr:aria-label",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "834c85bb7a",
+   "kind": "attr:title",
+   "src": "Pause the news ticker",
+   "tr": "Pausar el teletipo de noticias"
+  },
+  {
+   "id": "30ddebb684",
+   "kind": "attr:aria-label",
+   "src": "AI disclosure",
+   "tr": "Uso de la IA"
+  },
+  {
+   "id": "8dfbfea33e",
+   "kind": "text",
+   "src": "<span class=\"ais-ai-k\">AI disclosure</span>This article was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's brief, sources and house style. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href=\"/ai-disclosure/\">How we use AI</a>",
+   "tr": "<span class=\"ais-ai-k\">Uso de la IA</span>Este artículo se redactó con herramientas de IA (ChatGPT, Claude y Gemini) a partir del encargo, las fuentes y el libro de estilo de Kevin Clubb. Kevin lo dirigió, lo editó y comprobó los datos, y es responsable de cada palabra. Las imágenes de portada están generadas por IA. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>"
+  },
+  {
+   "id": "f9e3d3f2e8",
+   "kind": "text",
+   "src": "The Debate &middot; Second Opinion",
+   "tr": "El debate &middot; Segunda opinión"
+  },
+  {
+   "id": "ea346982c7",
+   "kind": "text",
+   "src": "The Engine Under the Bonnet: AI Models v <span class=\"accent\">Public Detector Dilemma</span>",
+   "tr": "El motor bajo el capó: los modelos de IA frente al <span class=\"accent\">dilema del detector público</span>"
+  },
+  {
+   "id": "54c2693772",
+   "kind": "text",
+   "src": "Exploring AI's version of prohibition, the mechanics of cryptographic keys, and how everyday users can avoid <span class=\"accent\">the AI proofreading trap</span>.",
+   "tr": "Un repaso a la «ley seca» de la IA, a cómo funcionan las claves criptográficas y a cómo puede un usuario corriente evitar <span class=\"accent\">la trampa de corregir con IA</span>."
+  },
+  {
+   "id": "ab1ce7f9ff",
+   "kind": "attr:alt",
+   "src": "Rows of identical hexagonal bolt heads across a dark engine block, six of them lit acid green from inside their sockets, a knurled socket key resting over the row on the right.",
+   "tr": "Filas de cabezas de tornillo hexagonales idénticas sobre un bloque de motor oscuro, seis de ellas iluminadas en verde ácido desde dentro, con una llave de vaso moleteada apoyada sobre la fila de la derecha."
+  },
+  {
+   "id": "91ffec4a21",
+   "kind": "text",
+   "src": "Cover &middot; Built in house &middot; Article text written by Google Gemini, unedited",
+   "tr": "Portada &middot; Hecha en casa &middot; Texto del artículo escrito por Google Gemini, sin editar en el original"
+  },
+  {
+   "id": "2cfa4a3301",
+   "kind": "attr:aria-label",
+   "src": "Headline figures",
+   "tr": "Cifras principales"
+  },
+  {
+   "id": "5916a65843",
+   "kind": "text",
+   "src": "Scrub or forge",
+   "tr": "Borrar o falsificar"
+  },
+  {
+   "id": "cc88e3ed07",
+   "kind": "text",
+   "src": "Average success rate for both stripping and forging LLM watermarks, for under $50 of compute. ICML 2024.",
+   "tr": "Tasa media de éxito tanto al eliminar como al falsificar marcas de agua de modelos de lenguaje, con menos de 50 dólares de cómputo. ICML 2024."
+  },
+  {
+   "id": "6fd0246201",
+   "kind": "text",
+   "src": "Public detectors",
+   "tr": "Detectores públicos"
+  },
+  {
+   "id": "c0fffc96db",
+   "kind": "text",
+   "src": "Anthropic says it is \"working to enable\" third-party detection. Nothing has shipped. The key stays in house.",
+   "tr": "Anthropic dice que está «trabajando para hacer posible» la detección por terceros. No se ha publicado nada. La clave se queda en casa."
+  },
+  {
+   "id": "332bc3b342",
+   "kind": "text",
+   "src": "Detector false positives",
+   "tr": "Falsos positivos de los detectores"
+  },
+  {
+   "id": "61289fce4f",
+   "kind": "text",
+   "src": "Share of TOEFL essays by non-native English writers wrongly flagged as AI by seven detectors. Stanford.",
+   "tr": "Proporción de redacciones del TOEFL, el examen de inglés, escritas por no nativos que siete detectores señalaron por error como IA. Stanford."
+  },
+  {
+   "id": "dc5d2ac29c",
+   "kind": "text",
+   "src": "Article 50 deadline",
+   "tr": "Plazo del artículo 50"
+  },
+  {
+   "id": "2a22e089c9",
+   "kind": "text",
+   "src": "2 DEC 2026",
+   "tr": "2 DIC 2026"
+  },
+  {
+   "id": "9985c1e824",
+   "kind": "text",
+   "src": "Grace period ends for systems already on the market when the EU AI Act transparency rules bit on 2 August 2026.",
+   "tr": "Fin del periodo de gracia para los sistemas que ya estaban en el mercado cuando las normas de transparencia del Reglamento de IA de la UE empezaron a aplicarse, el 2 de agosto de 2026."
+  },
+  {
+   "id": "ded3c5eae4",
+   "kind": "attr:aria-label",
+   "src": "Table of contents",
+   "tr": "Índice"
+  },
+  {
+   "id": "b6330f9199",
+   "kind": "text",
+   "src": "In this issue",
+   "tr": "En este número"
+  },
+  {
+   "id": "f7fc2a0f5a",
+   "kind": "text",
+   "src": "The Engine Rebuild and the \"Green List\"",
+   "tr": "La reconstrucción del motor y la «lista verde»"
+  },
+  {
+   "id": "8d8fc09c32",
+   "kind": "text",
+   "src": "What is a Cryptographic Key?",
+   "tr": "¿Qué es una clave criptográfica?"
+  },
+  {
+   "id": "25af87fb99",
+   "kind": "text",
+   "src": "The AI Models v Public Detector Dilemma",
+   "tr": "Los modelos de IA frente al dilema del detector público"
+  },
+  {
+   "id": "f535339b5c",
+   "kind": "text",
+   "src": "The Final Challenge",
+   "tr": "El desafío final"
+  },
+  {
+   "id": "b30f994631",
+   "kind": "text",
+   "src": "Right now, the tech world is panicking over a problem that sounds incredibly complicated, but is actually a lot like fixing cars. The European Union has just rolled out the AI Act, effectively launching <strong>AI's version of prohibition</strong>.",
+   "tr": "Ahora mismo, el mundo tecnológico está en pánico por un problema que suena complicadísimo pero que en realidad se parece mucho a arreglar coches. La Unión Europea acaba de poner en marcha su Reglamento de IA, lo que en la práctica inaugura <strong>la «ley seca» de la IA</strong>."
+  },
+  {
+   "id": "c53c5a594f",
+   "kind": "text",
+   "src": "The lawmakers have demanded that all AI-generated text must carry an invisible watermark so the public can tell what is written by a machine and what is written by a human. But there is a massive spanner in the works that could turn everyday internet users into collateral damage.",
+   "tr": "Los legisladores han exigido que todo texto generado por IA lleve una marca de agua invisible para que el público pueda distinguir lo que escribe una máquina de lo que escribe una persona. Pero hay un palo enorme metido en la rueda que podría convertir a los usuarios corrientes de internet en daños colaterales."
+  },
+  {
+   "id": "ffe421b660",
+   "kind": "text",
+   "src": "Let's break down exactly how this works, why it's going wrong, and why the tech giants are terrified of a digital black market.",
+   "tr": "Vamos a desmontar paso a paso cómo funciona esto, por qué está saliendo mal y por qué a los gigantes tecnológicos les aterra un mercado negro digital."
+  },
+  {
+   "id": "1432116944",
+   "kind": "text",
+   "src": "When an AI writes an article, it doesn't hide secret code, weird fonts, or random trigger words in the text. That would be like painting a giant yellow stripe down the side of a stolen car: anyone could spot it and paint over it in five minutes.",
+   "tr": "Cuando una IA escribe un artículo, no esconde en el texto código secreto, tipografías raras ni palabras clave al azar. Eso sería como pintar una franja amarilla gigante en el lateral de un coche robado: cualquiera podría verla y taparla con pintura en cinco minutos."
+  },
+  {
+   "id": "7c81fbad37",
+   "kind": "text",
+   "src": "Instead, AI uses something called a <strong>green list</strong>.",
+   "tr": "En su lugar, la IA usa algo llamado <strong>lista verde</strong>."
+  },
+  {
+   "id": "688ea16dbb",
+   "kind": "text",
+   "src": "Imagine you are rebuilding an engine. You have a massive toolbox. Normally, you just grab whichever 10mm spanner is closest and does the job. But what if the garage manager gave you a secret \"green list\" of specific tools to use in a very specific, mathematically calculated order?",
+   "tr": "Imagina que estás reconstruyendo un motor. Tienes una caja de herramientas enorme. Lo normal es que cojas la llave de 10 mm que tengas más a mano y que sirva. Pero ¿y si el jefe del taller te diera una «lista verde» secreta de herramientas concretas que usar en un orden muy concreto, calculado matemáticamente?"
+  },
+  {
+   "id": "ff9ddd35d9",
+   "kind": "text",
+   "src": "To the customer driving it away, the engine looks normal and runs perfectly. But if another mechanic opens the bonnet and knows your secret green list, they'll look at the exact pattern of the bolts and say, \"Ah, a machine built this.\"",
+   "tr": "Para el cliente que se lo lleva, el motor parece normal y funciona perfectamente. Pero si otro mecánico abre el capó y conoce tu lista verde secreta, mirará el patrón exacto de los tornillos y dirá: «Ah, esto lo montó una máquina»."
+  },
+  {
+   "id": "399cd350c3",
+   "kind": "text",
+   "src": "The AI does the exact same thing with words. Instead of picking any word that makes sense, it secretly favours a hidden list of words in a specific pattern.",
+   "tr": "La IA hace exactamente lo mismo con las palabras. En vez de elegir cualquier palabra que tenga sentido, favorece en secreto una lista oculta de palabras siguiendo un patrón concreto."
+  },
+  {
+   "id": "e5bc39984e",
+   "kind": "text",
+   "src": "It leaves a statistical fingerprint rather than a visible mark.",
+   "tr": "Deja una huella estadística en lugar de una marca visible."
+  },
+  {
+   "id": "363146f5c2",
+   "kind": "attr:aria-label",
+   "src": "Pro tip on AI proofreading",
+   "tr": "Consejo de experto sobre corregir con IA"
+  },
+  {
+   "id": "089aaf2da9",
+   "kind": "text",
+   "src": "Pro tip",
+   "tr": "Consejo de experto"
+  },
+  {
+   "id": "624e4e8e35",
+   "kind": "text",
+   "src": "The Proofreading Trap (And A Quick Tip for the Garage)",
+   "tr": "La trampa de la corrección (y un consejo rápido para el taller)"
+  },
+  {
+   "id": "b695a67c18",
+   "kind": "text",
+   "src": "This brings us to a massive concern: <em>What if you just use AI to check the spelling on a quote for a customer? Will your perfectly human email get flagged as AI-generated?</em>",
+   "tr": "Esto nos lleva a una preocupación enorme: <em>¿y si solo usas la IA para revisar la ortografía de un presupuesto para un cliente? ¿Marcarán tu correo, perfectamente humano, como generado por IA?</em>"
+  },
+  {
+   "id": "6f2cae2a2c",
+   "kind": "text",
+   "src": "Your logic on how to beat this is actually spot on. If you tell the AI, <em>\"Check my grammar, but do not change a single word or sentence without my strict approval,\"</em> you are essentially taking the steering wheel out of the AI's hands.",
+   "tr": "Tu lógica para evitarlo es, de hecho, acertadísima. Si le dices a la IA <em>«Revisa mi gramática, pero no cambies ni una sola palabra o frase sin mi aprobación expresa»</em>, en esencia le estás quitando el volante de las manos."
+  },
+  {
+   "id": "5df2bca98c",
+   "kind": "text",
+   "src": "Because the AI is forced to copy your exact words, it physically doesn't have the freedom (what developers call \"entropy\") to swap your words for its secret <strong>green list</strong> words. The text stays yours, and the watermark fails to take hold.",
+   "tr": "Como la IA está obligada a copiar tus palabras exactas, físicamente no tiene la libertad (lo que los desarrolladores llaman «entropía») de cambiar tus palabras por las de su <strong>lista verde</strong> secreta. El texto sigue siendo tuyo y la marca de agua no llega a agarrar."
+  },
+  {
+   "id": "b9277436cc",
+   "kind": "text",
+   "src": "<strong>The Pro-Tip:</strong> If you want to be completely bulletproof, never let the AI rewrite your document. Treat it like a vehicle inspection. Ask the AI to simply give you a \"snag list\" of your typos (e.g., <em>\"You misspelt 'carburettor' in paragraph two\"</em>). You then go back to your original email and fix it yourself. That way, the AI's engine never actually generates your final text, guaranteeing you won't get caught in the crossfire of <strong>AI's version of prohibition</strong>.",
+   "tr": "<strong>El consejo de experto:</strong> si quieres ir completamente a prueba de balas, no dejes nunca que la IA reescriba tu documento. Trátalo como una inspección del vehículo. Pídele a la IA que te dé simplemente una «lista de defectos» con tus erratas (por ejemplo, <em>«Has escrito mal “carburador” en el segundo párrafo»</em>). Luego vuelves a tu correo original y lo corriges tú. Así el motor de la IA nunca llega a generar tu texto final, lo que garantiza que no te pille el fuego cruzado de <strong>la «ley seca» de la IA</strong>."
+  },
+  {
+   "id": "c7471e2203",
+   "kind": "text",
+   "src": "So, how does anyone know which words are on the green list? They need a <strong>cryptographic key</strong>.",
+   "tr": "Entonces, ¿cómo sabe alguien qué palabras están en la lista verde? Necesita una <strong>clave criptográfica</strong>."
+  },
+  {
+   "id": "3d339a0f2c",
+   "kind": "text",
+   "src": "In plain English, a cryptographic key is simply a highly complex, digital master password. Think of it like the master locking wheel nut key that fits a very specific, uncrackable pattern on a set of alloy wheels. Or the manufacturer's official diagnostic computer that plugs into the OBD2 port to talk to a car's immobiliser.",
+   "tr": "Dicho en lenguaje llano, una clave criptográfica es simplemente una contraseña maestra digital muy compleja. Piensa en la llave maestra de los tornillos antirrobo, que encaja en un patrón muy concreto e imposible de forzar en un juego de llantas de aleación. O en el ordenador de diagnosis oficial del fabricante, que se enchufa al puerto OBD2 para hablar con el inmovilizador de un coche."
+  },
+  {
+   "id": "d495d14edb",
+   "kind": "text",
+   "src": "Without this key, the AI's writing just looks like standard English. The pattern is completely invisible to the naked eye. But the moment you plug the cryptographic key into detection software, the hidden pattern of the \"green list\" lights up like a fault code on a dashboard.",
+   "tr": "Sin esta clave, lo que escribe la IA parece un texto normal y corriente. El patrón es completamente invisible a simple vista. Pero en cuanto conectas la clave criptográfica a un programa de detección, el patrón oculto de la «lista verde» se enciende como un código de avería en el salpicadero."
+  },
+  {
+   "id": "e2b1f7f6fb",
+   "kind": "text",
+   "src": "Here is where the whole system hits a brick wall. This is the <strong>AI Models v Public Detector Dilemma</strong>.",
+   "tr": "Aquí es donde todo el sistema se estrella contra un muro. Este es el <strong>dilema de los modelos de IA frente al detector público</strong>."
+  },
+  {
+   "id": "80454bd204",
+   "kind": "text",
+   "src": "If governments, schools, and the public want to actually verify if an email or an invoice was written by an AI, the tech companies have to give them the cryptographic key.",
+   "tr": "Si los gobiernos, los centros educativos y el público quieren verificar de verdad si un correo o una factura los escribió una IA, las tecnológicas tienen que darles la clave criptográfica."
+  },
+  {
+   "id": "6e7040fdb2",
+   "kind": "text",
+   "src": "But handing out that master key is a disaster waiting to happen. The second you give the master diagnostic key to the public, it will inevitably leak to the black market. Once that key is out there, it becomes the ultimate tool for digital \"chop shops\":",
+   "tr": "Pero repartir esa llave maestra es un desastre anunciado. En el momento en que le das al público la llave maestra de diagnosis, acabará filtrándose sin remedio al mercado negro. Una vez que esa clave anda suelta, se convierte en la herramienta definitiva para los «talleres de desguace» digitales:"
+  },
+  {
+   "id": "4cf44f4fb2",
+   "kind": "text",
+   "src": "<strong>Surgical Scrubbing (The Chop Shop):</strong> If a hacker has the key, they know exactly which words are on the secret green list. They can build a quick programme to swap out just enough of those words with synonyms, completely scrubbing the watermark and bypassing the MOT.",
+   "tr": "<strong>Borrado quirúrgico (el taller de desguace):</strong> si un hacker tiene la clave, sabe exactamente qué palabras están en la lista verde secreta. Puede montar un programa rápido que cambie por sinónimos las justas, borrando por completo la marca de agua y saltándose la inspección técnica (la MOT británica)."
+  },
+  {
+   "id": "2328544fd0",
+   "kind": "text",
+   "src": "<strong>Spoofing (Framing the Innocent):</strong> This is the real danger. If you have the key, you can reverse-engineer the engine. A malicious actor could write a highly illegal or scam email, use the stolen key to inject the AI's exact green list pattern into the text, and successfully frame the AI company (or an innocent business) for writing it.",
+   "tr": "<strong>Suplantación (incriminar al inocente):</strong> este es el peligro de verdad. Si tienes la clave, puedes hacerle ingeniería inversa al motor. Alguien con malas intenciones podría escribir un correo gravemente ilegal o una estafa, usar la clave robada para inyectar en el texto el patrón exacto de la lista verde de la IA y conseguir incriminar a la empresa de IA (o a un negocio inocente) como autora."
+  },
+  {
+   "id": "48fc42f5ef",
+   "kind": "text",
+   "src": "We are staring down the barrel of a massive technological standoff.",
+   "tr": "Tenemos delante un pulso tecnológico de enormes proporciones."
+  },
+  {
+   "id": "db26746f4a",
+   "kind": "text",
+   "src": "The regulators have demanded that every AI leaves a fingerprint to keep us safe, but the tech companies know that handing over the magnifying glass means handing over the blueprint to the vault.",
+   "tr": "Los reguladores han exigido que toda IA deje una huella para protegernos, pero las tecnológicas saben que entregar la lupa significa entregar el plano de la cámara acorazada."
+  },
+  {
+   "id": "0610aeb589",
+   "kind": "text",
+   "src": "It is a terrifying prospect for the average business owner. Until someone figures out how to let the public check the oil without giving them the keys to the car, this invisible watermark remains a brilliant piece of engineering locked inside a garage that nobody is allowed to enter. Are we ready for a digital world where proving you wrote your own words requires a master key that doesn't exist yet?",
+   "tr": "Es una perspectiva aterradora para el dueño de un negocio corriente. Hasta que alguien descubra cómo dejar que el público mire el nivel de aceite sin darle las llaves del coche, esta marca de agua invisible sigue siendo una pieza de ingeniería brillante encerrada en un taller en el que no se deja entrar a nadie. ¿Estamos preparados para un mundo digital en el que demostrar que tus palabras las escribiste tú exija una llave maestra que todavía no existe?"
+  },
+  {
+   "id": "f88b395eff",
+   "kind": "attr:aria-label",
+   "src": "Disclosure about authorship",
+   "tr": "Transparencia sobre la autoría"
+  },
+  {
+   "id": "43de891c42",
+   "kind": "text",
+   "src": "Disclosure &middot; who wrote this",
+   "tr": "Transparencia &middot; quién escribió esto"
+  },
+  {
+   "id": "094fd0dccf",
+   "kind": "text",
+   "src": "<a href=\"/articles/claude-text-watermark-debate/\">Issue 017</a> was written with Claude, and said so at length. <strong>This one was written by Gemini</strong>, and I have not touched a word of it. I asked a rival model for a follow up on the mechanics: the green list, the cryptographic key, and the trap that comes with handing that key out. This is what came back, run in the house style and published as 017a.",
+   "tr": "El <a href=\"/articles/claude-text-watermark-debate/\">Número 017</a> se escribió con Claude, y lo dijo con todo detalle. <strong>Este lo escribió Gemini</strong>, y no he tocado ni una palabra. Le pedí a un modelo rival una continuación sobre la mecánica: la lista verde, la clave criptográfica y la trampa que supone repartir esa clave. Esto es lo que devolvió, compuesto en el estilo de la casa y publicado como 017a."
+  },
+  {
+   "id": "bf51a5b565",
+   "kind": "text",
+   "src": "What I did was set the brief, keep the garage metaphor, refuse to edit the prose, typeset it, source the four figures in the panel above, and put my name on it. <em>Curated</em>, in the four position vocabulary from 017. Not written, not edited.",
+   "tr": "Lo que hice fue fijar el encargo, mantener la metáfora del taller, negarme a editar la prosa, maquetarla, documentar las cuatro cifras del panel de arriba y poner mi nombre. <em>Selección</em>, en el vocabulario de cuatro posiciones del 017. Ni escrito ni editado."
+  },
+  {
+   "id": "58a7df6755",
+   "kind": "text",
+   "src": "Worth saying plainly, since 017 made a virtue of this: the body of this piece carries <strong>no citations</strong>. Gemini asserts. I have not made it prove. Read it as an explainer of the mechanism, not as evidence, and treat the \"prohibition\" framing as the writer's flourish rather than a legal description of the EU AI Act. The numbers in the panel are mine, and they are sourced in the footer.",
+   "tr": "Conviene decirlo claro, ya que el 017 hizo de esto una virtud: el cuerpo de esta pieza <strong>no lleva citas</strong>. Gemini afirma. Yo no le he hecho demostrarlo. Léela como una explicación del mecanismo, no como una prueba, y toma lo de la «ley seca» como un adorno del autor y no como una descripción jurídica del Reglamento de IA de la UE. Las cifras del panel son mías, y sus fuentes están en el pie."
+  },
+  {
+   "id": "e8a3f7fd7a",
+   "kind": "attr:aria-label",
+   "src": "Tactical takeaway for leaders",
+   "tr": "Conclusión práctica para directivos"
+  },
+  {
+   "id": "799d1e5541",
+   "kind": "text",
+   "src": "Tactical takeaway",
+   "tr": "Conclusión práctica"
+  },
+  {
+   "id": "aad6784dfa",
+   "kind": "text",
+   "src": "The watermark is not the risk. <em>The key is the risk</em>, and whoever holds it can forge as easily as they can find.",
+   "tr": "El riesgo no es la marca de agua. <em>El riesgo es la clave</em>, y quien la tenga puede falsificar con la misma facilidad con que puede detectar."
+  },
+  {
+   "id": "79b7c31541",
+   "kind": "text",
+   "src": "01 &middot; PRACTICE",
+   "tr": "01 &middot; PRÁCTICA"
+  },
+  {
+   "id": "5253eafbae",
+   "kind": "text",
+   "src": "Ask for a snag list, not a rewrite. <strong>Fix your own typos</strong> and the mark never gets the entropy it needs to take hold.",
+   "tr": "Pide una lista de defectos, no una reescritura. <strong>Corrige tú tus erratas</strong> y la marca nunca tendrá la entropía que necesita para agarrar."
+  },
+  {
+   "id": "db750212d4",
+   "kind": "text",
+   "src": "02 &middot; POLICY",
+   "tr": "02 &middot; NORMA"
+  },
+  {
+   "id": "818819829c",
+   "kind": "text",
+   "src": "Decide now who in your organisation may act on a detection result. <strong>A hit is a question</strong>, never a verdict.",
+   "tr": "Decide ya quién de tu organización puede actuar ante un resultado de detección. <strong>Una detección es una pregunta</strong>, nunca un veredicto."
+  },
+  {
+   "id": "f154c1f40a",
+   "kind": "text",
+   "src": "03 &middot; EXPOSURE",
+   "tr": "03 &middot; EXPOSICIÓN"
+  },
+  {
+   "id": "e76be4c272",
+   "kind": "text",
+   "src": "Assume the key leaks eventually. <strong>Plan for forged marks</strong>, not just scrubbed ones, because that is the attack nobody is briefed on.",
+   "tr": "Da por hecho que la clave acabará filtrándose. <strong>Prepárate para las marcas falsificadas</strong>, no solo para las borradas, porque ese es el ataque del que nadie está avisado."
+  },
+  {
+   "id": "eb5009e598",
+   "kind": "attr:aria-label",
+   "src": "Read next",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "b94e319297",
+   "kind": "text",
+   "src": "Read next &middot; Issue 012 &middot; 9 min read",
+   "tr": "Sigue leyendo &middot; Número 012 &middot; 9 min de lectura"
+  },
+  {
+   "id": "85e3e7b163",
+   "kind": "text",
+   "src": "The free one that scared the expensive ones.",
+   "tr": "El gratuito que asustó a los caros."
+  },
+  {
+   "id": "5340cfb345",
+   "kind": "text",
+   "src": "Moonshot AI gave away Kimi K3, the biggest open model ever. What open vs frontier actually means and whether your data is safe.",
+   "tr": "Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia. Qué significa de verdad «abierto» frente a «frontera» y si tus datos están a salvo."
+  },
+  {
+   "id": "0b76ab0ec9",
+   "kind": "attr:aria-label",
+   "src": "Read the original article",
+   "tr": "Lee el artículo original"
+  },
+  {
+   "id": "5baa7b1ec3",
+   "kind": "text",
+   "src": "Start here &middot; Issue 017",
+   "tr": "Empieza aquí &middot; Número 017"
+  },
+  {
+   "id": "2df6ccc8b9",
+   "kind": "text",
+   "src": "This is the follow up. <em>Read the original first</em>.",
+   "tr": "Esta es la continuación. <em>Lee primero el original</em>."
+  },
+  {
+   "id": "e21193bee6",
+   "kind": "text",
+   "src": "Issue 017 is the piece 017a is explaining: what Anthropic actually shipped, why publishing the detector is a fork with two bad prongs, what the spoofing attack costs to run, and the four position vocabulary for describing who really did the work.",
+   "tr": "El Número 017 es la pieza que el 017a explica: lo que Anthropic ha lanzado de verdad, por qué publicar el detector es una horquilla con dos púas malas, cuánto cuesta ejecutar el ataque de suplantación y el vocabulario de cuatro posiciones para describir quién hizo de verdad el trabajo."
+  },
+  {
+   "id": "105f3e5e1f",
+   "kind": "text",
+   "src": "Read Issue 017 <span aria-hidden=\"true\">&#8594;</span>",
+   "tr": "Leer el Número 017 <span aria-hidden=\"true\">&#8594;</span>"
+  },
+  {
+   "id": "9bd36a659b",
+   "kind": "text",
+   "src": "All articles",
+   "tr": "Todos los artículos"
+  },
+  {
+   "id": "e95f47a5bf",
+   "kind": "attr:aria-label",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "8d4fa00e1b",
+   "kind": "text",
+   "src": "Keep reading",
+   "tr": "Sigue leyendo"
+  },
+  {
+   "id": "34cf624a5a",
+   "kind": "text",
+   "src": "Case study 008 &middot; 17 Oct 2026",
+   "tr": "Caso práctico 008 &middot; 17 oct 2026"
+  },
+  {
+   "id": "e991c73051",
+   "kind": "text",
+   "src": "Do you have to navigate data residency?",
+   "tr": "¿Tienes que lidiar con la residencia de datos?"
+  },
+  {
+   "id": "be55e7828f",
+   "kind": "text",
+   "src": "UK-only data does not belong in a chatbot. Ask the model for a tool instead, test it on a fake, and run it where the data lives.",
+   "tr": "Los datos que deben quedarse en el Reino Unido no tienen sitio en un chatbot. Pídele al modelo una herramienta, pruébala con datos falsos y ejecútala donde viven los datos."
+  },
+  {
+   "id": "d35d9f65d9",
+   "kind": "text",
+   "src": "Issue 024 &middot; 12 Oct 2026",
+   "tr": "Número 024 &middot; 12 oct 2026"
+  },
+  {
+   "id": "617d4e5bf4",
+   "kind": "text",
+   "src": "AI did what World Book Day couldn&#x27;t: it got British adults reading again.",
+   "tr": "La IA logró lo que no pudo el Día del Libro: que los adultos británicos volvieran a leer."
+  },
+  {
+   "id": "cfa5da637e",
+   "kind": "text",
+   "src": "UK adults read fewer books and more chatbot answers than ever. At 238 words a minute the heaviest AI users&#x27; numbers do not add up: they are skimming and editing, not reading. The research, the bill and what to do.",
+   "tr": "Los adultos británicos leen menos libros y más respuestas de chatbots que nunca. A 238 palabras por minuto, las cifras de los usuarios más intensivos de IA no cuadran: ojean y editan, no leen. La investigación, la factura y qué hacer."
+  },
+  {
+   "id": "12a516ca79",
+   "kind": "text",
+   "src": "Issue 009 &middot; 8 Jun 2026",
+   "tr": "Número 009 &middot; 8 jun 2026"
+  },
+  {
+   "id": "14cc690270",
+   "kind": "text",
+   "src": "Siri, but make it Gemini.",
+   "tr": "Siri, pero que sea Gemini."
+  },
+  {
+   "id": "53b9fbf82a",
+   "kind": "text",
+   "src": "Apple has outsourced Siri&#x27;s brain to Google for roughly $1 billion a year. What it means, what it costs, when it ships.",
+   "tr": "Apple ha subcontratado el cerebro de Siri a Google por unos 1.000 millones de dólares al año. Qué significa, cuánto cuesta y cuándo llega."
+  },
+  {
+   "id": "24fad595c9",
+   "kind": "text",
+   "src": "All articles &rarr;",
+   "tr": "Todos los artículos &rarr;"
+  },
+  {
+   "id": "15506c4239",
+   "kind": "text",
+   "src": "All case studies &rarr;",
+   "tr": "Todos los casos prácticos &rarr;"
+  },
+  {
+   "id": "2844e11c8b",
+   "kind": "text",
+   "src": "If all you asked the machine to do was check your spelling, <strong>whose fingerprint is on the page</strong>?",
+   "tr": "Si lo único que le pediste a la máquina fue revisar tu ortografía, <strong>¿de quién es la huella que queda en la página?</strong>"
+  },
+  {
+   "id": "ab0e221678",
+   "kind": "text",
+   "src": "ai-sustained.com",
+   "tr": "ai-sustained.com"
+  },
+  {
+   "id": "ea4672d65e",
+   "kind": "text",
+   "src": "How we use AI",
+   "tr": "Cómo usamos la IA"
+  },
+  {
+   "id": "b7d6392cb2",
+   "kind": "text",
+   "src": "Privacy",
+   "tr": "Privacidad"
+  },
+  {
+   "id": "e1a4c3b093",
+   "kind": "text",
+   "src": "Cookie choices",
+   "tr": "Opciones de cookies"
+  },
+  {
+   "id": "8f907c739e",
+   "kind": "text",
+   "src": "Sources",
+   "tr": "Fuentes"
+  },
+  {
+   "id": "ec3d57a3f2",
+   "kind": "text",
+   "src": "6 linked",
+   "tr": "6 enlazadas"
+  },
+  {
+   "id": "b4091e8c5c",
+   "kind": "text",
+   "src": "Show",
+   "tr": "Mostrar"
+  },
+  {
+   "id": "f346161801",
+   "kind": "text",
+   "src": "Hide",
+   "tr": "Ocultar"
+  },
+  {
+   "id": "5ecb590c55",
+   "kind": "text",
+   "src": "<a href=\"/articles/claude-text-watermark-debate/\">AI Sustained, Issue 017</a> &middot;\n      <a href=\"https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content\" target=\"_blank\" rel=\"noopener\">Anthropic Help Center</a> &middot;\n      <a href=\"https://www.axios.com/2026/08/12/anthropic-claude-watermarks-ai-detection\" target=\"_blank\" rel=\"noopener\">Axios</a> &middot;\n      <a href=\"https://www.arxiv.org/abs/2402.19361\" target=\"_blank\" rel=\"noopener\">Jovanovic et al., ICML 2024</a> &middot;\n      <a href=\"https://arxiv.org/abs/2311.04378\" target=\"_blank\" rel=\"noopener\">Zhang et al., ICML 2024</a> &middot;\n      <a href=\"https://arxiv.org/abs/2304.02819\" target=\"_blank\" rel=\"noopener\">Liang et al., Stanford</a>\n      <br><br>Article text: Google Gemini, unedited. Figures, framing and typesetting: Kevin Clubb.",
+   "tr": "<a href=\"/articles/claude-text-watermark-debate/\">AI Sustained, Número 017</a> &middot;\n      <a href=\"https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content\" target=\"_blank\" rel=\"noopener\">Centro de ayuda de Anthropic</a> &middot;\n      <a href=\"https://www.axios.com/2026/08/12/anthropic-claude-watermarks-ai-detection\" target=\"_blank\" rel=\"noopener\">Axios</a> &middot;\n      <a href=\"https://www.arxiv.org/abs/2402.19361\" target=\"_blank\" rel=\"noopener\">Jovanovic et al., ICML 2024</a> &middot;\n      <a href=\"https://arxiv.org/abs/2311.04378\" target=\"_blank\" rel=\"noopener\">Zhang et al., ICML 2024</a> &middot;\n      <a href=\"https://arxiv.org/abs/2304.02819\" target=\"_blank\" rel=\"noopener\">Liang et al., Stanford</a>\n      <br><br>Texto del artículo: Google Gemini, sin editar en el original. Cifras, enfoque y maquetación: Kevin Clubb."
+  },
+  {
+   "id": "f477c6e0f9",
+   "kind": "text",
+   "src": "Tags",
+   "tr": "Etiquetas"
+  },
+  {
+   "id": "0aa684432e",
+   "kind": "text",
+   "src": "#AIWatermarking",
+   "tr": "#AIWatermarking"
+  },
+  {
+   "id": "e6af968862",
+   "kind": "text",
+   "src": "#GreenList",
+   "tr": "#GreenList"
+  },
+  {
+   "id": "aad81a746b",
+   "kind": "text",
+   "src": "#CryptographicKey",
+   "tr": "#CryptographicKey"
+  },
+  {
+   "id": "245dd0d97e",
+   "kind": "text",
+   "src": "#EUAIAct",
+   "tr": "#EUAIAct"
+  },
+  {
+   "id": "c20cb8f1e3",
+   "kind": "text",
+   "src": "#AIDetection",
+   "tr": "#AIDetection"
+  },
+  {
+   "id": "b6062bed13",
+   "kind": "text",
+   "src": "#Spoofing",
+   "tr": "#Spoofing"
+  },
+  {
+   "id": "ba0e18aeed",
+   "kind": "text",
+   "src": "#AIMadeSimple",
+   "tr": "#AIMadeSimple"
+  },
+  {
+   "id": "b08d634bd4",
+   "kind": "text",
+   "src": "<span class=\"wordmark\">AI Sustained.</span> &middot; Curated by Kevin Clubb &middot; Text by Gemini",
+   "tr": "<span class=\"wordmark\">AI Sustained.</span> &middot; Selección de Kevin Clubb &middot; Texto de Gemini"
+  }
+ ],
+ "script": [
+  {
+   "find": "<span class=\"stat-value\">61.22<span class=\"unit\">",
+   "replace": "<span class=\"stat-value\">61,22<span class=\"unit\">"
+  }
+ ]
+}
