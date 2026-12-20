@@ -49,6 +49,10 @@ _spec = importlib.util.spec_from_file_location(
 relations = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(relations)  # connected pieces: content/relations.json, both directions from one record
 
+_spec = importlib.util.spec_from_file_location("nav", os.path.join(os.path.dirname(os.path.abspath(__file__)), "nav.py"))
+nav = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(nav)  # one navigation for every header: scripts/nav.py
+
 HOST = "https://ai-sustained.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -1098,6 +1102,28 @@ page = f"""<!DOCTYPE html>
 {tail}"""
 if write("articles/index.html", ticker.ensure_ticker(ensure_ga_guard(page))):
     changed.append("articles/index.html")
+
+# ---------------------------------------------------------------- navigation
+# Every hand-written English page gets its links and its compact menu from scripts/nav.py. The Breaking
+# pages are written by build-news.py from the same module, and the translated pages by i18n.py.
+NAV_SKIP = ("es/", "news/", "learn/", "advertise/", "assets/", "docs/", "resource/", "content/", "i18n/", "scripts/", "functions/", "_hold/", "node_modules/", "cover-set/", "data/")
+nav_shells = {}
+for _d, _dirs, _files in os.walk("."):
+    _rel = os.path.relpath(_d, ".").replace(os.sep, "/") + "/"
+    _rel = "" if _rel == "./" else _rel
+    if _rel.startswith(NAV_SKIP) or "/." in "/" + _rel:
+        _dirs[:] = []
+        continue
+    if "index.html" not in _files:
+        continue
+    _path = _rel + "index.html"
+    _text = read(_path)
+    _new, _shell = nav.apply(_text, "/" + _rel)
+    if _shell:
+        nav_shells[_shell] = nav_shells.get(_shell, 0) + 1
+        if write(_path, _new) and _path not in changed:
+            changed.append(_path)
+print("   navigation:", ", ".join(f"{n} {k}" for k, n in sorted(nav_shells.items())))
 
 # ---------------------------------------------------------------------- feed
 def rfc822(iso):

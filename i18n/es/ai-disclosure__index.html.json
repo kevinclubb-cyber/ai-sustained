@@ -50,30 +50,6 @@
    "tr": "AI Sustained. IA que sobrevive al lunes por la mañana."
   },
   {
-   "id": "86d02f5635",
-   "kind": "text",
-   "src": "Editorial",
-   "tr": "Editorial"
-  },
-  {
-   "id": "24eb9459a4",
-   "kind": "text",
-   "src": "Case studies",
-   "tr": "Casos prácticos"
-  },
-  {
-   "id": "c857a7767e",
-   "kind": "text",
-   "src": "Learn",
-   "tr": "Aprender"
-  },
-  {
-   "id": "9122748e34",
-   "kind": "text",
-   "src": "Subscribe",
-   "tr": "Suscríbete"
-  },
-  {
    "id": "4f7d8b2a1d",
    "kind": "attr:aria-label",
    "src": "Today's top AI news",
@@ -168,6 +144,12 @@
    "kind": "text",
    "src": "Topic, angle, brief, sources, editing, fact-checking, sign-off.",
    "tr": "Tema, enfoque, encargo, fuentes, edición, verificación de datos y visto bueno."
+  },
+  {
+   "id": "24eb9459a4",
+   "kind": "text",
+   "src": "Case studies",
+   "tr": "Casos prácticos"
   },
   {
    "id": "ba74ce536a",
@@ -360,6 +342,12 @@
    "kind": "text",
    "src": "ai-sustained.com",
    "tr": "ai-sustained.com"
+  },
+  {
+   "id": "c857a7767e",
+   "kind": "text",
+   "src": "Learn",
+   "tr": "Aprender"
   },
   {
    "id": "ee76d0e632",

@@ -351,3 +351,17 @@ Text in a card block is HTML and is written out as it stands, so write `&amp;` f
 **Old shared links.** `/?topic=security`, `/?topic=security&quick=1&src=issue031` and `/?quick=1` (and the same under `/es/`) open the same view on the archive: one same-origin `location.replace` at the very top of the home page head (`ais-legacy-filter`), before analytics, keeping other parameters. An unknown topic is left alone. The home anchors (`#editorial`, `#daily`, `#subscribe`, `#about`) and the Breaking hash filter (`/news/#topic=…`) are untouched. The topic list lives in three places that the build checks against each other: `TOPICS` in `build-discovery.py`, the `ais-legacy-filter` line and the home catalogue script.
 
 The home page still shows every issue and its own filter until the homepage patch.
+
+## One navigation (added 19 Dec 2026)
+
+`scripts/nav.py` is the only place the site's destinations are written: **Breaking · Editorial · Case studies · Watch · Play · Ledger · About**, then the language toggle. It holds their order, addresses, English and Spanish words and section colours, plus the four kept reachable in the menu (Learn, the quiz as "AI Survival Score · 3 min", Subscribe, Search).
+
+- **Never hand-edit between `<!-- ais-nav:…:start -->` and `<!-- ais-nav:…:end -->`**, and never add a link to one header only. Change `ITEMS` or `MORE` in `nav.py` and run the usual build (news, discovery, i18n).
+- `build-discovery.py` writes the block into every hand-written page (`nav.apply()`), `build-news.py` takes its header links from the same list (`site_nav()`), and `i18n.py` lifts the block out before translating and writes it again in the page's language, so the labels are not translation units.
+- Five header types: `links-topbar` (home, /articles/, /case-studies/), `links-brand` (Watch, privacy, AI disclosure, older pieces with a brand bar), the Breaking template, `strip` (issues, case studies and the Ledger, which had no site links: a slim bar above the masthead) and `menu-games` (beside the home link on the five games, never a second row above the board). `/learn/` and `/advertise/` keep their own headers and are skipped (`NAV_SKIP`).
+- Wide screens show the seven as a row where the header has one. Narrower (860px for the top bar, 1179px for the brand and Breaking headers) the same list is one **Menu** key: a native `<details>`, so it opens with scripts off, takes Enter and Space, and Escape closes it and returns focus. On Breaking and the games the key is drawn 28px tall so those headers keep their height, with a 44px touch area.
+- The current section carries `aria-current` (`page` on the section's own page, `true` beneath it) and a paper-coloured bar, deliberately not the acid of the Breaking key, which is a promotion and not a "you are here".
+- Play is `/#daily` and About is `/#about` (in-page on home). A section with no Spanish page keeps its real English address; `i18n.py` marks it `hreflang="en"` and the menu adds "en inglés".
+- The floating Search key is hidden up to 640px because it sat on the content; Search is in the menu, and `/articles/#search` opens the search box on arrival.
+- `switcher()` in `i18n.py` blanks the navigation block before it looks for the end of a header: the block has a `</nav>` of its own, and the toggle once landed inside the menu.
+- Test every header type in both languages from 320 to 1600px, including 641 to 1180, with the menu open.

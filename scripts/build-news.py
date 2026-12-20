@@ -603,11 +603,7 @@ NAV = """<a class="skip" href="#main">Skip to the story</a>
       <img class="word" src="/learn/wordmark_white.png" alt="AI Sustained. AI that survives Monday morning." width="196" height="44">
     </a>
     <div class="nav-links">
-      <a href="/news/" class="on" aria-current="{current}">Breaking</a>
-      <a href="/articles/">Editorial</a>
-      <a href="/case-studies/">Case studies</a>
-      <a href="/watch/" class="opt">Watch</a>
-      <a href="/learn/" class="opt">Learn</a>
+{links}
     </div>
   </div>
 </nav>"""
@@ -617,6 +613,18 @@ FOOTER = """<footer class="foot">
     <div class="ais-fl"><a href="/">ai-sustained.com</a> · <a href="/news/">Breaking</a> · <a href="/articles/">Editorial</a> · <a href="/news/feed.xml">News feed</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div><div class="ais-fc">AI Sustained · Breaking · {year}</div>
   </div>
 </footer>"""
+
+def site_nav(url):
+    """The header, with its links and compact menu from scripts/nav.py (one definition for the whole site)."""
+    path = os.path.join("scripts", "nav.py")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ais_nav", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    lang = LANG or "en"
+    rows = ["      " + mod.menu(url, lang, "slim")] + ["      " + a for a in mod.links(url, lang, "news")]
+    return NAV.format(links="\n".join(rows))
+
 
 def tiles(cls="", chime=False):
     """The eight BREAKING letter tiles. With chime=True (the index hero) each letter is a holder with a face inside,
@@ -1192,7 +1200,7 @@ def story_page(s, stories):
                 f'<meta property="article:published_time" content="{iso(s["published"])}">\n'
                 f'<meta property="article:modified_time" content="{iso(modified)}">\n'
                 '<meta property="article:author" content="Kevin Clubb">\n<meta property="article:section" content="Breaking">\n')
-    page += NAV.format(current="false") + f"""
+    page += site_nav(s["url"]) + f"""
 <main id="main" class="wrap page">
   <div class="bar">
     <a href="/news/" aria-label="Breaking: every story">{tiles()}</a>
@@ -1372,7 +1380,7 @@ def index_page(stories):
     run = "".join(f"<span>{show(s['title'])}</span>" for s in stories[:8])
     marq = f'<div class="marq" aria-hidden="true"><div class="tape-run">{run}{run}</div></div>' if stories else ""
     page = head(INDEX_TITLE, INDEX_DESC, "/news/", image, "website", ld)
-    page += NAV.format(current="page") + f"""
+    page += site_nav("/news/") + f"""
 <main id="main" class="wrap page home">
   <header class="stage t-mint" data-fx="marble" data-fx-seed="3">
     <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>

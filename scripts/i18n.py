@@ -47,11 +47,23 @@ def relations():
         _rel.extend([mod, mod.Relations()])
     return _rel
 
+_nav = []
+def navmod():
+    """scripts/nav.py: the site navigation, which carries its own words for each language."""
+    if not _nav:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("nav", os.path.join(ROOT, "scripts", "nav.py"))
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        _nav.append(mod)
+    return _nav[0]
+
 def without_rel(src):
-    """The page with any connected-pieces block swapped for a placeholder, so its words are not units."""
+    """The page with any connected-pieces or navigation block swapped for a placeholder, so its words are not units."""
+    if "<!-- ais-nav:" in src: src = navmod().hold(src)
     return relations()[0].MARKED.sub("\n" + REL_HOLD, src) if "<!-- ais-rel:start -->" in src else src
 
 def with_rel(html, page, lang):
+    if "<!-- ais-nav:" in html: html = navmod().unhold(html, url_of(page), lang)
     if REL_HOLD not in html: return html
     return html.replace(REL_HOLD, relations()[1].marked(url_of(page), lang), 1)
 
@@ -270,9 +282,11 @@ def switcher(html, page, here, langs_done):
     block = ('<!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no">'
              + "".join(opts) + "</span><!-- /ais-lang -->")
     # the three headers on the site: home top bar, brand nav, article masthead
+    # the navigation block has a </nav> of its own: look for the header's end with that block blanked out
+    seen = navmod().REGION.sub(lambda m: "x" * (len(m.group(0)) - 1) + "\n", html)
     for pat in (r'<nav class="topbar-nav"[^>]*>.*?(\s*)</nav>', r'<div class="nav-links"[^>]*>.*?(\s*)</div>',
                 r'<div class="masthead-right"[^>]*>.*?(\s*)</div>'):
-        m = re.search(pat, html, re.S)
+        m = re.search(pat, seen, re.S)
         if m:
             cut = m.end() - len(m.group(0)[m.group(0).rindex("</"):]) - len(m.group(1))
             return html[:cut] + "\n    " + block + html[cut:], True

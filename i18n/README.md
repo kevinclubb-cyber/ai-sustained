@@ -78,3 +78,7 @@ a name). Feeds, `llms.txt`, the search index and the share pictures stay English
 ## Connected pieces
 
 A block between `<!-- ais-rel:start -->` and `<!-- ais-rel:end -->` (see `scripts/relations.py`) is not translated unit by unit. `i18n.py` lifts it out of the English page and builds it again in the page's language from `content/relations.json`, where each record carries its own `"es"` labels. Nothing to extract.
+
+## Navigation
+
+The site links are not translation units. `scripts/nav.py` holds each destination's words per language; `i18n.py` swaps every `<!-- ais-nav:KIND:start/end -->` block for a placeholder before extracting or translating, then writes it again in the page's language. A new language needs a column in `nav.py` (`ITEMS`, `MORE`, `WORDS`).
