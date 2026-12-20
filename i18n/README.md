@@ -82,3 +82,7 @@ A block between `<!-- ais-rel:start -->` and `<!-- ais-rel:end -->` (see `script
 ## Navigation
 
 The site links are not translation units. `scripts/nav.py` holds each destination's words per language; `i18n.py` swaps every `<!-- ais-nav:KIND:start/end -->` block for a placeholder before extracting or translating, then writes it again in the page's language. A new language needs a column in `nav.py` (`ITEMS`, `MORE`, `WORDS`).
+
+## Home lead and the six
+
+The home lead and More Breaking are built per language by `scripts/home.py` and kept in `data/home-lead.json`; `i18n.py` holds the `<!-- ais-home:… -->` blocks out of the catalogue and puts the language's own block back. The six editorial links are ordinary units, but they change with the daily build, so their words are also kept in `i18n/<lang>/_home-cards.json` (a memory file: `build` falls back to it, `check` does not count its ids as new or stale).

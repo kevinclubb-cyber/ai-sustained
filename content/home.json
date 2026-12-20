@@ -1,0 +1,14 @@
+{
+  "note": "The home page's lead, read by scripts/home.py and scripts/build-discovery.py. override: {\"url\": \"/news/slug/\" or \"/articles/slug/\", \"until\": \"2026-12-31T00:00:00Z\"} puts one published piece first until that time. pick: the address of one issue to show as the third illustrated editorial link. pool: reviewed issues that may lead on a quiet day, one per London date, labelled as archive material. lead_hours: how long a Breaking story can lead after it is published or updated. editorial_days: how long the newest issue can lead when there is no fresh story.",
+  "lead_hours": 36,
+  "editorial_days": 14,
+  "override": null,
+  "pick": null,
+  "pool": [
+    "/articles/look-at-the-receipt/",
+    "/articles/php2shell-black-october/",
+    "/articles/who-holds-the-leash/",
+    "/articles/ai-got-britain-reading-again/",
+    "/articles/ai-made-simple/"
+  ]
+}

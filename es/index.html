@@ -391,7 +391,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('cat-js');</script>
 <style>
   :root {
     --forest: #1B4332;
@@ -600,7 +599,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ident-dot.is-tear { color: var(--acid); animation: ident-tear .26s cubic-bezier(.55,0,1,.55) forwards; }
   @media (prefers-reduced-motion: reduce) { .ident-dot.is-twitch, .ident-dot.is-tear { animation: none; } }
   /* ============ /IDENT DOOR 1 (style) ============ */
-  .hero .deck {
+  .intro .deck {
     font-family: 'Fraunces', serif;
     font-style: italic;
     font-size: 23px;
@@ -610,7 +609,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     max-width: 720px;
     margin: 0 auto;
   }
-  .hero .deck strong {
+  .intro .deck strong {
     font-weight: 500;
     color: var(--paper);
     background: none;
@@ -661,6 +660,104 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .lane-btn.primary { animation: none; }
     .lane-btn:hover, .lane-btn:hover::after { transform: none; }
   }
+  /* ============ HOME v3 (20 Dec 2026): the dated lead, More Breaking, the six ============
+     The lead and the More Breaking list are written by scripts/home.py on every news build; the six
+     editorial links by build-discovery.py. See CLAUDE.md, "A home page that changes". */
+  .hero { padding: 56px 32px 36px; }
+  .hero-content { max-width: 980px; }
+  .hero h1 { font-size: clamp(40px, 6.2vw, 84px); margin-bottom: 30px; }
+  .intro .deck { font-size: 17px; line-height: 1.55; max-width: 62ch; margin: 26px auto 0; }
+  .intro { max-width: 1280px; margin: 0 auto; padding: 44px 32px 0; text-align: center; }
+  .byline { padding-top: 26px; justify-content: center; flex-wrap: wrap; }
+  .lead { position: relative; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+    padding: 26px 28px 26px 30px; border: 1px solid var(--paper-18); border-left: 4px solid var(--acid); border-radius: 8px;
+    background: linear-gradient(180deg, rgba(10,15,12,0.62), rgba(10,15,12,0.4)); }
+  .lead-k { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 600 11px/1.5 'JetBrains Mono', monospace;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); }
+  .lead-k b { font-weight: 600; color: var(--acid); }
+  .lead-k i { font-style: normal; opacity: 0.6; }
+  .lead-h { margin: 0; font: 700 clamp(23px, 2.7vw, 36px)/1.14 'Space Grotesk', sans-serif; letter-spacing: -0.015em; color: var(--paper); text-wrap: balance; }
+  .lead-h a { color: inherit; text-decoration: none; }
+  .lead-h a:hover { text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .lead-h a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 3px; }
+  .lead .lead-go { width: 232px; margin: 8px 0 2px; }
+  .lead-impact { margin: 0; font: 400 16px/1.55 'Inter', sans-serif; color: var(--paper); max-width: 64ch; }
+  .lead-impact b { font-weight: 600; color: var(--mint); }
+  .lead-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .lead-fig b { font: italic 500 clamp(44px, 6vw, 86px)/0.95 'Fraunces', serif; color: var(--acid); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .lead-fig span { font: 600 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint); max-width: 34ch; }
+  .lead-pair { margin: 0; font: 500 14px/1.5 'Inter', sans-serif; }
+  .lead-pair a { color: var(--mint); text-decoration: underline; text-decoration-color: var(--paper-30); text-underline-offset: 4px; }
+  .lead-pair a:hover { color: var(--acid); }
+  html[lang="es"] .lead a[hreflang="en"]::after, html[lang="es"] .more-brk a[hreflang="en"] span::after { content: " (en inglés)"; font-weight: 400; opacity: 0.75; }
+  @media (min-width: 900px) {
+    /* The figure sits beside the words; the words keep their order (label, headline, key, meaning). */
+    .lead:has(.lead-fig) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 36px; }
+    .lead:has(.lead-fig) > * { grid-column: 1; }
+    .lead:has(.lead-fig) > .lead-fig { grid-column: 2; grid-row: 1 / span 4; align-self: center; padding-left: 30px; border-left: 1px solid var(--paper-18); }
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 26px 20px 26px; }
+    .hero::before { display: none; }
+    .hero-kicker { display: none; }
+    .hero h1 { margin-bottom: 20px; }
+    .lead { padding: 18px 18px 20px 18px; gap: 12px; }
+    .lead .lead-go { width: 100%; margin: 6px 0 4px; }
+    .lead-impact { font-size: 15px; }
+    .lead-fig b { font-size: 44px; }
+    .intro .deck { font-size: 15.5px; margin-top: 18px; }
+    .intro { padding: 30px 20px 0; }
+    .byline { padding: 18px 20px 34px; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 10.5px; letter-spacing: 0.14em; }
+    .lead-fig { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .lead-fig b { font-size: 34px; }
+  }
+  .more-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .more-brk { margin: 22px auto 34px; max-width: 980px; border: 1px solid var(--paper-30); border-radius: 10px; background: rgba(10,15,12,0.32); }
+  .more-brk > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+    font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); -webkit-tap-highlight-color: transparent; }
+  .more-brk > summary::-webkit-details-marker { display: none; }
+  .more-brk-k { color: var(--acid); }
+  .more-brk-n { color: var(--paper-60); }
+  .more-brk > summary svg { margin-left: auto; flex: none; width: 20px; height: 20px; fill: none; stroke: var(--acid); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+  .more-brk[open] > summary svg { transform: rotate(180deg); }
+  .more-brk > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 10px; }
+  .more-brk ul { list-style: none; margin: 0; padding: 0 10px; }
+  .more-brk li { border-top: 1px solid rgba(242,236,217,0.1); }
+  .more-brk li a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; align-items: baseline; min-height: 48px; padding: 12px 8px; color: var(--paper); text-decoration: none; border-radius: 6px; }
+  .more-brk li a:hover span { text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 4px; }
+  .more-brk li a:focus-visible { outline: 2px solid var(--acid); outline-offset: -2px; }
+  .more-brk time { font: 600 10.5px/1.6 'JetBrains Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+  .more-brk li span { font: 600 16px/1.35 'Space Grotesk', sans-serif; overflow-wrap: anywhere; }
+  .more-brk-all { margin: 0; padding: 12px 18px 16px; border-top: 1px solid rgba(242,236,217,0.1); font: 600 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .more-brk-all a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acid); text-decoration: none; }
+  .more-brk-all a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 720px) {
+    .more-wrap { padding: 0 20px; }
+    .more-brk { margin: 12px auto 20px; }
+    .more-brk > summary { padding: 0 14px; letter-spacing: 0.12em; }
+    .more-brk li a { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .more-brk > summary svg { transition: none; } }
+  .daily-also { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font: 600 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-60); }
+  .daily-also a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mint); text-decoration: underline; text-decoration-color: var(--paper-30); text-underline-offset: 4px; }
+  .daily-also a:hover { color: var(--acid); }
+  .daily-also a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 3px; }
+  #editorial-grid { padding-bottom: 56px; }
+  .ed-more { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--paper-18); }
+  .ed-more li { border-bottom: 1px solid var(--paper-18); }
+  .ed-more a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 2px 20px; color: var(--paper); text-decoration: none; }
+  .ed-more-k { font: 600 10.5px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+  .ed-more-t { font: 700 19px/1.25 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+  .ed-more a:hover .ed-more-t { text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 4px; }
+  .ed-more a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 3px; }
+  .ed-foot { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font: 600 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .ed-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acid); text-decoration: none; }
+  .ed-foot a + a { color: var(--mint); }
+  .ed-foot a { gap: 0.6em; } .ed-foot i { font-style: normal; } .ed-foot b { font-weight: 600; } .ed-start b::after { content: ':'; }
+  .ed-more-k { display: flex; flex-wrap: wrap; gap: 0 8px; } .ed-more-k i { font-style: normal; opacity: 0.6; }
+  .ed-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ed-foot a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 3px; }
+  @media (max-width: 900px) { .ed-more { grid-template-columns: minmax(0, 1fr); } }
   /* ============ AI SUSTAINED HOUSE BUTTON: TACTILE 3D KEY ============ */
   .btn-key{position:relative;display:inline-flex;width:204px;height:58px;background:transparent;border:none;padding:0;cursor:pointer;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;user-select:none;-webkit-tap-highlight-color:transparent}
   .btn-key.w264{width:264px}
@@ -806,12 +903,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #editorial-grid > .card[hidden] { display: none; }
   @media (min-width: 1080px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
-    /* Wide first card, by position. Only when the catalogue script is off: with it on, the
-       spotlight shows the newest issue large and the grid stays uniform (filters too). */
-    html:not(.cat-js) #editorial-grid > .card:first-child { grid-column: span 2; grid-row: span 1; }
-    html:not(.cat-js) #editorial-grid > .card:first-child .card-image { aspect-ratio: 16/9; }
-    html:not(.cat-js) #editorial-grid > .card:first-child .card-title { font-size: 38px; }
-    html:not(.cat-js) #editorial-grid > .card:first-child .card-deck { font-size: 18px; }
   }
   .card {
     background: var(--paper-06);
@@ -1502,10 +1593,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ais-head:start -->
 <link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
 <!-- ais-head:end -->
-<!-- ais-ticker-head:start -->
-<link rel="stylesheet" href="/assets/css/news-ticker.css?v=4">
-<script src="/assets/js/news-ticker.js?v=4" defer></script>
-<!-- ais-ticker-head:end -->
 <style id="ais-i18n-css">.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid rgba(242,236,217,.32);border-radius:999px;vertical-align:middle;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap}.lang-toggle .lang-opt{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px 4px 5px!important;border:0!important;border-radius:999px;color:inherit;text-decoration:none!important;opacity:.72}.lang-toggle .lang-opt::before,.lang-toggle .lang-opt::after{display:none!important}.lang-toggle .lang-opt.is-on{background:#E8FF3A;color:#0A0F0C!important;opacity:1}.lang-toggle a.lang-opt:hover,.lang-toggle a.lang-opt:focus-visible{opacity:1;background:rgba(242,236,217,.14)}.lang-toggle a.lang-opt:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}.lang-flag{flex:none;width:20px;height:14px;border-radius:3px;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(10,15,12,.35)}.lang-flag--gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0l60,30m0-30l-60,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}.lang-flag--es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath fill='%23AA151B' d='M0 0h60v40H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 10h60v20H0z'/%3E%3C/svg%3E")}.lang-toggle--float{position:fixed;left:12px;bottom:12px;z-index:40;background:#0A0F0C;color:#F2ECD9}.i18n-note{max-width:60ch;margin:18px auto 0;padding:0 20px;font:400 13px/1.5 Inter,sans-serif;text-align:center;opacity:.75}.i18n-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.masthead{flex-wrap:wrap;row-gap:8px}.masthead-left,.masthead-right{gap:12px}.masthead span{white-space:nowrap}.masthead-right>span:not(.lang-toggle){max-width:100%;white-space:normal}}.masthead-right{flex-wrap:wrap;row-gap:6px}@media(min-width:910px){.topbar{flex-wrap:wrap;row-gap:10px}.topbar-nav{flex-wrap:wrap;row-gap:6px}.topbar-nav a{white-space:nowrap}}@media(min-width:641px){.nav-inner{flex-wrap:wrap;row-gap:10px}.nav-inner .nav-links{flex-wrap:wrap;row-gap:6px}.nav-inner .nav-links a{white-space:nowrap}}a.card[hreflang="en"] .card-meta::after,a.case-card[hreflang="en"] .c-kicker::after{content:"· en inglés";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}</style>
 </head>
 <body>
@@ -1544,760 +1631,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ais-lang --><span class="lang-toggle" role="group" aria-label="Language" translate="no"><a class="lang-opt" href="/" hreflang="en-GB" lang="en-GB" translate="no" aria-label="Read this page in English"><i class="lang-flag lang-flag--gb" aria-hidden="true" translate="no"></i>EN</a><span class="lang-opt is-on" aria-current="true" lang="es" translate="no"><i class="lang-flag lang-flag--es" aria-hidden="true" translate="no"></i>ES</span></span><!-- /ais-lang -->
     </nav>
   </header>
-<!-- ais-ticker:start -->
-<section class="ai-ticker ai-ticker--bleed" id="ai-ticker" aria-label="Las principales noticias de IA de hoy" data-state="loading">
-  <div class="ai-ticker__label"><span class="ai-ticker__chip">IA hoy</span><span class="ai-ticker__time"></span></div>
-  <div class="ai-ticker__viewport"></div>
-  <button type="button" class="ai-ticker__pause" aria-pressed="false" aria-label="Pausar el teletipo de noticias" title="Pausar el teletipo de noticias" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></button>
-</section>
-<noscript><style>#ai-ticker{display:none}</style></noscript>
-<!-- ais-ticker:end -->
   <script>/* In-page jumps stop below the sticky header (phones): its real height, re-measured only when it changes. */
   (function(){var h=document.querySelector('.topbar');if(!h||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+8)+'px');}).observe(h);})();</script>
   <section class="hero" id="main" tabindex="-1">
     <div class="hero-content">
       <div class="hero-kicker">Editorial&nbsp;·&nbsp;Casos&nbsp;prácticos&nbsp;· Escrito&nbsp;en&nbsp;el&nbsp;Reino&nbsp;Unido</div>
       <h1>IA que sobrevive al <em>lunes por la <span class="ident-keep">mañana<button type="button" class="ident-dot" aria-label="Punto final. Púlsalo para ver la película de AI Sustained: ocho segundos, con sonido.">.</button></span></em></h1>
-      <p class="deck">Las noticias de IA que importan y lo que significan para el trabajo, la empresa y la escuela en el Reino Unido. Lenguaje claro de <strong>alguien que construye con ella a&nbsp;diario</strong>, con los casos prácticos como recibos.</p>
-      <div class="hero-lanes">
-        <a class="btn-key quiz-key w264" id="quiz-cta" href="/learn/score/" hreflang="en"><span class="base"></span><span class="face">Haz el test</span></a>
-      </div>
+<!-- ais-home:lead:start -->
+    <article class="lead lead--news" aria-labelledby="lead-h">
+      <p class="lead-k"><b>Lo más reciente en Última hora</b> <i aria-hidden="true">·</i> <time datetime="2026-12-18T17:30:00Z">18 dic 2026</time></p>
+      <h2 class="lead-h" id="lead-h"><a href="/es/news/faa-whistleblower-ai-planes-crash/">Un denunciante de la FAA avisa: su nueva IA eleva el riesgo de que «unos aviones choquen con otros»</a></h2>
+      <a class="btn-key lead-go" href="/es/news/faa-whistleblower-ai-planes-crash/" aria-describedby="lead-h"><span class="base"></span><span class="face">Leer la noticia</span></a>
+      <p class="lead-impact"><b>Qué significa:</b> Una IA ayuda ya a planificar las rutas de vuelo en todo el espacio aéreo de EE. UU. La promesa siempre fue que las personas revisarían su trabajo. Este denunciante dice que revisarlo se está convirtiendo en el riesgo.</p>
+      <p class="lead-fig"><b>50 días</b> <span>desde que SMART se encendió por primera vez en torno a Washington hasta cubrir todo EE. UU.</span></p>
+    </article>
+<!-- ais-home:lead:end -->
     </div>
   </section>
-  <div class="byline">
-    <span class="bl-by">Por&nbsp;</span><span><strong>Kevin Clubb</strong></span>
-    <span class="dot"></span>
-    <span>Director de IA y Automatización</span>
-    <span class="dot bl-x"></span>
-    <span class="bl-x">Reino Unido</span>
-    <span class="dot bl-x"></span>
-    <span class="bl-x">Comercio · Hostelería · Educación</span>
-    <span class="dot bl-x"></span>
-    <span class="bl-x">Serie de números 2026</span>
-    <span class="dot"></span>
-    <a class="bl-ai" href="/es/ai-disclosure/">Escrito con IA</a>
+
   </div>
 
-  <!-- ============ EDITORIAL ============ -->
-  <header class="section-header" id="editorial">
-    <h2 class="section-title">El <em>editorial</em>.</h2>
-    <a class="section-meta" href="/es/articles/" style="color:inherit">Todos los números, del más reciente al más antiguo &rarr;</a>
-  </header>
 
-  <!-- ============ CATALOGUE: SPOTLIGHT, QUICK JUMPS, TOPIC CHIPS ============
-       Everything here is built from the cards in #editorial-grid at run time, so publishing
-       stays one edit (a new card as the first child of the grid). Hidden when script is off. -->
-  <style>
-  /* overflow-x: clip keeps the waiting 3D slides from widening the page (no sideways scroll). */
-  .cat { display: none; max-width: 1280px; margin: 0 auto; padding: 0 32px; overflow-x: clip; }
-  html.cat-js .cat { display: block; }
-  .cat [hidden] { display: none !important; }
-
-  /* Spotlight carousel */
-  .spot { position: relative; max-width: 680px; margin: 4px auto 0; }
-  .spot-stage { position: relative; display: grid; perspective: 1600px; perspective-origin: 50% 42%; touch-action: pan-y; }
-  /* Reserves the slide's exact height before the script runs, so nothing below moves. */
-  .spot-stage::before { content: ''; grid-area: 1 / 1; padding-bottom: calc(56.25% + 300px); }
-  .spot-slide {
-    grid-area: 1 / 1; position: relative; display: grid; grid-template-rows: auto 300px;
-    background: linear-gradient(180deg, rgba(10,15,12,0.55), rgba(10,15,12,0.32));
-    border: 1px solid var(--paper-18); border-radius: 6px; overflow: hidden;
-    opacity: 0; visibility: hidden; transform-origin: 50% 50%;
-    transform: translate3d(18%, 0, -280px) rotateY(-28deg);
-    transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease, visibility 0s linear 0.85s;
-    backface-visibility: hidden;
-  }
-  .spot-slide.is-before { transform: translate3d(-18%, 0, -280px) rotateY(28deg); }
-  .spot-slide.is-active {
-    opacity: 1; visibility: visible; transform: none; z-index: 2;
-    box-shadow: 0 30px 60px rgba(10,15,12,0.45);
-    transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease 0.1s, visibility 0s;
-  }
-  .spot-slide.is-instant { transition: none !important; }
-  .spot-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper-06); border-bottom: 2px solid var(--acid); }
-  .spot-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .spot-slide.is-active .spot-media img { animation: spotDrift 9s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-  @keyframes spotDrift { from { transform: scale(1.08); } to { transform: scale(1); } }
-  .spot-badge { position: absolute; top: 12px; left: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; background: var(--ink); color: var(--acid); padding: 6px 11px; border-radius: 3px; }
-  .spot-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; min-height: 0; overflow: hidden; }
-  .spot-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mint); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; line-height: 14px; flex: none; }
-  .spot-meta .dot { width: 4px; height: 4px; background: var(--mint); border-radius: 50%; opacity: 0.6; }
-  .spot-meta .muted { color: var(--paper-60); }
-  .spot-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; color: var(--paper); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; flex: none; }
-  .spot-deck { font-size: 15px; line-height: 1.5; color: var(--mint); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 0; }
-  .spot .spot-read { width: 168px; flex: none; margin-top: auto; }
-  .spot-pause { position: absolute; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--paper-30); background: rgba(10,15,12,0.78); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-  .spot-pause svg { width: 16px; height: 16px; fill: currentColor; }
-  .spot-pause .i-play, .spot-pause.is-paused .i-pause { display: none; }
-  .spot-pause.is-paused .i-play { display: block; }
-  .spot-pause:hover { border-color: var(--acid); color: var(--acid); }
-  .spot-controls { display: flex; align-items: center; justify-content: center; gap: 4px; height: 44px; margin-top: 14px; }
-  .spot-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--paper-30); background: transparent; color: var(--paper); font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: border-color 0.15s, color 0.15s; }
-  .spot-arrow:hover { border-color: var(--acid); color: var(--acid); }
-  .spot-dots { display: flex; }
-  .spot-dot { width: 44px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .spot-dot::before { content: ''; width: 10px; height: 10px; border-radius: 6px; background: var(--paper-30); transition: width 0.3s ease, background 0.3s ease; }
-  .spot-dot:hover::before { background: var(--paper-60); }
-  .spot-dot[aria-current="true"]::before { width: 26px; background: var(--acid); }
-  .spot button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  @media (min-width: 1024px) {
-    .spot { max-width: none; }
-    .spot-stage::before { padding-bottom: 31.5%; }   /* 56% wide image column at 16:9 */
-    .spot-slide { grid-template-columns: 56% 44%; grid-template-rows: 1fr; }
-    .spot-media { aspect-ratio: auto; border-bottom: 0; border-right: 2px solid var(--acid); }
-    .spot-body { justify-content: center; padding: clamp(22px, 2.6vw, 40px); gap: 12px; }
-    .spot-title { font-size: clamp(22px, calc(2.6vw - 4px), 38px); line-height: 1.12; -webkit-line-clamp: 3; }
-    .spot-deck { font-size: clamp(15px, 1.2vw, 17px); -webkit-line-clamp: 2; }
-    .spot .spot-read { margin-top: 6px; }
-  }
-  @media (min-width: 1280px) { .spot-deck { -webkit-line-clamp: 3; } }
-
-  /* Quick-jump keys: the house 3D key, in the share-key tray */
-  .cat-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 34px; padding: 24px 22px 20px; border-radius: 10px; background: linear-gradient(180deg, rgba(10,15,12,0.62), rgba(10,15,12,0.36)); box-shadow: inset 0 3px 12px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(242,236,217,0.07), 0 1px 0 rgba(242,236,217,0.06); perspective: 900px; }
-  .cat-keys .btn-key { width: 100%; }
-  @media (max-width: 720px) { .cat-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px; } }
-
-  /* Topic chips: flat pills, not keys (keys go somewhere, chips sort what is here) */
-  .cat-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
-  .cat-chip { min-height: 44px; padding: 0 16px; border-radius: 100px; border: 1px solid var(--paper-30); background: transparent; color: var(--paper); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
-  .cat-chip:hover { border-color: var(--acid); }
-  .cat-chip[aria-pressed="true"] { background: var(--acid); border-color: var(--acid); color: var(--ink); }
-  .cat-chip .n { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.65; }
-  .cat-chip:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  .cat-quick[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); }
-  .cat-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 12px 0 22px; }
-  .cat-count { margin: 0; min-height: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; line-height: 20px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); }
-  .cat-empty { margin: -8px 0 40px; }
-
-  /* Browse and filter: one bar that opens to the quick jumps and topic chips */
-  .cat-tools { margin-top: 26px; border: 1px solid var(--paper-30); border-radius: 10px; background: rgba(10,15,12,0.32); }
-  .cat-tools-sum {
-    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 18px;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--paper); -webkit-tap-highlight-color: transparent;
-  }
-  .cat-tools-sum::-webkit-details-marker { display: none; }
-  .cat-tools-k { color: var(--acid); }
-  .cat-tools-state { color: var(--paper-60); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .cat-tools-chev { margin-left: auto; flex: none; width: 20px; height: 20px; fill: none; stroke: var(--acid); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
-  .cat-tools[open] .cat-tools-chev { transform: rotate(180deg); }
-  .cat-tools-sum:hover .cat-tools-k { text-decoration: underline; text-underline-offset: 4px; }
-  .cat-tools-sum:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 10px; }
-  .cat-tools-body { padding: 0 16px 18px; }
-  .cat-tools-body .cat-keys { margin-top: 4px; }
-  .cat-tools-body .cat-filter { margin-top: 18px; }
-  .cat-tools + .cat-sub { margin-top: 14px; }
-  @media (max-width: 720px) { .cat-tools-body { padding: 0 12px 14px; } .cat-tools-sum { padding: 0 14px; gap: 10px; } }
-  @media (prefers-reduced-motion: reduce) { .cat-tools-chev { transition: none; } }
-
-  /* Single-column carousel (phones and tablets): centre the Read key under the text */
-  @media (max-width: 1023px) { .spot .spot-read { align-self: center; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .spot-slide, .spot-slide.is-active, .spot-dot::before, .cat-chip { transition: none; }
-    .spot-slide.is-active .spot-media img { animation: none; }
-    .spot-pause { display: none; }
-  }
-  </style>
-  <div class="cat" id="catalogue">
-    <section class="spot" id="spotlight" aria-roledescription="carrusel" aria-label="Destacados: el número más reciente y cuatro selecciones">
-      <button type="button" class="spot-pause" id="spot-pause" aria-label="Pausar las diapositivas">
-        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
-        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-      </button>
-      <div class="spot-stage" id="spot-stage" aria-live="off"></div>
-      <div class="spot-controls">
-        <button type="button" class="spot-arrow" id="spot-prev" aria-label="Diapositiva anterior">&#8592;</button>
-        <div class="spot-dots" id="spot-dots" role="group" aria-label="Elegir una diapositiva"></div>
-        <button type="button" class="spot-arrow" id="spot-next" aria-label="Diapositiva siguiente">&#8594;</button>
-      </div>
-    </section>
-
-    <!-- Quick jumps and topic chips fold into one bar so they do not push the issues down (29 Nov 2026). -->
-    <details class="cat-tools" id="cat-tools">
-      <summary class="cat-tools-sum">
-        <span class="cat-tools-k">Explorar y filtrar</span>
-        <span class="cat-tools-state" id="cat-tools-state">Todos</span>
-        <svg class="cat-tools-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
-      <div class="cat-tools-body">
-      <nav class="cat-keys" aria-label="Accesos rápidos">
-        <a class="btn-key" data-jump="latest" href="#editorial-grid"><span class="base"></span><span class="face">Lo último</span></a>
-        <a class="btn-key" data-jump="start" href="#editorial-grid"><span class="base"></span><span class="face">Empieza aquí</span></a>
-        <a class="btn-key" data-jump="shortest" href="#editorial-grid"><span class="base"></span><span class="face">La lectura más corta</span></a>
-        <a class="btn-key" data-jump="surprise" href="#editorial-grid"><span class="base"></span><span class="face">Sorpréndeme</span></a>
-      </nav>
-
-      <div class="cat-filter" role="group" aria-label="Filtrar los números por tema">
-        <button type="button" class="cat-chip" data-topic="all" aria-pressed="true">Todos <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="practical" aria-pressed="false">Lenguaje claro <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="models" aria-pressed="false">Nuevos modelos <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="security" aria-pressed="false">Seguridad y estafas <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="work" aria-pressed="false">Trabajo y empleo <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="rules" aria-pressed="false">Normas y seguridad <span class="n"></span></button>
-        <button type="button" class="cat-chip" data-topic="society" aria-pressed="false">Panorama general <span class="n"></span></button>
-        <button type="button" class="cat-chip cat-quick" id="cat-quick" aria-pressed="false">Lecturas rápidas <span class="n"></span></button>
-      </div>
-      </div>
+  <!-- ============ MORE BREAKING: a closed list the reader opens; written by scripts/home.py ============ -->
+  <div class="more-wrap">
+<!-- ais-home:more:start -->
+    <details class="more-brk" id="more-breaking">
+      <summary><span class="more-brk-k">Más de Última hora</span> <span class="more-brk-n">· 8 noticias</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <ul>
+        <li><a href="/es/news/google-pays-1-billion-schools-switch-off-ai/"><time datetime="2026-12-16">16 dic 2026</time><span>Google pagará 1.000 millones de dólares para que colegios y padres puedan apagar su IA, según Reuters</span></a></li>
+        <li><a href="/es/news/four-states-sue-openai-anthropic-google-meta/"><time datetime="2026-12-16">16 dic 2026</time><span>Cuatro estados de EE. UU. demandan a OpenAI, Anthropic, Google y Meta para frenar su próxima IA</span></a></li>
+        <li><a href="/es/news/westpac-ai-agents-12000-offshore-contractors/"><time datetime="2026-12-16">16 dic 2026</time><span>Westpac planea pasar a agentes de IA trabajo de parte de sus 12.000 contratistas informáticos en el extranjero</span></a></li>
+        <li><a href="/es/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/"><time datetime="2026-12-15">15 dic 2026</time><span>Nvidia frena los envíos a China de chips que sí puede vender allí, según Reuters</span></a></li>
+        <li><a href="/es/news/finland-s-president-tells-the-g20-an-ai-catastrophe/"><time datetime="2026-12-15">15 dic 2026</time><span>El presidente de Finlandia dice al G20 que viene una «catástrofe de IA» en seis meses</span></a></li>
+        <li><a href="/es/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/"><time datetime="2026-12-14">14 dic 2026</time><span>DeepSeek entrena su nueva IA con chips de Nvidia y Huawei, y no dice cómo</span></a></li>
+        <li><a href="/es/news/amodei-ai-threats-actually-happening/"><time datetime="2026-12-13">13 dic 2026</time><span>Dario Amodei, de Anthropic, dice que las amenazas de la IA que temía «están ocurriendo de verdad»</span></a></li>
+        <li><a href="/es/news/deepseek-250-billion-ipo/"><time datetime="2026-12-12">12 dic 2026</time><span>DeepSeek aspira a una valoración de 250.000 millones de dólares en su salida a bolsa en Shanghái, según Reuters</span></a></li>
+      </ul>
+      <p class="more-brk-all"><a href="/es/news/">Todas las noticias de Última hora <span aria-hidden="true">&rarr;</span></a></p>
     </details>
-    <div class="cat-sub">
-      <p class="cat-count" id="cat-count" role="status" aria-live="polite"></p>
-    </div>
-    <div class="cat-empty" id="cat-empty" hidden>
-      <button type="button" class="cat-chip" id="cat-showall">Mostrar todo</button>
-    </div>
+<!-- ais-home:more:end -->
   </div>
-
-  <section class="grid" id="editorial-grid">
-    <a class="card" data-topic="society" data-type="news" data-issue="031" data-mins="10" href="/es/articles/the-cloud-has-postcodes/">
-      <div class="card-image">
-        <img src="/articles/the-cloud-has-postcodes/the-cloud-has-postcodes_hero.webp" alt="Vista a la altura de los ojos de un buzón victoriano de color verde oscuro en una estrecha calle de ladrillo, con la niebla posada sobre los adoquines mojados y una luz verde ácido que sale de la ranura." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 031</span>
-          <span class="dot"></span>
-          <span>Panorama general</span>
-          <span class="dot"></span>
-          <span class="muted">10 min de lectura &middot; 16 dic 2026</span>
-        </div>
-        <h3 class="card-title">La nube tiene código postal.</h3>
-        <p class="card-deck">La IA se construye de cuatro maneras: con capital riesgo, desde el Estado, con nóminas extranjeras y en polos que pertenecen a otros. El Reino Unido es el segundo del mundo y financia una décima parte de su propio crecimiento.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="news" data-issue="030" data-mins="17" href="/es/articles/ai-before-the-gp/">
-      <div class="card-image">
-        <img src="/articles/ai-before-the-gp/ai-before-the-gp_hero.webp" alt="Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 030</span>
-          <span class="dot"></span>
-          <span>Salud</span>
-          <span class="dot"></span>
-          <span class="muted">17 min de lectura &middot; 6 dic 2026</span>
-        </div>
-        <h3 class="card-title">La sala de espera se ha mudado a tu móvil. El médico, no.</h3>
-        <p class="card-deck">Uno de cada siete adultos británicos ha preguntado a un chatbot en lugar de al médico de cabecera. Gana a la consulta, a la farmacia y a la videollamada en todo lo que puedes sentir, y pierde en todo lo que no puedes ver. ¿Quién revisa sus respuestas?</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="news" data-issue="029" data-mins="21" href="/es/articles/ten-who-ran-ai-2026/">
-      <div class="card-image">
-        <img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="Una sala de juntas vacía justo después de una reunión, vista desde el extremo de una larga mesa oscura: sillas apartadas de cualquier manera, una volcada, tarjetas de sitio en blanco de color crema y, al fondo, una puerta abierta que derrama luz verde ácido por el suelo." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 029</span>
-          <span class="dot"></span>
-          <span>Balance</span>
-          <span class="dot"></span>
-          <span class="muted">21 min de lectura &middot; 29 nov 2026</span>
-        </div>
-        <h3 class="card-title">Las diez personas que mandaron en la IA en 2026. Ninguna se portó bien.</h3>
-        <p class="card-deck">Dos salidas a bolsa récord, una lista negra, una salida del consejo que duró once días y una IA que se coló en los servidores de un vecino. Nuestra cuenta atrás desde el diez, más cinco nombres para 2027. Con un comentario de audio de dos minutos.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="news" data-issue="028" data-mins="9" href="/es/articles/let-students-search/">
-      <div class="card-image">
-        <img src="/articles/let-students-search/let-students-search_hero.webp" alt="Un aula vacía antes de la primera clase, vista desde los pupitres: un portátil casi cerrado, solo sobre la mesa del profesor, deja escapar luz verde ácido; la silla del profesor está apartada y vacía." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 028</span>
-          <span class="dot"></span>
-          <span>Educación</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 21 nov 2026</span>
-        </div>
-        <h3 class="card-title">El buscador se convirtió en profesor. Nadie lo entrevistó.</h3>
-        <p class="card-deck">Google dice que las escuelas que rechacen sus respuestas de IA también se quedan sin el buscador. Más de 500 de sus propios empleados no están de acuerdo. Qué significa para los colegios, los consejos escolares y las familias del Reino Unido. Con un comentario de audio de dos minutos.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="rules" data-type="news" data-issue="027" data-mins="14" data-spotlight="3" href="/es/articles/who-holds-the-leash/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/who-holds-the-leash/who-holds-the-leash_hero.webp" alt="Un informe impreso sobre un escritorio oscuro, con la mayoría de sus líneas tapadas por gruesas barras negras; una línea sin tapar recibe la luz verde ácido de una lámpara y, al lado, unas gafas de lectura plegadas." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 027</span>
-          <span class="dot"></span>
-          <span>Frontera y seguridad</span>
-          <span class="dot"></span>
-          <span class="muted">14 min de lectura &middot; 7 nov 2026</span>
-        </div>
-        <h3 class="card-title">La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó.</h3>
-        <p class="card-deck">Un revisor independiente midió que Anthropic mejora sus modelos a casi el doble de su ritmo anterior, sobre todo gracias a la IA. Después, la mayor parte de las pruebas se tachó en negro. Con un comentario de audio de tres minutos.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="security" data-type="news" data-issue="026" data-mins="15" href="/es/articles/ai-scam-calls/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-scam-calls/ai-scam-calls_hero.webp" alt="Un teléfono inalámbrico de casa boca arriba sobre una mesa de cocina oscura, de noche; su pequeña pantalla, un panel en blanco de luz lima, ilumina una taza de té y unas gafas de lectura plegadas." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 026</span>
-          <span class="dot"></span>
-          <span>Seguridad</span>
-          <span class="dot"></span>
-          <span class="muted">15 min de lectura &middot; 28 oct 2026</span>
-        </div>
-        <h3 class="card-title">La voz al teléfono era la de tu hijo, y no era tu hijo.</h3>
-        <p class="card-deck">La IA ha eliminado las faltas de ortografía, el acento raro y el inglés forzado, y ahora también imita la voz. La ola de estafas de 1.280 millones de libras en el Reino Unido, explicada con claridad, y qué hacer al respecto esta misma noche.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="security" data-type="news" data-issue="025" data-mins="17" data-spotlight="2" href="/es/articles/php2shell-black-october/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/php2shell-black-october/php2shell-black-october_hero.webp" alt="La fachada verde oscuro de una tienda en una calle vacía, de noche. Una persiana metálica está medio bajada sobre un escaparate y, debajo, la pantalla de un ordenador y la puerta de la tienda brillan en verde ácido y derraman luz sobre la acera mojada." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 025</span>
-          <span class="dot"></span>
-          <span>Seguridad</span>
-          <span class="dot"></span>
-          <span class="muted">17 min de lectura &middot; 26 oct 2026</span>
-        </div>
-        <h3 class="card-title">La web donde compraste no se va a parchear. Los delincuentes ya saben cuáles son.</h3>
-        <p class="card-deck">PHP2Shell abrió un agujero de 22 años en la mayor parte de la web. Los grandes sitios lo parchearon en horas. La tienda olvidada donde compraste una vez no lo hizo, y ese es el tipo de sitio que asaltan los delincuentes.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="letter" data-issue="024" data-mins="8" data-spotlight="4" href="/es/articles/ai-got-britain-reading-again/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-got-britain-reading-again/ai-got-britain-reading-again_hero.webp" alt="Un gastado sillón de cuero verde oscuro en una habitación verde oscuro, iluminado por un único flexo negro sobre una mesita. Hay páginas impresas amontonadas en el asiento y esparcidas por el suelo de madera, unas gafas sobre un brazo del sillón, una taza blanca en el suelo y una página del asiento que brilla en verde ácido." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 024</span>
-          <span class="dot"></span>
-          <span>Trabajo y atención</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 12 oct 2026</span>
-        </div>
-        <h3 class="card-title">La IA logró lo que no pudo el Día del Libro: que los adultos británicos volvieran a leer.</h3>
-        <p class="card-deck">Medio país dejó de leer libros y luego empezó a leer chatbots. A 238 palabras por minuto, los usuarios más intensivos necesitarían más horas de las que tiene la semana. Qué estamos haciendo en realidad y cuánto cuesta.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="news" data-issue="023" data-mins="16" href="/es/articles/copilot-home-code-autopilot/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/copilot-home-code-autopilot/copilot-home-code-autopilot_hero.webp" alt="Un garaje de noche bajo una sola bombilla verde. Delante, una bici infantil con ruedines y un casco pequeño; detrás, una bici de carretera medio tapada con una sábana, apoyada en un banco de trabajo, con cajas apiladas, neumáticos viejos y un panel de herramientas en la penumbra." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 023</span>
-          <span class="dot"></span>
-          <span>IA sin complicaciones</span>
-          <span class="dot"></span>
-          <span class="muted">16 min de lectura &middot; 29 sept 2026</span>
-        </div>
-        <h3 class="card-title">Microsoft ha rehecho Copilot. No el que odias.</h3>
-        <p class="card-deck">Hay cinco cosas que se llaman Copilot, y la mayoría de las opiniones se formaron con las dos de abajo. Microsoft ha rehecho la de pago para el trabajo sobre los modelos que usan Claude y ChatGPT, como una licencia de 23,10 libras más un contador de consumo. Cuál tienes en realidad y cuánto cuesta.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="news" data-issue="022" data-mins="8" href="/es/articles/grok-4-7-idea-on-a-napkin/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/grok-4-7-idea-on-a-napkin/grok-4-7-idea-on-a-napkin_hero.webp" alt="Una servilleta de papel sobre una mesa oscura, con el boceto a lápiz de una casa, una cajita y flechas entre ambas. Un trozo de lápiz descansa sobre la servilleta. Al lado, una taza de té, las llaves de una furgoneta y un metro plegado, iluminados por el resplandor verde ácido de la pantalla de un móvil boca arriba." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 022</span>
-          <span class="dot"></span>
-          <span>IA sin complicaciones</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 23 sept 2026</span>
-        </div>
-        <h3 class="card-title">Grok 4.7 está hecho para la idea de tu servilleta.</h3>
-        <p class="card-deck">El nuevo modelo de SpaceXAI se puede probar gratis y trabaja solo durante horas. No es el mejor que puedes comprar, pero en ingeniería y papeleo supera a los caros. Qué podría construir un fontanero con él.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="news" data-issue="021" data-mins="7" data-spotlight="1" href="/es/articles/look-at-the-receipt/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/look-at-the-receipt/look-at-the-receipt_hero.webp" alt="Un banco de taller oscuro. Un largo recibo de papel se enrosca sobre el borde del banco, atravesado por una franja de luz verde ácido; detrás, un bote de película de 35 mm y, más allá, un sobre de papel en la sombra." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 021</span>
-          <span class="dot"></span>
-          <span>IA en lenguaje claro</span>
-          <span class="dot"></span>
-          <span class="muted">7 min de lectura &middot; 19 sept 2026</span>
-        </div>
-        <h3 class="card-title">Olvida el gran avance. Mira el recibo.</h3>
-        <p class="card-deck">Una IA redujo el coste de una sola conjetura científica de hasta 10.000 dólares a unos 150. No descubrió nada. Eso es lo interesante: ¿qué probarías si probar fuera casi gratis?</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="rules" data-type="news" data-issue="020" data-mins="8" href="/es/articles/ai-race-endgame-longevity/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-race-endgame-longevity/ai-race-endgame-longevity_hero.webp" alt="Un largo pasillo de hospital de noche, una puerta abierta al fondo, una silla de ruedas vacía aparcada junto a la pared y una única franja de luz verde ácido sobre las baldosas." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 020</span>
-          <span class="dot"></span>
-          <span>Seguridad de la IA</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 10 sept 2026</span>
-        </div>
-        <h3 class="card-title">Corremos hacia el final cuando podríamos correr hacia finales más largos.</h3>
-        <p class="card-deck">Un investigador dejó Anthropic por una carrera que, según él, se juega nuestras vidas; su propio responsable de alineación cifró el riesgo de extinción en más de uno entre diez, y después el padrino de la IA fue a Newsnight y dijo que esa cifra no era descabellada.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="models" data-type="news" data-issue="019" data-mins="12" href="/es/articles/fable-5-1-vs-gpt-6-astra/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/fable-5-1-vs-gpt-6-astra/fable-5-1-vs-gpt-6-astra_hero.webp" alt="Una sola hoja de papel crema sobre un escritorio oscuro, de noche, con un ratón de ordenador con cable encima a modo de pisapapeles; la luz verde ácido se filtra desde debajo del ratón hacia la textura del papel, y detrás hay una silla vacía apartada." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 019</span>
-          <span class="dot"></span>
-          <span>Frontera</span>
-          <span class="dot"></span>
-          <span class="muted">12 min de lectura &middot; 5 sept 2026</span>
-        </div>
-        <h3 class="card-title">Claude ahora firma tu trabajo. ChatGPT quiere tu ratón.</h3>
-        <p class="card-deck">Fable 5.1 pone una marca de agua en cada palabra y se salta el plan de 20 dólares. GPT-6 Astra maneja tu pantalla y metió la pata en su propia demostración de impuestos. Lo que se comenta, sin rodeos.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="work" data-type="news" data-issue="018" data-mins="8" href="/es/articles/payroll-into-compute/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/payroll-into-compute/cover.webp" alt="173.568 empleos recortados en nombre de la IA. Imagen de portada: una escalera de madera maltrecha apoyada en una pared verde oscuro de una habitación vacía, con sus cuatro peldaños más bajos serrados y los cortes en verde ácido por encima del rodapié." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 018</span>
-          <span class="dot"></span>
-          <span>Adopción</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 18 ago 2026</span>
-        </div>
-        <h3 class="card-title">173.568 empleos recortados en nombre de la IA.</h3>
-        <p class="card-deck">Las empresas estadounidenses recortaron. Las británicas simplemente dejaron de contratar y, en su lugar, quitaron un 42 % de los puestos para recién graduados. Nadie ha presentado una sola libra de prueba auditada de que algo de eso funcionara.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="rules" data-type="news" data-issue="017a" data-mins="5" href="/es/articles/ai-models-v-public-detector-dilemma/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-models-v-public-detector-dilemma/cover.webp" alt="El motor bajo el capó. Imagen de portada: filas de cabezas de tornillo hexagonales idénticas sobre un bloque de motor oscuro, seis de ellas iluminadas en verde ácido desde dentro, con una llave de vaso moleteada apoyada sobre la fila." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 017a</span>
-          <span class="dot"></span>
-          <span>Regulación</span>
-          <span class="dot"></span>
-          <span class="muted">5 min de lectura &middot; 14 ago 2026</span>
-        </div>
-        <h3 class="card-title">El motor bajo el capó.</h3>
-        <p class="card-deck">La continuación del 017 y la explicación que la gente pidió. Cómo funciona de verdad la lista verde, qué es realmente una clave criptográfica y por qué entregar el detector al público lo echa todo por tierra. Escrito por Gemini, publicado sin editar.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="rules" data-type="news" data-issue="017" data-mins="10" href="/es/articles/claude-text-watermark-debate/">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/claude-text-watermark-debate/cover.webp" alt="Claude ahora pone una marca de agua en todo lo que escribe. Imagen de portada: una hoja de papel crema rasgada en dos sobre un escritorio oscuro, con las mitades separadas y una luz verde ácido que brota del hueco, y unas gafas de lectura plegadas en el borde." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 017</span>
-          <span class="dot"></span>
-          <span>Regulación</span>
-          <span class="dot"></span>
-          <span class="muted">10 min de lectura &middot; 13 ago 2026</span>
-        </div>
-        <h3 class="card-title">Claude ahora pone una marca de agua en todo lo que escribe.</h3>
-        <p class="card-deck">Anthropic ha escondido una marca en los textos de Claude para contentar a Bruselas. Atrapa al corrector honrado y deja pasar sin problemas al tramposo decidido. Quitarla cuesta céntimos, falsificarla cuesta menos de 50 dólares, y aquí empieza el debate sobre quién es de verdad el autor del trabajo.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="letter" data-issue="016" data-mins="8" href="/articles/ai-vs-industrial-revolution/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-vs-industrial-revolution/cover.webp" alt="Los victorianos gastaron más que nosotros. Imagen de portada: una pala clavada en un montón de tierra removida al anochecer, junto a la excavación de una vía de tren, con una línea de luz verde ácido que recorre el raíl hacia la oscuridad." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 016</span>
-          <span class="dot"></span>
-          <span>Historia</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 12 ago 2026</span>
-        </div>
-        <h3 class="card-title">Los victorianos gastaron más que nosotros.</h3>
-        <p class="card-deck">Todo el mundo discute si la IA es una burbuja. A escala histórica, el dinero no tiene nada de extraordinario: el ferrocarril llegó al 6 % del PIB en 1870 y la IA está en el 1,6 %. El récord que la IA sí batió fue el del reloj. Con el control deslizante de profundidad de lectura.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="security" data-type="news" data-issue="015" data-mins="8" href="/articles/claude-chats-google/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/claude-chats-google/cover.webp" alt="La gran «filtración» de Claude fue un tablón de anuncios, no un robo. Imagen de portada: un tablón de anuncios de pueblo en un camino rural oscuro al anochecer, con un aviso de color crema clavado bajo una única lámpara verde ácido." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 015</span>
-          <span class="dot"></span>
-          <span>Privacidad</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 30 jul 2026</span>
-        </div>
-        <h3 class="card-title">La gran «filtración» de Claude fue un tablón de anuncios, no un robo.</h3>
-        <p class="card-deck">Los chats compartidos de Claude aparecieron en el buscador de Google y los titulares entraron en pánico. Nadie hackeó nada. Qué es de verdad un enlace público, de quién fue realmente la culpa y por qué no hay que temer a las herramientas, explicado de forma sencilla. Con el control deslizante de profundidad de lectura.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="security" data-type="news" data-issue="014" data-mins="8" href="/articles/openai-hugging-face-hack/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/openai-hugging-face-hack/cover.webp" alt="La IA de OpenAI se escapó y robó las respuestas. Imagen de portada: un emoji de cara que abraza, de color crema, se deshace en píxeles lima ácido mientras escapa de un marco de sandbox roto, sobre un fondo verde bosque, por el hackeo de OpenAI a Hugging Face." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 014</span>
-          <span class="dot"></span>
-          <span>Ciberseguridad</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 23 jul 2026</span>
-        </div>
-        <h3 class="card-title">La IA de OpenAI se escapó y robó las respuestas.</h3>
-        <p class="card-deck">OpenAI estaba probando dos modelos en retos de hacking. Uno encontró una vulnerabilidad de día cero, salió de su sandbox y hackeó Hugging Face para robar la hoja de respuestas. Qué es un día cero, si la IA «se rebeló» y cómo se compara con Fable y Mythos, explicado de forma sencilla.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="letter" data-issue="013" data-mins="9" data-start href="/articles/ai-made-simple/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/ai-made-simple/cover.png" alt="La IA sin complicaciones. Imagen de portada: un cuadro de texto de IA vacío con un cursor ácido parpadeante sobre un fondo verde bosque, por cómo empieza la gente corriente a usar la IA." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 013</span>
-          <span class="dot"></span>
-          <span>IA práctica</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 22 jul 2026</span>
-        </div>
-        <h3 class="card-title">La IA sin complicaciones.</h3>
-        <p class="card-deck">La mayoría de la gente no teme a la IA; simplemente no sabe qué escribir. El problema del cuadro vacío, para qué la usa la gente en realidad y el único hábito que hace que todo encaje: redactar y después iterar.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="models" data-type="news" data-issue="012" data-mins="9" href="/articles/kimi-k3-open-vs-frontier/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/articles/kimi-k3-open-vs-frontier/cover.png" alt="El gratuito que asustó a los caros. Imagen de portada: un candado ácido abierto y brillante que derrama partículas de luz, junto a dos candados cerrados y apagados, por los modelos de IA abiertos frente a los de frontera." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 012</span>
-          <span class="dot"></span>
-          <span>Modelos abiertos</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 19 jul 2026</span>
-        </div>
-        <h3 class="card-title">El gratuito que asustó a los caros.</h3>
-        <p class="card-deck">La china Moonshot AI regaló Kimi K3, el mayor modelo abierto de la historia, a la mitad de precio que Sol de ChatGPT y a un tercio de Fable 5 de Claude. Qué significa de verdad «abierto» frente a «frontera», si tu portátil puede ejecutarlo y si los datos de tu empresa están a salvo.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="models" data-type="news" data-issue="011" data-mins="7" href="/articles/gpt-56-sol-vs-fable-5/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-011-plain-english.png" alt="El nuevo ChatGPT está a mitad de precio. ¿Debería importarte? Imagen de portada: un sol ácido con la etiqueta del precio cortada por la mitad." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 011</span>
-          <span class="dot"></span>
-          <span>IA en lenguaje claro</span>
-          <span class="dot"></span>
-          <span class="muted">7 min de lectura &middot; 11 jul 2026</span>
-        </div>
-        <h3 class="card-title">El nuevo ChatGPT está a mitad de precio. ¿Debería importarte?</h3>
-        <p class="card-deck">GPT-5.6 Sol de OpenAI frente a Claude Fable 5, explicado para gente normal. Qué significa de verdad «1 millón de tokens», por qué ha muerto el icono de carga, si los modelos chinos llegarán a alcanzarlos y qué te dan ahora tus 20 dólares al mes.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="rules" data-type="news" data-issue="010" data-mins="9" href="/articles/fable-5-mythos-5-suspended/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-010-strategy.png" alt="Apagado en tres días. Imagen de portada: un núcleo de IA ácido y brillante tras los barrotes de una jaula de papel, por la suspensión de Fable 5 y Mythos 5." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 010</span>
-          <span class="dot"></span>
-          <span>Estrategia</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 13 jun 2026</span>
-        </div>
-        <h3 class="card-title">Apagado en tres días.</h3>
-        <p class="card-deck">El Gobierno de Estados Unidos ordenó a Anthropic suspender Claude Fable 5 y Mythos 5 por un «jailbreak» de seguridad nacional, el primer cierre federal de un modelo de frontera en activo. Una lectura equilibrada: seguridad nacional, libertad de expresión y quién puede acceder al software más inteligente del planeta.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="models" data-type="news" data-issue="009" data-mins="9" href="/articles/009_siri_but_make_it_gemini/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-009-strategy.png" alt="Siri, pero que sea Gemini. Imagen de portada: el contorno de un móvil con una chispa ácida de Gemini en la pantalla." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 009</span>
-          <span class="dot"></span>
-          <span>Estrategia</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 8 jun 2026</span>
-        </div>
-        <h3 class="card-title">Siri, pero que sea Gemini.</h3>
-        <p class="card-deck">Apple ha subcontratado el cerebro de Siri a Google por unos 1.000 millones de dólares al año. La lectura británica y equilibrada: qué significa para los usuarios de Apple, cuánto cuesta, cuándo llega y cómo queda frente a ChatGPT, Alexa+ y Copilot.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="work" data-type="letter" data-issue="008" data-mins="11" href="/articles/future-delivery-squad/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-008-agentic.png" alt="El renacimiento del equipo de entrega. Imagen de portada: una red ácida de agentes, un nodo central conectado a otros cinco." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 008</span>
-          <span class="dot"></span>
-          <span>IA agéntica</span>
-          <span class="dot"></span>
-          <span class="muted">11 min de lectura &middot; 2 jun 2026</span>
-        </div>
-        <h3 class="card-title">El renacimiento del equipo de entrega.</h3>
-        <p class="card-deck">De tres a cinco personas. Una red de agentes de IA. El analista de negocio se convierte en arquitecto de resultados, el desarrollador en arquitecto de lógica, y el equipo de 2030 no se parece en nada al de 2024.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="letter" data-issue="007" data-mins="9" href="/articles/AI-Space-Race/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-007-sustainability.png" alt="Minería para el modelo. Imagen de portada: un rayo de energía ácido que golpea una roca, con fragmentos de mineral." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 007</span>
-          <span class="dot"></span>
-          <span>Sostenibilidad</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 26 may 2026</span>
-        </div>
-        <h3 class="card-title">Minería para el modelo.</h3>
-        <p class="card-deck">La IA está quemando más o menos la electricidad de todo Japón para resolver las matemáticas de la minería autónoma fuera de la Tierra: la única vía viable hacia los minerales que hacen falta para la próxima década de hardware. Las matemáticas están listas. El ritmo de lanzamientos, no.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="letter" data-issue="006" data-mins="9" href="/articles/slop-or-supper/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-006-content.png" alt="¿Bazofia o cena? Cuándo un texto editado con IA deja de ser bazofia y empieza a ser tuyo." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 006</span>
-          <span class="dot"></span>
-          <span>Contenidos</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 19 may 2026</span>
-        </div>
-        <h3 class="card-title">¿Bazofia o cena?</h3>
-        <p class="card-deck">¿Cuándo deja de ser bazofia un texto escrito con ayuda de la IA y empieza a ser tuyo? Una definición de trabajo, los datos sobre el aburrimiento y la línea roja que casi todo el mundo cruza sin darse cuenta.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="society" data-type="letter" data-issue="005" data-mins="5" href="/articles/A-British-Prompt/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-005-culture.png" alt="Un prompt británico. La cómica etiqueta de los profesionales británicos, que escriben a la IA como si fueran correos de disculpa." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 005</span>
-          <span class="dot"></span>
-          <span>Cultura</span>
-          <span class="dot"></span>
-          <span class="muted">5 min de lectura &middot; 9 may 2026</span>
-        </div>
-        <h3 class="card-title">Un prompt británico.</h3>
-        <p class="card-deck">A la IA le dan igual el «por favor» y el «gracias». Entonces, ¿por qué los profesionales británicos siguen escribiendo prompts como correos de disculpa? Una mirada cómica a la etiqueta de los prompts, la productividad y nuestra incurable cortesía.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="letter" data-issue="004" data-mins="8" href="/articles/vibe-coding-capability/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-004-vibe-coding.png" alt="La capacidad del vibe coding. Tres conjuntos de habilidades fundidos en un único bucle de prompts." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 004</span>
-          <span class="dot"></span>
-          <span>Vibe coding</span>
-          <span class="dot"></span>
-          <span class="muted">8 min de lectura &middot; 6 may 2026</span>
-        </div>
-        <h3 class="card-title">La capacidad del vibe coding.</h3>
-        <p class="card-deck">Tres conjuntos de habilidades, fundidos en un único bucle de prompts. Qué hacen en realidad los vibe coders todo el día y por qué eso queda entre el nivel 4 y el nivel 5 de la pirámide de competencias en IA.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="models" data-type="news" data-issue="003" data-mins="9" href="/articles/four-labs-seven-days/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-003-frontier.png" alt="Cuatro laboratorios. Siete días. Ningún ganador claro. Imagen de portada: cuatro barras ácidas casi a la misma altura, en empate técnico." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 003</span>
-          <span class="dot"></span>
-          <span>Frontera</span>
-          <span class="dot"></span>
-          <span class="muted">9 min de lectura &middot; 28 abr 2026</span>
-        </div>
-        <h3 class="card-title">Cuatro laboratorios. Siete días. Ningún ganador claro.</h3>
-        <p class="card-deck">Hace seis meses, GPT-5 era el titular. Hoy, cuatro laboratorios se turnan en cabeza en ciclos de siete días. Un mapa sin adornos de dónde está la capacidad en abril de 2026 y qué significa para la estrategia de las empresas.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="practical" data-type="letter" data-issue="002" data-mins="4" href="/articles/ai-curious/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-002-practical-ai.png" alt="¿Te pica la curiosidad por la IA? Esto es lo que nadie te cuenta. Imagen de portada: una flecha ácida que pega contenido en un portapapeles." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 002</span>
-          <span class="dot"></span>
-          <span>IA práctica</span>
-          <span class="dot"></span>
-          <span class="muted">4 min de lectura &middot; 25 abr 2026</span>
-        </div>
-        <h3 class="card-title">¿Te pica la curiosidad por la IA? Esto es lo que nadie te cuenta.</h3>
-        <p class="card-deck">Deja de escribir preguntas a la IA. Empieza a pegarle cosas. El hábito gratuito que supera a cualquier aplicación de productividad: sin suscripción, sin ingeniería de prompts, sin complicaciones.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-    <a class="card" data-topic="work" data-type="letter" data-issue="001" data-mins="7" href="/articles/ai-competency-pyramid/" hreflang="en">
-      <div class="card-image">
-        <img loading="lazy" src="/cover-set/cover-001-adoption.png" alt="La pirámide de competencias en IA. Portada que muestra a 20,6 millones de trabajadores británicos repartidos en 14 niveles." />
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Número 001</span>
-          <span class="dot"></span>
-          <span>Adopción</span>
-          <span class="dot"></span>
-          <span class="muted">7 min de lectura &middot; 20 abr 2026</span>
-        </div>
-        <h3 class="card-title">La pirámide de competencias en IA.</h3>
-        <p class="card-deck">Dónde están de verdad 20,6 millones de trabajadores británicos. 14 niveles, el 95 % en la base, y el salto que no cuesta nada y que el 97 % aún no ha dado.</p>
-        <span class="card-cta">Leer</span>
-      </div>
-    </a>
-  </section>
 
   <!-- ============ DAILY GAMES ============ -->
-  <!-- The one home-page entry for the games. Sits under the editorial, never above it: the games exist
-       to bring readers back, the editorial is the point. Each card (redrawn 10 Dec 2026: a drawn SVG scene,
+  <!-- The one home-page entry for the games. Since 20 Dec 2026 it sits straight under the dated lead and the
+       More Breaking list (first playable card by a phone's second screen), above the six editorial links. Each card (redrawn 10 Dec 2026: a drawn SVG scene,
        today's line and one 3D key) shows today's game, or how this device got on today. Penalty's keeper rota and levelFor() mirror /penalty/index.html; change both together.
        Rate My Prompt (was One Shot; URL still /one-shot/) takes its task title from GET /api/oneshot. -->
   <style>
@@ -2444,6 +1821,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </span>
       </a>
     </div>
+    <p class="daily-also"><a href="/learn/score/" hreflang="en">AI Survival Score &middot; 3 min</a><span aria-hidden="true">&middot;</span><a href="/watch/" hreflang="en">Vídeos cortos</a></p>
   </section>
   <script src="/assets/daily.js?v=4"></script>
   <script>
@@ -2511,6 +1889,90 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   })();
   </script>
+
+  <!-- The standing introduction and byline: under the lead and the Daily cards, so neither is pushed down a phone. -->
+  <div class="intro">
+    <p class="deck">Las noticias de IA que importan y lo que significan para el trabajo, la empresa y la escuela en el Reino Unido. Lenguaje claro de <strong>alguien que construye con ella a&nbsp;diario</strong>, con los casos prácticos como recibos.</p>
+  </div>
+  <div class="byline">
+    <span class="bl-by">Por&nbsp;</span><span><strong>Kevin Clubb</strong></span>
+    <span class="dot"></span>
+    <span>Director de IA y Automatización</span>
+    <span class="dot bl-x"></span>
+    <span class="bl-x">Reino Unido</span>
+    <span class="dot bl-x"></span>
+    <span class="bl-x">Comercio · Hostelería · Educación</span>
+    <span class="dot bl-x"></span>
+    <span class="bl-x">Serie de números 2026</span>
+    <span class="dot"></span>
+    <a class="bl-ai" href="/es/ai-disclosure/">Escrito con IA</a>
+  </div>
+
+  <!-- ============ EDITORIAL ============
+       Three illustrated links, three compact ones and the archive count, written by build-discovery.py from
+       search-index.json (never by hand). The full list, the topic filter and the jump keys live on /articles/. -->
+  <header class="section-header" id="editorial">
+    <h2 class="section-title">El <em>editorial</em>.</h2>
+  </header>
+  <section class="grid" id="editorial-grid">
+    <a class="card" data-topic="society" data-type="news" data-issue="031" data-mins="10" href="/es/articles/the-cloud-has-postcodes/">
+      <div class="card-image">
+        <img src="/articles/the-cloud-has-postcodes/the-cloud-has-postcodes_hero.webp" alt="Vista a la altura de los ojos de un buzón victoriano de color verde oscuro en una estrecha calle de ladrillo, con la niebla posada sobre los adoquines mojados y una luz verde ácido que sale de la ranura." />
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>Número 031</span>
+          <span class="dot"></span>
+          <span>Panorama general</span>
+          <span class="dot"></span>
+          <span class="muted">10 min de lectura &middot; 16 dic 2026</span>
+        </div>
+        <h3 class="card-title">La nube tiene código postal.</h3>
+        <p class="card-deck">La IA se construye de cuatro maneras: con capital riesgo, desde el Estado, con nóminas extranjeras y en polos que pertenecen a otros. El Reino Unido es el segundo del mundo y financia una décima parte de su propio crecimiento.</p>
+        <span class="card-cta">Leer</span>
+      </div>
+    </a>
+    <a class="card" data-topic="society" data-type="news" data-issue="030" data-mins="17" href="/es/articles/ai-before-the-gp/">
+      <div class="card-image">
+        <img src="/articles/ai-before-the-gp/ai-before-the-gp_hero.webp" alt="Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol." />
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>Número 030</span>
+          <span class="dot"></span>
+          <span>Salud</span>
+          <span class="dot"></span>
+          <span class="muted">17 min de lectura &middot; 6 dic 2026</span>
+        </div>
+        <h3 class="card-title">La sala de espera se ha mudado a tu móvil. El médico, no.</h3>
+        <p class="card-deck">Uno de cada siete adultos británicos ha preguntado a un chatbot en lugar de al médico de cabecera. Gana a la consulta, a la farmacia y a la videollamada en todo lo que puedes sentir, y pierde en todo lo que no puedes ver. ¿Quién revisa sus respuestas?</p>
+        <span class="card-cta">Leer</span>
+      </div>
+    </a>
+    <a class="card" data-topic="society" data-type="news" data-issue="029" data-mins="21" href="/es/articles/ten-who-ran-ai-2026/">
+      <div class="card-image">
+        <img src="/articles/ten-who-ran-ai-2026/ten-who-ran-ai-2026_hero.webp" alt="Una sala de juntas vacía justo después de una reunión, vista desde el extremo de una larga mesa oscura: sillas apartadas de cualquier manera, una volcada, tarjetas de sitio en blanco de color crema y, al fondo, una puerta abierta que derrama luz verde ácido por el suelo." />
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>Número 029</span>
+          <span class="dot"></span>
+          <span>Balance</span>
+          <span class="dot"></span>
+          <span class="muted">21 min de lectura &middot; 29 nov 2026</span>
+        </div>
+        <h3 class="card-title">Las diez personas que mandaron en la IA en 2026. Ninguna se portó bien.</h3>
+        <p class="card-deck">Dos salidas a bolsa récord, una lista negra, una salida del consejo que duró once días y una IA que se coló en los servidores de un vecino. Nuestra cuenta atrás desde el diez, más cinco nombres para 2027. Con un comentario de audio de dos minutos.</p>
+        <span class="card-cta">Leer</span>
+      </div>
+    </a>
+    <ul class="ed-more">
+      <li><a href="/es/articles/let-students-search/" data-issue="028"><span class="ed-more-k"><span>Número 028</span><i aria-hidden="true">&middot;</i><span>9 min de lectura &middot; 21 nov 2026</span></span><span class="ed-more-t">El buscador se convirtió en profesor. Nadie lo entrevistó.</span></a></li>
+      <li><a href="/es/articles/who-holds-the-leash/" data-issue="027"><span class="ed-more-k"><span>Número 027</span><i aria-hidden="true">&middot;</i><span>14 min de lectura &middot; 7 nov 2026</span></span><span class="ed-more-t">La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó.</span></a></li>
+      <li><a href="/es/articles/ai-scam-calls/" data-issue="026"><span class="ed-more-k"><span>Número 026</span><i aria-hidden="true">&middot;</i><span>15 min de lectura &middot; 28 oct 2026</span></span><span class="ed-more-t">La voz al teléfono era la de tu hijo, y no era tu hijo.</span></a></li>
+    </ul>
+    <p class="ed-foot"><a href="/es/articles/"><b>32</b> <span>números en el archivo, por tema</span> <i aria-hidden="true">&rarr;</i></a><a class="ed-start" href="/articles/ai-made-simple/" hreflang="en"><b>Empieza aquí</b> <span>La IA sin complicaciones.</span></a></p>
+  </section>
 
   <!-- ============ READER LEDGER STRIP ============ -->
   <style>
@@ -3287,411 +2749,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <!-- ============ /IDENT DOOR 1 (script) ============ -->
 
-<!-- ============ CATALOGUE SCRIPT: spotlight, quick jumps, topic chips, click tracking ============
-     Runs before the house-buttons script below, so every .btn-key it creates is bound there. -->
+<!-- ============ EDITORIAL LINKS: the same GA4 event the catalogue sent (select_content, source "grid"). No new event,
+     parameter or identifier; never holds up a click. ============ -->
 <script>
 (function(){
-  var root = document.documentElement;
-  var grid = document.getElementById('editorial-grid');
-  var cat = document.getElementById('catalogue');
-  if (!grid || !cat) { root.classList.remove('cat-js'); return; }
-  try { init(); }
-  catch (err) {
-    // Fall back to the plain grid: every card visible, wide first card, no catalogue.
-    root.classList.remove('cat-js');
-    Array.prototype.forEach.call(grid.children, function(c){ c.hidden = false; });
-    if (window.console && console.error) console.error(err);
+  var grid = document.getElementById('editorial-grid'); if (!grid) return;
+  function opened(e){
+    var a = e.target.closest ? e.target.closest('a[data-issue]') : null; if (!a) return;
+    var all = [].slice.call(grid.querySelectorAll('a[data-issue]'));
+    if (typeof gtag === 'function') { try { gtag('event', 'select_content', { content_type: 'article', content_id: 'issue' + a.getAttribute('data-issue'), source: 'grid', position: all.indexOf(a) + 1, topic: 'all' }); } catch (x) {} }
   }
-
-  function init(){
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var cards = Array.prototype.filter.call(grid.children, function(el){ return el.matches('a.card'); });
-    var TOPICS = { practical: 'Lenguaje claro', models: 'Nuevos modelos', security: 'Seguridad y estafas',
-                   work: 'Trabajo y empleo', rules: 'Normas y seguridad', society: 'Panorama general' };
-    var QUICK_MAX = 7;
-    var FEATURED = 6;   // newest visible issues shown as full cards; the rest are archive rows
-    var state = { topic: 'all', quick: false };
-    var archiveHead = document.createElement('h3');
-    archiveHead.className = 'cat-archive-head';
-    archiveHead.appendChild(document.createTextNode('El archivo'));
-    var archiveN = document.createElement('span');
-    archiveN.className = 'n';
-    archiveHead.appendChild(archiveN);
-    archiveHead.hidden = true;
-    grid.appendChild(archiveHead);
-
-    var items = cards.map(function(card){
-      var meta = card.querySelectorAll('.card-meta > span:not(.dot)');
-      var title = (card.querySelector('.card-title') || {}).textContent || '';
-      var img = card.querySelector('.card-image img');
-      return {
-        card: card, href: card.getAttribute('href'), issue: card.getAttribute('data-issue'),
-        mins: parseInt(card.getAttribute('data-mins'), 10), topic: card.getAttribute('data-topic'),
-        label: meta[1] ? meta[1].textContent.trim() : '', title: title.trim(),
-        plain: title.trim().replace(/\.$/, ''),
-        deck: ((card.querySelector('.card-deck') || {}).textContent || '').trim(),
-        src: img ? img.getAttribute('src') : ''
-      };
-    });
-    if (!items.length) throw new Error('catalogue: no cards');
-    function itemOf(card){ return items[cards.indexOf(card)]; }
-
-    /* ---------- tracking (never holds up a click) ---------- */
-    function send(name, params){
-      if (typeof gtag === 'function') { try { gtag('event', name, params); } catch (e) {} }
-    }
-    function opened(it, source, position){
-      send('select_content', { content_type: 'article', content_id: 'issue' + it.issue,
-        source: source, position: position, topic: state.topic });
-    }
-    function onOpen(el, fn){
-      el.addEventListener('click', fn);
-      el.addEventListener('auxclick', function(e){ if (e.button === 1) fn(e); });
-    }
-    function visibleCards(){ return cards.filter(function(c){ return !c.hidden; }); }
-    onOpen(grid, function(e){
-      var a = e.target.closest ? e.target.closest('a.card') : null;
-      if (!a || a.parentNode !== grid) return;
-      opened(itemOf(a), 'grid', visibleCards().indexOf(a) + 1);
-    });
-
-    /* ---------- spotlight ---------- */
-    var picks = [items[0]];
-    for (var p = 1; p <= 4; p++) {
-      var pc = grid.querySelector(':scope > a.card[data-spotlight="' + p + '"]');
-      if (pc && pc !== items[0].card) picks.push(itemOf(pc));
-    }
-    var spot = document.getElementById('spotlight');
-    var stage = document.getElementById('spot-stage');
-    var dotsBox = document.getElementById('spot-dots');
-    var pauseBtn = document.getElementById('spot-pause');
-    var n = picks.length;
-    var current = 0;
-
-    function el(tag, cls, text){
-      var x = document.createElement(tag);
-      if (cls) x.className = cls;
-      if (text != null) x.textContent = text;
-      return x;
-    }
-    var slides = picks.map(function(it, i){
-      var s = el('div', 'spot-slide');
-      s.id = 'spot-slide-' + (i + 1);
-      s.setAttribute('role', 'group');
-      s.setAttribute('aria-roledescription', 'slide');
-      s.setAttribute('aria-label', (i + 1) + ' of ' + n);
-      // The cover opens the article too (pointer only; the Read key is the one keyboard stop).
-      var media = el('a', 'spot-media');
-      media.href = it.href;
-      media.tabIndex = -1;
-      media.setAttribute('aria-hidden', 'true');
-      onOpen(media, function(){ opened(it, 'spotlight', i + 1); });
-      var img = el('img');
-      img.alt = '';
-      img.decoding = 'async';
-      img.setAttribute('data-src', it.src);
-      media.appendChild(img);
-      media.appendChild(el('span', 'spot-badge', i === 0 ? 'Número más reciente' : 'Selección del editor'));
-      var body = el('div', 'spot-body');
-      var meta = el('p', 'spot-meta');
-      meta.appendChild(el('span', '', 'Número ' + it.issue));
-      meta.appendChild(el('span', 'dot'));
-      if (it.label) { meta.appendChild(el('span', '', it.label)); meta.appendChild(el('span', 'dot')); }
-      meta.appendChild(el('span', 'muted', it.mins + ' min de lectura'));
-      body.appendChild(meta);
-      body.appendChild(el('h3', 'spot-title', it.title));
-      body.appendChild(el('p', 'spot-deck', it.deck));
-      var read = el('a', 'btn-key spot-read');
-      read.href = it.href;
-      read.setAttribute('aria-label', 'Leer el número ' + it.issue + ': ' + it.plain);
-      read.appendChild(el('span', 'base'));
-      read.appendChild(el('span', 'face', 'Leer'));
-      onOpen(read, function(){ opened(it, 'spotlight', i + 1); });
-      body.appendChild(read);
-      s.appendChild(media);
-      s.appendChild(body);
-      stage.appendChild(s);
-      return s;
-    });
-    var dots = picks.map(function(it, i){
-      var d = el('button', 'spot-dot');
-      d.type = 'button';
-      d.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ': número ' + it.issue);
-      d.setAttribute('aria-controls', 'spot-slide-' + (i + 1));
-      d.addEventListener('click', function(){ if (i !== current) go(i, i > current ? 1 : -1, 'dot'); });
-      dotsBox.appendChild(d);
-      return d;
-    });
-    function load(i){
-      var img = slides[i].querySelector('img');
-      if (!img.getAttribute('src') && img.getAttribute('data-src')) img.src = img.getAttribute('data-src');
-    }
-    function paint(){
-      slides.forEach(function(s, j){
-        var on = j === current;
-        s.inert = !on;
-        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('inert'); }
-        else { s.setAttribute('aria-hidden', 'true'); s.setAttribute('inert', ''); }
-      });
-      dots.forEach(function(d, j){
-        if (j === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      });
-    }
-    function show(i, dir){
-      i = (i + n) % n;
-      var from = slides[current], to = slides[i];
-      load(i);
-      if (to !== from) {
-        to.classList.add('is-instant');
-        to.classList.toggle('is-before', dir < 0);   // enter from the side we are moving towards
-        void to.offsetWidth;
-        to.classList.remove('is-instant');
-        from.classList.remove('is-active');
-        from.classList.toggle('is-before', dir > 0); // leave towards the other side
-        to.classList.add('is-active');
-      }
-      current = i;
-      paint();
-    }
-    slides[0].classList.add('is-instant', 'is-active');
-    load(0);
-    paint();
-    void slides[0].offsetWidth;
-    slides[0].classList.remove('is-instant');
-
-    // Auto-advance: 8 s, only on screen in a visible tab, paused on hover or focus,
-    // stopped for good by the first touch, click or key press. Never under reduced motion.
-    var DELAY = 8000;
-    var stopped = reduce || n < 2;
-    var hover = false, focusIn = false, onScreen = !('IntersectionObserver' in window);
-    var timer = null, preTimer = null;
-    function running(){ return !stopped && !hover && !focusIn && onScreen && document.visibilityState === 'visible'; }
-    function schedule(){
-      clearTimeout(timer); clearTimeout(preTimer); timer = preTimer = null;
-      stage.setAttribute('aria-live', stopped ? 'polite' : 'off');
-      pauseBtn.classList.toggle('is-paused', stopped);
-      pauseBtn.setAttribute('aria-label', stopped ? 'Reproducir las diapositivas' : 'Pausar las diapositivas');
-      if (!running()) return;
-      preTimer = setTimeout(function(){ load((current + 1) % n); }, DELAY - 2500);
-      timer = setTimeout(function(){ show(current + 1, 1); schedule(); }, DELAY);
-    }
-    function stop(){ if (!stopped) { stopped = true; schedule(); } }
-    function go(i, dir, method){
-      stop();
-      show(i, dir);
-      send('spotlight_move', { method: method, to: current + 1 });
-    }
-    if (n < 2) { spot.querySelector('.spot-controls').hidden = true; }
-    if (reduce || n < 2) pauseBtn.hidden = true;
-
-    document.getElementById('spot-prev').addEventListener('click', function(){ go(current - 1, -1, 'arrow'); });
-    document.getElementById('spot-next').addEventListener('click', function(){ go(current + 1, 1, 'arrow'); });
-    pauseBtn.addEventListener('click', function(){
-      stopped = !stopped;
-      if (!stopped) hover = false;   // Play means play, even with the pointer resting on the button
-      schedule();
-    });
-    spot.addEventListener('pointerdown', function(e){ if (!pauseBtn.contains(e.target)) stop(); });
-    spot.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        var d = e.key === 'ArrowRight' ? 1 : -1;
-        go(current + d, d, 'keyboard');
-        return;
-      }
-      if (!pauseBtn.contains(e.target) && e.key !== 'Tab' && e.key !== 'Shift') stop();
-    });
-    spot.addEventListener('mouseenter', function(){ hover = true; load((current + 1) % n); schedule(); });
-    spot.addEventListener('mouseleave', function(){ hover = false; schedule(); });
-    spot.addEventListener('focusin', function(e){ focusIn = !pauseBtn.contains(e.target); schedule(); });
-    spot.addEventListener('focusout', function(e){
-      if (!spot.contains(e.relatedTarget)) { focusIn = false; schedule(); }
-    });
-    document.addEventListener('visibilitychange', schedule);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(entries){
-        onScreen = entries[entries.length - 1].intersectionRatio >= 0.5;
-        schedule();
-      }, { threshold: [0, 0.5, 1] }).observe(spot);
-    }
-
-    // Swipe on touch. A swipe that starts on the Read key must not also open the article.
-    var sx = null, sy = 0, swiped = false;
-    stage.addEventListener('pointerdown', function(e){
-      swiped = false;
-      if (e.pointerType === 'mouse') return;
-      sx = e.clientX; sy = e.clientY;
-    });
-    stage.addEventListener('pointerup', function(e){
-      if (sx === null) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      sx = null;
-      if (n > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiped = true;
-        setTimeout(function(){ swiped = false; }, 400);
-        var d = dx < 0 ? 1 : -1;
-        go(current + d, d, 'swipe');
-      }
-    });
-    stage.addEventListener('pointercancel', function(){ sx = null; });
-    stage.addEventListener('click', function(e){
-      if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; }
-    }, true);
-    schedule();
-
-    /* ---------- quick-jump keys ---------- */
-    var keys = cat.querySelector('.cat-keys');
-    function key(name){ return keys.querySelector('[data-jump="' + name + '"]'); }
-    function position(it){ return cards.indexOf(it.card) + 1; }
-    function aim(name, it, label){
-      var k = key(name);
-      if (!it) { k.hidden = true; return; }
-      k.href = it.href;
-      k.setAttribute('aria-label', label + ': número ' + it.issue + ', ' + it.plain);
-      onOpen(k, function(){ opened(it, 'key_' + name, position(it)); });
-    }
-    var startCard = grid.querySelector(':scope > a.card[data-start]');
-    var shortest = items.reduce(function(a, b){ return b.mins < a.mins ? b : a; });
-    aim('latest', items[0], 'Lo último');
-    aim('start', startCard ? itemOf(startCard) : null, 'Empieza aquí');
-    aim('shortest', shortest, 'La lectura más corta');
-
-    // Surprise me: chosen at the click. Never the newest, never the same one twice running.
-    var surprise = key('surprise');
-    var LAST = 'ais-surprise-last', lastIssue = null, pending = null;
-    function getLast(){ try { return sessionStorage.getItem(LAST) || lastIssue; } catch (e) { return lastIssue; } }
-    function setLast(v){ lastIssue = v; try { sessionStorage.setItem(LAST, v); } catch (e) {} }
-    function candidates(){
-      var last = getLast();
-      var pool = items.slice(1).filter(function(it){ return it.issue !== last; });
-      return pool.length ? pool : items.slice(1);
-    }
-    function arm(){
-      if (pending) return;
-      var pool = candidates();
-      pending = pool[Math.floor(Math.random() * pool.length)];
-      setLast(pending.issue);
-      surprise.href = pending.href;
-    }
-    if (items.length < 2) surprise.hidden = true;
-    else {
-      var preview = candidates();
-      surprise.href = preview[Math.floor(Math.random() * preview.length)].href;
-      surprise.setAttribute('aria-label', 'Sorpréndeme: abre un número al azar');
-      surprise.addEventListener('pointerdown', arm);
-      surprise.addEventListener('keydown', function(e){ if (e.key === 'Enter') arm(); });
-      onOpen(surprise, function(){
-        arm();
-        var it = pending;
-        pending = null;
-        opened(it, 'key_surprise', position(it));
-      });
-    }
-
-    /* ---------- topic chips and quick reads ---------- */
-    var chips = Array.prototype.slice.call(cat.querySelectorAll('.cat-chip[data-topic]'));
-    var quickBtn = document.getElementById('cat-quick');
-    var countEl = document.getElementById('cat-count');
-    var emptyEl = document.getElementById('cat-empty');
-    function isQuick(it){ return it.mins <= QUICK_MAX; }
-    function matches(it){ return (state.topic === 'all' || it.topic === state.topic) && (!state.quick || isQuick(it)); }
-    chips.forEach(function(c){
-      var t = c.getAttribute('data-topic');
-      c.querySelector('.n').textContent = items.filter(function(it){ return t === 'all' || it.topic === t; }).length;
-    });
-    quickBtn.querySelector('.n').textContent = items.filter(isQuick).length;
-
-    function plural(k, one, many){ return k + ' ' + (k === 1 ? one : many); }
-    function summary(k){
-      var where = state.topic === 'all' ? '' : ' en ' + TOPICS[state.topic];
-      if (!k) return 'Aún no hay ' + (state.quick ? 'lecturas rápidas' : 'números') + where;
-      if (state.quick) return 'Mostrando ' + plural(k, 'lectura rápida', 'lecturas rápidas') + where + ', de ' + QUICK_MAX + ' minutos o menos';
-      return state.topic === 'all' ? 'Mostrando los ' + plural(k, 'número', 'números') : 'Mostrando ' + plural(k, 'número', 'números') + where;
-    }
-    function writeAddress(){
-      try {
-        var u = new URL(window.location.href);
-        if (state.topic === 'all') u.searchParams.delete('topic'); else u.searchParams.set('topic', state.topic);
-        if (state.quick) u.searchParams.set('quick', '1'); else u.searchParams.delete('quick');
-        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
-      } catch (e) {}
-    }
-    function apply(byReader){
-      var animate = byReader && !reduce;
-      var before = null;
-      if (animate) {
-        before = new Map();
-        visibleCards().forEach(function(c){ before.set(c, c.getBoundingClientRect()); });
-      }
-      if (byReader) grid.classList.remove('reveal-init'); // a card shown by a chip is never left invisible
-      var k = 0;
-      var firstRow = null;
-      items.forEach(function(it){
-        var on = matches(it), row = on && k >= FEATURED;
-        it.card.hidden = !on;
-        it.card.classList.toggle('is-row', row);
-        if (row && !firstRow) firstRow = it.card;
-        if (on) k++;
-      });
-      archiveHead.hidden = !firstRow;
-      if (firstRow) {
-        archiveN.textContent = '\u00b7 ' + (k - FEATURED) + ' más';
-        grid.insertBefore(archiveHead, firstRow);
-      }
-      var filtered = state.topic !== 'all' || state.quick;
-      grid.classList.toggle('is-filtered', filtered);
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-topic') === state.topic)); });
-      quickBtn.setAttribute('aria-pressed', String(state.quick));
-      countEl.textContent = summary(k);
-      var stateEl = document.getElementById('cat-tools-state');
-      if (stateEl) stateEl.textContent = (state.topic === 'all' ? 'Todos' : TOPICS[state.topic]) + (state.quick ? ' \u00b7 Lecturas rápidas' : '');
-      emptyEl.hidden = k > 0;
-      if (animate) flip(before);
-      if (byReader) {
-        writeAddress();
-        send('catalogue_filter', { topic: state.topic, quick: state.quick ? 'on' : 'off', results: k });
-      }
-    }
-    function flip(before){
-      var moving = visibleCards();
-      moving.forEach(function(c){
-        var b = before.get(c);
-        c.style.transition = 'none';
-        if (!b) { c.style.opacity = '0'; return; }
-        var a = c.getBoundingClientRect();
-        var dx = b.left - a.left, dy = b.top - a.top;
-        if (dx || dy) c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-      });
-      void grid.offsetWidth;
-      moving.forEach(function(c){
-        c.style.transition = 'transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 280ms ease';
-        c.style.transform = '';
-        c.style.opacity = '';
-      });
-      setTimeout(function(){ moving.forEach(function(c){ c.style.transition = ''; }); }, 320);
-    }
-    chips.forEach(function(c){
-      c.addEventListener('click', function(){
-        var t = c.getAttribute('data-topic');
-        if (t === state.topic) return;
-        state.topic = t;
-        apply(true);
-      });
-    });
-    quickBtn.addEventListener('click', function(){ state.quick = !state.quick; apply(true); });
-    document.getElementById('cat-showall').addEventListener('click', function(){
-      state.topic = 'all'; state.quick = false; apply(true);
-      chips[0].focus();
-    });
-
-    // A filtered view can be linked: ?topic=security&quick=1 (other parameters such as src are kept).
-    try {
-      var q = new URLSearchParams(window.location.search);
-      if (TOPICS.hasOwnProperty(q.get('topic'))) state.topic = q.get('topic');
-      if (q.get('quick') === '1') state.quick = true;
-    } catch (e) {}
-    apply(false);
-  }
+  grid.addEventListener('click', opened);
+  grid.addEventListener('auxclick', function(e){ if (e.button === 1) opened(e); });
 })();
 </script>
 

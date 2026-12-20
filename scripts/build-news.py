@@ -58,6 +58,7 @@ SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800
 # A language gets its own pages under <lang>/news/ once content/news/<lang>/ holds translated story files.
 LANG = None
 REL = None   # connected pieces (scripts/relations.py), set in main()
+HOME_LANG = {}   # per language: a function that builds the home lead from that language's stories (set in build_language)
 # Front matter that a translation never changes, at any depth: links, dates, numbers, file names and switches.
 FIXED = {"slug", "published", "updated", "status", "single_source", "uk", "tone", "pattern", "image", "audio",
          "more", "related", "draft", "url", "at", "amount", "per", "prefix", "decimals", "n", "low", "high", "value", "poster", "story"}
@@ -1778,6 +1779,10 @@ def build_language(lang, I18N, english):
             if write(os.path.join(lang, page), text):
                 changed.append(os.path.join(lang, page))
         I18N.sitemap(lang, done | set(I18N.generated(lang)))
+        HOME = load_home()
+        if HOME:
+            # this language's stories, kept for the home page's lead (main() calls it once the English lead is known)
+            HOME_LANG[lang] = lambda choice, now, stories=stories, lang=lang: home_blocks(HOME, stories, lang, now, choice)
         for s in stories:
             if not s["translated"]:
                 print(f"  note: {s['file']} has no {lang} translation ({SRC}/{lang}/{s['file']}), so its card stays in English", file=sys.stderr)
@@ -1803,6 +1808,65 @@ def load_relations(stories):
     rel = mod.Relations(index=json.loads(update_search(stories))["pages"], made={s["url"] for s in stories})
     rel.report(sys.stderr)
     return rel
+
+
+def load_home():
+    """scripts/home.py: the home page's dated lead and its More Breaking list."""
+    path = os.path.join("scripts", "home.py")
+    if not os.path.exists(path):
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ais_home", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def home_blocks(HOME, stories, lang, now, choice=None):
+    """(choice, blocks) for one language. English decides what leads; another language keeps that lead when the
+    story has a translation, and otherwise leads with its own newest translated story or editorial."""
+    issue_list = HOME.issues()
+    if lang != "en":
+        if not choice or not any(s["url"] == choice["url"] and s["translated"] for s in stories):
+            if not (choice and os.path.isfile(os.path.join(lang, choice["url"].strip("/"), "index.html"))):
+                own = [p for p in issue_list if os.path.isfile(os.path.join(lang, p["url"].strip("/"), "index.html"))]
+                choice = HOME.choose([s for s in stories if s["translated"]], now, issue_list=own)
+    else:
+        choice = HOME.choose(stories, now, issue_list=issue_list)
+    pair = None
+    if choice and REL:
+        for url in REL.targets(choice["url"]):
+            if url.startswith("/articles/"):
+                pair = {"url": url, "title": REL._title(url, lang)}
+                break
+    blocks = {"lead": HOME.lead_block(choice, stories, lang, pair, issue_list), "more": HOME.more_block(choice, stories, lang, now)}
+    if choice is not None:
+        choice = dict(choice, pair=pair["url"] if pair else None)
+    return choice, blocks
+
+
+def home_page(stories, langs, I18N):
+    """Writes the home lead, More Breaking and the six editorial links. Returns the files it changed."""
+    changed = []
+    HOME = load_home()
+    if HOME and os.path.exists("index.html") and "<!-- ais-home:lead:start -->" in read("index.html"):
+        now = HOME.as_time(os.environ.get("AIS_NOW")) or datetime.datetime.now(UTC)   # AIS_NOW: a fixed time, for tests
+        choice, en_blocks = home_blocks(HOME, stories, "en", now)
+        blocks = {"en": en_blocks}
+        for lang in langs:
+            blocks[lang] = HOME_LANG.get(lang, lambda c, n: (c, {}))(choice, now)[1]
+        if HOME.save(choice, blocks):
+            changed.append(HOME.STATE)
+        # the six editorial links leave out whatever leads, so they are written again here
+        if write("index.html", HOME.place_grid(HOME.place(read("index.html"), en_blocks), HOME.grid())):
+            changed.append("index.html")
+        for lang in langs if I18N else []:
+            if os.path.exists(I18N.cat_path(lang, "index.html")):
+                before = read(os.path.join(lang, "index.html")) if os.path.exists(os.path.join(lang, "index.html")) else ""
+                I18N.build(lang, only={"index.html"}, quiet=True)
+                if read(os.path.join(lang, "index.html")) != before:
+                    changed.append(os.path.join(lang, "index.html"))
+    return changed
 
 
 def main():
@@ -1859,6 +1923,11 @@ def main():
             changed.append(path)
     for lang in langs:
         changed += build_language(lang, I18N, english)
+    # the home page's lead and More Breaking list, chosen from what is published now (scripts/home.py)
+    try:
+        changed += home_page(stories, langs, I18N)
+    except Exception as e:   # the home lead must never stop the news pages being written
+        print(f"  note: the home page lead was not updated ({type(e).__name__}: {e})", file=sys.stderr)
     print(f"{len(stories)} stories; {len(changed)} files written")
     for path in changed:
         print("  ", path)

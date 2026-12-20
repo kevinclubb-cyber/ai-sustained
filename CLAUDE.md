@@ -75,6 +75,8 @@ Adding an article (changed 19 Dec 2026, see "One entry per issue" at the foot): 
 
 ## Home page catalogue (added 26 Nov 2026)
 
+**Superseded on home, 20 Dec 2026 (see "A home page that changes").** The spotlight carousel, the Browse and filter bar, the 32-card grid and the catalogue script are no longer in `index.html`; the filter, jump keys and full list live on `/articles/`. Of the events below only `select_content` with `source: 'grid'` is still sent from home. The rest of this section is history, kept for the card attributes and the reasons.
+
 The grid in `index.html` runs **newest first**: Issue 028 is the first card, Issue 001 the last, 017a sits between 018 and 017. Everything above the grid is built from the cards at run time, so **publishing stays one edit**.
 
 **Publishing rule (superseded 19 Dec 2026: the cards inside `#editorial-grid` are now generated, see "One entry per issue"; the attributes and behaviour below still describe what is built).** A new card went in as the **first child of `<section class="grid" id="editorial-grid">`**. Nothing else moves. No card carries `featured`; the wide first card is styled by position (`:first-child`, desktop, only when script is off). The first three card images load eagerly; give every other card image `loading="lazy"` (so: add it to the card that drops to fourth place).
@@ -365,3 +367,16 @@ The home page still shows every issue and its own filter until the homepage patc
 - The floating Search key is hidden up to 640px because it sat on the content; Search is in the menu, and `/articles/#search` opens the search box on arrival.
 - `switcher()` in `i18n.py` blanks the navigation block before it looks for the end of a header: the block has a `</nav>` of its own, and the toggle once landed inside the menu.
 - Test every header type in both languages from 320 to 1600px, including 641 to 1180, with the menu open.
+
+## A home page that changes (added 20 Dec 2026)
+
+Order of `index.html`: masthead, slogan H1 (with the full stop), **the dated lead**, **More Breaking** (closed list), **Daily**, the standing introduction and byline, **six editorial links**, Reader Ledger strip, case studies, subscribe, About. No outside-headline ticker on home or on `/watch/` pages.
+
+- **The lead** is chosen by `scripts/home.py`, called from `build-news.py` on every run, the daily job included: (1) `override` in `content/home.json` while its `until` is in the future; (2) the newest Breaking story published, or given a dated `updated:`, in the last 36 hours (`lead_hours`); (3) the newest issue while it is under 14 days old (`editorial_days`); (4) one issue from the reviewed `pool`, turned by the London date and labelled "From the archive". Ties go by slug, so two runs agree. Drafts, future-dated and withdrawn stories cannot lead.
+- The label is neutral ("Latest from Breaking", "Latest editorial") and the date absolute, because the job runs once a day (05:35 UTC) and on a story push: a lead can stay up to a day past its 36 hours, and must never be called today's news.
+- Nothing in the lead is written by the build. The "What it means" line is the story's `impact:`, the big figure its `hero:` and `hero_label:`. If one is missing it is left out. The quiet link to a paired editorial appears only for a reviewed record in `content/relations.json`.
+- **Never hand-edit between `<!-- ais-home:lead:start/end -->`, `<!-- ais-home:more:start/end -->` or inside `#editorial-grid`.** Each language's blocks are kept in `data/home-lead.json` (generated, committed); `i18n.py` puts the Spanish ones into `/es/`. Spanish leads with the same story when it has a translation, otherwise with its own newest translated story or issue.
+- **The six**: the three newest issues as cards, the next three as compact links, the lead and its pair left out, then the archive count and Start here. `"pick": "/articles/slug/"` in `content/home.json` puts one reviewed issue third. Every issue's Spanish card words are in `i18n/es/_home-cards.json`, so a link that moves into the six is already translated: **add a new issue's card words there when you translate it.**
+- One raised key on the first screen: the lead's. The quiz is a quiet link under Daily ("AI Survival Score · 3 min"), with Short films; no hero game button.
+- Targets, checked at every lead state in both languages: on 375 x 667 the lead headline and its key are fully visible; the first Daily key ends by 1,334px on a phone and 1,800px at 1440 x 900.
+- Tests: `python3 scripts/home-check.py` (the rules, with made-up records). `AIS_NOW=2026-12-21T05:35:00Z python3 scripts/build-news.py` builds the page as it would be at that time; run it again without the variable before you commit.

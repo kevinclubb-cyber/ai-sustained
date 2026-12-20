@@ -61,7 +61,12 @@ def archive(page):
 bad = 0
 for name, read, path in (("home cards", home, "index.html"), ("archive links", archive, "articles/index.html")):
     a, b = read(old(path)), read(new(path))
-    if len(a) != len(b):
+    if name == "home cards":
+        # Home shows a changing few of the issues (20 Dec 2026): compare each card shown now with the same issue's
+        # card at the other revision, where that revision had it.
+        was = {x["url"]: x for x in a}
+        a, b = [was[y["url"]] for y in b if y["url"] in was], [y for y in b if y["url"] in was]
+    elif len(a) != len(b):
         bad += 1
         print(f"{name}: {len(a)} at {REF}, {len(b)} now")
     for i, (x, y) in enumerate(zip(a, b)):

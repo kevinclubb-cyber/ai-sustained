@@ -238,24 +238,6 @@ def card_title(p):
     return p["card"].get("title") or p["title"]
 
 
-def home_card(i, p):
-    c = p["card"]
-    extra = (f' data-spotlight="{c["pick"]}"' if c.get("pick") else "") + (" data-start" if c.get("start") else "")
-    lazy = "" if i < 4 else 'loading="lazy" '
-    return (
-        f'    <a class="card" data-topic="{c["topic"]}" data-type="{c["kind"]}" data-issue="{issue_id(p)}"'
-        f' data-mins="{c["mins"]}"{extra} href="{p["url"]}">\n'
-        f'      <div class="card-image">\n        <img {lazy}src="{c["img"]}" alt="{c["alt"]}" />\n      </div>\n'
-        f'      <div class="card-body">\n        <div class="card-meta">\n'
-        f'          <span>{p["ref"]}</span>\n          <span class="dot"></span>\n'
-        f'          <span>{c["label"]}</span>\n          <span class="dot"></span>\n'
-        f'          <span class="muted">{c["mins"]} min read &middot; {nice_date(p["date"])}</span>\n'
-        f'        </div>\n        <h3 class="card-title">{card_title(p)}</h3>\n'
-        f'        <p class="card-deck">{c["deck"]}</p>\n        <span class="card-cta">Read</span>\n'
-        f'      </div>\n    </a>'
-    )
-
-
 def inventory(markup, tag):
     """What a built list of issue links holds, read back from the markup: used to prove nothing was lost."""
     out = []
@@ -277,11 +259,18 @@ GRID = re.compile(r'(<section class="grid" id="editorial-grid">\n)([\s\S]*?)(\n 
 _m = GRID.search(home)
 if not _m:
     raise SystemExit("index.html: #editorial-grid not found")
-_grid = "\n".join(home_card(i, p) for i, p in enumerate(issues))
-if inventory(_grid, "card") != EXPECTED:
-    raise SystemExit("home grid: the built cards do not match the issue records")
+# Home shows six: the three newest issues as illustrated cards, the next three as compact links, and the archive
+# count. scripts/home.py writes them (build-news.py calls the same function, so the daily job keeps the six clear
+# of whatever leads). The full list, the filter and the jump keys are on /articles/.
+_hspec = importlib.util.spec_from_file_location("home", os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.py"))
+homemod = importlib.util.module_from_spec(_hspec)
+_hspec.loader.exec_module(homemod)
+_grid = homemod.grid()
+_six = [x[0] for x in inventory(_grid, "card")] + re.findall(r'<li><a href="([^"]+)"', _grid)
+if len(_six) != len(set(_six)) or not set(_six) <= {p["url"] for p in issues} or len(_six) > 6:
+    raise SystemExit("home editorial links: duplicates, or a link that is not a published issue")
 if write("index.html", home[: _m.start(2)] + _grid + home[_m.end(2):]):
-    print("   index.html (issue cards)")
+    print("   index.html (six editorial links)")
 home = read("index.html")
 
 # Read time per piece (articles only).
@@ -757,7 +746,7 @@ for url in ("/", "/case-studies/", "/learn/", "/learn/score/", "/learn/programme
     desc = meta_of(text, r'name="description"\s+content="([^"]*)"')
     image = meta_of(text, r'property="og:image"\s+content="([^"]*)"') or HOST + "/og-card.png"
     text = between(text, "ais-head", head_block(text, url, title, desc, image, "website", None), r"</head>")
-    if not url.startswith("/learn/"):
+    if not url.startswith("/learn/") and url != "/":
         text = ticker.ensure_ticker(text)
     if write(path, text):
         changed.append(path)
@@ -1118,11 +1107,14 @@ for _d, _dirs, _files in os.walk("."):
         continue
     _path = _rel + "index.html"
     _text = read(_path)
+    if _rel == "" or _rel.startswith("watch/"):
+        # Home leads with the site's own dated story, and a film page with the film: no outside-headline ticker (20 Dec 2026).
+        _text = ticker.MARKS.sub("", _text)
     _new, _shell = nav.apply(_text, "/" + _rel)
     if _shell:
         nav_shells[_shell] = nav_shells.get(_shell, 0) + 1
-        if write(_path, _new) and _path not in changed:
-            changed.append(_path)
+    if (_shell or _new != read(_path)) and write(_path, _new) and _path not in changed:
+        changed.append(_path)
 print("   navigation:", ", ".join(f"{n} {k}" for k, n in sorted(nav_shells.items())))
 
 # ---------------------------------------------------------------------- feed

@@ -26,6 +26,8 @@ EXCLUDE = re.compile(
     r"^(learn/|penalty/|one-shot/|article-score-cta-snippet\.html$|case-studies/ifg-data-platform/)"
     # Articles and case studies open with the editorial, not other publishers' headlines (19 Dec 2026).
     r"|^(es/)?(articles|case-studies)/[^/]+/"
+    # Home leads with the site's own dated story and a film page with the film (20 Dec 2026).
+    r"|^(es/)?index\.html$|^(es/)?watch/"
     r"|/(cover-source|[a-z_]+_cover|[a-z_]+_feed|pilot-competency-pyramid-index)\.html$"
 )
 

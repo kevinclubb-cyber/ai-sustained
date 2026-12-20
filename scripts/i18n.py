@@ -48,6 +48,7 @@ def relations():
     return _rel
 
 _nav = []
+_home = []
 def navmod():
     """scripts/nav.py: the site navigation, which carries its own words for each language."""
     if not _nav:
@@ -57,13 +58,24 @@ def navmod():
         _nav.append(mod)
     return _nav[0]
 
+def homemod():
+    """scripts/home.py: the home page's lead and More Breaking list, kept per language in data/home-lead.json."""
+    if not _home:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("home", os.path.join(ROOT, "scripts", "home.py"))
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        _home.append(mod)
+    return _home[0]
+
 def without_rel(src):
-    """The page with any connected-pieces or navigation block swapped for a placeholder, so its words are not units."""
+    """The page with any connected-pieces, navigation or home-lead block swapped for a placeholder, so its words are not units."""
     if "<!-- ais-nav:" in src: src = navmod().hold(src)
+    if "<!-- ais-home:" in src: src = homemod().hold(src)
     return relations()[0].MARKED.sub("\n" + REL_HOLD, src) if "<!-- ais-rel:start -->" in src else src
 
 def with_rel(html, page, lang):
     if "<!-- ais-nav:" in html: html = navmod().unhold(html, url_of(page), lang)
+    if "<!-- ais-home:" in html: html = homemod().unhold(html, lang)
     if REL_HOLD not in html: return html
     return html.replace(REL_HOLD, relations()[1].marked(url_of(page), lang), 1)
 
@@ -411,12 +423,14 @@ def same_words(english_html, html, labels):
             out.append(core)
     return out
 
-def build(lang):
+def build(lang, only=None, quiet=False):
+    """only: a set of pages to rebuild (build-news.py rebuilds the home page alone when its lead changes)."""
     meta = LANGS["languages"][lang]
     done = set(pages(lang)); tm = load_tm(lang); missing = 0
     made = set(generated(lang))
     shared = shared_script(lang)
     for page in sorted(done):
+        if only is not None and page not in only: continue
         cat = json.load(open(cat_path(lang, page)))
         whole = open(os.path.join(ROOT, page), encoding="utf-8").read()
         src = without_rel(whole)
@@ -446,9 +460,9 @@ def build(lang):
         # the English page gets the same alternates and a link across
         en = english(whole, page, [lang])
         if en != whole: open(os.path.join(ROOT, page), "w", encoding="utf-8").write(en)
-        print("built", "/" + lang + url_of(page))
+        if not quiet: print("built", "/" + lang + url_of(page))
     sitemap(lang, done | made)
-    print("missing:", missing)
+    if not quiet: print("missing:", missing)
     return missing
 
 def sitemap(lang, done):
@@ -460,14 +474,24 @@ def sitemap(lang, done):
     s = s.replace("</urlset>", "  " + a + rows + "\n  " + b + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
 
+def memory(lang):
+    """Ids kept in the language's memory files (i18n/<lang>/_*.json): words that come and go on a generated part of a
+    page, such as the six editorial links on home, which change with the daily build."""
+    d = os.path.join(ROOT, "i18n", lang); out = set()
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.startswith("_") and f.endswith(".json"):
+            out |= {u["id"] for u in json.load(open(os.path.join(d, f))).get("units", []) if u.get("tr")}
+    return out
+
 def check(lang):
-    bad = 0
+    bad = 0; kept = memory(lang)
     for page in pages(lang):
         cat = json.load(open(cat_path(lang, page)))
         src = without_rel(open(os.path.join(ROOT, page), encoding="utf-8").read())
         have = {u["id"] for u in cat["units"] if u["tr"]}
         now = {uid(k, src[s:e].strip()) for s, e, k in units_of(src, bool(cat.get("script_html")))}
         new = now - have; gone = {u["id"] for u in cat["units"]} - now - {u["id"] for u in cat["units"] if u["kind"] == "title"}
+        new -= kept; gone -= kept
         if new or gone: bad += 1; print(page, "needs", len(new), "translations;", len(gone), "stale units")
     print("pages out of date:", bad); return bad
 
