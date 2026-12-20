@@ -19,7 +19,7 @@
         "openText": "¿Qué verán de verdad los colegios del Reino Unido en sus ajustes?"
       },
       "allowGame": false,
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "next-version-film",
@@ -32,14 +32,14 @@
         "filmLabel": "Mira el escenario: una película de 70 segundos",
         "evidenceLabel": "Lee las pruebas detrás de este escenario"
       },
-      "reviewed": false
+      "reviewed": true
     },
     {
       "id": "teach-it-once-receipt",
       "kind": "receipt",
       "page": "/case-studies/teach-it-once/",
       "receipt": 3,
-      "reviewed": false
+      "reviewed": true
     }
   ]
 }
