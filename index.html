@@ -681,6 +681,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .lead-h a:hover { text-decoration: underline; text-decoration-color: var(--acid); text-underline-offset: 5px; text-decoration-thickness: 2px; }
   .lead-h a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 3px; }
   .lead .lead-go { width: 232px; margin: 8px 0 2px; }
+  /* The lead's key (20 Dec 2026): the halftone sticker. A flat acid pill with newsprint dots fading in from the right and a
+     solid ink edge beneath in place of a soft shadow. Pressed, it drops onto that edge, tilts toward the side that was
+     pressed (--tilt, set by the script) and a ripple spreads from the finger; released, it springs back. The script also
+     plays one short switch click on a press: never on load or hover, and never for a reader who asks for less motion. */
+  .btn-tone { position: relative; display: inline-flex; width: 232px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none;
+    font: 700 17px/1 'Space Grotesk', sans-serif; letter-spacing: 0.01em; color: var(--ink); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .btn-tone .face { position: absolute; inset: 0; border-radius: 29px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--acid);
+    border: 2px solid var(--ink); box-shadow: 0 7px 0 var(--ink), 0 7px 0 1px rgba(232,255,58,0.35), 0 20px 26px rgba(0,0,0,0.4);
+    transform: translateY(-7px); transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .btn-tone .face::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(10,15,12,0.5) 1.5px, transparent 2px) 0 0 / 8px 8px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 70%, #000 100%); mask-image: linear-gradient(100deg, transparent 70%, #000 100%); transition: background-size 0.3s; }
+  .btn-tone:hover .face::before { background-size: 10px 10px; }
+  .btn-tone:active .face, .btn-tone.pressed .face { transform: translateY(0) rotate(var(--tilt, 0deg)); box-shadow: 0 0 0 var(--ink), 0 0 0 1px rgba(232,255,58,0.35), 0 6px 10px rgba(0,0,0,0.4);
+    transition-duration: 0.06s; transition-timing-function: ease-in; }
+  .btn-tone .rip { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: rgba(10,15,12,0.22); pointer-events: none; animation: toneRip 0.5s ease-out forwards; }
+  @keyframes toneRip { to { transform: scale(16); opacity: 0; } }
+  .btn-tone:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) { .btn-tone .face, .btn-tone .face::before { transition-duration: 0.01s; } .btn-tone .rip { display: none; } }
   .lead-impact { margin: 0; font: 400 16px/1.55 'Inter', sans-serif; color: var(--paper); max-width: 64ch; }
   .lead-impact b { font-weight: 600; color: var(--mint); }
   .lead-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -690,6 +708,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .lead-pair a { color: var(--mint); text-decoration: underline; text-decoration-color: var(--paper-30); text-underline-offset: 4px; }
   .lead-pair a:hover { color: var(--acid); }
   html[lang="es"] .lead a[hreflang="en"]::after, html[lang="es"] .more-brk a[hreflang="en"] span::after { content: " (en inglés)"; font-weight: 400; opacity: 0.75; }
+  @media (min-width: 721px) {
+    /* Centred on desktop (20 Dec 2026): label, headline, key and meaning share one centre line, and the acid rule moves
+       from the left edge to the top so the card is not lopsided. Phones keep the left-aligned card. */
+    .lead { text-align: center; justify-items: center; padding: 28px 30px 28px; border-left: 1px solid var(--paper-18); border-top: 4px solid var(--acid); }
+    .lead-k { justify-content: center; }
+    .lead-fig { align-items: center; }
+  }
   @media (min-width: 900px) {
     /* The figure sits beside the words; the words keep their order (label, headline, key, meaning). */
     .lead:has(.lead-fig) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); column-gap: 36px; }
@@ -1659,7 +1684,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <article class="lead lead--editorial" aria-labelledby="lead-h">
       <p class="lead-k"><b>Latest editorial</b> <i aria-hidden="true">·</i> <span>Issue 031</span> <i aria-hidden="true">·</i> <time datetime="2026-12-16">16 Dec 2026</time></p>
       <h2 class="lead-h" id="lead-h"><a href="/articles/the-cloud-has-postcodes/">The cloud has postcodes.</a></h2>
-      <a class="btn-key lead-go" href="/articles/the-cloud-has-postcodes/" aria-describedby="lead-h"><span class="base"></span><span class="face">Read the editorial</span></a>
+      <a class="btn-tone lead-go" href="/articles/the-cloud-has-postcodes/" aria-describedby="lead-h"><span class="face">Read the editorial</span></a>
       <p class="lead-impact">AI is built in four ways: by venture money, by states, on foreign payrolls and in hubs that others own. Britain ranks second in the world and funds a tenth of its own growth.</p>
     </article>
 <!-- ais-home:lead:end -->
@@ -2843,6 +2868,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')k.classList.add('pressed')});
     k.addEventListener('keyup',function(){k.classList.remove('pressed')});
   });
+
+  // Halftone key (the home lead): tilt toward the pressed side, a ripple from the finger, and one short switch click.
+  // The click is made in the browser (no sound file), only ever on a press, and not at all under reduced motion.
+  (function(){
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, ctx = null;
+    function burst(c, dur, vol, freq, at){
+      var n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), i;
+      for (i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
+      s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime + at);
+    }
+    function click(){
+      if (calm) return;
+      try {
+        var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+        if (!ctx) ctx = new A();
+        if (ctx.state === 'suspended') ctx.resume();
+        burst(ctx, 0.015, 0.5, 4200, 0); burst(ctx, 0.02, 0.32, 2600, 0.045);
+      } catch (e) {}
+    }
+    document.querySelectorAll('.btn-tone').forEach(function(k){
+      var down = false;
+      function press(x, y){
+        var r = k.getBoundingClientRect(), f = k.querySelector('.face');
+        if (x == null) { x = r.width / 2; y = r.height / 2; }
+        k.style.setProperty('--tilt', ((x / r.width - 0.5) * 3.2).toFixed(2) + 'deg');
+        click();
+        if (calm || !f) return;
+        var s = document.createElement('span'); s.className = 'rip'; s.setAttribute('aria-hidden', 'true');
+        s.style.left = x + 'px'; s.style.top = y + 'px'; f.appendChild(s);
+        setTimeout(function(){ s.remove(); }, 560);
+      }
+      k.addEventListener('pointerdown', function(e){ if (e.button) return; var r = k.getBoundingClientRect(); press(e.clientX - r.left, e.clientY - r.top); });
+      k.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !down) { down = true; k.classList.add('pressed'); press(); } });
+      k.addEventListener('keyup', function(){ down = false; k.classList.remove('pressed'); });
+      k.addEventListener('blur', function(){ down = false; k.classList.remove('pressed'); });
+    });
+  })();
 
   // Quiz CTA: page breaks up into slow-motion confetti, then goes to the score page
   var cta = document.getElementById('quiz-cta');

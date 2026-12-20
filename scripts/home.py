@@ -184,7 +184,7 @@ def lead_block(choice, stories, lang, pair=None, issue_list=None):
         f'<article class="lead {cls}" aria-labelledby="lead-h">\n'
         f'      <p class="lead-k"><b>{label}</b> <i aria-hidden="true">·</i> {when}</p>\n'
         f'      <h2 class="lead-h" id="lead-h"><a href="{url}">{title}</a></h2>\n'
-        f'      <a class="btn-key lead-go" href="{url}" aria-describedby="lead-h"><span class="base"></span><span class="face">{go}</span></a>\n'
+        f'      <a class="btn-tone lead-go" href="{url}" aria-describedby="lead-h"><span class="face">{go}</span></a>\n'
         + (f"      {extra}\n" if extra else "")
         + (f"      {fig}\n" if fig else "")
         + (f"      {quiet}\n" if quiet else "")

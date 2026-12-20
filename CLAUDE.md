@@ -397,3 +397,9 @@ Rule checks: `python3 scripts/home-check.py` (now covers the catch-up line).
 
 - **Kept out of search:** `/outvoted/` (the game is switched off), `/assets/ident/film/`, `/docs/og/penalty-og.html` and `articles/ai-competency-pyramid/pilot-competency-pyramid-index.html` now carry `noindex, follow`. **When Outvoted goes live, change its robots tag back to `index, follow` in the same commit that sets `live: true` in `assets/daily.js`.**
 - **Sideways scroll on phones (Issues 027 to 031, the Ledger).** Four causes, all fixed in the page CSS, and worth copying into the next issue built from Issue 028: the big figure (`.slam-num-fig`) is `width: fit-content` so its tilt before reveal stays inside the page; `.hero` has `overflow-x: clip` for the headline's entrance; on phones the figure's caption lines rise in (`translateY`) and do not wait off the right edge; `a.xref` wraps at 600px and below; the audio bars (`.listen-wave i`) have `min-width: 0`. Test a new issue at 320 to 1440 in both languages, at load and while scrolling: a fault can exist only during an entrance animation.
+
+## The home lead: centred, with the halftone key (20 Dec 2026)
+
+- From 721px the lead card is centred and its acid rule sits on top; phones keep the left-aligned card with the rule on the left.
+- The lead's key is `.btn-tone` (the halftone sticker), written by `lead_block()` in `scripts/home.py`; its CSS and script are in `index.html`. Every other key on the site is still the house `.btn-key`.
+- The script plays one short switch click made in the browser (Web Audio, no sound file). It plays only on a press, never on load or hover, and never under reduced motion. Keep those three rules if a recorded clip replaces it.
