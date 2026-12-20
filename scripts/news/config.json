@@ -28,6 +28,8 @@
     "remember": "Remember my place",
     "forget": "Forget my place",
     "remember_hint": "Keeps the time of this visit in this browser, so stories that are new next time get marked. Nothing is sent anywhere.",
+    "explain_off": "Keeps one thing, in this browser only: the time of this visit, so new stories are marked next time.",
+    "explain_on": "This browser is keeping the time of your last visit, nothing else. Forget my place deletes it.",
     "saved": "Done. Next time, stories that are new get marked. The time of this visit is kept in this browser only.",
     "forgotten": "Forgotten. Nothing is kept now.",
     "blocked": "This browser is not letting the page keep anything, so it cannot remember your place.",

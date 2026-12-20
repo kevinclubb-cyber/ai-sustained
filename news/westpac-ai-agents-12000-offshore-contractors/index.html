@@ -826,6 +826,8 @@ html:not(.js) .mini{display:none}
 .news-back .home .tags>.tag:not(.fresh-count){display:none}
 .news-back .home .tags{min-height:30px}
 .cards .none{grid-column:1/-1;padding:8px 0 4px;color:var(--muted)}
+.since-why{margin:-6px 0 14px;max-width:70ch;font-size:13px;line-height:1.5;color:var(--muted)}
+.since-why[hidden]{display:none}
 .since-note:not(:empty){margin:-4px 0 16px;font-size:15px;line-height:1.5;color:var(--muted)}
 /* Topic filter (19 Dec 2026). One small key in the "More stories" row opens a quiet menu: a line per topic with its
    colour dot, name, count and a faint bar as long as its share of the list. The lines are menu items, not keys, so
@@ -2229,6 +2231,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var on = !!get();
       key.textContent = on ? L.forget : L.remember;
       key.title = on ? '' : L.remember_hint;
+      /* what it remembers, in words on the page (a title alone never shows on a phone) */
+      var why = $('[data-since-why]'), text = on ? L.explain_on : L.explain_off;
+      if (why && text) { why.textContent = text; why.hidden = false; if (!why.id) why.id = 'since-why'; key.setAttribute('aria-describedby', why.id); }
     }
     box.hidden = false;
     label();

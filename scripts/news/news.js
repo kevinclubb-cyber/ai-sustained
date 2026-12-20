@@ -417,6 +417,9 @@
       var on = !!get();
       key.textContent = on ? L.forget : L.remember;
       key.title = on ? '' : L.remember_hint;
+      /* what it remembers, in words on the page (a title alone never shows on a phone) */
+      var why = $('[data-since-why]'), text = on ? L.explain_on : L.explain_off;
+      if (why && text) { why.textContent = text; why.hidden = false; if (!why.id) why.id = 'since-why'; key.setAttribute('aria-describedby', why.id); }
     }
     box.hidden = false;
     label();

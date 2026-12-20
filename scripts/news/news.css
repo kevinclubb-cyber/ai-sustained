@@ -457,6 +457,8 @@ html:not(.js) .mini{display:none}
 .news-back .home .tags>.tag:not(.fresh-count){display:none}
 .news-back .home .tags{min-height:30px}
 .cards .none{grid-column:1/-1;padding:8px 0 4px;color:var(--muted)}
+.since-why{margin:-6px 0 14px;max-width:70ch;font-size:13px;line-height:1.5;color:var(--muted)}
+.since-why[hidden]{display:none}
 .since-note:not(:empty){margin:-4px 0 16px;font-size:15px;line-height:1.5;color:var(--muted)}
 /* Topic filter (19 Dec 2026). One small key in the "More stories" row opens a quiet menu: a line per topic with its
    colour dot, name, count and a faint bar as long as its share of the list. The lines are menu items, not keys, so

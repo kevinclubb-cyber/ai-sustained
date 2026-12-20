@@ -712,6 +712,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .lead-fig b { font-size: 34px; }
   }
   .more-wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  /* Return visit (20 Dec 2026). .brk-back: only shown to a reader who pressed "Remember my place" on /news/; it reads
+     that time and never changes it. .daily-done: shown when every live game has a result for today. */
+  .brk-back { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; max-width: 980px; margin: 22px auto -10px; padding: 0 2px; font: 600 11px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-60); }
+  .brk-back[hidden], .brk-back [hidden] { display: none !important; }
+  .brk-back a, .brk-back button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--mint); text-decoration: underline; text-decoration-color: var(--paper-30); text-underline-offset: 4px; }
+  .brk-back .bb-go { color: var(--acid); text-decoration: none; }
+  .brk-back .bb-go:hover .bb-n { text-decoration: underline; text-underline-offset: 4px; }
+  .brk-back .bb-go i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF8C61; }
+  .brk-back .bb-alt { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+  .brk-back .bb-x { margin-left: auto; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--paper-60); cursor: pointer; }
+  .brk-back a:hover, .brk-back .bb-x:hover { color: var(--acid); }
+  .brk-back a:focus-visible, .brk-back button:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 3px; }
+  .daily-done { margin: 18px 0 0; padding: 14px 16px; border: 1px solid rgba(232,255,58,0.35); border-radius: 10px; background: rgba(232,255,58,0.06); font: 500 15px/1.5 'Space Grotesk', sans-serif; color: var(--paper); }
+  .daily-done[hidden] { display: none; }
+  .daily-done b { color: var(--acid); font-weight: 700; }
+  .daily-done a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acid); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .daily-done a:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 3px; }
   .more-brk { margin: 22px auto 34px; max-width: 980px; border: 1px solid var(--paper-30); border-radius: 10px; background: rgba(10,15,12,0.32); }
   .more-brk > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
     font: 600 11px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); -webkit-tap-highlight-color: transparent; }
@@ -734,6 +751,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 720px) {
     .more-wrap { padding: 0 20px; }
     .more-brk { margin: 12px auto 20px; }
+    .brk-back { margin: 12px auto -4px; letter-spacing: 0.08em; }
     .more-brk > summary { padding: 0 14px; letter-spacing: 0.12em; }
     .more-brk li a { grid-template-columns: minmax(0, 1fr); }
   }
@@ -1655,6 +1673,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ============ MORE BREAKING: a closed list the reader opens; written by scripts/home.py ============ -->
   <div class="more-wrap">
 <!-- ais-home:more:start -->
+    <p class="brk-back" id="brk-back" hidden data-t="1797615000 1797443700 1797435300 1797407100 1797353400 1797339600 1797276900 1797150780,1797238800 1797071400 1797034140 1797030540 1797016140 1796993040 1796940660 1796921820,1796934900 1796915700 1796863200 1796752800 1796431800 1796419800 1796317200 1795885200 1795041000" data-one="1 new in Breaking since your last visit" data-many="{n} new in Breaking since your last visit">
+      <a class="bb-go" href="/news/"><i aria-hidden="true"></i><span class="bb-n"></span> <span aria-hidden="true">&rarr;</span></a>
+      <span class="bb-alt" hidden><span>Nothing new in Breaking since your last visit.</span> <a href="/articles/the-cloud-has-postcodes/">Latest editorial, 16 Dec</a> <span aria-hidden="true">&middot;</span> <a href="/articles/">The archive</a></span>
+      <button type="button" class="bb-x" title="The time of your last Breaking visit is kept in this browser only. This deletes it.">Forget my place</button>
+    </p>
+    <script>(function(){var p=document.getElementById('brk-back');if(!p)return;var K='ais_news_last_visit',go=p.querySelector('.bb-go'),n=p.querySelector('.bb-n'),alt=p.querySelector('.bb-alt'),x=p.querySelector('.bb-x');function draw(){var v=null;try{v=localStorage.getItem(K)}catch(e){}var last=Date.parse(v||'');if(isNaN(last)){p.hidden=true;return}var c=0;p.getAttribute('data-t').split(' ').forEach(function(s){var a=s.split(',');if(a[0]*1000>last||(a[1]||a[0])*1000>last)c++});n.textContent=c===1?p.getAttribute('data-one'):p.getAttribute('data-many').replace('{n}',c);go.hidden=!c;alt.hidden=!!c;p.hidden=false}draw();x.addEventListener('click',function(){try{localStorage.removeItem(K)}catch(e){}draw()});addEventListener('pageshow',function(e){if(e.persisted)draw()});addEventListener('storage',draw);document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()})})();</script>
     <details class="more-brk" id="more-breaking">
       <summary><span class="more-brk-k">More Breaking</span> <span class="more-brk-n">· 8 stories</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <ul>
@@ -1821,6 +1845,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </span>
       </a>
     </div>
+    <p class="daily-done" id="daily-done" role="status" hidden></p>
     <p class="daily-also"><a href="/learn/score/">AI Survival Score &middot; 3 min</a><span aria-hidden="true">&middot;</span><a href="/watch/">Short films</a></p>
   </section>
   <script src="/assets/daily.js?v=4"></script>
@@ -1879,7 +1904,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     var draw0 = draw;
     draw = function () { draw0(); simple('stoppress', 'sp', 'Three headlines. One wrong word in each.'); simple('outvoted', 'ov', 'Would you switch if the AI disagreed?'); };
+    // Every live game has a result for today: say so, give the real time until the new set, and offer one thing
+    // to read or watch. The pick is a link already on this page; it skips the page the reader has just come from
+    // and anything they opened from an end screen in this tab (the list the end screens already keep). Nothing is
+    // stored here.
+    var DONE = { all: 'All {n} played today.', reset: 'New games in {t}, at midnight UK time.', read: 'Read next:', watch: 'Watch next:', films: 'Short films' };
+    function untilReset() {
+      // minutes to the next midnight in London, right on the two days a year the clocks change
+      function hm(t) { var h = 0, m = 0; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)).forEach(function (x) { if (x.type === 'hour') h = +x.value; if (x.type === 'minute') m = +x.value; }); return h * 60 + m; }
+      var now = Date.now(), at = now + (1440 - hm(now)) * 6e4, off = hm(at);
+      if (off) at += (off > 720 ? 1440 - off : -off) * 6e4;
+      var left = Math.max(1, Math.round((at - now) / 6e4));
+      return Math.floor(left / 60) + 'h ' + (left % 60) + 'm';
+    }
+    function bare(u) { return String(u || '').replace(/^\/[a-z]{2}\//, '/'); }
+    function nextRead() {
+      var sn = [], from = '', c = [];
+      try { sn = JSON.parse(sessionStorage.getItem('ais:read')) || []; } catch (e) {}
+      try { var r = new URL(document.referrer); if (r.host === location.host) from = bare(r.pathname); } catch (e) {}
+      var l = document.querySelector('.lead .lead-go'), lh = document.querySelector('.lead .lead-h');
+      if (l && lh) c.push({ u: l.getAttribute('href'), t: lh.textContent });
+      document.querySelectorAll('#editorial-grid a[data-issue]').forEach(function (a) { var h = a.querySelector('.card-title, .ed-more-t') || a; c.push({ u: a.getAttribute('href'), t: h.textContent }); });
+      var f = document.querySelector('.daily-also a[href$="/watch/"]'); c.push({ u: f ? f.getAttribute('href') : '/watch/', t: DONE.films, film: true });
+      c = c.filter(function (x) { return x.u && x.t; });
+      return c.filter(function (x) { return sn.indexOf(bare(x.u)) < 0 && bare(x.u) !== from; })[0] || c[c.length - 1];
+    }
+    var doneKey = '';
+    function doneLine() {
+      var el = $('daily-done'); if (!el) return;
+      var gs = D ? D.games() : [], all = gs.length > 0 && gs.every(function (g) { return D.state(g.id).status === 'done'; });
+      if (!all) { el.hidden = true; el.textContent = ''; doneKey = ''; return; }
+      var t = untilReset(), key = D.today() + t;
+      if (key === doneKey) return;
+      doneKey = key;
+      var pick = nextRead();
+      el.textContent = '';
+      var b = document.createElement('b'); b.textContent = DONE.all.replace('{n}', gs.length); el.appendChild(b);
+      el.appendChild(document.createTextNode(' ' + DONE.reset.replace('{t}', t) + ' '));
+      if (pick) {
+        el.appendChild(document.createTextNode((pick.film ? DONE.watch : DONE.read) + ' '));
+        var a = document.createElement('a'); a.href = pick.u; a.textContent = pick.t.replace(/\s+/g, ' ').trim(); el.appendChild(a);
+      }
+      el.hidden = false;
+    }
+    var draw1 = draw;
+    draw = function () { draw1(); try { doneLine(); } catch (e) {} };
     draw(); if (D) D.onChange(draw);
+    setInterval(function () { try { doneLine(); } catch (e) {} }, 60000);
+    // the editorial links sit further down the page, so look again once the whole page is there
+    document.addEventListener('DOMContentLoaded', function () { doneKey = ''; try { doneLine(); } catch (e) {} });
     // Clicks go to GA4 as select_content; source says which way in.
     document.querySelectorAll('[data-play]').forEach(function (a) {
       a.addEventListener('click', function () {

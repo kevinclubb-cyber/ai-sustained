@@ -4,6 +4,7 @@ Run from the repository root: python3 scripts/home-check.py"""
 import datetime
 import importlib.util
 import os
+import re
 import sys
 
 spec = importlib.util.spec_from_file_location("home", os.path.join(os.path.dirname(os.path.abspath(__file__)), "home.py"))
@@ -68,5 +69,20 @@ check("a missing meaning line or caption is left out, never written", {"url": st
 check("words are escaped", {"url": str("&lt;title&gt;" in block and "<title>" not in block), "kind": "x"}, ("True", "x"))
 more = home.more_block({"kind": "news", "url": "/news/x/"}, [s] + [story(f"m{i}", "2026-12-10T09:00:00") for i in range(12)], "en", T("2026-12-19T12:00:00"))
 check("More Breaking lists at most eight, without the lead", {"url": str(more.count("<li>") == 8 and "/news/x/" not in more), "kind": "x"}, ("True", "x"))
+# the returning reader's line (20 Dec 2026)
+many = [story(f"n{i}", "2026-12-10T09:00:00") for i in range(40)] + [story("upd", "2026-12-01T09:00:00", updated="2026-12-12T08:00:00"),
+       story("future", "2026-12-25T09:00:00"), story("gone", "2026-12-11T09:00:00", status="withdrawn")]
+back = home.back_block(many, "en", T("2026-12-19T12:00:00"), ISSUES)
+times = re.search(r'data-t="([^"]*)"', back).group(1).split(" ")
+flag = lambda ok: {"url": str(bool(ok)), "kind": "x"}
+check("the catch-up line counts every published story, not the eight in the menu", flag(len(times) == 41), ("True", "x"))
+check("a story with a dated update carries both times, so it counts once", flag(sum("," in x for x in times) == 1), ("True", "x"))
+check("it starts hidden and its script only reads or removes the saved time", flag(" hidden " in back and "setItem" not in back and "getItem" in back), ("True", "x"))
+check("it sends nothing and adds no event", flag(not re.search(r"gtag|dataLayer|fetch\(|sendBeacon|XMLHttpRequest", back)), ("True", "x"))
+check("the menu still lists eight when the line is there", flag(home.more_block(None, many, "en", T("2026-12-19T12:00:00")).count("<li>") == 8), ("True", "x"))
+home.BACK_MAX, keep = 100, home.BACK_MAX
+check("too many stories for the page budget: the line is left out and the plain link stays", flag(home.back_block(many, "en", T("2026-12-19T12:00:00"), ISSUES) == "" and "/news/" in home.more_block(None, many, "en", T("2026-12-19T12:00:00"))), ("True", "x"))
+home.BACK_MAX = keep
+check("no stories: no line", flag(home.back_block([], "en", T("2026-12-19T12:00:00"), ISSUES) == ""), ("True", "x"))
 print(bad, "failures")
 sys.exit(1 if bad else 0)

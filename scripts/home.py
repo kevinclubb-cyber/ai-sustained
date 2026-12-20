@@ -48,12 +48,18 @@ WORDS = {
         "override": "Editor's choice", "read_story": "Read the story", "read_editorial": "Read the editorial",
         "impact": "What it means", "pair": "The editorial behind it", "more": "More Breaking", "one": "1 story", "many": "{n} stories",
         "all": "Every Breaking story", "min": "{n} min read", "lead": "The lead story",
+        "back_one": "1 new in Breaking since your last visit", "back_many": "{n} new in Breaking since your last visit",
+        "back_none": "Nothing new in Breaking since your last visit.", "back_ed": "Latest editorial, {d}", "back_arc": "The archive",
+        "back_forget": "Forget my place", "back_why": "The time of your last Breaking visit is kept in this browser only. This deletes it.",
     },
     "es": {
         "news": "Lo más reciente en Última hora", "updated": "Actualizado", "editorial": "Último editorial", "archive": "Del archivo",
         "override": "Selección del editor", "read_story": "Leer la noticia", "read_editorial": "Leer el editorial",
         "impact": "Qué significa", "pair": "El editorial que lo explica", "more": "Más de Última hora", "one": "1 noticia", "many": "{n} noticias",
         "all": "Todas las noticias de Última hora", "min": "{n} min de lectura", "lead": "La noticia principal",
+        "back_one": "1 nueva en Última hora desde tu última visita", "back_many": "{n} nuevas en Última hora desde tu última visita",
+        "back_none": "Nada nuevo en Última hora desde tu última visita.", "back_ed": "Último editorial, {d}", "back_arc": "El archivo",
+        "back_forget": "Olvidar mi sitio", "back_why": "La hora de tu última visita a Última hora se guarda solo en este navegador. Esto la borra.",
     },
 }
 
@@ -190,8 +196,9 @@ def more_block(choice, stories, lang, now):
     """Up to eight other published headlines, closed until the reader opens it. No clipped text, nothing moves."""
     w = WORDS.get(lang, WORDS["en"])
     rest = [s for s in stories if s["published"] <= now and not (choice and s["url"] == choice["url"])][:MORE_MAX]
+    back = back_block(stories, lang, now)
     if not rest:
-        return ""
+        return back.rstrip()
     count = w["one"] if len(rest) == 1 else w["many"].format(n=len(rest))
     rows = "\n".join(
         f'        <li><a href="{esc(s["url"])}"><time datetime="{s["published"].astimezone(UTC).strftime("%Y-%m-%d")}">'
@@ -199,12 +206,62 @@ def more_block(choice, stories, lang, now):
         for s in rest
     )
     return (
-        '<details class="more-brk" id="more-breaking">\n'
+        back + '<details class="more-brk" id="more-breaking">\n'
         f'      <summary><span class="more-brk-k">{w["more"]}</span> <span class="more-brk-n">· {count}</span>'
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>\n'
         f'      <ul>\n{rows}\n      </ul>\n'
         f'      <p class="more-brk-all"><a href="/news/">{w["all"]} <span aria-hidden="true">&rarr;</span></a></p>\n'
         "    </details>"
+    )
+
+
+BACK_MAX = 6000   # bytes of story times the home page may carry; past that the line is left out and the plain link stays
+
+# Reads the reader's own "Remember my place" time (set only on /news/, only if they pressed the key) and counts the
+# stories published or updated since. It never writes that time: only a visit to /news/ moves it on.
+BACK_JS = (
+    "(function(){var p=document.getElementById('brk-back');if(!p)return;var K='ais_news_last_visit',"
+    "go=p.querySelector('.bb-go'),n=p.querySelector('.bb-n'),alt=p.querySelector('.bb-alt'),x=p.querySelector('.bb-x');"
+    "function draw(){var v=null;try{v=localStorage.getItem(K)}catch(e){}var last=Date.parse(v||'');"
+    "if(isNaN(last)){p.hidden=true;return}var c=0;p.getAttribute('data-t').split(' ').forEach(function(s){"
+    "var a=s.split(',');if(a[0]*1000>last||(a[1]||a[0])*1000>last)c++});"
+    "n.textContent=c===1?p.getAttribute('data-one'):p.getAttribute('data-many').replace('{n}',c);"
+    "go.hidden=!c;alt.hidden=!!c;p.hidden=false}"
+    "draw();x.addEventListener('click',function(){try{localStorage.removeItem(K)}catch(e){}draw()});"
+    "addEventListener('pageshow',function(e){if(e.persisted)draw()});addEventListener('storage',draw);"
+    "document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()})})();"
+)
+
+
+def back_block(stories, lang, now, issue_list=None):
+    """The returning reader's line: hidden unless this browser holds the reader's own "Remember my place" time.
+    Carries the publication and last-change time of EVERY published story (not the eight in the menu), in seconds,
+    so the count matches the marks on /news/. Left out altogether when that list would be too heavy."""
+    w = WORDS.get(lang, WORDS["en"])
+    live = [s for s in stories if s["published"] <= now and s.get("status") != "withdrawn"]
+    if not live:
+        return ""
+    times = []
+    for s in live:
+        pub = int(s["published"].timestamp())
+        up = s.get("updated")
+        at = int(up.timestamp()) if up else pub
+        times.append(str(pub) if at == pub else f"{pub},{at}")
+    data = " ".join(times)
+    if len(data) > BACK_MAX:
+        return ""
+    issue_list = issues() if issue_list is None else issue_list
+    ed = ""
+    if issue_list:
+        p = issue_list[0]
+        d = day(datetime.date.fromisoformat(p["date"]), lang).rsplit(" ", 1)[0]
+        ed = f' <a href="{esc(p["url"])}">{esc(w["back_ed"].format(d=d))}</a> <span aria-hidden="true">&middot;</span>'
+    return (
+        f'<p class="brk-back" id="brk-back" hidden data-t="{data}" data-one="{esc(w["back_one"])}" data-many="{esc(w["back_many"])}">\n'
+        '      <a class="bb-go" href="/news/"><i aria-hidden="true"></i><span class="bb-n"></span> <span aria-hidden="true">&rarr;</span></a>\n'
+        f'      <span class="bb-alt" hidden><span>{esc(w["back_none"])}</span>{ed} <a href="/articles/">{esc(w["back_arc"])}</a></span>\n'
+        f'      <button type="button" class="bb-x" title="{esc(w["back_why"])}">{esc(w["back_forget"])}</button>\n'
+        f"    </p>\n    <script>{BACK_JS}</script>\n    "
     )
 
 

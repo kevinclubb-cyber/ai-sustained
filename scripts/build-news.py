@@ -1400,6 +1400,7 @@ def index_page(stories):
   </div>
   <section aria-labelledby="all-h"{'' if len(stories) > 1 else ' hidden'}>
     {kick("all-h", "More stories", f'<div class="sec-tools">{filt_key}{since_key()}</div>')}
+    <p class="since-why" data-since-why hidden></p>
     <p class="since-note" data-since-note role="status"></p>
     {filt_now}
     <div class="cards" data-grid>

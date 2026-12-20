@@ -328,7 +328,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="canonical" href="https://ai-sustained.com/stop-press/">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Stop Press: three headlines, one wrong word in each">
-<meta property="og:description" content="Can you stop them going to print? A new edition every day.">
+<meta property="og:description" content="Can you stop them going to print? A daily edition.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai-sustained.com/stop-press/">
 <meta property="og:image" content="https://ai-sustained.com/og-card.png">
@@ -869,7 +869,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var z = saved.stats;
     $('st-played').textContent = z.played; $('st-streak').textContent = z.streak; $('st-clean').textContent = z.clean; $('st-avg').textContent = z.played ? (Math.round(10 * z.sum / z.played) / 10) : 0;
     $('share-text').textContent = shareText();
-    $('next').textContent = n === todayN ? 'New edition in ' + untilMidnight() : 'Try-out edition';
+    $('next').textContent = n === todayN ? 'Next daily edition in ' + untilMidnight() : 'Try-out edition';
     // The story: the first headline that got past the player, or the lead story on a clean edition.
     var miss = st.picks.filter(function (p) { return !p.ok; })[0] || st.picks[0];
     if (window.AISDaily) AISDaily.end({ game: 'stoppress', outcome: clean ? 'clean' : 'missed', n: n, story: { url: miss.url, q: miss.q } });

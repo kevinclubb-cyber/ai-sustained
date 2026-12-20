@@ -1049,7 +1049,7 @@
  "script": [
   {
    "find": "$(id).textContent = z.go + ' →';",
-   "replace": "$(id).textContent = ({ Play: 'Jugar' }[z.go] || z.go) + ' →';"
+   "replace": "$(id).textContent = ({ Play: 'Jugar', Resume: 'Seguir', Result: 'Resultado' }[z.go] || z.go) + ' →';"
   },
   {
    "find": "return D ? D.state(id) : { status: 'available', go: 'Play' };",
@@ -1110,6 +1110,10 @@
   {
    "find": "cta: \"Open the AI Adoption Record\",",
    "replace": "cta: \"Abrir el AI Adoption Record (en inglés)\","
+  },
+  {
+   "find": "var DONE = { all: 'All {n} played today.', reset: 'New games in {t}, at midnight UK time.', read: 'Read next:', watch: 'Watch next:', films: 'Short films' };",
+   "replace": "var DONE = { all: 'Hoy ya has jugado los {n}.', reset: 'Juegos nuevos en {t}, a medianoche (hora del Reino Unido).', read: 'Para leer:', watch: 'Para ver:', films: 'Vídeos cortos' };"
   }
  ]
 }
