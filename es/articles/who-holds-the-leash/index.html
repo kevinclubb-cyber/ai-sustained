@@ -523,6 +523,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* ============ HERO (centred) ============ */
   .hero {
+    overflow-x: clip;   /* the headline's entrance starts oversized; keep that inside the page */
     padding: 64px 0 48px;
     border-bottom: 1px solid var(--rule);
     text-align: center;
@@ -656,6 +657,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 2px 5px; border-radius: 2px; margin-right: 7px;
     vertical-align: 1px; white-space: nowrap;
   }
+  @media (max-width: 600px) { .content a.xref { white-space: normal; } }   /* a long link wraps on a phone */
   .content a.xref:hover { color: var(--paper); border-bottom-color: var(--paper); }
 
   /* ============ DEFINITION CALLOUT ============ */
@@ -919,7 +921,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     touch-action: none; border-radius: 2px;
   }
   .listen-wave:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
-  .listen-wave i { flex: 1 1 0; min-width: 1px; background: rgba(242,236,217,0.2); border-radius: 1px; transition: background .2s ease; }
+  .listen-wave i { flex: 1 1 0; min-width: 0; background: rgba(242,236,217,0.2); border-radius: 1px; transition: background .2s ease; }
   .listen-wave i.on { background: var(--acid); }
   .listen-foot {
     display: flex; justify-content: space-between; margin-top: 7px;
@@ -1056,6 +1058,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(120px, 21vw, 210px);
     line-height: 0.82; letter-spacing: -0.05em; color: var(--acid);
     text-shadow: 0 0 60px rgba(232,255,58,0.22); white-space: nowrap;
+    width: fit-content; max-width: 100%;   /* the box is the figure, so its tilt before it is revealed cannot push the page sideways */
   }
   .slam-num-fig .num-anim { min-width: 2ch; text-align: right; }
   .slam-num-fig .x { font-style: italic; font-weight: 500; font-size: 0.5em; color: var(--paper); margin-left: 6px; }
