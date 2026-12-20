@@ -1,5 +1,6 @@
 ---
 title: "Jensen Huang said \"I do not recall\" 138 times under oath"
+description: "Two US House committees have published the transcript of the Nvidia chief executive's closed-door interview on AI chips and China, and counted 260 non-answers."
 slug: huang-i-do-not-recall-138-times
 published: 2026-12-05T00:50:00Z
 hero: "138"

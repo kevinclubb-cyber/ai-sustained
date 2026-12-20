@@ -1,5 +1,7 @@
 ---
 title: "Anthropic's Dario Amodei says the AI threats he feared are \"actually happening\""
+description: "TIME's 2026 Person of the Year told 60 Minutes even he is \"maybe a little surprised\" the AI threats he worried about are now happening."
+seo_title: "Anthropic's Amodei: AI threats he feared are \"actually happening\""
 slug: amodei-ai-threats-actually-happening
 published: 2026-12-13T08:33:00Z
 updated:

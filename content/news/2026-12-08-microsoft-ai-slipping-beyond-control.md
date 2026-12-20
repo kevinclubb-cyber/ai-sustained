@@ -1,5 +1,7 @@
 ---
 title: "Microsoft warns AI is \"slipping beyond our control\""
+description: "Microsoft's Brad Smith has asked for a bipartisan US law in the first half of 2027 letting government delay or halt frontier AI models it judges too dangerous."
+seo_title: "Microsoft warns AI is \"slipping beyond our control\""
 slug: microsoft-ai-slipping-beyond-our-control
 published: 2026-12-08T18:00:00Z
 hero: "65 pages"

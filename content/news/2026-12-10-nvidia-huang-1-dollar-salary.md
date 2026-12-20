@@ -1,5 +1,6 @@
 ---
 title: "Nvidia cuts Jensen Huang's salary to $1 a year"
+description: "Nvidia has cut chief executive Jensen Huang's salary to $1 a year through fiscal 2028, according to its delayed quarterly report filed on 9 December."
 slug: nvidia-huang-1-dollar-salary
 published: 2026-12-10T00:40:00Z
 updated:

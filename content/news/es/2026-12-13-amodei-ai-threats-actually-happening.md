@@ -1,5 +1,7 @@
 ---
 title: "Dario Amodei, de Anthropic, dice que las amenazas de la IA que temía «están ocurriendo de verdad»"
+description: "La Persona del Año 2026 de TIME dijo a 60 Minutes que incluso él está «quizá un poco sorprendido» de que las amenazas de la IA que temía ya estén ocurriendo."
+seo_title: "Amodei: las amenazas de la IA «están ocurriendo de verdad»"
 hero: "10 años"
 hero_label: "desde que empezó a estar «muy preocupado» por las amenazas de la IA"
 deck: "La Persona del Año 2026 de TIME dijo a 60 Minutes que incluso él está «quizá un poco sorprendido» de que las amenazas de la IA que le preocupaban estén ocurriendo ya. La entrevista completa se emite esta noche."

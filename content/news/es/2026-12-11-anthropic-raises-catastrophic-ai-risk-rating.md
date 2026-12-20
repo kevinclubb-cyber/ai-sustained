@@ -5,7 +5,7 @@ hero: "Incierto"
 hero_label: "la nueva calificación de Anthropic para el riesgo de que la IA investigue en IA"
 deck: "Anthropic califica ahora de «incierto», y ya no de «bajo», el riesgo de que la IA haga su propia investigación en IA, y ha aplazado a enero el entrenamiento de su próximo gran modelo."
 impact: "La empresa que está detrás de Claude frena por decisión propia: ningún nuevo modelo de frontera en entrenamiento antes de enero, y más personal dedicado a la seguridad."
-description: "Anthropic califica ahora de «incierto» el riesgo catastrófico de que la IA investigue en IA y de «bajo» pero al alza el de desalineación: Model 7, el retraso del entrenamiento y lo que viene."
+description: "Anthropic califica ahora de «incierto» el riesgo catastrófico de que la IA investigue en IA y de «bajo» pero al alza el de desalineación."
 topic: "Anthropic"
 facts:
   - "Anthropic califica ahora de «incierto» el riesgo catastrófico de que la IA haga su propia investigación en IA; en agosto era «bajo»."

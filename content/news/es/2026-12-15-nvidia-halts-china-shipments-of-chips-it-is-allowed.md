@@ -1,12 +1,12 @@
 ---
 title: "Nvidia frena los envíos a China de chips que sí puede vender allí, según Reuters"
-seo_title: "Nvidia frena los envíos a China de chips de IA que cumplen las normas de exportación"
+seo_title: "Nvidia frena envíos a China de chips de IA que cumplen las normas"
 hero: "4"
 hero_label: "chips de IA aptos para la exportación que Nvidia ha dejado de enviar a China"
 deck: "Según Reuters, Nvidia ha comunicado a sus clientes chinos que suspende los envíos de cuatro chips de IA que cumplen las normas de exportación de EE. UU., un giro importante en su estrategia para China."
 card_deck: "Entre ellos están el L20, el RTX Pro 5000 y el RTX Pro 6000D. Nadie ha dicho por qué ni hasta cuándo."
 impact: "Los chips se podían vender legalmente. Que Nvidia pare de todos modos muestra hasta qué punto se ha calentado el escrutinio de Washington sobre su negocio en China."
-description: "Reuters: Nvidia suspende los envíos a China de cuatro chips de IA que cumplen las normas de exportación, entre ellos el L20, el RTX Pro 5000 y el RTX Pro 6000D, y ha cancelado entregas del RTX Pro 5500."
+description: "Reuters: Nvidia suspende los envíos a China de cuatro chips de IA que cumplen las normas de exportación y cancela entregas del RTX Pro 5500."
 topic: "IA en China"
 facts:
   - "Nvidia ha comunicado a sus clientes chinos que suspende los envíos de cuatro chips de IA que cumplen los controles de exportación de EE. UU., según dijeron a Reuters dos personas conocedoras del asunto."

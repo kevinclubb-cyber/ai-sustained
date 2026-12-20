@@ -9,7 +9,7 @@ hero_label: "US states suing nine AI companies, five American and four Chinese"
 deck: "Rhode Island, New Mexico, Kentucky and New Hampshire want a federal judge to stop the big AI labs training or releasing new high-risk models until independent checks show they are reasonably safe."
 card_deck: "The states want no money, just outside safety checks. Their line: AI companies should not be their own safety inspectors."
 impact: "This is the first attempt to get a court, not Congress, to put a brake on the most advanced AI. If a judge agrees, the labs behind ChatGPT, Claude and Gemini would need an outsider's sign-off before shipping their next big models."
-description: "Four US states have sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI labs in federal court, seeking a pause on new high-risk AI until independent checks show it is safe."
+description: "Four US states have sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI labs to pause new high-risk AI until independent checks show it is safe."
 status: developing
 single_source: false
 topic: "AI safety and the law"

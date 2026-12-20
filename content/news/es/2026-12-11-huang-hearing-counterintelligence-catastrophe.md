@@ -1,11 +1,11 @@
 ---
 title: "Un destacado congresista de EE. UU. llama «catástrofe de contrainteligencia» al caso Huang"
-seo_title: "El caso Huang, una «catástrofe de contrainteligencia», según Himes"
+seo_title: "El caso Huang, «catástrofe de contrainteligencia», según Himes"
 hero: "3"
 hero_label: "comparecencias ante el Congreso en 10 días"
 deck: "Tras la audiencia clasificada de casi tres horas de Jensen Huang, Jim Himes, el principal demócrata del Comité de Inteligencia de la Cámara, calificó el caso de «catástrofe de contrainteligencia»."
 impact: "Nvidia conservará la propiedad de los servidores que suministra a los proveedores regionales de nube, un cambio que según Gartner podría afectar a entre 5.000 y 7.000 millones de dólares de los ingresos de un trimestre."
-description: "Jim Himes llamó «catástrofe de contrainteligencia» al caso de Jensen Huang tras una audiencia clasificada: la disculpa, la nueva norma de Nvidia sobre servidores y lo que viene."
+description: "Jim Himes llamó «catástrofe de contrainteligencia» al caso de Jensen Huang tras una audiencia clasificada: la disculpa y la nueva norma de Nvidia."
 topic: "Nvidia"
 facts:
   - "Jim Himes, el principal demócrata del Comité de Inteligencia de la Cámara de Representantes, dijo: «De principio a fin, esto es una catástrofe de contrainteligencia»."

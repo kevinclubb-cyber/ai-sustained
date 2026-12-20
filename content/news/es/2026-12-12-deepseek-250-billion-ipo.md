@@ -1,5 +1,6 @@
 ---
 title: "DeepSeek aspira a una valoración de 250.000 millones de dólares en su salida a bolsa en Shanghái, según Reuters"
+seo_title: "DeepSeek busca valer 250.000 millones de dólares, según Reuters"
 first_reported: "Adelantado por Reuters, 10 dic 2026"
 hero: "250.000"
 hero_label: "millones de dólares: la valoración que busca en su salida a bolsa, según Reuters"

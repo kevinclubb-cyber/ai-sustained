@@ -1,11 +1,11 @@
 ---
 title: "El Dow se desploma 1.587 puntos cuando el miedo a la financiación de la IA se topa con la Fed"
-seo_title: "El Dow cae 1.587 puntos por el miedo a la financiación de la IA y la Fed"
+seo_title: "El Dow cae 1.587 puntos por el miedo a financiar la IA y la Fed"
 hero: "1.587"
 hero_label: "puntos menos en el Dow en un solo día"
 deck: "El Dow cayó 1.587 puntos, un 3,13 %, el 10 de diciembre, su peor día desde el 5 de noviembre, después de que Nscale pausara un centro de datos vinculado a Anthropic mientras busca financiación y de que la Fed anunciara más subidas de tipos."
 impact: "La preocupación se ha trasladado a quién paga la IA. La propia Nvidia avisa de que sus socios de centros de datos tienen dificultades para conseguir dinero."
-description: "El Dow cayó 1.587 puntos cuando el miedo a la financiación de la IA se topó con una Fed dura: el centro de datos en pausa de Nscale en Virginia Occidental, el aviso de Nvidia, CoreWeave y Nebius."
+description: "El Dow cayó 1.587 puntos cuando el miedo a la financiación de la IA se topó con una Fed dura: Nscale, el aviso de Nvidia, CoreWeave y Nebius."
 topic: "Mercados"
 facts:
   - "El Dow cayó 1.587 puntos, un 3,13 %: su peor día desde el 5 de noviembre."

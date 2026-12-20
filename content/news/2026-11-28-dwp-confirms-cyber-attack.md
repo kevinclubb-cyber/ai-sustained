@@ -1,5 +1,6 @@
 ---
 title: "DWP confirms cyber attack as Universal Credit and pension services go offline"
+description: "The Department for Work and Pensions has confirmed a cyber attack. Universal Credit, PIP and state pension services are offline; regular payments continue."
 seo_title: "DWP confirms cyber attack: Universal Credit offline"
 slug: dwp-confirms-cyber-attack
 published: 2026-11-28T17:00:00Z

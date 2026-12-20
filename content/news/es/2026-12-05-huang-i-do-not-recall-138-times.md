@@ -1,5 +1,6 @@
 ---
 title: "Jensen Huang dijo «no recuerdo» 138 veces bajo juramento"
+description: "Dos comités de la Cámara de EE. UU. publican la transcripción de la entrevista a puerta cerrada del jefe de Nvidia sobre chips y China, y cuentan 260 evasivas."
 hero: "138"
 hero_label: "veces dijo Huang «no recuerdo» bajo juramento"
 deck: "Dos comités de la Cámara de Representantes de EE. UU. han publicado la transcripción de la entrevista a puerta cerrada del consejero delegado de Nvidia sobre los chips de IA y China, y han contado 260 evasivas."

@@ -1,5 +1,7 @@
 ---
 title: "Anthropic prices its IPO at $83 a share"
+description: "Anthropic, the company behind Claude, has priced its IPO at $83 a share, above its $70 to $78 range, valuing it at north of $1.4 trillion."
+seo_title: "Anthropic prices its IPO at $83 a share"
 slug: anthropic-ipo-83-dollars-a-share
 published: 2026-11-18T22:30:00Z
 hero: "$83"

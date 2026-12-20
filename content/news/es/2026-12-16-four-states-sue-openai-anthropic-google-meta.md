@@ -1,12 +1,12 @@
 ---
 title: "Cuatro estados de EE. UU. demandan a OpenAI, Anthropic, Google y Meta para frenar su próxima IA"
-seo_title: "Cuatro estados demandan a OpenAI, Anthropic, Google y Meta por la IA de alto riesgo"
+seo_title: "Cuatro estados demandan a OpenAI, Anthropic, Google y Meta"
 hero: "4"
 hero_label: "estados de EE. UU. demandan a nueve empresas de IA, cinco estadounidenses y cuatro chinas"
 deck: "Rhode Island, Nuevo México, Kentucky y Nuevo Hampshire quieren que un juez federal impida a los grandes laboratorios de IA entrenar o lanzar nuevos modelos de alto riesgo hasta que controles independientes demuestren que son razonablemente seguros."
 card_deck: "Los estados no piden dinero, solo controles de seguridad externos. Su frase: las empresas de IA no deberían ser sus propios inspectores de seguridad."
 impact: "Es el primer intento de que un tribunal, y no el Congreso, ponga freno a la IA más avanzada. Si un juez les da la razón, los laboratorios que están detrás de ChatGPT, Claude y Gemini necesitarían el visto bueno de alguien externo antes de sacar sus próximos grandes modelos."
-description: "Cuatro estados de EE. UU. han demandado ante un tribunal federal a OpenAI, Anthropic, Google, Meta, SpaceX y cuatro laboratorios chinos de IA, y piden pausar la nueva IA de alto riesgo hasta que controles independientes demuestren que es segura."
+description: "Cuatro estados de EE. UU. demandan a OpenAI, Anthropic, Google, Meta, SpaceX y cuatro laboratorios chinos y piden pausar la nueva IA de alto riesgo."
 topic: "Seguridad de la IA y la ley"
 facts:
   - "Los fiscales generales de Rhode Island, Nuevo México, Kentucky y Nuevo Hampshire presentaron la demanda ante un tribunal federal de Rhode Island el 16 de diciembre de 2026."

@@ -1123,12 +1123,16 @@ def rfc822(iso):
     return d.strftime("%a, %d %b %Y %H:%M:%S +0000")
 
 
+# Films (search-index.json entries with "ref": "Watch" and a page of their own) are in the feed too, as "Film"
+# (20 Dec 2026). They are not in `items`: nothing else in this script treats a film as an article.
+films = [dict(p, kind="Film") for p in index if p.get("ref") == "Watch" and p["url"].count("/") == 3]
+feed_list = sorted(items + films, key=lambda p: p["date"], reverse=True)
 feed_items = "\n".join(
     f"  <item>\n    <title>{html.escape(html.unescape(p['title']))}</title>\n    <link>{HOST}{p['url']}</link>\n"
     f"    <guid isPermaLink=\"true\">{HOST}{p['url']}</guid>\n    <pubDate>{rfc822(p['date'])}</pubDate>\n"
     f"    <category>{p['kind']}</category>\n"
     f"    <description>{html.escape(html.unescape(p['summary']))}</description>\n  </item>"
-    for p in items
+    for p in feed_list
 )
 feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -1138,7 +1142,7 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
   <atom:link href="{HOST}/feed.xml" rel="self" type="application/rss+xml"/>
   <description>AI that survives Monday morning. Plain-English articles and real case studies on AI at work in the UK, by Kevin Clubb.</description>
   <language>en-gb</language>
-  <lastBuildDate>{rfc822(items[0]['date'])}</lastBuildDate>
+  <lastBuildDate>{rfc822(feed_list[0]['date'])}</lastBuildDate>
 {feed_items}
 </channel>
 </rss>
@@ -1147,12 +1151,66 @@ if write("feed.xml", feed):
     changed.append("feed.xml")
 
 # ------------------------------------------------------------------- sitemap
+LD_BLOCK = re.compile(r'<script[^>]+application/ld\+json[^>]*>([\s\S]*?)</script>')
+
+
+def page_data(path):
+    """Every structured-data object on a page, flattened (a page may carry one object, a list or an @graph)."""
+    out = []
+    for raw in LD_BLOCK.findall(read(path)):
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            continue
+        for obj in data if isinstance(data, list) else data.get("@graph", [data]):
+            if isinstance(obj, dict):
+                out.append(obj)
+    return out
+
+
 def last_changed(path):
+    """The day the page's own content last changed.
+
+    A piece with a date in its structured data (dateModified, else datePublished or uploadDate) uses that: a
+    rebuild of every header is not a change to the article, and a sitemap in which every page changed on the
+    same day tells a search engine nothing (20 Dec 2026). Pages with no such date (home, the indexes, the
+    games) use the day of their last commit."""
+    days = []
+    for obj in page_data(path):
+        for key in ("dateModified", "datePublished", "uploadDate"):
+            if isinstance(obj.get(key), str) and re.match(r"\d{4}-\d\d-\d\d", obj[key]):
+                days.append(obj[key][:10])
+                break
+    if days:
+        return max(days)
     dirty = subprocess.run(["git", "status", "--porcelain", "--", path], capture_output=True, text=True).stdout
     if dirty.strip():
         return TODAY
     out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], capture_output=True, text=True).stdout
     return out.strip() or TODAY
+
+
+def video_rows(path):
+    """Google's video sitemap entry for each film on a page, read from the page's own VideoObject."""
+    rows = []
+    for obj in page_data(path):
+        if obj.get("@type") != "VideoObject" or not obj.get("contentUrl"):
+            continue
+        thumb = obj.get("thumbnailUrl")
+        thumb = thumb[0] if isinstance(thumb, list) else thumb
+        secs = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", obj.get("duration") or "")
+        rows.append("    <video:video>")
+        rows.append(f"      <video:thumbnail_loc>{html.escape(thumb)}</video:thumbnail_loc>")
+        rows.append(f"      <video:title>{html.escape(obj['name'])}</video:title>")
+        rows.append(f"      <video:description>{html.escape(obj['description'][:2000])}</video:description>")
+        rows.append(f"      <video:content_loc>{html.escape(obj['contentUrl'])}</video:content_loc>")
+        if secs and any(secs.groups()):
+            h, m, sec = (int(x or 0) for x in secs.groups())
+            rows.append(f"      <video:duration>{h * 3600 + m * 60 + sec}</video:duration>")
+        if obj.get("uploadDate"):
+            rows.append(f"      <video:publication_date>{obj['uploadDate']}</video:publication_date>")
+        rows.append("    </video:video>")
+    return rows
 
 
 sitemap = read("sitemap.xml")
@@ -1180,7 +1238,10 @@ for loc, freq, prio in ((HOST + "/articles/", "weekly", "0.9"),):
 for p in items:
     if HOST + p["url"] not in seen:
         rows.append((HOST + p["url"], "monthly", "0.8"))
-out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+out = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
+]
 for loc, freq, prio in rows:
     out += [
         "  <url>",
@@ -1188,6 +1249,7 @@ for loc, freq, prio in rows:
         f"    <lastmod>{last_changed(page_file(loc[len(HOST):]))}</lastmod>",
         f"    <changefreq>{freq}</changefreq>",
         f"    <priority>{prio}</priority>",
+        *video_rows(page_file(loc[len(HOST):])),
         "  </url>",
     ]
 out += [b.rstrip("\n") for b in i18n_blocks]

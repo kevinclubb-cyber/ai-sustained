@@ -1,5 +1,6 @@
 ---
 title: "El DWP confirma un ciberataque mientras Universal Credit y los servicios de pensiones quedan fuera de servicio"
+description: "El Departamento de Trabajo y Pensiones británico (DWP) confirma un ciberataque. Universal Credit, PIP y la pensión estatal, caídos; los pagos habituales siguen."
 seo_title: "El DWP británico confirma un ciberataque: Universal Credit, caído"
 hero: "Caídos"
 hero_label: "Universal Credit, PIP y los servicios de la pensión estatal"

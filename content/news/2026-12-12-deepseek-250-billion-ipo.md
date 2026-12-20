@@ -1,5 +1,6 @@
 ---
 title: "DeepSeek eyes $250 billion valuation in Shanghai IPO, Reuters reports"
+seo_title: "DeepSeek eyes $250 billion valuation in Shanghai IPO: Reuters"
 slug: deepseek-250-billion-ipo
 published: 2026-12-12T10:30:00Z
 first_reported: "First reported by Reuters, 10 Dec 2026"

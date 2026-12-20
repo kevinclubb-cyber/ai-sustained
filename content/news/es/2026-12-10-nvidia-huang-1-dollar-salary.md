@@ -1,5 +1,6 @@
 ---
 title: "Nvidia recorta el sueldo de Jensen Huang a 1 dólar al año"
+description: "Nvidia ha recortado el sueldo de su consejero delegado, Jensen Huang, a 1 dólar al año hasta el ejercicio fiscal 2028, según su informe trimestral."
 hero: "$1"
 hero_label: "de sueldo anual, hasta el ejercicio fiscal 2028"
 deck: "Nvidia ha recortado el sueldo de su consejero delegado, Jensen Huang, a 1 dólar al año hasta el ejercicio fiscal 2028, según su informe trimestral, presentado con retraso el 9 de diciembre."

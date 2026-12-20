@@ -1,5 +1,7 @@
 ---
 title: "Microsoft avisa de que la IA «se está escapando a nuestro control»"
+description: "Brad Smith, presidente de Microsoft, pide una ley bipartidista para la primera mitad de 2027 que permita al Gobierno frenar los modelos de IA de frontera."
+seo_title: "Microsoft avisa: la IA «se está escapando a nuestro control»"
 hero: "65 páginas"
 hero_label: "el libro blanco de Microsoft, AI Safety Can't Wait (la seguridad de la IA no puede esperar)"
 deck: "El presidente de Microsoft, Brad Smith, ha pedido una ley bipartidista en EE. UU. para la primera mitad de 2027 que permita al Gobierno retrasar o detener los modelos de IA de frontera que considere demasiado peligrosos."

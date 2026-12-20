@@ -787,6 +787,65 @@ details.practice-list summary:focus-visible { outline: 2px solid var(--acid); ou
 @keyframes sd-slam { from { opacity: 0; transform: scale(1.7); letter-spacing: 0.04em; } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sd-goal * { animation: none !important; } }
 </style>
+<!-- ais-ld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://ai-sustained.com/penalty/#game",
+   "name": "Penalty",
+   "url": "https://ai-sustained.com/penalty/",
+   "description": "A daily game from AI Sustained. Get the AI goalkeeper to say the banned word. Five shots, new keeper every day.",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en-GB",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "AI Sustained",
+    "url": "https://ai-sustained.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Sustained",
+    "url": "https://ai-sustained.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ai-sustained.com/ai_sustained_logo.png",
+     "width": 714,
+     "height": 714
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-sustained.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Penalty",
+     "item": "https://ai-sustained.com/penalty/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /ais-ld -->
 </head>
 <body>
 <!-- Background: aurora. Decorative; the page reads the same without it. -->

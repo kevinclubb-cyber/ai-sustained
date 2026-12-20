@@ -1,0 +1,45 @@
+# .github/workflows/indexnow.yml
+# After a push to main, tells Bing (IndexNow) which pages changed, so a new story,
+# issue or film is picked up in minutes instead of at the next crawl. It waits two
+# minutes first so Cloudflare Pages has published the push.
+# A push made by another workflow (the Breaking build, the scores and ticker bots)
+# does not start this one: build-news.yml runs the same script itself.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for Cloudflare Pages to publish
+        run: sleep 120
+      - name: Send the changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE="$AFTER~1"
+          fi
+          python scripts/indexnow.py "$BEFORE" "$AFTER"

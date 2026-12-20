@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://ai-sustained.com/</loc>
     <lastmod>2026-12-20</lastmod>
@@ -20,19 +20,19 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-06-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/single-source-of-truth/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/charles-virtual-agent/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-06-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -44,31 +44,63 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/watch/who-got-the-users/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ai-sustained.com/watch/who-got-the-users/og.jpg</video:thumbnail_loc>
+      <video:title>Who got the users? Who sold the chips?</video:title>
+      <video:description>A three-minute film: the AI assistant race from 2018 to December 2026 in sourced numbers. ChatGPT, Gemini, Claude and the chipmaker behind them.</video:description>
+      <video:content_loc>https://ai-sustained.com/watch/who-got-the-users/who-got-the-users.mp4</video:content_loc>
+      <video:duration>172</video:duration>
+      <video:publication_date>2026-12-05T10:45:00+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ai-sustained.com/watch/who-checks-the-next-version/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ai-sustained.com/watch/who-checks-the-next-version/og.jpg</video:thumbnail_loc>
+      <video:title>Who checks the next version?</video:title>
+      <video:description>A 70-second film. If the next AI is built by AI, who checks it? Independent tests, accountable decisions and controls tested before they are needed.</video:description>
+      <video:content_loc>https://ai-sustained.com/watch/who-checks-the-next-version/who-checks-the-next-version.mp4</video:content_loc>
+      <video:duration>70</video:duration>
+      <video:publication_date>2026-12-12T02:00:00+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ai-sustained.com/watch/when-did-they-get-in/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ai-sustained.com/watch/when-did-they-get-in/og.jpg</video:thumbnail_loc>
+      <video:title>When did they get in?</video:title>
+      <video:description>A three-minute film. Thirteen days of December 2026, one public report a day linking AI to a break-in. Every date is the day we were told, not the day they got in.</video:description>
+      <video:content_loc>https://ai-sustained.com/watch/when-did-they-get-in/when-did-they-get-in.mp4</video:content_loc>
+      <video:duration>174</video:duration>
+      <video:publication_date>2026-12-13T20:00:00+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ai-sustained.com/watch/the-invisible-storm/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ai-sustained.com/watch/the-invisible-storm/og.jpg</video:thumbnail_loc>
+      <video:title>The invisible storm</video:title>
+      <video:description>A five-minute film. Three hundred breach reports from 2026, what AI changes about them, and what to do before an unexpected caller asks for the code on your phone.</video:description>
+      <video:content_loc>https://ai-sustained.com/watch/the-invisible-storm/the-invisible-storm.mp4</video:content_loc>
+      <video:duration>320</video:duration>
+      <video:publication_date>2026-12-16T08:00:00+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ai-sustained.com/ai-disclosure/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -80,127 +112,127 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-competency-pyramid/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-curious/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/four-labs-seven-days/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-04-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/vibe-coding-capability/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/A-British-Prompt/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-05-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/slop-or-supper/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/AI-Space-Race/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/future-delivery-squad/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-06-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/009_siri_but_make_it_gemini/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-06-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/fable-5-mythos-5-suspended/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/gpt-56-sol-vs-fable-5/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/kimi-k3-open-vs-frontier/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-made-simple/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/openai-hugging-face-hack/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/claude-chats-google/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-vs-industrial-revolution/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/claude-text-watermark-debate/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-models-v-public-detector-dilemma/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-08-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/payroll-into-compute/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/teach-it-once/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/screenshot-paste-build/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-08-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -236,7 +268,7 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/learn/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -248,109 +280,109 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/learn/programme/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/advertise/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/learn/terms/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/pause-before-you-paste/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/the-tool-reads-the-data/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-10-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/case-studies/working-is-not-shipped/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/fable-5-1-vs-gpt-6-astra/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-race-endgame-longevity/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/grok-4-7-idea-on-a-napkin/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/copilot-home-code-autopilot/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-got-britain-reading-again/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/php2shell-black-october/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-scam-calls/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/who-holds-the-leash/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/look-at-the-receipt/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/let-students-search/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ten-who-ran-ai-2026/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/ai-before-the-gp/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -362,323 +394,367 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/news/nvidia-huang-1-dollar-salary/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/microsoft-ai-slipping-beyond-our-control/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/huang-i-do-not-recall-138-times/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/huang-senate-nvidia-chips-smuggled-china/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/dwp-confirms-cyber-attack/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/anthropic-ipo-83-dollars-a-share/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/ai-attacks-unemployment-systems-17-states/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/congress-ai-encryption-hearing-not-if-but-when/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/dow-falls-1587-points-ai-funding-fears-fed/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/huang-hearing-counterintelligence-catastrophe/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/ai-hackers-breach-80-us-government-websites/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/anthropic-raises-catastrophic-ai-risk-rating/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/newsom-orders-emergency-shutoff-plan-rogue-ai/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/deepseek-250-billion-ipo/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/amodei-ai-threats-actually-happening/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/finland-s-president-tells-the-g20-an-ai-catastrophe/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/nvidia-loses-280-billion-in-a-day/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/westpac-ai-agents-12000-offshore-contractors/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/articles/the-cloud-has-postcodes/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/four-states-sue-openai-anthropic-google-meta/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/google-pays-1-billion-schools-switch-off-ai/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai-sustained.com/news/faa-whistleblower-ai-planes-crash/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- ais-i18n:es -->
   <url>
     <loc>https://ai-sustained.com/es/ai-disclosure/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ai-before-the-gp/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ai-got-britain-reading-again/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ai-models-v-public-detector-dilemma/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ai-race-endgame-longevity/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ai-scam-calls/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/claude-text-watermark-debate/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/copilot-home-code-autopilot/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/fable-5-1-vs-gpt-6-astra/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/grok-4-7-idea-on-a-napkin/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/let-students-search/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/look-at-the-receipt/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/payroll-into-compute/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/php2shell-black-october/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/ten-who-ran-ai-2026/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/the-cloud-has-postcodes/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/articles/who-holds-the-leash/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/ai-attacks-unemployment-systems-17-states/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/ai-hackers-breach-80-us-government-websites/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/amodei-ai-threats-actually-happening/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/anthropic-ipo-83-dollars-a-share/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/anthropic-raises-catastrophic-ai-risk-rating/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/congress-ai-encryption-hearing-not-if-but-when/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/deepseek-250-billion-ipo/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/dow-falls-1587-points-ai-funding-fears-fed/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/dwp-confirms-cyber-attack/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/faa-whistleblower-ai-planes-crash/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/finland-s-president-tells-the-g20-an-ai-catastrophe/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/four-states-sue-openai-anthropic-google-meta/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/google-pays-1-billion-schools-switch-off-ai/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/huang-hearing-counterintelligence-catastrophe/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/huang-i-do-not-recall-138-times/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/huang-senate-nvidia-chips-smuggled-china/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/microsoft-ai-slipping-beyond-our-control/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/newsom-orders-emergency-shutoff-plan-rogue-ai/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/nvidia-huang-1-dollar-salary/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/nvidia-loses-280-billion-in-a-day/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/news/westpac-ai-agents-12000-offshore-contractors/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://ai-sustained.com/es/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <!-- /ais-i18n:es -->

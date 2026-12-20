@@ -14,3 +14,11 @@
 
 /assets/ident/*
   X-Robots-Tag: noindex
+
+# Cloudflare's own address for this project serves a second copy of every page.
+# Keep that copy, and every preview deploy, out of search (20 Dec 2026).
+https://ai-sustained.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:branch.ai-sustained.pages.dev/*
+  X-Robots-Tag: noindex

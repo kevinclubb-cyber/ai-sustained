@@ -9,7 +9,7 @@ hero_label: "export-compliant AI chips Nvidia has stopped shipping to China"
 deck: "Reuters reports Nvidia has told Chinese customers it is suspending shipments of four AI chips that meet US export rules, a major reversal of its China strategy."
 card_deck: "The L20, RTX Pro 5000 and RTX Pro 6000D are among them. Nobody has said why, or for how long."
 impact: "The chips were legal to sell. Nvidia stopping anyway shows how hot Washington's scrutiny of its China business has become."
-description: "Reuters: Nvidia is suspending China shipments of four export-compliant AI chips, including the L20, RTX Pro 5000 and RTX Pro 6000D, and called off RTX Pro 5500 deliveries."
+description: "Reuters: Nvidia is suspending China shipments of four export-compliant AI chips, including the L20 and RTX Pro 5000, and has called off RTX Pro 5500 deliveries."
 status: developing
 single_source: true
 topic: "China AI"

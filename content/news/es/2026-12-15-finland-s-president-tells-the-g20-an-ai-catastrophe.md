@@ -1,12 +1,12 @@
 ---
 title: "El presidente de Finlandia dice al G20 que viene una «catástrofe de IA» en seis meses"
-seo_title: "Stubb dice al G20 que habrá una catástrofe de IA en menos de seis meses"
+seo_title: "Stubb al G20: habrá una catástrofe de IA en menos de seis meses"
 hero: "6 meses"
 hero_label: "para «una catástrofe de IA de una forma u otra», según el presidente de Finlandia"
 deck: "Alexander Stubb dijo a los líderes mundiales en el G20 de Miami que esperen una catástrofe de IA en menos de seis meses, mientras el anfitrión, Donald Trump, insistía en ganar la carrera de la IA."
 card_deck: "Stubb citó la ciberseguridad, los agentes de IA descontrolados y los modelos de frontera desbocados. Trump quiere ganar la carrera de la IA. Varios invitados quieren primero salvaguardas."
 impact: "Un jefe de Estado ha puesto fecha límite a un desastre de la IA, ante las mayores economías del mundo, mientras las agencias de EE. UU. lidian con una campaña de ciberataques impulsada por IA."
-description: "El finlandés Alexander Stubb dijo en el G20 de Miami que prevé una catástrofe de IA en menos de seis meses, y citó la ciberseguridad, los agentes de IA descontrolados y los modelos de frontera desbocados."
+description: "El finlandés Alexander Stubb dijo en el G20 de Miami que prevé una catástrofe de IA en menos de seis meses, y citó la ciberseguridad y los agentes de IA."
 topic: "Seguridad de la IA"
 facts:
   - "En la sesión inaugural del G20 en Miami, el 14 de diciembre, el presidente de Finlandia, Alexander Stubb, dijo: «Predigo que en los próximos seis meses tendremos una catástrofe de IA de una forma u otra»."

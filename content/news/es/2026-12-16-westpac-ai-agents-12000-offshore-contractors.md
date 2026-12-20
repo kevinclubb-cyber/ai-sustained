@@ -1,12 +1,12 @@
 ---
 title: "Westpac planea pasar a agentes de IA trabajo de parte de sus 12.000 contratistas informáticos en el extranjero"
-seo_title: "Westpac sustituirá a contratistas informáticos en el extranjero por agentes de IA"
+seo_title: "Westpac sustituirá a contratistas informáticos por agentes de IA"
 hero: "12.000"
 hero_label: "contratistas informáticos de Westpac en el extranjero, muchos aportados por TCS e Infosys"
 deck: "El banco australiano Westpac planea usar agentes de IA para asumir trabajo de parte de sus 12.000 contratistas en el extranjero, de empresas como TCS, Infosys y Genpact, según el AFR."
 card_deck: "Su director financiero dijo a la plantilla que tareas que requerían equipos de 10 a 12 personas ya las pueden hacer tres."
 impact: "Las empresas indias de servicios informáticos levantaron buena parte de su negocio sobre el trabajo administrativo y tecnológico de bancos extranjeros. Que un gran banco diga que la IA hace más barato traer ese trabajo a casa es una señal de alarma para Bangalore."
-description: "Nathan Goonan, director financiero de Westpac, dijo a la plantilla que los agentes de IA asumirán trabajo de parte de los 12.000 contratistas informáticos del banco en el extranjero, aportados por TCS, Infosys y Genpact."
+description: "El director financiero de Westpac dijo a la plantilla que los agentes de IA asumirán trabajo de parte de sus 12.000 contratistas informáticos en el extranjero."
 topic: "IA y empleo"
 facts:
   - "Westpac usa unos 12.000 contratistas informáticos en el extranjero, muchos más que los otros grandes bancos de Australia, además de unos 5.000 contratistas en Australia."

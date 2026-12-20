@@ -1,6 +1,6 @@
 ---
 title: "FAA whistleblower warns its new AI raises the risk \"planes will crash into other planes\""
-seo_title: "FAA whistleblower tells Congress the SMART AI air traffic tool puts flyers at risk"
+seo_title: "FAA whistleblower: SMART AI air traffic tool puts flyers at risk"
 slug: faa-whistleblower-ai-planes-crash
 published: 2026-12-18T17:30:00Z
 updated:
@@ -9,7 +9,7 @@ hero_label: "from SMART's first switch-on around Washington to the whole US"
 deck: "A veteran air traffic specialist has told Congress the FAA rushed SMART, its AI route-planning tool, into national service, leaving controllers \"confused and frustrated\" weeks before the Christmas rush."
 card_deck: "The FAA's boss told Congress this month that no one had complained about safety. Someone has now."
 impact: "An AI now helps plan flight routes across the whole of US airspace. The promise was always that humans check its work. This whistleblower says checking its work is itself becoming the risk."
-description: "FAA air traffic specialist Michael Rejent has told Congress the rushed national rollout of SMART, the FAA's AI route-planning tool, is confusing controllers and raises the risk of midair collisions."
+description: "FAA air traffic specialist Michael Rejent has told Congress the rushed rollout of SMART, the FAA's AI route-planning tool, raises the risk of midair collisions."
 status: developing
 single_source: false
 topic: "AI safety"

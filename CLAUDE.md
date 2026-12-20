@@ -403,3 +403,18 @@ Rule checks: `python3 scripts/home-check.py` (now covers the catch-up line).
 - From 721px the lead card is centred and its acid rule sits on top; phones keep the left-aligned card with the rule on the left.
 - The lead's key is `.btn-tone` (the halftone sticker), written by `lead_block()` in `scripts/home.py`; its CSS and script are in `index.html`. Every other key on the site is still the house `.btn-key`.
 - The script plays one short switch click made in the browser (Web Audio, no sound file). It plays only on a press, never on load or hover, and never under reduced motion. Keep those three rules if a recorded clip replaces it.
+
+## Search plumbing (20 Dec 2026)
+
+From an audit of all 128 public pages. What changed, and the rules that keep it right:
+
+- **`ai-sustained.pages.dev` is kept out of search.** Cloudflare serves a second copy of every page there, and a search for the domain was returning those addresses. `_headers` sends `X-Robots-Tag: noindex` for that host and for preview deploys. Do not remove those two rules. A redirect from pages.dev to the domain would be stronger but can only be set in the Cloudflare dashboard.
+- **Titles fit a search result: 65 characters at most.** A `<title>` is the piece's search title followed by ` | AI Sustained` when both fit, and the title alone when they do not: the site name is never what gets cut (Google shows the site name on its own line anyway). On Breaking pages `page_title()` in `build-news.py` does this from `seo_title`, and the build prints a note for a `seo_title` over 65 or a `description` over 165. On hand-written pages write the `<title>` to fit. Social titles (`og:title`) are separate and can be longer.
+- **Descriptions: 160 characters or fewer**, in both languages. A Spanish line usually runs a quarter longer than its English, so translate the meaning, not every clause.
+- **`lastmod` is the piece's own date.** `build-discovery.py` reads `dateModified` (else `datePublished` or `uploadDate`) from the page's structured data and falls back to the last commit only for pages with no date (home, indexes, games). A rebuild of every header no longer makes every page look new. **When you materially change an article, move its `dateModified`**, or the sitemap will not say so. Translated pages (`i18n.py` `last_changed()`) keep the date already in the sitemap unless the English piece has moved on.
+- **Films are in `feed.xml`** (category `Film`, from the `"ref": "Watch"` entries in `search-index.json`) **and in `sitemap.xml` as video entries**, read from each film page's `VideoObject`. Nothing extra to do for a new film beyond the steps under "Watch".
+- **Every film page lists the other films** under "Also on Watch", newest first. When a film is added, add its card to every older film page as well as the reverse.
+- **`llms.txt`** has a "Daily games" and a "Tools and other pages" section (by hand) and one section per translated language (`i18n.py` `llms()`, rewritten in place on every build).
+- **Structured data on the rest:** the four games carry `WebApplication` (free, `GameApplication`) and `/learn/`, `/learn/terms/`, `/advertise/` and `/privacy/` carry `WebPage`, each with breadcrumbs, between `<!-- ais-ld -->` markers. A new game needs the same block.
+- **IndexNow.** `scripts/indexnow.py <older> <newer>` sends Bing the pages changed between two commits (`--dry-run` prints them and sends nothing). `.github/workflows/indexnow.yml` runs it two minutes after a push to main; `build-news.yml` runs it after pushing the rebuilt Breaking pages, because a push made by a workflow does not start another workflow. It never fails a build.
+- **Not done, Kevin's call:** `/learn/programme/` is in the sitemap but nothing links to it.

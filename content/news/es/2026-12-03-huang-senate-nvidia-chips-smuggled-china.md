@@ -1,6 +1,7 @@
 ---
 title: "Jensen Huang dice a los senadores que hay chips de Nvidia entrando de contrabando en China"
-seo_title: "Huang dice al Senado que entran chips de Nvidia de contrabando en China"
+description: "Jensen Huang, consejero delegado de Nvidia, dijo al Senado de EE. UU. que cree que entran en China ordenadores con chips de Nvidia de contrabando."
+seo_title: "Huang al Senado: entran chips de Nvidia de contrabando en China"
 hero: "Contrabando"
 hero_label: "la palabra de Huang ante el Senado de EE. UU. para explicar adónde fueron los chips de Nvidia"
 deck: "El consejero delegado de Nvidia, Jensen Huang, dijo a los senadores de EE. UU. que cree que se están introduciendo de contrabando en China ordenadores con chips de Nvidia, un año después de que la empresa lo negara."

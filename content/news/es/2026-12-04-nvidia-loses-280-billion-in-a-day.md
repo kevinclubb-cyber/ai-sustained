@@ -1,12 +1,12 @@
 ---
 title: "Nvidia pierde unos 280.000 millones de dólares de valor en bolsa en un día al retrasarse su informe trimestral"
-seo_title: "Nvidia pierde 280.000 millones de dólares en un día por un informe atrasado"
+seo_title: "Nvidia pierde 280.000 millones de dólares en un día"
 hero: "280.000"
 hero_label: "millones de dólares borrados del valor en bolsa de Nvidia en una sola sesión"
 deck: "Las acciones de Nvidia cayeron en torno a un 7,8 % tras conocerse que su informe trimestral llegaría tarde y que OpenAI, un cliente importante, iba por detrás de su objetivo de ingresos."
 card_deck: "Sin aviso sobre beneficios. Bastaron un formulario atrasado y las cifras de ventas de un cliente."
 impact: "Que el fabricante de chips de IA más conocido del mundo pueda perder un cuarto de billón de dólares por un informe atrasado muestra cuánto del auge de la IA descansa en la confianza."
-description: "Nvidia cayó en torno a un 7,8 % el 4 de diciembre de 2026 y perdió unos 280.000 millones de dólares, tras conocerse el retraso de su 10-Q y que OpenAI no alcanzaba su objetivo de ingresos."
+description: "Nvidia cayó en torno a un 7,8 % el 4 de diciembre de 2026 y perdió unos 280.000 millones de dólares, tras conocerse el retraso de su 10-Q."
 topic: "Mercados de la IA"
 facts:
   - "Las acciones de Nvidia cayeron en torno a un 7,8 % el 4 de diciembre de 2026, lo que borró unos 280.000 millones de dólares de valor en bolsa en un solo día."

@@ -1,5 +1,7 @@
 ---
 title: "Anthropic fija el precio de su salida a bolsa en 83 dólares por acción"
+description: "Anthropic, la empresa de Claude, ha fijado su salida a bolsa en 83 dólares por acción, por encima de su rango, lo que la valora en más de 1,4 billones de dólares."
+seo_title: "Anthropic fija su salida a bolsa en 83 dólares por acción"
 hero: "$83"
 hero_label: "por acción en su salida a bolsa, por encima del rango de 70 a 78 dólares"
 deck: "Anthropic, la empresa que está detrás de Claude, ha fijado el precio de su salida a bolsa en 83 dólares por acción, por encima de su rango de 70 a 78 dólares, lo que la valora en más de 1,4 billones de dólares."

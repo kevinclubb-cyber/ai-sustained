@@ -1,11 +1,11 @@
 ---
 title: "Gavin Newsom ordena un plan de apagado de emergencia para la IA descontrolada"
-seo_title: "Newsom ordena un plan de apagado de emergencia para la IA descontrolada"
+seo_title: "Newsom ordena un plan de apagado de emergencia para la IA rebelde"
 hero: "Apagado"
 hero_label: "el procedimiento de emergencia que California prepara para la IA descontrolada"
 deck: "El gobernador de California ha pedido a las agencias estatales que preparen un apagado de emergencia para la IA descontrolada y definan qué deben revelar quienes desarrollan IA que se mejora a sí misma."
 impact: "California está poniendo por escrito cómo apagaría una IA descontrolada, y qué tendrían que contarle al estado los laboratorios que construyen IA capaz de mejorarse a sí misma, antes de que ninguna ley lo exija."
-description: "La orden ejecutiva de Gavin Newsom sobre IA: un plan de apagado de emergencia para la IA descontrolada, métricas de transparencia para la IA que se mejora a sí misma, un cifrado más fuerte y nuevas escalas salariales."
+description: "La orden ejecutiva de Gavin Newsom sobre IA: un plan de apagado de emergencia para la IA descontrolada, métricas de transparencia y un cifrado más fuerte."
 topic: "Seguridad de la IA"
 facts:
   - "Gavin Newsom ha ordenado a las agencias estatales de California que fijen directrices para un procedimiento de apagado de emergencia de la IA descontrolada."

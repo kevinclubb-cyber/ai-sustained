@@ -1,12 +1,12 @@
 ---
 title: "Un denunciante de la FAA avisa: su nueva IA eleva el riesgo de que «unos aviones choquen con otros»"
-seo_title: "Un denunciante de la FAA dice al Congreso que SMART, la IA de control aéreo, pone en riesgo a los pasajeros"
+seo_title: "Denunciante de la FAA: la IA SMART pone en riesgo a los pasajeros"
 hero: "50 días"
 hero_label: "desde que SMART se encendió por primera vez en torno a Washington hasta cubrir todo EE. UU."
 deck: "Un veterano especialista en tráfico aéreo ha dicho al Congreso que la FAA metió con prisas en servicio nacional a SMART, su IA de planificación de rutas, y dejó a los controladores «confundidos y frustrados» a semanas de la avalancha de Navidad."
 card_deck: "El jefe de la FAA dijo este mes al Congreso que nadie se había quejado de la seguridad. Ahora alguien lo ha hecho."
 impact: "Una IA ayuda ya a planificar las rutas de vuelo en todo el espacio aéreo de EE. UU. La promesa siempre fue que las personas revisarían su trabajo. Este denunciante dice que revisarlo se está convirtiendo en el riesgo."
-description: "Michael Rejent, especialista en tráfico aéreo de la FAA, ha dicho al Congreso que el apresurado despliegue nacional de SMART, la IA de planificación de rutas de la agencia, confunde a los controladores y eleva el riesgo de colisiones en vuelo."
+description: "Michael Rejent, especialista de la FAA, ha dicho al Congreso que el apresurado despliegue de SMART, su IA de rutas, eleva el riesgo de colisiones en vuelo."
 topic: "Seguridad de la IA"
 facts:
   - "Michael Rejent, especialista en gestión del tráfico en el centro de mando del sistema de control aéreo de la FAA (la agencia federal de aviación de EE. UU.) en Warrenton, Virginia, lleva más de una década en el control aéreo de la agencia."

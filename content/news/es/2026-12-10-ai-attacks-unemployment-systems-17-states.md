@@ -5,7 +5,7 @@ hero: "17"
 hero_label: "estados con sus sistemas de desempleo atacados desde el 4 de diciembre"
 deck: "Un responsable estatal dijo a AP que los ataques con IA han golpeado los sistemas de desempleo de al menos 17 estados de EE. UU. desde el 4 de diciembre, y que al menos siete estados han desconectado sus portales."
 impact: "Recae sobre personas que acaban de perder sus ingresos, con un portal que se apaga o un pago enviado a la cuenta de otro."
-description: "Los ataques con IA han golpeado los sistemas de desempleo de al menos 17 estados de EE. UU. desde el 4 de diciembre: qué portales se desconectaron, las solicitudes a nombre de fallecidos y la investigación."
+description: "Los ataques con IA golpean los sistemas de desempleo de al menos 17 estados de EE. UU. desde el 4 de diciembre: portales caídos y una investigación."
 topic: "Ciberseguridad"
 facts:
   - "Un responsable estatal dijo a AP que los ataques con IA han golpeado los sistemas de desempleo de al menos 17 estados de EE. UU. desde el 4 de diciembre."

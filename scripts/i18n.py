@@ -21,7 +21,7 @@ translated unit by unit either: it is lifted out of the English page and built a
 in the page's language from content/relations.json, which holds its labels.
 See i18n/README.md.
 """
-import sys, os, re, json, hashlib
+import sys, os, re, json, hashlib, subprocess
 from urllib.parse import quote
 from html.parser import HTMLParser
 
@@ -465,14 +465,56 @@ def build(lang, only=None, quiet=False):
     if not quiet: print("missing:", missing)
     return missing
 
+def last_changed(page, lang, had):
+    """The day a translated page last changed: the later of the English piece's own date (dateModified in its
+    structured data) and the day the translation was first listed. A date already in the sitemap is kept unless
+    the English piece has moved on, so a rebuild of every page does not make every page look new."""
+    import datetime
+    url = SITE + url_of(page, lang)
+    days = [had[url]] if url in had else []
+    src = open(os.path.join(ROOT, page), encoding="utf-8").read()
+    own = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)', src)
+    if not days:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--diff-filter=A", "--", os.path.join(lang, page)], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+        days.append(out or datetime.date.today().isoformat())
+    return max(days + own)
+
 def sitemap(lang, done):
     """One sitemap entry per translated page, kept between markers so a re-run replaces them."""
     p = os.path.join(ROOT, "sitemap.xml"); s = open(p, encoding="utf-8").read()
     a, b = "<!-- ais-i18n:%s -->" % lang, "<!-- /ais-i18n:%s -->" % lang
+    block = re.search(re.escape(a) + ".*?" + re.escape(b), s, flags=re.S)
+    had = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", block.group(0))) if block else {}
     s = re.sub(r"\s*" + re.escape(a) + ".*?" + re.escape(b), "", s, flags=re.S)
-    rows = "".join("\n  <url>\n    <loc>%s%s</loc>\n    <changefreq>weekly</changefreq>\n  </url>" % (SITE, url_of(pg, lang)) for pg in sorted(done))
+    rows = "".join("\n  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>" % (SITE, url_of(pg, lang), last_changed(pg, lang, had)) for pg in sorted(done))
     s = s.replace("</urlset>", "  " + a + rows + "\n  " + b + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
+    llms(lang, done)
+
+def llms(lang, done):
+    """The language's own section of llms.txt, so an AI assistant asked in that language can find the
+    translated pages. One line per page: its translated title and address. The section is replaced on
+    every run, like the Breaking section that build-news.py keeps."""
+    import html as H
+    meta = LANGS["languages"][lang]; p = os.path.join(ROOT, "llms.txt")
+    if not os.path.isfile(p): return
+    head = "## %s (%s)" % (meta.get("name", lang), lang)
+    whole = open(p, encoding="utf-8").read()
+    lines = [head, meta.get("llms_note", "Translated pages. The English original prevails.") + " Index: %s/%s/" % (SITE, lang)]
+    for pg in sorted(done, key=lambda x: (x.count("/"), x)):
+        f = os.path.join(ROOT, lang, pg)
+        if not os.path.isfile(f): continue
+        src = open(f, encoding="utf-8").read()
+        if re.search(r'<meta[^>]+name="robots"[^>]*noindex', src): continue
+        t = re.search(r"<title>(.*?)</title>", src, re.S)
+        name = re.sub(r"\s*\|\s*AI Sustained.*$", "", H.unescape(t.group(1).strip())) if t else pg
+        lines.append("- [%s](%s%s)" % (name, SITE, url_of(pg, lang)))
+    block = "\n".join(lines) + "\n"
+    had = re.search(re.escape(head) + r"\n[\s\S]*?(?=\n## |\Z)", whole)
+    # in place when the section is there (so two builds never swap sections about), at the end the first time
+    out = whole[:had.start()] + block.rstrip("\n") + whole[had.end():] if had else whole.rstrip("\n") + "\n\n" + block
+    if not out.endswith("\n"): out += "\n"
+    if out != whole: open(p, "w", encoding="utf-8").write(out)
 
 def memory(lang):
     """Ids kept in the language's memory files (i18n/<lang>/_*.json): words that come and go on a generated part of a

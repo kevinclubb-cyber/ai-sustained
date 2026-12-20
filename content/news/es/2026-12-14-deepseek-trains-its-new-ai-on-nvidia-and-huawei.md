@@ -6,7 +6,7 @@ hero_label: "sobre qué chips de Nvidia usó DeepSeek y cómo los consiguió"
 deck: "La china DeepSeek ha lanzado un modelo mejorado entrenado con chips de Huawei y de Nvidia, el mismo día en que un senador de EE. UU. presentó un nuevo veto a los chips."
 card_deck: "DeepSeek nombró a Nvidia en la primera línea de su registro de cambios. Qué chips, y cómo los consiguió, no lo ha dicho."
 impact: "Cualquiera puede descargar el modelo gratis, y llega tres días antes de que el secretario de Comercio de EE. UU. responda bajo juramento sobre los controles de exportación."
-description: "DeepSeek entrenó su último modelo de pesos abiertos con chips Ascend 950DT de Huawei y chips de Nvidia, el día en que el senador Josh Hawley presentó la ley No AI Chips to China."
+description: "DeepSeek entrenó su último modelo de pesos abiertos con chips de Huawei y de Nvidia, el día en que el senador Josh Hawley presentó la ley No AI Chips to China."
 topic: "IA en China"
 facts:
   - "DeepSeek lanzó DeepSeek-V4.1-Flash-1214 el 14 de diciembre de 2026, entrenado con GPU de Nvidia y chips Ascend 950DT de Huawei."

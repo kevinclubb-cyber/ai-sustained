@@ -303,7 +303,7 @@
   },
   {
    "src": "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.",
-   "tr": "Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. Lecturas cortas, la más reciente primero."
+   "tr": "Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero."
   }
  ],
  "patterns": [
@@ -467,7 +467,7 @@
   },
   {
    "find": "\"description\": \"Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.\"",
-   "replace": "\"description\": \"Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. Lecturas cortas, la más reciente primero.\""
+   "replace": "\"description\": \"Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero.\""
   },
   {
    "find": "\"backstory\": \"Single-sourced at the time of writing.\"",

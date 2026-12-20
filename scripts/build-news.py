@@ -500,6 +500,11 @@ def load():
         impact = str(fm.get("impact") or "").strip()
         if not impact:
             print(f"  note: {name}: no impact line, so its card has no \"{CFG['impact_label']}\" line. Add impact: in the front matter.", file=sys.stderr)
+        seo_len, desc_len = len(str(fm.get("seo_title") or title).strip()), len(str(fm.get("description") or deck or title).strip())
+        if seo_len > TITLE_MAX:
+            print(f"  note: {name}: seo_title is {seo_len} characters and a search result cuts it at about {TITLE_MAX}. Shorten seo_title: in the front matter.", file=sys.stderr)
+        if desc_len > DESC_MAX:
+            print(f"  note: {name}: description is {desc_len} characters and a search result cuts it at about {DESC_MAX - 5}. Shorten description: in the front matter.", file=sys.stderr)
         if hero and hero_em(hero) > 7:
             print(f'  note: {name}: hero "{hero}" is long, so it will be drawn small. One short word or a number works best.', file=sys.stderr)
         stories.append(
@@ -740,6 +745,16 @@ def tidy(page):
     at = page.index("<main")
     end = page.index("\n<script>\n", at)
     return page[:at] + re.sub(r"\n[ \t]+(?=\n)", "", page[at:end]) + page[end:]
+
+
+TITLE_MAX, DESC_MAX = 65, 165   # what a search result shows before it cuts the line off
+
+
+def page_title(seo_title):
+    """The <title> of a story: its seo_title with the site name after it when both fit in a search result,
+    and the seo_title alone when they do not (20 Dec 2026). The site name is never what gets cut."""
+    full = f"{seo_title} | AI Sustained"
+    return full if len(html.unescape(full)) <= TITLE_MAX else seo_title
 
 
 def head(title, desc, url, image, og_type, ld, extra=""):
@@ -1197,7 +1212,7 @@ def story_page(s, stories):
             + '\n    </div>\n  </section>\n  <p class="more-all"><a class="b3d alt" href="/news/">Every story</a></p>'
         )
 
-    page = head(f"{typo(s['seo_title'])} | AI Sustained", typo(s["description"]), s["url"], image, "article", ld,
+    page = head(page_title(typo(s["seo_title"])), typo(s["description"]), s["url"], image, "article", ld,
                 f'<meta property="article:published_time" content="{iso(s["published"])}">\n'
                 f'<meta property="article:modified_time" content="{iso(modified)}">\n'
                 '<meta property="article:author" content="Kevin Clubb">\n<meta property="article:section" content="Breaking">\n')

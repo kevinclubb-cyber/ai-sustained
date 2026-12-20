@@ -1,5 +1,6 @@
 ---
 title: "Jensen Huang tells senators Nvidia chips are being smuggled into China"
+description: "Nvidia chief executive Jensen Huang told US senators he believes computers containing Nvidia chips are being smuggled into China, a year after the company denied it."
 seo_title: "Huang tells Senate Nvidia chips are smuggled into China"
 slug: huang-senate-nvidia-chips-smuggled-china
 published: 2026-12-03T17:00:00Z

@@ -12,6 +12,7 @@
    "short": "ES",
    "switch_label": "Leer esta página en español",
    "name": "Español",
+   "llms_note": "Páginas traducidas al español con IA a partir del original en inglés; si algo no cuadra, prevalece el inglés.",
    "note": "Traducción al español hecha con IA a partir del original en inglés, pendiente de revisión por un hablante nativo. Si algo no cuadra, prevalece el <a href=\"{original}\" hreflang=\"en\" lang=\"en\">original en inglés</a>.",
    "css": "a.card[hreflang=\"en\"] .card-meta::after,a.case-card[hreflang=\"en\"] .c-kicker::after{content:\"· en inglés\";opacity:.7}@media(min-width:641px) and (max-width:699px){nav.brand-nav{top:-64px}.nav-inner .nav-brand,.nav-inner .nav-links{flex:0 0 100%}}@media(max-width:359px){.slam-num-fig .x{font-size:.4em;margin-left:2px}}@media(min-width:350px) and (max-width:359px){.nav-in .nav-links{letter-spacing:.06em}}",
    "flag": "es"
