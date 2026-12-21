@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Visitors' book: Kevin's desk</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0F2A1F;color:#F2ECD9;font:500 15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:24px 20px 60px}
+  main{max-width:760px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:22px;color:#E8FF3A}
+  h2{margin:34px 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#D8F3DC}
+  p{margin:0 0 12px;color:#A9C5B4}
+  form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+  input[type=password]{flex:1 1 260px;min-height:44px;padding:6px 12px;border:2px solid #F2ECD9;background:#0A1511;color:#F2ECD9;font:inherit;font-size:16px}
+  label.keep{display:flex;gap:8px;align-items:center;color:#A9C5B4}
+  button{min-height:44px;padding:6px 16px;border:2px solid #F2ECD9;background:#0A1511;color:#F2ECD9;font:inherit;font-weight:700;cursor:pointer}
+  button.yes{background:#E8FF3A;border-color:#E8FF3A;color:#0F2A1F}
+  button.no{border-color:#FF8A7A;color:#FF8A7A}
+  button:focus-visible,input:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}
+  ul{margin:0;padding:0;list-style:none}
+  li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(242,236,217,.16)}
+  li strong{font-size:20px;color:#F2ECD9;word-break:break-word}
+  li small{display:block;color:#A9C5B4}
+  li div.act{display:flex;gap:8px}
+  #say{min-height:1.5em;font-weight:700;color:#E8FF3A}
+</style>
+</head>
+<body>
+<main>
+  <h1>Visitors' book</h1>
+  <p>Names left by people who finished the hidden quest. Nothing shows on the site until you approve it here.</p>
+  <form id="door">
+    <input type="password" id="key" autocomplete="off" placeholder="Your passphrase" aria-label="Your passphrase" required>
+    <label class="keep"><input type="checkbox" id="keep"> Remember on this device</label>
+    <button class="yes" type="submit">Open the book</button>
+    <button type="button" id="forget">Forget it</button>
+  </form>
+  <p id="say" role="status"></p>
+  <h2 id="h-wait" hidden>Waiting for you</h2>
+  <ul id="wait"></ul>
+  <h2 id="h-book" hidden>In the book</h2>
+  <ul id="book"></ul>
+</main>
+<script>
+(function () {
+  var API = '/api/quest', SAVE = 'gr:desk', $ = function (id) { return document.getElementById(id); };
+  var key = '', say = $('say');
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function clock(t) { var s = Math.round(t / 60); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function call(method, body) {
+    return fetch(API + (method === 'GET' ? '?queue=1' : ''), {
+      method: method, cache: 'no-store',
+      headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
+  }
+  function row(e, waiting) {
+    var li = el('li'), left = el('div'), act = el('div', 'act');
+    left.append(el('strong', '', e.name), el('small', '', e.n + '/10 in ' + clock(e.t) + ' \u00b7 ' + new Date(e.at).toLocaleString('en-GB')));
+    function button(cls, text, action, sure) {
+      var b = el('button', cls, text); b.type = 'button';
+      b.addEventListener('click', function () {
+        if (sure && !confirm(sure)) return;
+        b.disabled = true;
+        call('POST', { action: action, id: e.id }).then(function (j) { say.textContent = j.ok ? text + ': ' + e.name : 'That did not work. Reload and try again.'; load(); });
+      });
+      return b;
+    }
+    if (waiting) act.append(button('yes', 'Approve', 'approve'), button('no', 'Reject', 'reject'));
+    else act.append(button('no', 'Remove', 'remove', 'Take "' + e.name + '" out of the book?'));
+    li.append(left, act); return li;
+  }
+  function load() {
+    return call('GET').then(function (j) {
+      if (j.status === 401) { say.textContent = 'That passphrase was not accepted, or the book is not set up in Cloudflare yet.'; return; }
+      var w = $('wait'), b = $('book'); w.textContent = ''; b.textContent = '';
+      $('h-wait').hidden = $('h-book').hidden = false;
+      $('h-wait').textContent = 'Waiting for you (' + j.waiting.length + ')';
+      $('h-book').textContent = 'In the book (' + j.book.length + ')';
+      if (!j.waiting.length) w.append(el('li', '', 'Nothing waiting.'));
+      j.waiting.forEach(function (e) { w.append(row(e, true)); });
+      j.book.forEach(function (e) { b.append(row(e, false)); });
+      if (!say.textContent) say.textContent = 'Open.';
+    }).catch(function () { say.textContent = 'Could not reach the book.'; });
+  }
+  $('door').addEventListener('submit', function (ev) {
+    ev.preventDefault(); key = $('key').value; say.textContent = '';
+    try { if ($('keep').checked) localStorage.setItem(SAVE, key); } catch (e) {}
+    load();
+  });
+  $('forget').addEventListener('click', function () {
+    try { localStorage.removeItem(SAVE); } catch (e) {}
+    key = ''; $('key').value = ''; $('wait').textContent = ''; $('book').textContent = ''; $('h-wait').hidden = $('h-book').hidden = true; say.textContent = 'Forgotten on this device.';
+  });
+  try { var k = localStorage.getItem(SAVE); if (k) { key = k; $('key').value = k; $('keep').checked = true; load(); } } catch (e) {}
+})();
+</script>
+</body>
+</html>

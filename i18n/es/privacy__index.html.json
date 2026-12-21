@@ -68,10 +68,10 @@
    "tr": "La versión <em>en lenguaje claro</em>."
   },
   {
-   "id": "778cc481f6",
+   "id": "ab045a3db2",
    "kind": "text",
-   "src": "Last updated · 10 December 2026",
-   "tr": "Última actualización · 10 de diciembre de 2026"
+   "src": "Last updated · 21 December 2026",
+   "tr": "Última actualización · 21 de diciembre de 2026"
   },
   {
    "id": "fccf6a165b",
@@ -198,6 +198,24 @@
    "kind": "text",
    "src": "If we arrange a session together, the booking runs through <strong>HubSpot Meetings</strong>, which stores your name, email and the appointment details alongside your contact record. Session notes I keep are limited to what's needed to prepare for and follow up your sessions, and are never shared. Payment details are handled by the payment provider named at booking. I never see or store card numbers.",
    "tr": "Si acordamos una sesión, la reserva se gestiona con <strong>HubSpot Meetings</strong>, que guarda tu nombre, tu correo y los datos de la cita junto a tu ficha de contacto. Las notas de sesión que conservo se limitan a lo necesario para preparar tus sesiones y hacerles seguimiento, y nunca se comparten. Los datos de pago los gestiona el proveedor de pagos indicado al reservar. Nunca veo ni guardo números de tarjeta."
+  },
+  {
+   "id": "aff6e9486f",
+   "kind": "text",
+   "src": "The visitors' book (hidden quest)",
+   "tr": "El libro de visitas (misión oculta)"
+  },
+  {
+   "id": "baf4e22118",
+   "kind": "text",
+   "src": "If you finish the hidden quest and choose to sign the visitors' book, I store <strong>the name or handle you type, your score and the date</strong>, and show the name on this site once I have read and approved it. That is all: no email address, no account and no cookie. To limit misuse, the server keeps a one-way fingerprint of your network address for up to 36 hours; it cannot be turned back into the address.",
+   "tr": "Si terminas la misión oculta y decides firmar el libro de visitas, guardo <strong>el nombre o usuario que escribas, tu resultado y la fecha</strong>, y muestro el nombre en este sitio cuando lo he leído y aprobado. Nada más: ni correo electrónico, ni cuenta, ni cookie. Para limitar el abuso, el servidor conserva durante un máximo de 36 horas una huella irreversible de tu dirección de red; no puede convertirse de nuevo en la dirección."
+  },
+  {
+   "id": "dc7e367c17",
+   "kind": "text",
+   "src": "The <strong>legal basis is your consent</strong>, given by pressing \"Sign the book\". To have a name taken out, email <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> and I'll remove it.",
+   "tr": "La <strong>base legal es tu consentimiento</strong>, que das al pulsar «Firmar el libro». Para retirar un nombre, escribe a <a class=\"inline\" href=\"mailto:kevin@ai-sustained.com\">kevin@ai-sustained.com</a> y lo quitaré."
   },
   {
    "id": "92afc3f907",

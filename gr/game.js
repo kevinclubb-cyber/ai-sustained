@@ -4,10 +4,10 @@ import { createSim, W, H } from './sim.js';
 import level from './level01.js';
 import * as art from './art.js';
 const R = art.R;
-import * as audio from './audio.js?v=4';
+import * as audio from './audio.js?v=5';
 import { TAKEOVER, TRACKS, READY, CUES } from './audio/manifest.js';
 import { strings } from './strings.js';
-import { runIntro } from './intro.js?v=4';
+import { runIntro } from './intro.js?v=5';
 
 const STEP_MS = 1000 / 60;
 const PICK = 14;
@@ -109,7 +109,16 @@ export function open(o) {
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wall = o.wall || null;
 
-  let sim = createSim(level);
+  // Every move that took effect is noted with its tick: the visitors' book replays them to confirm a win.
+  let moves = [];
+  function fresh() {
+    const s = createSim(level), assign = s.assign, lift = s.lift;
+    moves = [];
+    s.assign = (k, id) => { const t = s.tick, ok = assign(k, id); if (ok) moves.push({ t, k, id }); return ok; };
+    s.lift = (id) => { const t = s.tick, ok = lift(id); if (ok) moves.push({ t, k: 'lift', id }); return ok; };
+    return s;
+  }
+  let sim = fresh();
   let state = 'intro', paused = false, fast = false, tool = null;
   let hover = null, sel = null, raf = 0, last = 0, acc = 0, frameNo = 0;
   let closed = false, pushed = false, intro = null, said = '', hintNote = '';
@@ -218,6 +227,8 @@ export function open(o) {
       const b = button('', S.back); b.addEventListener('click', requestClose);
       row.append(focus, b);
       say(line);
+      // A win may be signed into the visitors' book. Fetched only now, and it draws nothing if the book is shut.
+      if (sim.won) { const ref = moves, end = sim.tick; import('./brag.js?v=5').then(m => { if (state === 'end' && !closed && moves === ref) m.sign(card, ref.slice(), end, document.documentElement.lang); }).catch(() => {}); }
     }
     card.append(row);
     card.hidden = false;
@@ -233,7 +244,7 @@ export function open(o) {
   }
   function restart() {
     if (state === 'intro') return;
-    sim = createSim(level); sim.start();
+    sim = fresh(); sim.start();
     state = 'play'; card.hidden = true; acc = 0; hover = sel = null;
     setPaused(false); audio.duck(false); audio.loop('dig_loop', false); audio.loop('walk_loop', false);
     pick(null); said = '';
@@ -404,6 +415,7 @@ export function open(o) {
     // Nothing typed here may reach the page's own shortcuts.
     e.stopPropagation();
     if (e.key === 'Escape') { e.preventDefault(); requestClose(); return; }
+    if (e.target && e.target.tagName === 'INPUT') return;   // typing a name in the visitors' book
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (k === 'm') { setMuted(!audio.isMuted()); return; }

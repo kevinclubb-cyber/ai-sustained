@@ -14,7 +14,7 @@ const WORDS = {
   es: { name: 'El muro', kick: 'Misión oculta', brick: 'Ladrillo', close: 'Cerrar', plaque: 'Debería estar en un museo' }
 };
 const CSS = `
-.gr-pop{position:fixed;inset:0;z-index:2147481000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(4,12,8,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s linear;overscroll-behavior:contain}
+.gr-pop{position:fixed;inset:0;z-index:2147481000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(4,12,8,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s linear;overflow:auto;overscroll-behavior:contain}
 .gr-pop.in{opacity:1}
 .gr-case{position:relative;box-sizing:border-box;max-width:100%;padding:16px 16px 20px;border-radius:18px;background:linear-gradient(180deg,#143024,#0C1C15);border:1px solid rgba(242,236,217,.16);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px rgba(242,236,217,.08);transform:translateY(26px) scale(.9);transition:transform .55s cubic-bezier(.2,1.5,.4,1)}
 .gr-pop.in .gr-case{transform:none}
@@ -386,6 +386,8 @@ export function open(key) {
   requestAnimationFrame(() => root.classList.add('in'));
   btn[0].focus({ preventScroll: true });
   loadGame().catch(() => { gp = null; });
+  // Who has got through: the approved names from the visitors' book, under the plaque.
+  import(new URL('brag.js' + new URL(src).search, src).href).then(mod => mod.roll(box)).catch(() => {});
   try { if (typeof gtag === 'function') gtag('event', 'egg_quest_open'); } catch (e) {}
 
   function done() {
