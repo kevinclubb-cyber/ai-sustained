@@ -12,7 +12,8 @@ const WORDS = {
     name: 'That name cannot go in the book. Try another.', taken: 'That name is already in the book. Try another.',
     limit: 'That is enough tries for today. Come back tomorrow.', run: 'The book could not confirm that run. Finish the level again and retry.',
     off: 'The book is closed just now. Try again later.',
-    head: 'In the visitors\u2019 book', none: 'Nobody has signed the visitors\u2019 book yet.', more: 'and {n} more'
+    book: 'The visitors\u2019 book', none: 'No names yet. Be the first.', more: 'and {n} more',
+    how: 'Finish the quest and your name goes here.', count: '{n} signed'
   },
   es: {
     ask: 'Has pasado. \u00bfFirmas el libro de visitas?', label: 'Nombre o usuario', go: 'Firmar el libro',
@@ -23,7 +24,8 @@ const WORDS = {
     name: 'Ese nombre no puede ir en el libro. Prueba con otro.', taken: 'Ese nombre ya est\u00e1 en el libro. Prueba con otro.',
     limit: 'Suficientes intentos por hoy. Vuelve ma\u00f1ana.', run: 'El libro no ha podido confirmar la partida. Termina el nivel otra vez y reint\u00e9ntalo.',
     off: 'El libro est\u00e1 cerrado ahora mismo. Int\u00e9ntalo m\u00e1s tarde.',
-    head: 'En el libro de visitas', none: 'Nadie ha firmado a\u00fan el libro de visitas.', more: 'y {n} m\u00e1s'
+    book: 'El libro de visitas', none: 'A\u00fan no hay nombres. Estrena el libro.', more: 'y {n} m\u00e1s',
+    how: 'Termina la misi\u00f3n y tu nombre ir\u00e1 aqu\u00ed.', count: 'Firmas: {n}'
   }
 };
 const CSS = `
@@ -34,10 +36,17 @@ const CSS = `
 .gr-sign input:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}
 .gr-sign small{font-size:11px;font-weight:500;color:#A9C5B4}
 .gr-sign [role=status]{min-height:1.4em;font-weight:700;color:#E8FF3A}
-.gr-roll{margin:14px 0 0;text-align:center;font:600 11px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#A9C5B4}
-.gr-roll b{display:block;margin-bottom:6px;letter-spacing:.16em;text-transform:uppercase;color:#D8F3DC}
-.gr-roll ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-height:92px;margin:0;padding:0;overflow:auto;list-style:none}
-.gr-roll li{padding:3px 9px;border:1px solid rgba(232,255,58,.4);border-radius:12px;color:#F2ECD9;white-space:nowrap}
+.gr-roll{box-sizing:border-box;width:0;min-width:100%;margin:20px 0 8px;padding:0 6px;text-align:left;font:600 12px/1.6 'JetBrains Mono',ui-monospace,Menlo,monospace;transform:perspective(700px) rotateX(6deg);transform-origin:50% 100%;animation:gr-book .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes gr-book{from{opacity:0;transform:perspective(700px) rotateX(38deg) translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.gr-roll{animation:none}}
+.gr-roll h3{display:inline-flex;align-items:center;gap:8px;margin:0 0 0 16px;padding:5px 12px 4px;border-radius:6px 6px 0 0;background:#E8FF3A;color:#0F2A1F;font:inherit;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 -3px 0 rgba(15,42,31,.2)}
+.gr-roll h3 span{padding:0 7px;border-radius:9px;background:#0F2A1F;color:#E8FF3A;letter-spacing:.04em}
+.gr-page{padding:9px 14px 8px 18px;border-left:6px solid #E8FF3A;border-radius:2px 8px 8px 2px;color:#0F2A1F;background:repeating-linear-gradient(transparent 0 21px,rgba(15,42,31,.13) 21px 22px) 0 7px,linear-gradient(90deg,#d6cfb6,#F2ECD9 16px);box-shadow:0 2px 0 #d8d1ba,0 4px 0 #bfb79d,0 6px 0 #a39b82,0 8px 0 #6f7d12,0 18px 22px rgba(0,0,0,.6)}
+.gr-roll ul{max-height:88px;margin:0;padding:0;overflow:auto;list-style:none;font-size:14px;line-height:22px;font-weight:700}
+.gr-roll li{display:inline}
+.gr-roll li:not(:last-child)::after{content:', ';font-weight:500}
+.gr-page p{margin:0;font-size:13px;line-height:22px;font-weight:700}
+.gr-page p.gr-how{margin-top:5px;font-size:10.5px;line-height:1.4;font-weight:600;color:#4c5a49}
 `;
 const words = (lang) => WORDS[/^es/i.test(lang || document.documentElement.lang || '') ? 'es' : 'en'];
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -91,11 +100,16 @@ export async function roll(host, lang) {
   const T = words(lang), book = await names();
   if (!book.open || !host.isConnected) return;
   css();
-  const box = el('div', 'gr-roll');
-  if (!book.names.length) { box.textContent = T.none; host.append(box); return; }
-  const ul = el('ul'); ul.tabIndex = 0; ul.setAttribute('aria-label', T.head);
-  book.names.slice(0, 40).forEach(n => ul.append(el('li', '', n.name)));
-  box.append(el('b', '', T.head + ' \u00b7 ' + book.count), ul);
-  if (book.count > 40) box.append(el('span', '', T.more.replace('{n}', book.count - 40)));
+  const box = el('section', 'gr-roll'), head = el('h3', '', T.book), page = el('div', 'gr-page');
+  box.setAttribute('aria-label', T.book);
+  head.append(el('span', '', T.count.replace('{n}', book.count)));
+  if (book.names.length) {
+    const ul = el('ul'); ul.tabIndex = 0; ul.setAttribute('aria-label', T.book);
+    book.names.slice(0, 40).forEach(n => ul.append(el('li', '', n.name)));
+    page.append(ul);
+    if (book.count > 40) page.append(el('p', '', T.more.replace('{n}', book.count - 40)));
+  } else page.append(el('p', '', T.none));
+  page.append(el('p', 'gr-how', T.how));
+  box.append(head, page);
   host.append(box);
 }

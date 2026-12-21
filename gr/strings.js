@@ -19,7 +19,8 @@ const en = {
   mute: 'Mute', unmute: 'Sound on',
   shipped: 'Shipped', lost: 'Lost', time: 'Time', left: 'left',
   best: 'Best so far: {n}/10 in {t}.',
-  rotate: 'Rotate for a bigger view.',
+  rotate: 'Drag the level to look along it. Sideways shows it all.',
+  turn: 'Turn your phone sideways to play.', turnNote: 'Rotation locked? Play upright and drag the level along.',
   field: 'Playfield. Keys 1 to 3 choose a tool, the square brackets pick an agent or a post, Enter applies.',
   agent: 'Agent {n}', postName: 'Post',
   say: 'Shipped {s}. Lost {l}.'

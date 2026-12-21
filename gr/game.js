@@ -4,10 +4,10 @@ import { createSim, W, H } from './sim.js';
 import level from './level01.js';
 import * as art from './art.js';
 const R = art.R;
-import * as audio from './audio.js?v=5';
+import * as audio from './audio.js?v=6';
 import { TAKEOVER, TRACKS, READY, CUES } from './audio/manifest.js';
 import { strings } from './strings.js';
-import { runIntro } from './intro.js?v=5';
+import { runIntro } from './intro.js?v=6';
 
 const STEP_MS = 1000 / 60;
 const PICK = 14;
@@ -21,9 +21,17 @@ const CSS = `
 .gr-ov *{box-sizing:border-box}
 .gr-main{position:absolute;inset:0;display:none;gap:14px;padding:60px 12px 12px;align-items:center;justify-content:center;overflow:auto}
 .gr-on .gr-main{display:flex}
-.gr-cv{display:block;flex:none;background:#0F2A1F;box-shadow:0 0 0 2px #0F2A1F;cursor:crosshair;touch-action:none}
+.gr-view{position:relative;flex:none;overflow:hidden;background:#0F2A1F;box-shadow:0 0 0 2px #0F2A1F}
+.gr-cv{display:block;cursor:crosshair;touch-action:none;transform-origin:0 0}
 .gr-cv:focus{outline:none}
-.gr-cv:focus-visible{box-shadow:0 0 0 2px #E8FF3A}
+.gr-cv:focus-visible{outline:2px solid #E8FF3A;outline-offset:-2px}
+.gr-pan{display:none;position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(15,42,31,.7);pointer-events:none}
+.gr-pan i{position:absolute;top:0;bottom:0;background:#E8FF3A}
+.gr-ic{display:none}
+.gr-ic svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5}
+.gr-x{display:none}
+.gr-mute[aria-pressed=true] .gr-x{display:inline}
+.gr-turn{display:none}
 .gr-hud{flex:none;width:200px;display:flex;flex-direction:column;gap:8px}
 .gr-ov button{-webkit-appearance:none;appearance:none;margin:0;border:2px solid #F2ECD9;border-radius:0;background:#0F2A1F;color:#F2ECD9;font:inherit;min-height:44px;padding:4px 10px;text-align:left;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
 .gr-ov button:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px}
@@ -67,13 +75,42 @@ const CSS = `
 .gr-ctl button:last-child{grid-column:auto}
 .gr-hint{min-height:2.8em}
 }
-@media (orientation:portrait) and (max-width:600px){.gr-rot{display:block}}
-@media (orientation:landscape) and (max-height:480px){
-.gr-hud{gap:6px}
-.gr-hint{min-height:0;font-size:11px}
-.gr-ctl button:last-child{grid-column:auto}
-.gr-ctl{grid-template-columns:repeat(3,1fr)}
-.gr-ctl button{font-size:10px;letter-spacing:0}
+@media (orientation:portrait) and (max-width:600px),(orientation:landscape) and (max-height:500px){
+.gr-ic{display:block}
+.gr-t,.gr-k{display:none}
+.gr-bar button,.gr-ctl button{display:grid;place-items:center;width:40px;min-height:36px;padding:0}
+.gr-ctl{display:flex;gap:6px}
+.gr-tools button{font-size:9px;letter-spacing:0;min-height:40px;padding:2px 5px}
+.gr-mute[aria-pressed=true]{background:#0F2A1F;color:#F2ECD9;border-color:#F2ECD9}
+}
+@media (orientation:portrait) and (max-width:600px){
+.gr-main{padding:50px 0 12px;gap:8px}
+.gr-hud{padding:0 10px}
+.gr-pan,.gr-rot{display:block}
+.gr-tools button{flex-direction:row;align-items:center;justify-content:flex-start;gap:5px}
+.gr-tools button span:last-child{margin-left:auto}
+.gr-turn{display:flex;align-items:center;gap:12px;max-width:30em;padding:10px 14px;border:2px solid #E8FF3A;text-align:left;color:#E8FF3A;background:#0F2A1F}
+.gr-turn i{flex:none;width:18px;height:30px;margin:0 8px;border:2px solid;border-radius:4px;animation:gr-turn 2.6s ease-in-out infinite}
+.gr-turn small{display:block;margin-top:3px;font-size:11px;font-weight:500;color:#F2ECD9}
+}
+@keyframes gr-turn{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.gr-turn i{animation:none;transform:rotate(-90deg)}}
+@media (orientation:landscape) and (max-height:500px){
+.gr-main{padding:6px}
+.gr-hud{display:none}
+.gr-view button{background:rgba(15,42,31,.84);border-width:1px}
+.gr-stats{position:absolute;top:6px;left:50%;transform:translateX(-50%);flex-wrap:nowrap;white-space:nowrap;font-size:10px;text-shadow:0 1px 2px #000,0 0 5px #000;pointer-events:none}
+.gr-bar{top:10px;right:10px;left:auto;gap:4px}
+.gr-ctl,.gr-tools,.gr-hint{position:absolute;bottom:8px}
+.gr-ctl{left:6px}
+.gr-tools{right:6px;display:flex;gap:4px}
+.gr-tools button{display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 5px;width:64px;padding:2px}
+.gr-tools button span{grid-area:2/1/3/3}
+.gr-tools button .gr-ic{grid-area:1/1}
+.gr-tools button span:last-child{grid-area:1/2}
+.gr-hint{left:140px;right:214px;min-height:0;font-size:11px;text-shadow:0 1px 2px #000,0 0 6px #000;pointer-events:none}
+.gr-card{padding:8px 14px;gap:8px}
+.gr-card h2{font-size:30px}
 }
 @media print{.gr-ov{display:none}}
 `;
@@ -88,6 +125,15 @@ function el(tag, cls, text) {
   return e;
 }
 function button(cls, text) { const b = el('button', cls, text); b.type = 'button'; return b; }
+// Small line drawings for the phone layout, where the words would crowd out the level.
+const IC = {
+  dive: 'M12 3v15M5 12l7 7 7-7', work: 'M2 8h20M6 8v11M18 8v11', rail: 'M12 21V6M6 6h12v5H6z',
+  pause: 'M8 5v14M16 5v14', fast: 'M4 5l8 7-8 7M13 5l8 7-8 7', again: 'M19 12a7 7 0 1 1-2-5M19 3v5h-5',
+  back: 'M6 6l12 12M18 6L6 18', mute: 'M3 9v6h4l5 4V5L7 9z"/><path class="gr-x" d="M16 9l6 6M22 9l-6 6'
+};
+function icon(k) { const s = el('span', 'gr-ic'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + IC[k] + '"/></svg>'; return s; }
+function ibutton(cls, k, text) { const b = button(cls); b.append(icon(k), el('span', 'gr-t')); name(b, text); return b; }
+function name(b, text) { b.lastChild.textContent = text; b.setAttribute('aria-label', text); b.title = text; }
 const clock = (ticks) => { const s = Math.max(0, Math.ceil(ticks / 60)); return (s / 60 | 0) + ':' + ('0' + s % 60).slice(-2); };
 
 // Start fetching the takeover sounds. Called on the first brick push.
@@ -131,7 +177,8 @@ export function open(o) {
   const ov = el('div', 'gr-ov');
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', S.dialog);
 
-  const main = el('div', 'gr-main');
+  const main = el('div', 'gr-main'), view = el('div', 'gr-view'), panBar = el('div', 'gr-pan'), thumb = el('i');
+  panBar.append(thumb);
   const cv = el('canvas', 'gr-cv'); cv.width = W * R; cv.height = H * R; cv.tabIndex = 0;
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', S.field);
   const ctx = cv.getContext('2d');
@@ -151,14 +198,15 @@ export function open(o) {
   const toolBtn = {}, toolNum = {};
   TOOLS.forEach((k, i) => {
     const b = button('gr-tool'); b.setAttribute('aria-pressed', 'false');
-    b.appendChild(el('span', '', (i + 1) + ' ' + S[k]));
+    const nm = el('span'); nm.append(el('span', 'gr-k', (i + 1) + ' '), S[k]);
+    b.append(icon(k), nm);
     toolNum[k] = el('span'); b.appendChild(toolNum[k]);
     b.addEventListener('click', () => pick(k));
     toolBtn[k] = b; tools.appendChild(b);
   });
   const hint = el('p', 'gr-hint', S.noTool);
   const ctl = el('div', 'gr-ctl');
-  const bPause = button('', S.pause), bFast = button('', S.fast), bAgain = button('', S.restart);
+  const bPause = ibutton('', 'pause', S.pause), bFast = ibutton('', 'fast', S.fast), bAgain = ibutton('', 'again', S.restart);
   bPause.setAttribute('aria-pressed', 'false'); bFast.setAttribute('aria-pressed', 'false');
   bPause.addEventListener('click', () => setPaused(!paused));
   bFast.addEventListener('click', () => setFast(!fast));
@@ -166,10 +214,11 @@ export function open(o) {
   ctl.append(bPause, bFast, bAgain);
   const rot = el('p', 'gr-rot', S.rotate);
   hud.append(stats, tools, hint, ctl, rot);
-  main.append(cv, hud);
+  view.append(cv, panBar);
+  main.append(view, hud);
 
   const bar = el('div', 'gr-bar');
-  const bBack = button('gr-back', S.back), bMute = button('gr-mute');
+  const bBack = ibutton('gr-back', 'back', S.back), bMute = ibutton('gr-mute', 'mute', '');
   bBack.addEventListener('click', requestClose);
   bMute.addEventListener('click', () => setMuted(!audio.isMuted()));
   bar.append(bBack, bMute);
@@ -182,25 +231,48 @@ export function open(o) {
 
   function setMuted(m) {
     audio.setMuted(m);
-    bMute.textContent = m ? S.unmute : S.mute;
+    name(bMute, m ? S.unmute : S.mute);
     bMute.setAttribute('aria-pressed', m ? 'true' : 'false');
   }
   setMuted(audio.isMuted());
 
   // ---------- layout ----------
+  // Three layouts: a desk or tablet (level beside its controls), a phone on its side (the level fills
+  // the screen, small keys laid over the fire) and a phone upright (the level is shown larger than the screen
+  // and dragged sideways).
+  let pan = 0, panMax = 0, drag = null, wide = 1;
+  function setPan(x) {
+    pan = Math.max(0, Math.min(panMax, x));
+    cv.style.transform = pan ? 'translateX(' + -pan + 'px)' : '';
+    thumb.style.left = pan / wide * 100 + '%';
+    thumb.style.width = (wide - panMax) / wide * 100 + '%';
+  }
   function fit() {
     const vw = ov.clientWidth, vh = ov.clientHeight;
     const port = window.matchMedia ? matchMedia('(orientation:portrait)').matches : vh > vw;
-    const aw = port ? vw - 24 : vw - 24 - 200 - 14;
-    const ah = port ? vh * 0.5 : vh - 72;
-    // Whole multiples of the art's own size stay pin sharp; anything smaller is scaled smoothly.
+    const tall = port && vw <= 600, flat = !port && vh <= 500;
     const dpr = window.devicePixelRatio || 1;
-    let cw = Math.max(160, Math.min(aw, ah * 2));
-    const k = Math.floor(cw * dpr / (W * R));
-    if (k >= 1) cw = k * W * R / dpr;
+    let cw, k = 0;
+    if (tall) cw = 2 * Math.round(Math.max(120, Math.min(vh - 264, vw * 0.9)));
+    else {
+      const aw = flat ? vw - 12 : port ? vw - 24 : vw - 24 - 200 - 14;
+      const ah = flat ? vh - 12 : port ? vh * 0.5 : vh - 72;
+      cw = Math.max(160, Math.min(aw, ah * 2));
+      // Whole multiples of the art's own size stay pin sharp. Take one only when it costs little room.
+      k = Math.floor(cw * dpr / (W * R));
+      if (!flat && k >= 1 && k * W * R / dpr >= cw * 0.85) cw = k * W * R / dpr; else k = 0;
+    }
+    wide = cw;
     cv.style.width = cw + 'px';
     cv.style.height = cw / 2 + 'px';
-    cv.style.imageRendering = k >= 1 ? 'pixelated' : 'auto';
+    cv.style.imageRendering = k ? 'pixelated' : 'auto';
+    view.style.width = (tall ? vw : cw) + 'px';
+    view.style.height = cw / 2 + 'px';
+    panMax = tall ? Math.max(0, cw - vw) : 0;
+    setPan(pan);
+    // On its side, the level takes the whole screen and the keys sit on it, over the fire.
+    if (flat && ctl.parentNode !== view) view.append(stats, tools, hint, ctl);
+    if (!flat && ctl.parentNode !== hud) hud.prepend(stats, tools, hint, ctl);
   }
 
   // ---------- cards ----------
@@ -215,6 +287,8 @@ export function open(o) {
       let best = null;
       try { best = JSON.parse(localStorage.getItem(BEST) || 'null'); } catch (e) {}
       if (best && best.n >= 0) card.append(el('p', '', S.best.replace('{n}', best.n).replace('{t}', clock(best.t))));
+      const turn = el('p', 'gr-turn'), tw = el('span', '', S.turn);
+      tw.append(el('small', '', S.turnNote)); turn.append(el('i'), tw); card.append(turn);
       focus = button('gr-go', S.start);
       focus.addEventListener('click', release);
       row.append(focus);
@@ -228,7 +302,7 @@ export function open(o) {
       row.append(focus, b);
       say(line);
       // A win may be signed into the visitors' book. Fetched only now, and it draws nothing if the book is shut.
-      if (sim.won) { const ref = moves, end = sim.tick; import('./brag.js?v=5').then(m => { if (state === 'end' && !closed && moves === ref) m.sign(card, ref.slice(), end, document.documentElement.lang); }).catch(() => {}); }
+      if (sim.won) { const ref = moves, end = sim.tick; import('./brag.js?v=6').then(m => { if (state === 'end' && !closed && moves === ref) m.sign(card, ref.slice(), end, document.documentElement.lang); }).catch(() => {}); }
     }
     card.append(row);
     card.hidden = false;
@@ -238,14 +312,14 @@ export function open(o) {
   // ---------- game flow ----------
   function release() {
     if (state !== 'title') return;
-    state = 'play'; card.hidden = true; acc = 0;
+    state = 'play'; card.hidden = true; acc = 0; setPan(0);
     sim.start();
     cv.focus({ preventScroll: true });
   }
   function restart() {
     if (state === 'intro') return;
     sim = fresh(); sim.start();
-    state = 'play'; card.hidden = true; acc = 0; hover = sel = null;
+    state = 'play'; card.hidden = true; acc = 0; hover = sel = null; setPan(0);
     setPaused(false); audio.duck(false); audio.loop('dig_loop', false); audio.loop('walk_loop', false);
     pick(null); said = '';
     cv.focus({ preventScroll: true });
@@ -266,7 +340,7 @@ export function open(o) {
   }
   function setPaused(p) {
     paused = p; acc = 0;
-    bPause.textContent = p ? S.resume : S.pause;
+    name(bPause, p ? S.resume : S.pause);
     bPause.setAttribute('aria-pressed', p ? 'true' : 'false');
     if (p) { audio.loop('dig_loop', false); audio.loop('walk_loop', false); }
   }
@@ -322,13 +396,19 @@ export function open(o) {
     say(sel.post ? S.postName : S.agent.replace('{n}', sel.agent));
   }
 
-  cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hover = state === 'play' ? findAt(point(e)) : null; });
+  cv.addEventListener('pointermove', (e) => {
+    if (drag) setPan(drag.p + drag.x - e.clientX);
+    else if (e.pointerType === 'mouse') hover = state === 'play' ? findAt(point(e)) : null;
+  });
+  const drop = () => { drag = null; };
+  cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
   cv.addEventListener('pointerleave', () => { hover = null; });
   cv.addEventListener('pointerdown', (e) => {
     if (state !== 'play') return;
     e.preventDefault(); cv.focus({ preventScroll: true });
     const t = findAt(point(e));
     if (t) { apply(t); drain(); }
+    else if (panMax) { drag = { x: e.clientX, p: pan }; try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
   });
 
   // ---------- drawing ----------

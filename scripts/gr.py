@@ -20,7 +20,7 @@ REGION = re.compile(r"<!-- gr-wall:start -->[\s\S]*?<!-- gr-wall:end -->")
 
 # Raise this whenever a file in /gr/ changes: browsers keep the old ones for hours otherwise.
 # The same number is written into the imports in game.js and intro.js (audio.js, intro.js).
-VERSION = "5"
+VERSION = "6"
 
 CSS = (
     ".gr-q{display:flex;justify-content:center;margin:22px 0 0}"
@@ -92,8 +92,8 @@ def check():
     bad += home > 2048
     code = b"".join(open(os.path.join(GR, f), "rb").read() for f in sorted(os.listdir(GR)) if f.endswith(".js") and f != "loader.js")
     code += open(os.path.join(GR, "audio", "manifest.js"), "rb").read()
-    print("game code: %d bytes compressed (budget 35840)" % gz(code))
-    bad += gz(code) > 35840
+    print("game code: %d bytes compressed (budget 39936)" % gz(code))
+    bad += gz(code) > 39936
     # Nothing the home page loads may give the game away.
     seen = ((m.group(0) if m else "") + loader.decode()).lower()
     for word in ("robot", "agent", "guardrail", "tunnel", "museum.js", "game over"):
