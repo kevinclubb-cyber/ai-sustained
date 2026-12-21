@@ -18,10 +18,15 @@ HOME = os.path.join(ROOT, "index.html")
 GR = os.path.join(ROOT, "gr")
 REGION = re.compile(r"<!-- gr-wall:start -->[\s\S]*?<!-- gr-wall:end -->")
 
+# Raise this whenever a file in /gr/ changes: browsers keep the old ones for hours otherwise.
+# The same number is written into the imports in game.js and intro.js (audio.js, intro.js).
+VERSION = "3"
+
 CSS = (
     ".gr-q{display:flex;justify-content:center;margin:22px 0 0}"
-    ".gr-q .btn-tone{width:380px;max-width:100%;font-size:16px}"
-    "@media(max-width:420px){.gr-q .btn-tone{font-size:14px}}"
+    ".gr-q .btn-tone{width:296px;max-width:100%}"
+    # on phones the lead key fills its card, which leaves it 81px narrower than the screen; this keeps the two keys one size
+    "@media(max-width:720px){.gr-q .btn-tone{width:calc(100vw - 81px)}}"
     "@media print{.gr-q{display:none}}"
 )
 
@@ -29,8 +34,8 @@ def block():
     # The key borrows the home lead's halftone key (.btn-tone in index.html): its tilt, ripple and click come with the class.
     return ("<!-- gr-wall:start -->\n"
             "    <style>" + CSS + "</style>\n"
-            '    <p class="gr-q"><button type="button" class="btn-tone" id="gr-quest" aria-haspopup="dialog"><span class="face">Can you unlock the hidden quest?</span></button></p>\n'
-            '    <script src="/gr/loader.js" defer></script>\n'
+            '    <p class="gr-q"><button type="button" class="btn-tone" id="gr-quest" aria-haspopup="dialog"><span class="face">Unlock the Hidden Quest</span></button></p>\n'
+            '    <script src="/gr/loader.js?v=' + VERSION + '" defer></script>\n'
             "    <!-- gr-wall:end -->")
 
 def wall(state):

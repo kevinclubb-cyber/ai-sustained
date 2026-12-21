@@ -1,7 +1,7 @@
 // Guardrails: the takeover. Unlock, the stray agent, the tunnel, the breakthrough.
 // Runs once per solve, in under five seconds, and can be skipped.
 import { drawBot, wallBrick, brickPx, hash, PAL } from './art.js';
-import * as audio from './audio.js';
+import * as audio from './audio.js?v=3';
 
 const T_ROBOT = 400, T_SWALLOW = 1000, T_FULL = 1420, T_TUNNEL = 1600, T_BREAK = 3300, T_END = 4900;
 const DARK = '#07150F';

@@ -26,3 +26,4 @@ https://:branch.ai-sustained.pages.dev/*
 # Guardrails, the hidden game (21 Dec 2026): its code and sounds stay out of search.
 /gr/*
   X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300

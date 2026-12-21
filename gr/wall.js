@@ -156,7 +156,7 @@ export function open(key) {
   const floorY = wy + wh;
 
   function loadGame() {
-    return gp || (gp = import(new URL('game.js', src).href).then(mod => { G = mod; mod.warm(); return mod; }));
+    return gp || (gp = import(new URL('game.js' + new URL(src).search, src).href).then(mod => { G = mod; mod.warm(); return mod; }));
   }
   function mark() { btn.forEach((e, i) => e.setAttribute('aria-pressed', m >> i & 1 ? 'true' : 'false')); bricks.forEach((b, i) => { b.to = m >> i & 1; }); }
   function reset() { m = 0; lock = 0; glow = 0; clearTimeout(timer); mark(); }
