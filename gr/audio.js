@@ -135,6 +135,9 @@ export function stopAll() {
   music(false);
   if (ctx) { try { ctx.close(); } catch (e) {} }
   ctx = master = musicGain = null;
+  // A new context starts its clock at zero, so times kept from the old one must go with it.
+  Object.keys(last).forEach(k => delete last[k]);
+  Object.keys(shots).forEach(k => delete shots[k]);
   // Decoded buffers belong to the closed context's page and can be reused by a new one.
   Object.keys(pending).forEach(k => { if (!buffers[k]) delete pending[k]; });
 }
