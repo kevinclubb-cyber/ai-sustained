@@ -21,7 +21,9 @@ export function runIntro({ wall, ov, reduced, swallow, covered, target, reveal, 
   let bot = null, cv = null, ctx = null, geo = null, strip = null, said = {}, rubble = null;
   const timers = [];
 
-  lit.forEach(b => { b.style.background = PAL.lime; b.style.boxShadow = '0 0 16px 3px ' + PAL.lime; b.style.filter = 'none'; });
+  // The pop-up wall (wall.js) lights its own bricks.
+  const own = !!wall.dataset.own;
+  if (!own) lit.forEach(b => { b.style.background = PAL.lime; b.style.boxShadow = '0 0 16px 3px ' + PAL.lime; b.style.filter = 'none'; });
   audio.stop('brick'); audio.play('unlock');
 
   function tidy() {
@@ -60,7 +62,7 @@ export function runIntro({ wall, ov, reduced, swallow, covered, target, reveal, 
     bot = document.createElement('canvas');
     bot.width = travel + 22 * U; bot.height = 27 * U;
     bot.setAttribute('aria-hidden', 'true');
-    bot.style.cssText = 'position:absolute;z-index:50;pointer-events:none;left:' +
+    bot.style.cssText = 'position:absolute;z-index:2147482000;pointer-events:none;left:' +
       (r.left + window.scrollX - bot.width + U) + 'px;top:' + (r.bottom + window.scrollY - bot.height) + 'px;width:' +
       bot.width + 'px;height:' + bot.height + 'px';
     bot.travel = travel;

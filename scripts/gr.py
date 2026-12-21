@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guardrails, the hidden game behind the brick wall on the home page (21 Dec 2026).
 
-  python3 -I scripts/gr.py wall off    # the kill switch: take the wall and its loader off the home page
+  python3 -I scripts/gr.py wall off    # the kill switch: take the quest key and its loader off the home page
   python3 -I scripts/gr.py wall on     # put them back
   python3 -I scripts/gr.py audio       # list the files in gr/audio/ in manifest.js (run after adding a sound)
   python3 -I scripts/gr.py check       # sizes against the budgets, and that nothing gives the game away
@@ -9,7 +9,7 @@
 After `wall on` or `wall off` rebuild the Spanish page:  python3 -I scripts/i18n.py build es
 
 The wall is the block between <!-- gr-wall:start --> and <!-- gr-wall:end --> in index.html.
-Everything else lives in /gr/ and is only fetched after a brick is pushed.
+Everything else lives in /gr/ and is only fetched after the quest key is pressed.
 """
 import sys, os, re, gzip
 
@@ -19,30 +19,17 @@ GR = os.path.join(ROOT, "gr")
 REGION = re.compile(r"<!-- gr-wall:start -->[\s\S]*?<!-- gr-wall:end -->")
 
 CSS = (
-    ".gr-w{display:flex;flex-direction:column;align-items:flex-end;width:max-content;margin:-36px 0 0 auto}"
-    "#gr-wall{display:grid;grid-template-columns:repeat(3,36px);gap:8px 2px;padding:3px 3px 9px;background:#3A2A22;"
-    "border-top:4px solid #F2ECD9;box-shadow:inset 0 1px #E8FF3A,0 5px 0 rgba(0,0,0,.28)}"
-    "#gr-wall button{-webkit-appearance:none;appearance:none;display:block;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:0;"
-    "background:linear-gradient(90deg,transparent calc(50% - 1px),#3A2A22 0 calc(50% + 1px),transparent 0) 0 100%/100% 50% no-repeat,"
-    "linear-gradient(#D07A5A 0 2px,#B4553A 0 calc(50% - 1px),#3A2A22 0 calc(50% + 1px),#C9694B 0 calc(50% + 3px),#A84A33 0);"
-    "box-shadow:0 6px 0 #6B2E1F;cursor:default;-webkit-tap-highlight-color:transparent;touch-action:manipulation;"
-    "transition:transform .11s cubic-bezier(.3,1.7,.5,1),box-shadow .11s,filter .11s}"
-    "#gr-wall button[aria-pressed=true]{transform:translateY(6px);box-shadow:inset 0 4px 0 rgba(0,0,0,.4),inset 0 0 0 2px rgba(0,0,0,.18);filter:brightness(.78)}"
-    "#gr-wall button:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px;position:relative;z-index:1}"
-    ".gr-w p{margin:11px 0 0;font:500 11px/1.3 'JetBrains Mono',monospace;color:#8FA398}"
-    "@media(pointer:coarse),(max-width:760px){#gr-wall{grid-template-columns:repeat(3,44px)}#gr-wall button{width:44px;height:44px}}"
-    "@media(max-width:760px){.gr-w{align-items:center;margin:18px auto 0}}"
-    "@media(prefers-reduced-motion:reduce){#gr-wall button{transition:none}}"
-    "@media print{.gr-w{display:none}}"
+    ".gr-q{display:flex;justify-content:center;margin:22px 0 0}"
+    ".gr-q .btn-tone{width:380px;max-width:100%;font-size:16px}"
+    "@media(max-width:420px){.gr-q .btn-tone{font-size:14px}}"
+    "@media print{.gr-q{display:none}}"
 )
 
 def block():
-    bricks = "".join(
-        '<button type="button" aria-pressed="false" aria-label="Brick %d%s" tabindex="%d"></button>' % (r, c, 0 if (r, c) == (1, "a") else -1)
-        for r in (1, 2, 3) for c in "abc")
+    # The key borrows the home lead's halftone key (.btn-tone in index.html): its tilt, ripple and click come with the class.
     return ("<!-- gr-wall:start -->\n"
             "    <style>" + CSS + "</style>\n"
-            '    <div class="gr-w"><div id="gr-wall" role="group" aria-label="Brick wall">' + bricks + "</div><p>It belongs in a museum</p></div>\n"
+            '    <p class="gr-q"><button type="button" class="btn-tone" id="gr-quest" aria-haspopup="dialog"><span class="face">Can you unlock the hidden quest?</span></button></p>\n'
             '    <script src="/gr/loader.js" defer></script>\n'
             "    <!-- gr-wall:end -->")
 
@@ -107,8 +94,6 @@ def check():
     for word in ("robot", "agent", "guardrail", "tunnel", "museum.js", "game over"):
         if word in seen:
             print("gives it away on the home page:", word); bad += 1
-    if re.search(r"title=|cursor:\s*pointer|:hover", m.group(0) if m else ""):
-        print("the wall has a tooltip, a pointer cursor or a hover effect"); bad += 1
     print("failures:", bad)
     sys.exit(1 if bad else 0)
 

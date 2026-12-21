@@ -8,14 +8,13 @@
 <style>
   body{margin:0;min-height:100vh;background:#1B4332;color:#F2ECD9;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:24px}
   button.open{font:inherit;padding:12px 18px;border:2px solid #F2ECD9;background:#0F2A1F;color:#F2ECD9;cursor:pointer}
-  .gr-w{display:flex;flex-direction:column;align-items:flex-end;width:max-content;margin:-36px 0 0 auto}#gr-wall{display:grid;grid-template-columns:repeat(3,36px);gap:8px 2px;padding:3px 3px 9px;background:#3A2A22;border-top:4px solid #F2ECD9;box-shadow:inset 0 1px #E8FF3A,0 5px 0 rgba(0,0,0,.28)}#gr-wall button{-webkit-appearance:none;appearance:none;display:block;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent calc(50% - 1px),#3A2A22 0 calc(50% + 1px),transparent 0) 0 100%/100% 50% no-repeat,linear-gradient(#D07A5A 0 2px,#B4553A 0 calc(50% - 1px),#3A2A22 0 calc(50% + 1px),#C9694B 0 calc(50% + 3px),#A84A33 0);box-shadow:0 6px 0 #6B2E1F;cursor:default;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .11s cubic-bezier(.3,1.7,.5,1),box-shadow .11s,filter .11s}#gr-wall button[aria-pressed=true]{transform:translateY(6px);box-shadow:inset 0 4px 0 rgba(0,0,0,.4),inset 0 0 0 2px rgba(0,0,0,.18);filter:brightness(.78)}#gr-wall button:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px;position:relative;z-index:1}.gr-w p{margin:11px 0 0;font:500 11px/1.3 'JetBrains Mono',monospace;color:#8FA398}@media(pointer:coarse),(max-width:760px){#gr-wall{grid-template-columns:repeat(3,44px)}#gr-wall button{width:44px;height:44px}}@media(max-width:760px){.gr-w{align-items:center;margin:18px auto 0}}@media(prefers-reduced-motion:reduce){#gr-wall button{transition:none}}@media print{.gr-w{display:none}}
-  .gr-w{margin:60px 0 0 160px}
+  #gr-quest{font:inherit;margin:60px 0 0 160px;padding:14px 22px;border:2px solid #0A0F0C;border-radius:29px;background:#E8FF3A;color:#0A0F0C;cursor:pointer}
 </style>
 </head>
 <body>
 <p>Unlinked test page. Not indexed.</p>
 <p><button class="open" type="button" id="open">Open the game without the takeover</button></p>
-<div class="gr-w"><div id="gr-wall" role="group" aria-label="Brick wall"><button type="button" aria-pressed="false" aria-label="Brick 1a" tabindex="0"></button><button type="button" aria-pressed="false" aria-label="Brick 1b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 1c" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2a" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2c" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3a" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3c" tabindex="-1"></button></div></div>
+<p><button type="button" id="gr-quest" aria-haspopup="dialog">Can you unlock the hidden quest?</button></p>
 <script src="loader.js" defer></script>
 <script type="module">
   document.getElementById('open').addEventListener('click', async () => {

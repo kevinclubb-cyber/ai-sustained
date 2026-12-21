@@ -668,7 +668,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hero h1 { font-size: clamp(40px, 6.2vw, 84px); margin-bottom: 30px; }
   .intro .deck { font-size: 17px; line-height: 1.55; max-width: 62ch; margin: 26px auto 0; }
   .intro { max-width: 1280px; margin: 0 auto; padding: 44px 32px 0; text-align: center; }
-  .byline { padding-top: 26px; justify-content: center; flex-wrap: wrap; }
+  /* The byline's own rule (BYLINE STRIP, further down) resets its padding, so the gap under the introduction is set on the pair. */
+  .intro + .byline { padding-top: 30px; }
+  .byline { justify-content: center; flex-wrap: wrap; }
   .lead { position: relative; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
     padding: 26px 28px 26px 30px; border: 1px solid var(--paper-18); border-left: 4px solid var(--acid); border-radius: 8px;
     background: linear-gradient(180deg, rgba(10,15,12,0.62), rgba(10,15,12,0.4)); }
@@ -732,6 +734,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .lead-fig b { font-size: 44px; }
     .intro .deck { font-size: 15.5px; margin-top: 18px; }
     .intro { padding: 30px 20px 0; }
+    .intro + .byline { padding-top: 20px; }
     .byline { padding: 18px 20px 34px; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 10.5px; letter-spacing: 0.14em; }
     .lead-fig { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
     .lead-fig b { font-size: 34px; }
@@ -1872,8 +1875,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="daily-done" id="daily-done" role="status" hidden></p>
     <p class="daily-also"><a href="/learn/score/">AI Survival Score &middot; 3 min</a><span aria-hidden="true">&middot;</span><a href="/watch/">Short films</a></p>
     <!-- gr-wall:start -->
-    <style>.gr-w{display:flex;flex-direction:column;align-items:flex-end;width:max-content;margin:-36px 0 0 auto}#gr-wall{display:grid;grid-template-columns:repeat(3,36px);gap:8px 2px;padding:3px 3px 9px;background:#3A2A22;border-top:4px solid #F2ECD9;box-shadow:inset 0 1px #E8FF3A,0 5px 0 rgba(0,0,0,.28)}#gr-wall button{-webkit-appearance:none;appearance:none;display:block;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent calc(50% - 1px),#3A2A22 0 calc(50% + 1px),transparent 0) 0 100%/100% 50% no-repeat,linear-gradient(#D07A5A 0 2px,#B4553A 0 calc(50% - 1px),#3A2A22 0 calc(50% + 1px),#C9694B 0 calc(50% + 3px),#A84A33 0);box-shadow:0 6px 0 #6B2E1F;cursor:default;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .11s cubic-bezier(.3,1.7,.5,1),box-shadow .11s,filter .11s}#gr-wall button[aria-pressed=true]{transform:translateY(6px);box-shadow:inset 0 4px 0 rgba(0,0,0,.4),inset 0 0 0 2px rgba(0,0,0,.18);filter:brightness(.78)}#gr-wall button:focus-visible{outline:2px solid #E8FF3A;outline-offset:2px;position:relative;z-index:1}.gr-w p{margin:11px 0 0;font:500 11px/1.3 'JetBrains Mono',monospace;color:#8FA398}@media(pointer:coarse),(max-width:760px){#gr-wall{grid-template-columns:repeat(3,44px)}#gr-wall button{width:44px;height:44px}}@media(max-width:760px){.gr-w{align-items:center;margin:18px auto 0}}@media(prefers-reduced-motion:reduce){#gr-wall button{transition:none}}@media print{.gr-w{display:none}}</style>
-    <div class="gr-w"><div id="gr-wall" role="group" aria-label="Brick wall"><button type="button" aria-pressed="false" aria-label="Brick 1a" tabindex="0"></button><button type="button" aria-pressed="false" aria-label="Brick 1b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 1c" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2a" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 2c" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3a" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3b" tabindex="-1"></button><button type="button" aria-pressed="false" aria-label="Brick 3c" tabindex="-1"></button></div><p>It belongs in a museum</p></div>
+    <style>.gr-q{display:flex;justify-content:center;margin:22px 0 0}.gr-q .btn-tone{width:380px;max-width:100%;font-size:16px}@media(max-width:420px){.gr-q .btn-tone{font-size:14px}}@media print{.gr-q{display:none}}</style>
+    <p class="gr-q"><button type="button" class="btn-tone" id="gr-quest" aria-haspopup="dialog"><span class="face">Can you unlock the hidden quest?</span></button></p>
     <script src="/gr/loader.js" defer></script>
     <!-- gr-wall:end -->
   </section>
