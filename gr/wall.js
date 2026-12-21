@@ -1,7 +1,14 @@
 // Guardrails: the wall, shown in a small pop-up when the quest key on the home page is pressed.
 // A fragment of brickwork under a gallery lamp. Every brick is painted here, once, from noise:
-// no image files. The nine whole bricks push in and spring back; which ones open the way is K.
-const K = 258;
+// no image files. The nine whole bricks push in and spring back; the wall opens
+// when the pattern of pushed bricks passes sesame(). The answer is deliberately not written anywhere
+// in this repository: this file only holds a scrambled fingerprint of it.
+const SEAL = 251024592;
+function sesame(m) {
+  let n = Math.imul(m ^ 0x5bd1e995, 0x9E3779B1); n ^= n >>> 15;
+  n = Math.imul(n, 0x85EBCA6B); n ^= n >>> 13;
+  return (n >>> 0) === SEAL;
+}
 const WORDS = {
   en: { name: 'The wall', kick: 'Hidden quest', brick: 'Brick', close: 'Close', plaque: 'It belongs in a museum' },
   es: { name: 'El muro', kick: 'Misión oculta', brick: 'Ladrillo', close: 'Cerrar', plaque: 'Debería estar en un museo' }
@@ -150,6 +157,7 @@ export function open(key) {
   const g = cv.getContext('2d');
   let m = 0, lock = 0, timer = 0, G = null, gp = null, sent = 0, raf = 0, last = 0, t0 = 0, shut = false;
   let glow = 0, shake = 0, lamp = calm ? 1 : 0;
+  let won = 0, tries = 0, cool = 0, rest = 6000, coolTimer = 0;   // the pattern that opened it; guesses since the last pause
   const eye = { x: SW / 2, y: SH * 0.3, tx: SW / 2, ty: SH * 0.3 };
   const bits = [];
   const src = import.meta.url;
@@ -159,7 +167,14 @@ export function open(key) {
     return gp || (gp = import(new URL('game.js' + new URL(src).search, src).href).then(mod => { G = mod; mod.warm(); return mod; }));
   }
   function mark() { btn.forEach((e, i) => e.setAttribute('aria-pressed', m >> i & 1 ? 'true' : 'false')); bricks.forEach((b, i) => { b.to = m >> i & 1; }); }
-  function reset() { m = 0; lock = 0; glow = 0; clearTimeout(timer); mark(); }
+  function reset() { m = 0; lock = 0; glow = 0; won = 0; clearTimeout(timer); mark(); }
+  // Too many guesses: every brick comes back out, the lamp dips and the wall will not move for a while.
+  // Each pause is twice the last, up to a minute. It makes trying every pattern by hand a slow job.
+  function settle() {
+    reset(); lock = 1; cool = 1; tries = 0; shake = 1;
+    coolTimer = setTimeout(() => { cool = 0; lock = 0; }, rest);
+    rest = Math.min(60000, rest * 2);
+  }
 
   function puff(b, out) {
     if (calm) return;
@@ -187,8 +202,8 @@ export function open(key) {
       sent = 1;
       try { if (!sessionStorage.getItem('gr:p')) { sessionStorage.setItem('gr:p', '1'); if (typeof gtag === 'function') gtag('event', 'egg_wall_push'); } } catch (e) {}
     }
-    if (m !== K) return;
-    lock = 1; glow = 0.001; shake = 1.5; clearTimeout(timer);
+    if (!sesame(m)) { if (++tries >= 8) settle(); return; }
+    lock = 1; won = m; glow = 0.001; shake = 1.5; clearTimeout(timer);
     const go = mod => mod.open({ wall, reset: done, focus: key });
     if (G) return go(G);
     Promise.race([loadGame(), new Promise((_, no) => setTimeout(no, 3000))]).then(go).catch(() => { gp = null; reset(); });
@@ -247,7 +262,7 @@ export function open(key) {
     g.save(); g.translate(sx, sy);
     g.drawImage(bed, wx, wy, ww, wh);
     halves.forEach(b => drawBrick(b, false));
-    bricks.forEach((b, i) => drawBrick(b, lock && (K >> i & 1)));
+    bricks.forEach((b, i) => drawBrick(b, won >> i & 1));
     // warm light from the lamp across the brickwork, following the eye a little
     g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip(); g.globalCompositeOperation = 'overlay';
     gr = g.createRadialGradient(eye.x, wy + (eye.y - wy) * 0.6, 4, eye.x, wy + wh * 0.3, ww * 0.75);
@@ -257,7 +272,7 @@ export function open(key) {
     if (glow) {
       g.save(); g.globalCompositeOperation = 'lighter';
       bricks.forEach((b, i) => {
-        if (!(K >> i & 1)) return;
+        if (!(won >> i & 1)) return;
         const cx = wx + b.x + b.w / 2, cy = wy + b.y + b.h / 2, R = b.w * (0.9 + 0.5 * glow);
         const q = g.createRadialGradient(cx, cy, 2, cx, cy, R); q.addColorStop(0, 'rgba(232,255,58,' + 0.55 * glow + ')'); q.addColorStop(1, 'rgba(232,255,58,0)');
         g.fillStyle = q; g.fillRect(cx - R, cy - R, R * 2, R * 2);
@@ -301,6 +316,7 @@ export function open(key) {
     if (!calm) {
       // the lamp catches twice before it holds
       lamp = t < 0.1 ? 0 : t < 0.16 ? 0.7 : t < 0.24 ? 0.08 : t < 0.3 ? 0.9 : t < 0.38 ? 0.35 : Math.min(1, 0.6 + (t - 0.38) * 2);
+      if (cool) lamp *= 0.42 + 0.06 * Math.sin(t * 40);
       eye.x += (eye.tx - eye.x) * Math.min(1, dt * 7); eye.y += (eye.ty - eye.y) * Math.min(1, dt * 7);
       if (Math.random() < dt * 5 && bits.length < 90) bits.push({ k: 2, x: SW * (0.2 + Math.random() * 0.6), y: Math.random() * floorY, vx: (Math.random() - 0.5) * 6, vy: 2 + Math.random() * 5, a: 0, life: 0, max: 3 + Math.random() * 3 });
     }
@@ -375,14 +391,14 @@ export function open(key) {
   function done() {
     if (shut) return;
     shut = true; pop = null;
-    cancelAnimationFrame(raf); clearTimeout(timer);
+    cancelAnimationFrame(raf); clearTimeout(timer); clearTimeout(coolTimer);
     offs.forEach(f => f());
     root.remove(); style.remove();
     inerted.forEach(c => { c.inert = false; });
     de.style.overflow = was.o; de.style.paddingRight = was.p;
     if (key && key.focus) key.focus({ preventScroll: true });
   }
-  pop = { close: done, state: () => ({ m, lock, lamp, depth: bricks.map(b => +b.d.toFixed(3)) }) };
+  pop = { close: done, state: () => ({ m, lock, lamp, cool, tries, depth: bricks.map(b => +b.d.toFixed(3)) }) };
 }
 
 export function close() { if (pop) pop.close(); }

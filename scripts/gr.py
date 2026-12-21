@@ -20,7 +20,7 @@ REGION = re.compile(r"<!-- gr-wall:start -->[\s\S]*?<!-- gr-wall:end -->")
 
 # Raise this whenever a file in /gr/ changes: browsers keep the old ones for hours otherwise.
 # The same number is written into the imports in game.js and intro.js (audio.js, intro.js).
-VERSION = "3"
+VERSION = "4"
 
 CSS = (
     ".gr-q{display:flex;justify-content:center;margin:22px 0 0}"

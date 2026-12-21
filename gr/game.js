@@ -4,10 +4,10 @@ import { createSim, W, H } from './sim.js';
 import level from './level01.js';
 import * as art from './art.js';
 const R = art.R;
-import * as audio from './audio.js?v=3';
+import * as audio from './audio.js?v=4';
 import { TAKEOVER, TRACKS, READY, CUES } from './audio/manifest.js';
 import { strings } from './strings.js';
-import { runIntro } from './intro.js?v=3';
+import { runIntro } from './intro.js?v=4';
 
 const STEP_MS = 1000 / 60;
 const PICK = 14;
