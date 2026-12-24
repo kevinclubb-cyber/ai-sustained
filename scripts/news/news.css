@@ -354,6 +354,12 @@ html:not(.js) .flip-f i{display:none}
 .share-grid{display:grid;grid-template-columns:repeat(3,clamp(84px,27.5vw,124px));justify-content:center;gap:12px}
 .share-grid .b3d.sm{padding:0 4px}
 .ai-note{font-size:13px;color:var(--muted);text-align:center}
+/* Daily games: one row of small keys at the foot of a page (24 Dec 2026). The keys share one width (--w, set by the
+   build from the longest name). Phones show two to a row; from 720px they sit in one row. */
+.play-p{font-size:16px;text-align:center;margin:0 auto 16px;max-width:46ch}
+.play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,var(--w,124px)));justify-content:center;gap:12px}
+.play-grid .b3d.sm{padding:0 4px}
+@media(min-width:720px){.play-grid{grid-template-columns:repeat(auto-fit,var(--w,124px))}}
 /* the same credit, shown once before the story text as well as at the foot (19 Dec 2026) */
 .ai-note--top{margin:-6px 0 0}
 
