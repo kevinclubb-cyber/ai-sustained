@@ -96,6 +96,10 @@ CFG["pass"] = {**{
     "done": "Pass issued. Check your inbox to confirm.", "fail": "That did not go through. Please try again.",
     "source": "news",
 }, **(CFG.get("pass") or {})}
+CFG["play"] = {**{
+    "kick": "Daily games",
+    "text": "Got two minutes? Free daily games, no account needed.",
+}, **(CFG.get("play") or {})}
 with open(os.path.join(HERE, "hero-widths.json"), encoding="utf-8") as f:
     HERO_W = json.load(f)["widths"]
 TAILS = set("gjpqyµýþÿ,;§¸Çç_¡/@\\¿()Q[]{}|¦")
@@ -705,6 +709,42 @@ def pass_block():
 </aside>"""
 
 
+def live_games():
+    """The live daily games, in their own order, read from the register in assets/daily.js (the one place that says
+    which games are live). Nothing is listed here by hand, so a game switched on or off there follows on the next build."""
+    path = os.path.join("assets", "daily.js")
+    if not os.path.exists(path):
+        return []
+    rows = re.findall(r"\{\s*id:\s*'(\w+)',\s*name:\s*'([^']+)',\s*short:\s*'([^']+)',\s*url:\s*'([^']+)'[^}]*?live:\s*(true|false)", read(path))
+    return [{"id": i, "name": n, "short": sh, "url": u} for i, n, sh, u, on in rows if on == "true"]
+
+
+def play_block():
+    """Daily games: one row of small keys at the foot of a Breaking page (24 Dec 2026).
+
+    A reader who has finished a story is offered the games, which is where people stay longest. Its words are under
+    `play` in config.json. The games are English only, so a translated page leaves the block out. Each key carries
+    data-cta, so news.js already counts the clicks (select_content, news_cta, play_<game>)."""
+    if LANG:
+        return ""
+    rows = live_games()
+    if not rows:
+        return ""
+    tones = ["mint", "lilac", "sky", "butter", "peach"]
+    w = key_width([g["short"] for g in rows])
+    keys = "\n".join(
+        f'      <a class="b3d sm wide {tones[i % len(tones)]}" href="{esc(g["url"])}" data-cta="play_{esc(g["id"])}">{show(g["short"])}</a>'
+        for i, g in enumerate(rows)
+    )
+    return f"""<section class="play" aria-labelledby="play-h" data-rv>
+    {kick("play-h", CFG["play"]["kick"])}
+    <p class="play-p">{show(CFG["play"]["text"])}</p>
+    <div class="play-grid" style="--w:{w}px">
+{keys}
+    </div>
+  </section>"""
+
+
 def status_tag(s):
     return f'<span class="tag s-{s["status"]}" style="--i:1"><i></i>{STATUS[s["status"]]}</span>'
 
@@ -1252,6 +1292,7 @@ def story_page(s, stories):
   </article>
   {cta_block()}
   {more}
+  {play_block()}
 </main>
 {mini}
 """ + FOOTER.format(year=s["published"].year) + SCRIPTS
@@ -1424,6 +1465,7 @@ def index_page(stories):
   </section>
   {pass_block()}
   {cta_block()}
+  {play_block()}
 </main>
 """ + FOOTER.format(year=stories[0]["published"].year if stories else datetime.date.today().year) + SCRIPTS
     return page
