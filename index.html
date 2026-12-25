@@ -388,6 +388,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 }
 </script>
+<!-- XMAS 2026: the Christmas Day look. Shown only while the reader's own calendar says 25 December 2026 (or with ?xmas=1 on the address, to look at it afterwards). On any other day the page is exactly as it was: nothing needs pushing to switch it off. Everything marked XMAS 2026 can be deleted at any time after that day. -->
+<script>(function(){try{var d=new Date();if((d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===25)||/[?&]xmas=1(&|$)/.test(location.search))document.documentElement.classList.add('xmas')}catch(e){}})();</script>
+<style>/* XMAS 2026 */
+  .xm-snow, .xm-lights, .xm-note, .xm-k { display: none; }
+  html.xmas .xm-snow { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  html.xmas .xm-lights { display: flex; justify-content: center; list-style: none; height: 30px; margin: 0; padding: 0; overflow: hidden; pointer-events: none; }
+  .xm-lights li { position: relative; flex: none; width: 54px; height: 30px; }
+  .xm-lights li::before { content: ''; position: absolute; left: 0; top: -13px; width: 54px; height: 22px; border-bottom: 1.5px solid rgba(242, 236, 217, 0.30); border-radius: 50%; }
+  .xm-lights li::after { content: ''; position: absolute; left: 23px; top: 10px; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%; background: var(--xb, #F2ECD9); box-shadow: 0 0 7px 1px var(--xb, #F2ECD9), 0 0 16px 3px var(--xg, rgba(242, 236, 217, 0.35)); animation: xmTwinkle 4.6s ease-in-out infinite; animation-delay: var(--xd, 0s); }
+  .xm-lights li:nth-child(4n+1) { --xb: #F2ECD9; --xg: rgba(242, 236, 217, 0.35); --xd: -0.4s; }
+  .xm-lights li:nth-child(4n+2) { --xb: #E8FF3A; --xg: rgba(232, 255, 58, 0.35); --xd: -1.9s; }
+  .xm-lights li:nth-child(4n+3) { --xb: #E0606A; --xg: rgba(224, 96, 106, 0.40); --xd: -3.1s; }
+  .xm-lights li:nth-child(4n+4) { --xb: #74C69D; --xg: rgba(116, 198, 157, 0.35); --xd: -2.4s; }
+  .xm-lights li:nth-child(3n) { animation-duration: 5.8s; }
+  @keyframes xmTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+  html.xmas .xm-note { display: block; position: relative; max-width: 720px; margin: 34px auto 10px; padding: 34px 34px 28px; text-align: center; border: 1px solid rgba(242, 236, 217, 0.22); border-radius: 10px; background: rgba(10, 15, 12, 0.34); box-shadow: inset 0 0 0 5px rgba(10, 15, 12, 0.0), inset 0 0 0 6px rgba(242, 236, 217, 0.09); }
+  .xm-note svg { position: absolute; left: 50%; top: -19px; width: 54px; height: 38px; margin-left: -27px; }
+  .xm-note-k { font: 600 11px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; color: #E8FF3A; margin: 0 0 12px; }
+  .xm-note-h { font: italic 500 clamp(30px, 4.4vw, 44px)/1.08 'Fraunces', serif; letter-spacing: -0.01em; color: #F2ECD9; margin: 0 0 14px; text-wrap: balance; }
+  .xm-note p.xm-note-t { font: 400 16.5px/1.62 'Inter', sans-serif; color: rgba(242, 236, 217, 0.86); max-width: 54ch; margin: 0 auto 10px; }
+  .xm-note p.xm-note-s { font: italic 500 17px/1.4 'Fraunces', serif; color: #F2ECD9; margin: 16px 0 0; }
+  .xm-note p.xm-note-s span { display: block; margin-top: 6px; font: 500 10.5px/1.4 'JetBrains Mono', monospace; font-style: normal; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242, 236, 217, 0.6); }
+  @media (max-width: 720px) { html.xmas .xm-note { margin: 30px 0 6px; padding: 30px 20px 22px; } .xm-note p.xm-note-t { font-size: 15.5px; } html.xmas .xm-lights { height: 26px; } }
+  @media print { .xm-snow, .xm-lights { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .xm-lights li::after { animation: none; } html.xmas .xm-snow { display: none; } }
+  html.xmas .xm-k { display: flex; align-items: center; justify-content: center; gap: 12px; font: 600 12.5px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acid); margin-bottom: 22px; }
+  .xm-k::before, .xm-k::after { content: ''; flex: none; width: 34px; height: 1.5px; background: var(--acid); opacity: 0.7; }
+  html.xmas .hero-kicker { display: none; }
+  html.xmas .xm-lights { margin-bottom: -14px; }
+  @media (max-width: 720px) { html.xmas .xm-k { font-size: 10.5px; letter-spacing: 0.18em; gap: 9px; margin-bottom: 14px; } .xm-k::before, .xm-k::after { width: 18px; } html.xmas .xm-lights { margin-bottom: -8px; } }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1649,6 +1680,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <canvas class="fx__gl"></canvas>
   <div class="fx__veil"></div>
 </div>
+<canvas class="xm-snow" aria-hidden="true"></canvas><!-- XMAS 2026 -->
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
@@ -1679,8 +1711,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
   <script>/* In-page jumps stop below the sticky header (phones): its real height, re-measured only when it changes. */
   (function(){var h=document.querySelector('.topbar');if(!h||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+8)+'px');}).observe(h);})();</script>
+  <ul class="xm-lights" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul><!-- XMAS 2026 -->
   <section class="hero" id="main" tabindex="-1">
     <div class="hero-content">
+      <p class="xm-k" data-nosnippet>Merry Christmas from AI&nbsp;Sustained</p><!-- XMAS 2026 -->
       <div class="hero-kicker">Editorial&nbsp;·&nbsp;Case&nbsp;studies&nbsp;· Written&nbsp;in&nbsp;the&nbsp;UK</div>
       <h1>AI that survives <em>Monday <span class="ident-keep">morning<button type="button" class="ident-dot" aria-label="Full stop. Press it to play the AI Sustained film, eight seconds, with sound.">.</button></span></em></h1>
 <!-- ais-home:lead:start -->
@@ -1697,6 +1731,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div>
 
+
+  <!-- XMAS 2026: the Christmas Day note. Hidden on every other day. -->
+  <div class="more-wrap"><aside class="xm-note" aria-labelledby="xm-note-h" data-nosnippet>
+    <svg viewBox="0 0 54 38" aria-hidden="true"><path d="M26 22C19 24 14 22 12 18c-3 1-6 0-8-3 3-1 4-3 4-6 4 0 6 1 8 3 1-3 4-5 8-5 0 3 0 5-1 7 3 1 4 4 3 8z" fill="#2D6A4F" stroke="#74C69D" stroke-width="1"/><path d="M28 22c7 2 12 0 14-4 3 1 6 0 8-3-3-1-4-3-4-6-4 0-6 1-8 3-1-3-4-5-8-5 0 3 0 5 1 7-3 1-4 4-3 8z" fill="#2D6A4F" stroke="#74C69D" stroke-width="1"/><circle cx="23" cy="26" r="4.6" fill="#C8414B"/><circle cx="31" cy="26" r="4.6" fill="#C8414B"/><circle cx="27" cy="32" r="4.6" fill="#D9525C"/><circle cx="21.6" cy="24.6" r="1.2" fill="#F2ECD9" opacity=".7"/><circle cx="29.6" cy="24.6" r="1.2" fill="#F2ECD9" opacity=".7"/><circle cx="25.6" cy="30.6" r="1.2" fill="#F2ECD9" opacity=".7"/></svg>
+    <p class="xm-note-k">Christmas Day 2026</p>
+    <h2 class="xm-note-h" id="xm-note-h">Monday morning can wait.</h2>
+    <p class="xm-note-t">The AI news did not stop for Christmas. We checked this morning, so you don't have to.</p>
+    <p class="xm-note-t">Close the laptop. Pass the roast potatoes. Whatever happens today will be here in plain English when you are back.</p>
+    <p class="xm-note-s">Thank you for reading this year. Merry Christmas.<span>Kevin Clubb · AI Sustained</span></p>
+  </aside></div>
 
   <!-- ============ MORE BREAKING: a closed list the reader opens; written by scripts/home.py ============ -->
   <div class="more-wrap">
@@ -3125,5 +3169,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 })();
 </script>
+<script>/* XMAS 2026: snow, only on the day */(function(){if(!(document.documentElement.classList.contains('xmas')))return;var c=document.querySelector('.xm-snow');if(!c||!c.getContext)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var x=c.getContext('2d'),W=0,H=0,R=1,F=[],raf=0,last=0;function size(){R=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;c.width=W*R;c.height=H*R;var n=Math.round(Math.min(56,Math.max(18,W*H/26000)));while(F.length<n)F.push(mk(true));F.length=n}function mk(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-6,r:0.8+z*1.9,v:9+z*20,a:0.22+z*0.42,p:Math.random()*6.28,s:0.3+Math.random()*0.5}}function draw(t){raf=requestAnimationFrame(draw);var d=Math.min(0.05,(t-last)/1000||0);last=t;x.setTransform(R,0,0,R,0,0);x.clearRect(0,0,W,H);x.fillStyle='#F2ECD9';for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*d;f.p+=f.s*d;f.x+=Math.sin(f.p)*8*d;if(f.y>H+6){F[i]=mk(false);continue}x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.2832);x.fill()}}function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}}function stop(){cancelAnimationFrame(raf);raf=0}size();go();window.addEventListener('resize',size);document.addEventListener('visibilitychange',function(){document.hidden?stop():go()});})();</script>
 </body>
 </html>
