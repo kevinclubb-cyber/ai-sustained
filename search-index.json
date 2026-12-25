@@ -983,6 +983,25 @@
     },
     {
       "type": "Editorial",
+      "ref": "Issue 032",
+      "title": "The super prompt works while you sleep. So does the meter.",
+      "url": "/articles/astra-super-prompt/",
+      "date": "2026-12-25",
+      "summary": "The viral GPT-6.3 Astra agent team prompt, block by block: nine to keep, three to change, one to cut, and five questions to ask before you paste any prompt.",
+      "tags": "gpt-6.3 astra prompt super prompt viral prompt leaked prompt ai agent team agents codex persistent mode codex exec night shift tokens token usage usage limits allowance cost prompt safety is it safe to paste prompt injection permissions sandbox approvals subagents ncsc agentic ai uk gdpr ico small business sole trader dos and donts checklist",
+      "next": "/articles/who-holds-the-leash/",
+      "card": {
+        "topic": "practical",
+        "label": "Prompt safety",
+        "kind": "news",
+        "mins": 10,
+        "deck": "A viral prompt tells GPT-6.3 Astra to build you a team of AI agents. Most of it is sound. Three lines could drain your allowance overnight, and the safety catch is in the wrong place.",
+        "img": "/articles/astra-super-prompt/astra-super-prompt_hero.webp",
+        "alt": "Eye-level view into a dark under-stairs cupboard at night, a holly wreath on its half-open door, where an old electricity meter glows acid green above a pair of slippers left on the hallway floor."
+      }
+    },
+    {
+      "type": "Editorial",
       "ref": "Issue 031",
       "title": "The cloud has postcodes.",
       "url": "/articles/the-cloud-has-postcodes/",

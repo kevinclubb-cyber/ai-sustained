@@ -14,10 +14,10 @@
    "tr": "Todos los artículos de AI Sustained: la IA explicada con claridad"
   },
   {
-   "id": "2240a20b8e",
+   "id": "0b2e64292c",
    "kind": "meta",
-   "src": "Every AI Sustained issue in one place: 32 plain-English articles on AI adoption, new models, safety, costs and what they mean for UK businesses. Newest first.",
-   "tr": "Todos los números de AI Sustained: 32 artículos en lenguaje claro sobre adopción de la IA, nuevos modelos, seguridad y costes. Del más reciente al más antiguo."
+   "src": "Every AI Sustained issue in one place: 33 plain-English articles on AI adoption, new models, safety, costs and what they mean for UK businesses. Newest first.",
+   "tr": "Todos los números de AI Sustained: 33 artículos en lenguaje claro sobre adopción de la IA, nuevos modelos, seguridad y costes. Del más reciente al más antiguo."
   },
   {
    "id": "aa609f01d5",
@@ -104,10 +104,10 @@
    "tr": "Todos los números, <em>del más reciente al más antiguo</em>."
   },
   {
-   "id": "5c81482ad0",
+   "id": "2a49327622",
    "kind": "text",
-   "src": "32 plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href=\"/case-studies/\" style=\"color:var(--acid)\">case studies</a>.",
-   "tr": "32 artículos en lenguaje claro sobre lo que hace la IA, lo que cuesta y lo que cambia para quienes trabajan en el Reino Unido. Para ver los proyectos que respaldan los argumentos, consulta los <a href=\"/case-studies/\" style=\"color:var(--acid)\">casos prácticos</a>."
+   "src": "33 plain-English pieces on what AI is doing, what it costs and what it changes for people at work in the UK. For the builds behind the arguments, see the <a href=\"/case-studies/\" style=\"color:var(--acid)\">case studies</a>.",
+   "tr": "33 artículos en lenguaje claro sobre lo que hace la IA, lo que cuesta y lo que cambia para quienes trabajan en el Reino Unido. Para ver los proyectos que respaldan los argumentos, consulta los <a href=\"/case-studies/\" style=\"color:var(--acid)\">casos prácticos</a>."
   },
   {
    "id": "e8623b52d7",
@@ -272,6 +272,48 @@
    "tr": "&middot; {n} más"
   },
   {
+   "id": "5d70ce4839",
+   "kind": "attr:alt",
+   "src": "Eye-level view into a dark under-stairs cupboard at night, a holly wreath on its half-open door, where an old electricity meter glows acid green above a pair of slippers left on the hallway floor.",
+   "tr": "Vista a la altura de los ojos de un armario oscuro bajo la escalera, de noche, con una corona de acebo en la puerta entreabierta, donde un viejo contador de la luz brilla en verde ácido sobre unas zapatillas de casa olvidadas en el suelo del pasillo."
+  },
+  {
+   "id": "805fc76ed5",
+   "kind": "text",
+   "src": "Issue 032",
+   "tr": "Número 032"
+  },
+  {
+   "id": "02a8fa68df",
+   "kind": "text",
+   "src": "Prompt safety",
+   "tr": "Prompts seguros"
+  },
+  {
+   "id": "6cf8735563",
+   "kind": "text",
+   "src": "10 min read &middot; <time datetime=\"2026-12-25\">25 Dec 2026</time>",
+   "tr": "10 min de lectura &middot; <time datetime=\"2026-12-25\">25 dic 2026</time>"
+  },
+  {
+   "id": "391b66b35e",
+   "kind": "text",
+   "src": "The super prompt works while you sleep. So does the meter.",
+   "tr": "El superprompt trabaja mientras duermes. El contador, también."
+  },
+  {
+   "id": "4e3d6e7e6b",
+   "kind": "text",
+   "src": "The viral GPT-6.3 Astra agent team prompt, block by block: nine to keep, three to change, one to cut, and five questions to ask before you paste any prompt.",
+   "tr": "El prompt viral del equipo de agentes de GPT-6.3 Astra, bloque a bloque: nueve para conservar, tres para cambiar, uno para quitar, y cinco preguntas que hacer antes de pegar cualquier prompt."
+  },
+  {
+   "id": "302344edc7",
+   "kind": "text",
+   "src": "Read the article",
+   "tr": "Leer el artículo"
+  },
+  {
    "id": "c3992fe5bb",
    "kind": "attr:alt",
    "src": "Eye-level view of a dark green Victorian pillar box in a narrow brick street, with fog settled down to the wet cobbles around it and acid-green light glowing from its posting slot.",
@@ -306,12 +348,6 @@
    "kind": "text",
    "src": "Four models of AI power: venture gravity, the state assembly line, the world&#x27;s back office and the Wimbledon trap. Why Britain ranks high and owns little.",
    "tr": "Cuatro modelos de poder en la IA: la gravedad del capital riesgo, la cadena de montaje estatal, la trastienda del mundo y la trampa de Wimbledon. Por qué el Reino Unido está tan arriba en la clasificación y posee tan poco."
-  },
-  {
-   "id": "302344edc7",
-   "kind": "text",
-   "src": "Read the article",
-   "tr": "Leer el artículo"
   },
   {
    "id": "a75c42bb70",
@@ -458,6 +494,12 @@
    "tr": "METR midió que Anthropic mejora sus modelos a casi el doble de su ritmo anterior, en su mayor parte gracias a la IA. Después, la mayor parte de las pruebas se tachó en negro."
   },
   {
+   "id": "5326ed2009",
+   "kind": "text",
+   "src": "The archive <span class=\"n\">&middot; 27 more</span>",
+   "tr": "El archivo <span class=\"n\">&middot; 27 más</span>"
+  },
+  {
    "id": "1254a60a9c",
    "kind": "attr:alt",
    "src": "A cordless home phone lying face up on a dark kitchen table at night, its small display a blank panel of lime light spilling across a mug of tea and a pair of folded reading glasses.",
@@ -492,12 +534,6 @@
    "kind": "text",
    "src": "AI has removed the spelling mistakes and odd accents we used to spot scams by. Britain lost £1.28bn to fraud in 2025. What to do tonight.",
    "tr": "La IA ha eliminado las faltas de ortografía y los acentos raros con los que detectábamos las estafas. El Reino Unido perdió 1.280 millones de libras por fraude en 2025. Qué hacer esta misma noche."
-  },
-  {
-   "id": "995f950274",
-   "kind": "text",
-   "src": "The archive <span class=\"n\">&middot; 26 more</span>",
-   "tr": "El archivo <span class=\"n\">&middot; 26 más</span>"
   },
   {
    "id": "f988af3895",
