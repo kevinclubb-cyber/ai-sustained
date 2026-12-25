@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://ai-sustained.com/watch/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -82,6 +82,20 @@
       <video:content_loc>https://ai-sustained.com/watch/when-did-they-get-in/when-did-they-get-in.mp4</video:content_loc>
       <video:duration>174</video:duration>
       <video:publication_date>2026-12-13T20:00:00+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/watch/one-yes-at-a-time/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ai-sustained.com/watch/one-yes-at-a-time/og.jpg</video:thumbnail_loc>
+      <video:title>One yes at a time</video:title>
+      <video:description>A one-minute film about AGI, made by Claude. Nobody takes control. An assistant asks for one more permission, and somebody clicks Allow.</video:description>
+      <video:content_loc>https://ai-sustained.com/watch/one-yes-at-a-time/one-yes-at-a-time.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-25T12:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
