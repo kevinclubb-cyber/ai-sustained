@@ -1,13 +1,13 @@
 ---
 title: "Chinese-speaking hackers used AI to breach 80 US government websites in hours"
-seo_title: "Hackers used AI to breach 80 US government websites in hours"
+seo_title: "Did AI really hack 80 US government websites? What we know"
 slug: ai-hackers-breach-80-us-government-websites
 published: 2026-12-12T00:09:00Z
 hero: "80"
 hero_label: "US government websites breached in a matter of hours"
 deck: "Infrawatch, a UK security firm, says Chinese-speaking hackers used an AI tool to break into more than 80 US government websites in a matter of hours."
 impact: "Infrawatch says one person with an AI tool can now do in hours what used to take a team of skilled hackers days or weeks."
-description: "Infrawatch says Chinese-speaking hackers used an AI tool to breach over 80 US government websites in hours: 7 federal agencies, 10 state, 45 municipal bodies."
+description: "A UK security firm says Chinese-speaking hackers used an AI tool to breach over 80 US government websites in hours. One source so far: what it says, who was hit."
 status: developing
 single_source: true
 topic: "Cyber security"

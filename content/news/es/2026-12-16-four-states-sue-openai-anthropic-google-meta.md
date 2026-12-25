@@ -1,6 +1,6 @@
 ---
 title: "Cuatro estados de EE. UU. demandan a OpenAI, Anthropic, Google y Meta para frenar su próxima IA"
-seo_title: "Cuatro estados demandan a OpenAI, Anthropic, Google y Meta"
+seo_title: "Cuatro estados demandan a las empresas de IA: OpenAI y Google"
 hero: "4"
 hero_label: "estados de EE. UU. demandan a nueve empresas de IA, cinco estadounidenses y cuatro chinas"
 deck: "Rhode Island, Nuevo México, Kentucky y Nuevo Hampshire quieren que un juez federal impida a los grandes laboratorios de IA entrenar o lanzar nuevos modelos de alto riesgo hasta que controles independientes demuestren que son razonablemente seguros."

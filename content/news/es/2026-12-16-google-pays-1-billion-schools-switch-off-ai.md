@@ -1,12 +1,12 @@
 ---
 title: "Google pagará 1.000 millones de dólares para que colegios y padres puedan apagar su IA, según Reuters"
-seo_title: "Google pagará 1.000 millones de dólares por Gemini y los menores"
+seo_title: "Google pagará una cifra récord de 1.000 millones por Gemini"
 hero: "1.000"
 hero_label: "millones de dólares: el acuerdo de Google con la FTC de EE. UU., el mayor de la historia bajo la ley estadounidense de privacidad infantil"
 deck: "Según Reuters, Google pagará 1.000 millones de dólares a la Comisión Federal de Comercio de EE. UU. (FTC) por las acusaciones de que ofreció su chatbot Gemini a menores de 13 años sin consentimiento de sus padres, y dejará que colegios y padres pasen a un buscador sin la IA."
 card_deck: "Colegios y padres tendrán un «modo de búsqueda web» sin resúmenes de IA ni Modo IA, y los padres podrán desactivar Gemini."
 impact: "La mayor multa hasta ahora bajo la ley estadounidense de privacidad infantil, y el primer gran precio puesto a colocar la IA delante de los menores por defecto."
-description: "Reuters: Google pagará 1.000 millones de dólares para cerrar el caso de la FTC sobre Gemini y los menores de 13 años, y ofrecerá un buscador sin resúmenes de IA."
+description: "Reuters: Google pagará 1.000 millones de dólares, récord bajo la ley de privacidad infantil de EE. UU., por ofrecer Gemini a menores de 13 años."
 topic: "Seguridad de la IA y la ley"
 facts:
   - "Google ha aceptado pagar 1.000 millones de dólares para cerrar las acusaciones de la Comisión Federal de Comercio de EE. UU. (FTC), según dijo un responsable de la FTC a Reuters el 16 de diciembre de 2026."

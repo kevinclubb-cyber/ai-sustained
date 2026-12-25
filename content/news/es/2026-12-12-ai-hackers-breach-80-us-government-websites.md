@@ -1,6 +1,6 @@
 ---
 title: "Hackers de habla china usaron IA para entrar en 80 webs del Gobierno de EE. UU. en horas"
-seo_title: "Hackers usaron IA para entrar en 80 webs del Gobierno de EE. UU."
+seo_title: "¿De verdad la IA hackeó 80 webs del Gobierno de EE. UU.?"
 hero: "80"
 hero_label: "webs del Gobierno de EE. UU. vulneradas en cuestión de horas"
 deck: "Infrawatch, una empresa británica de seguridad, dice que hackers de habla china usaron una herramienta de IA para entrar en más de 80 webs del Gobierno de EE. UU. en cuestión de horas."

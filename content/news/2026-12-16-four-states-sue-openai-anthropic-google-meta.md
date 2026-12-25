@@ -1,6 +1,6 @@
 ---
 title: "Four US states sue OpenAI, Anthropic, Google and Meta to pause their next AI"
-seo_title: "Four states sue OpenAI, Anthropic, Google, Meta over high-risk AI"
+seo_title: "Four states sue AI companies: OpenAI, Anthropic, Google, Meta"
 slug: four-states-sue-openai-anthropic-google-meta
 published: 2026-12-16T15:35:00Z
 updated:

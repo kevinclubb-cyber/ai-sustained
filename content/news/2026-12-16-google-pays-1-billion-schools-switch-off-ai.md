@@ -1,6 +1,6 @@
 ---
 title: "Google will pay $1 billion so schools and parents can switch off its AI, Reuters reports"
-seo_title: "Google to pay $1bn in FTC settlement over Gemini and children"
+seo_title: "Google to pay record $1bn FTC settlement over Gemini and children"
 slug: google-pays-1-billion-schools-switch-off-ai
 published: 2026-12-16T17:55:00Z
 updated:
@@ -9,7 +9,7 @@ hero_label: "Google's settlement with the US FTC, the largest ever under the US 
 deck: "Reuters reports Google will pay the US Federal Trade Commission $1 billion over claims it offered its Gemini chatbot to children under 13 without parental consent, and let schools and parents switch to search without the AI."
 card_deck: "Schools and parents get a \"web search mode\" with no AI Overviews or AI Mode, and parents can turn Gemini off."
 impact: "The biggest fine yet under America's children's privacy law, and the first big price tag on putting AI in front of children by default."
-description: "Reuters: Google will pay $1 billion to settle FTC claims over Gemini and under-13s, and let schools and parents switch to search without AI Overviews or AI Mode."
+description: "Reuters: Google will pay $1 billion, a record under the US children's privacy law, over Gemini and under-13s. Schools and parents can switch off AI in search."
 status: developing
 single_source: true
 topic: "AI safety and the law"
