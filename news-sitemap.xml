@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ai-sustained.com/news/kinahan-cartel-nvidia-chip-supply-the-times/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T18:55:00Z</news:publication_date>
+      <news:title>Kinahan cartel “has infiltrated Nvidia’s chip supply”, The Times reports</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ai-sustained.com/news/bytedance-ai-model-chief-wu-yonghui-resigns/</loc>
     <news:news>
       <news:publication>
@@ -9,17 +20,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T08:44:00Z</news:publication_date>
       <news:title>ByteDance’s AI model chief resigns after 22 months, Caixin reports</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/anthropic-passes-spacex-market-value/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T16:12:00Z</news:publication_date>
-      <news:title>Anthropic passes Elon Musk’s SpaceX in market value, then hands it back by the close</news:title>
     </news:news>
   </url>
 </urlset>
