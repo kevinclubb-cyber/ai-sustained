@@ -3,7 +3,7 @@
 // A plain running count of how many times the ident film (the "tornado" behind the two hidden
 // doors, see CLAUDE.md "Ident doors") has been started. Numbers only: no visitor is recorded.
 //
-//   POST { source: 'full_stop' | 'search', mode: 'film' | 'video' }   one play started
+//   POST { source: 'full_stop' | 'search' | 'countdown', mode: 'film' | 'video' }   one play started
 //   GET                                                               the counts, as JSON
 //
 // Kevin's own plays are left out in two ways:
@@ -16,7 +16,7 @@
 // KV has no locked add, so two plays in the same instant can count as one: this is a tally, not a bank.
 
 const CAP = 10;
-const SOURCES = ['full_stop', 'search'];
+const SOURCES = ['full_stop', 'search', 'countdown'];   // countdown = the Lift Off film behind the footer year (27 Dec 2026)
 const MODES = ['film', 'video'];
 
 const json = (body, status = 200) => new Response(JSON.stringify(body, null, 1), {
@@ -55,11 +55,11 @@ export async function onRequestGet({ request, env }) {
   if (!kv) return json({ error: 'no_store', note: 'The PENALTY_KV binding is missing, so nothing is being counted.' }, 503);
   const day = ukDay(), num = async (k) => Number((await kv.get(k)) || 0);
   try {
-    const [total, fullStop, search, other, film, video, otherMode, today, visitorsToday] = await Promise.all(
-      ['ident:total', 'ident:source:full_stop', 'ident:source:search', 'ident:source:other', 'ident:mode:film', 'ident:mode:video', 'ident:mode:other', `ident:day:${day}`, `ident:visitors:${day}`].map(num));
+    const [total, fullStop, search, countdown, other, film, video, otherMode, today, visitorsToday] = await Promise.all(
+      ['ident:total', 'ident:source:full_stop', 'ident:source:search', 'ident:source:countdown', 'ident:source:other', 'ident:mode:film', 'ident:mode:video', 'ident:mode:other', `ident:day:${day}`, `ident:visitors:${day}`].map(num));
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';
     return json({
-      plays: total, by_door: { full_stop: fullStop, search, other }, by_mode: { film, video, other: otherMode },
+      plays: total, by_door: { full_stop: fullStop, search, countdown, other }, by_mode: { film, video, other: otherMode },
       today: { date: day, plays: today, visitors: visitorsToday },
       you: skipped(env, ip) ? 'not counted' : 'counted',
       note: 'Plays started, not plays finished. At most ' + CAP + ' a day from one address. Addresses in IDENT_SKIP_IPS are left out.'

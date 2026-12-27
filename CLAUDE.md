@@ -303,6 +303,17 @@ The 8-second AI Sustained film (a pixel tornado that resolves into the logo, wit
 - **The count (15 Dec 2026):** each play sends one anonymous tick from `ident-player.js` (`count()`) to `functions/api/ident.js`, which keeps running totals in `PENALTY_KV` (all plays, by door, by mode, per day). Read them at `/api/ident`. Numbers only; one address counts at most 10 times a day. Kevin's own plays are left out by `IDENT_SKIP_IPS` (his addresses, a variable in Cloudflare, never in this repo) and by the owner switch: open any page with `?ident-owner=on` once in a browser and its plays are never sent (`?ident-owner=off` undoes it; stored as `ais_ident_owner` in that browser only). Automated browsers are not counted. The count is plays started, not finished.
 - The copy on the search result is Kevin's to confirm. Do not add a hint, a label or an automatic play on page load: the point is that it is found.
 
+## Lift Off door (added 27 Dec 2026)
+
+A third hidden door, on the home page only (English and Spanish). The 18-second Lift Off film (a rocket launch whose trail writes the logo, with voiceover) plays when a reader presses the year in the footer line "By Kevin Clubb · 2026" three times. Nothing announces it; Kevin may set it as a public challenge later.
+
+- **How it works:** the footer line stays plain text in the HTML (so the translation catalogue is untouched). The script marked `LIFT OFF DOOR` in `index.html` wraps the last four digits in a button (`.lo-year`) that looks exactly like the text: no hover change, no pointer cursor, a focus ring for keyboards only. Presses show `T-3`, `T-2`, `T-1`; the third opens the film. Five idle seconds puts the year back. If the line ever stops ending in a year, the script does nothing.
+- **Files:** `assets/liftoff/lift-off-1080.mp4` (desktop) and `lift-off-720.mp4` (touch devices and windows up to 900px). `_headers` marks `/assets/liftoff/*` as `noindex`. Nothing is fetched from that folder before the first press.
+- **The player is the ident player:** `AISIdent.open({ source: 'countdown', video: url, label })` and `AISIdent.preload({ video: url })` in `assets/ident/ident-player.js`. The same rules apply: open inside the click handler, Escape or a click skips, no film under `prefers-reduced-motion` (the year shows "Lift off" instead).
+- **The count:** plays are counted with the ident's, as door `countdown`, at `/api/ident` (`functions/api/ident.js`). Analytics events are `ident_play` and `ident_end` with `source: countdown`.
+- **Do not** add a hint, a hover effect or the door to other pages without Kevin's say: the point is that it is found. On a first visit the cookie banner covers the footer on phones until it is answered.
+- **Checked in Chrome only (27 Dec 2026):** Safari, iPhone and Firefox are untested.
+
 ## Translations (added 19 Dec 2026)
 
 English is the root. Each other language is a folder of static pages with the same paths (`/es/...`). Spanish is the first; adding one is an entry in `i18n/languages.json`. The full method is in `i18n/README.md`. The short version:

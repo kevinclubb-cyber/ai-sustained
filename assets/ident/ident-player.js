@@ -10,7 +10,12 @@
      Returns true if it started, false if it declined (already open,
      or the reader has asked for reduced motion).
 
+   window.AISIdent.open({ source: 'countdown', video: '/assets/liftoff/lift-off-1080.mp4', label: '...' })
+     Plays another film from a video file in the same full-screen player (added 27 Dec 2026 for
+     the Lift Off film behind the footer countdown). label is what a screen reader is told.
+
    window.AISIdent.preload()   warm the cache (call on hover or focus)
+   window.AISIdent.preload({ video: url })   start fetching that video file instead
    window.AISIdent.close()     stop now
 
    Two ways of showing the film, chosen automatically:
@@ -33,7 +38,7 @@
     groundFrom: 5.3, groundTo: 5.7        // when the film's ground settles
   };
 
-  var state = null, actx = null, soundBytes = null, soundBuf = null, webgl2 = null;
+  var state = null, actx = null, soundBytes = null, soundBuf = null, webgl2 = null, warm = {};
 
   function hasWebGL2() {
     if (webgl2 === null) { try { webgl2 = !!document.createElement('canvas').getContext('webgl2'); } catch (e) { webgl2 = false; } }
@@ -77,7 +82,11 @@
     }).then(function (buf) { soundBuf = buf; return buf; });
   }
 
-  function preload() {
+  function preload(opts) {
+    if (opts && opts.video) {       // another film: fetch its video ahead of the play
+      if (!warm[opts.video]) { try { var w = document.createElement('video'); w.preload = 'auto'; w.muted = false; w.playsInline = true; w.setAttribute('playsinline', ''); w.src = opts.video; w.load(); warm[opts.video] = w; } catch (e) {} }
+      return;
+    }
     try { fetchSound().catch(function () { soundBytes = null; }); } catch (e) {}
     if (hasWebGL2() && !coarse()) { try { fetch(CFG.film).catch(function () {}); } catch (e) {} }
   }
@@ -90,7 +99,7 @@
   }
   function ground(t) {            // the bars round a 16:9 film follow the film's own ground
     var k = Math.max(0, Math.min(1, (t - CFG.groundFrom) / (CFG.groundTo - CFG.groundFrom)));
-    if (state && state.groundK !== k) { state.groundK = k; state.overlay.style.background = mix(CFG.deep, CFG.forest, k * k * (3 - 2 * k)); }
+    if (state && !state.video && state.groundK !== k) { state.groundK = k; state.overlay.style.background = mix(CFG.deep, CFG.forest, k * k * (3 - 2 * k)); }
   }
 
   function open(opts) {
@@ -98,10 +107,10 @@
     if (state) return false;
     if (reducedMotion() && !opts.force) return false;
 
-    var mode = opts.mode || ((hasWebGL2() && !coarse()) ? 'film' : 'video');
+    var mode = opts.video ? 'video' : (opts.mode || ((hasWebGL2() && !coarse()) ? 'film' : 'video'));
     var overlay = document.createElement('div');
     overlay.className = 'ais-ident';
-    overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'AI Sustained ident, eight seconds, with sound');
+    overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', opts.label || 'AI Sustained ident, eight seconds, with sound');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:' + CFG.deep + ';opacity:0;transition:opacity .28s ease;overflow:hidden;cursor:none;';
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button'; closeBtn.setAttribute('aria-label', 'Skip the film');
@@ -110,7 +119,7 @@
 
     var root = document.documentElement;
     state = { overlay: overlay, mode: mode, source: opts.source || 'unknown', trigger: opts.returnFocus || document.activeElement, openedAt: performance.now(),
-              raf: 0, timer: 0, node: null, media: null, frame: null, done: false, prevOverflow: root.style.overflow, groundK: -1, frames: 0, t: 0, sound: false };
+              raf: 0, timer: 0, node: null, media: null, frame: null, done: false, prevOverflow: root.style.overflow, groundK: -1, frames: 0, t: 0, sound: false, video: opts.video || '' };
     root.style.overflow = 'hidden';
     document.body.appendChild(overlay);
     overlay.offsetWidth; overlay.style.opacity = '1';
@@ -186,11 +195,13 @@
 
   /* ---------- the fallback film ---------- */
   function startVideo() {
-    var s = state, v = document.createElement('video');
+    var s = state, v = (s.video && warm[s.video]) || document.createElement('video');
+    if (s.video) delete warm[s.video];          // a warmed element is used once
     v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.controls = false; v.disablePictureInPicture = true;
     v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none;z-index:1;';
-    v.src = CFG.video; s.media = v; s.overlay.insertBefore(v, s.overlay.firstChild);
+    if (!v.src) v.src = s.video || CFG.video;
+    s.media = v; s.overlay.insertBefore(v, s.overlay.firstChild);
     v.addEventListener('ended', function () { if (state === s) { s.timer = setTimeout(function () { if (state === s) finish(true); }, 250); } });
     v.addEventListener('error', function () { if (state === s) finish(false); });
     var p; try { p = v.play(); } catch (e) {}

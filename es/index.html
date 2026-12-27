@@ -639,6 +639,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .ident-dot.is-tear { color: var(--acid); animation: ident-tear .26s cubic-bezier(.55,0,1,.55) forwards; }
   @media (prefers-reduced-motion: reduce) { .ident-dot.is-twitch, .ident-dot.is-tear { animation: none; } }
   /* ============ /IDENT DOOR 1 (style) ============ */
+  /* ============ LIFT OFF DOOR: the year in the footer (style). See CLAUDE.md, "Lift Off door". ============ */
+  .lo-year { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; border-radius: 4px;
+    display: inline-block; text-align: left; white-space: nowrap; cursor: inherit;
+    padding: 14px 12px; margin: -14px -12px;                    /* a thumb-sized target that moves nothing */
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .lo-year:focus { outline: none; }
+  .lo-year:focus-visible { outline: 2px solid var(--acid); outline-offset: -8px; }
+  .lo-year.is-count { color: var(--paper); }
+  .lo-year.is-tick { animation: lo-tick 0.34s ease-out; }
+  @keyframes lo-tick { 0% { transform: scale(1.5); text-shadow: 0 0 14px rgba(232, 255, 58, 0.9); } 100% { transform: scale(1); text-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) { .lo-year.is-tick { animation: none; } }
+  /* ============ /LIFT OFF DOOR (style) ============ */
   .intro .deck {
     font-family: 'Fraunces', serif;
     font-style: italic;
@@ -2942,6 +2954,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <!-- ============ /IDENT DOOR 1 (script) ============ -->
+<!-- ============ LIFT OFF DOOR: press the year in the footer three times (script). Needs ident-player.js. See CLAUDE.md, "Lift Off door". ============ -->
+<script>
+(function () {
+  var line = document.querySelector('.footer .footer-left p');
+  if (!line || !window.AISIdent || line.children.length) return;
+  var m = /^(.*?)(\d{4})\s*$/.exec(line.textContent);
+  if (!m) return;                                    /* the line no longer ends in a year: leave it alone */
+  var es = /^es/i.test(document.documentElement.lang || '');
+  var year = m[2], btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'lo-year'; btn.textContent = year;
+  btn.setAttribute('aria-label', es ? year + '. Púlsalo tres veces para una cuenta atrás y una película de 18 segundos, con sonido (en inglés).'
+                                    : year + '. Press it three times for a countdown and an 18-second film, with sound.');
+  line.textContent = m[1]; line.appendChild(btn);
+
+  var small = window.matchMedia && (matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 900px)').matches);
+  var film = '/assets/liftoff/lift-off-' + (small ? '720' : '1080') + '.mp4';
+  var still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var n = 0, timer = 0;
+
+  function show(text, counting) {
+    btn.textContent = text; btn.classList.toggle('is-count', counting);
+    btn.classList.remove('is-tick'); void btn.offsetWidth; if (counting) btn.classList.add('is-tick');
+  }
+  function reset() { clearTimeout(timer); n = 0; btn.style.minWidth = ''; show(year, false); }
+
+  btn.addEventListener('click', function () {
+    if (AISIdent.isOpen()) return;
+    clearTimeout(timer);
+    if (n === 0) { btn.style.minWidth = btn.offsetWidth + 'px'; if (!still.matches) AISIdent.preload({ video: film }); }   /* nothing is fetched before the first press */
+    n++;
+    show('T-' + (4 - n), true);
+    if (n < 3) { timer = setTimeout(reset, 5000); return; }          /* lose your nerve for five seconds and the year comes back */
+    n = 0;
+    if (AISIdent.open({ source: 'countdown', video: film, returnFocus: btn,
+          label: es ? 'Lift Off, película de AI Sustained, 18 segundos, con sonido' : 'Lift Off, an AI Sustained film, 18 seconds, with sound' })) return;
+    show(es ? 'Despegue' : 'Lift off', true);          /* reduced motion: no film, just the word */
+    timer = setTimeout(reset, 1600);
+  });
+  document.addEventListener('ais-ident:end', function (e) { if (e.detail && e.detail.source === 'countdown') reset(); });
+})();
+</script>
+<!-- ============ /LIFT OFF DOOR (script) ============ -->
 
 <!-- ============ EDITORIAL LINKS: the same GA4 event the catalogue sent (select_content, source "grid"). No new event,
      parameter or identifier; never holds up a click. ============ -->
