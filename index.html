@@ -2800,7 +2800,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- IDENT: the film player both doors use. Before any interaction this is the only file fetched from /assets/ident/. -->
-<script src="/assets/ident/ident-player.js"></script>
+<script src="/assets/ident/ident-player.js?v=2"></script>
 <script>
 (function () {
   var idx = null, sel = -1, hits = [];
@@ -2957,7 +2957,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function () {
   var line = document.querySelector('.footer .footer-left p');
-  if (!line || !window.AISIdent || line.children.length) return;
+  if (!line || !window.AISIdent || !AISIdent.films || line.children.length) return;   /* an old cached player cannot play this film: no door */
   var m = /^(.*?)(\d{4})\s*$/.exec(line.textContent);
   if (!m) return;                                    /* the line no longer ends in a year: leave it alone */
   var es = /^es/i.test(document.documentElement.lang || '');

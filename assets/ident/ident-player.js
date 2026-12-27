@@ -234,6 +234,7 @@
     close: function () { finish(false); },
     preload: preload,
     isOpen: function () { return !!state; },
+    films: true,                 // this player can play another film from a video file (open({ video }))
     config: CFG,
     _state: function () { return state ? { mode: state.mode, t: state.t, frames: state.frames, sound: state.sound, audio: actx ? actx.state : 'none' } : null; }
   };
