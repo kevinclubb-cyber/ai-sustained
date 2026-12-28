@@ -14,6 +14,11 @@ description: "The FT reports OpenAI missed its fourth-quarter targets and burned
 status: developing
 single_source: true
 topic: "OpenAI"
+video:
+  folder: openai-q4-2026
+  label: "Watch in 20 seconds"
+  title: "OpenAI’s cash burn and the fall in supplier shares"
+  caption: "Wobble or warning? Share prices in the film are from 12.55 pm in New York on 28 December. The voices are AI-generated."
 facts:
   - "The Financial Times reported on 28 December 2026 that OpenAI's fourth-quarter results fell short of the company's internal targets, according to outlets that summarised the paywalled report, including 24/7 Wall St."
   - "According to the same report, OpenAI burned $13.5 billion of cash in its latest quarter. Spread over a 92-day quarter, that is about $147 million a day, or roughly $100,000 a minute."

@@ -538,6 +538,7 @@ def load():
                 "card_deck": str(fm.get("card_deck") or "").strip(),
                 "more": strs(fm.get("more")),
                 "film": film if film["url"] and film["title"] else None,
+                "video": fm.get("video"),
                 "why": str(fm.get("why") or "").strip(),
                 "next": strs(fm.get("next")),
                 "explain": [
@@ -1073,6 +1074,29 @@ def card(s, i=0, lead=False):
       </a>"""
 
 
+def video_panel(video):
+    """An optional inline news film. Keep media files at one stable URL across rebuilds."""
+    if not isinstance(video, dict) or LANG:
+        return ""
+    folder = str(video.get("folder", ""))
+    if not re.fullmatch(r"[a-z0-9-]+", folder):
+        return ""
+    base = f"/assets/news/{folder}"
+    if not all(os.path.isfile(f"{base[1:]}/{name}") for name in ("film.mp4", "poster.webp", "captions.vtt")):
+        print(f"  note: incomplete video bundle in {base}", file=sys.stderr)
+        return ""
+    return f"""<section id="watch" class="panel tone t-mint" aria-labelledby="watch-h">
+      {kick("watch-h", video["label"])}
+      <video controls playsinline preload="none" width="1920" height="1080" aria-label="{esc(video['title'])}"
+             poster="{base}/poster.webp" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:var(--forest-deep)">
+        <source src="{base}/film.mp4" type="video/mp4">
+        <track kind="captions" src="{base}/captions.vtt" srclang="en-GB" label="English">
+        <a href="{base}/film.mp4">Watch the film</a>
+      </video>
+      <p class="note">{show(video['caption'])}</p>
+    </section>"""
+
+
 def story_page(s, stories):
     image = image_for(s)
     modified = s["updated"] or s["published"]
@@ -1266,6 +1290,7 @@ def story_page(s, stories):
     {stage(s)}
     <p class="ai-note ai-note--top">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
     {listen_panel}
+    {video_panel(s.get("video"))}
     {reel(s)}
     <section class="panel story{' has-shot' if shot else ''}" aria-labelledby="story-h" data-rv>
       {kick("story-h", "The story, as first reported", story_right)}
