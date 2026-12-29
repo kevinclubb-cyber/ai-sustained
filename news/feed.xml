@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>AI Sustained Breaking</title>
+  <title>AI Sustained News</title>
   <link>https://ai-sustained.com/news/</link>
   <atom:link href="https://ai-sustained.com/news/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Breaking AI news from AI Sustained: the headline, the number that matters and the sources.</description>
+  <description>AI news from AI Sustained: the headline, the number that matters and the sources.</description>
   <language>en-gb</language>
   <lastBuildDate>Mon, 28 Dec 2026 18:00:00 +0000</lastBuildDate>
   <item>
@@ -12,7 +12,7 @@
     <link>https://ai-sustained.com/news/openai-misses-q4-targets-13-5-billion-cash-burn/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/openai-misses-q4-targets-13-5-billion-cash-burn/</guid>
     <pubDate>Mon, 28 Dec 2026 18:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>The FT reports OpenAI missed its fourth-quarter targets and burned $13.5 billion in a quarter. Share prices, who feels it and the dates to watch.</description>
   </item>
   <item>
@@ -20,7 +20,7 @@
     <link>https://ai-sustained.com/news/ant-group-no-claude-licence-anthropic/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/ant-group-no-claude-licence-anthropic/</guid>
     <pubDate>Mon, 28 Dec 2026 17:05:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Ant Group’s InclusionAI has released RefineICL-2 under the MIT + NO CLAUDE licence, which excludes only Anthropic. What the licence says and why it exists.</description>
   </item>
   <item>
@@ -28,7 +28,7 @@
     <link>https://ai-sustained.com/news/singapore-charges-megaspeed-nvidia-servers/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/singapore-charges-megaspeed-nvidia-servers/</guid>
     <pubDate>Mon, 28 Dec 2026 17:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Singapore has charged Megaspeed International with conspiring to illegally transfer 576 servers containing Nvidia chips. What the police said, and what the case is not about.</description>
   </item>
   <item>
@@ -36,7 +36,7 @@
     <link>https://ai-sustained.com/news/kinahan-cartel-nvidia-chip-supply-the-times/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/kinahan-cartel-nvidia-chip-supply-the-times/</guid>
     <pubDate>Sat, 26 Dec 2026 18:55:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>The Times reports a go-between linked to the Kinahan cartel is alleged to have bribed a senior employee for Nvidia AI chips. What is known and what is not.</description>
   </item>
   <item>
@@ -44,7 +44,7 @@
     <link>https://ai-sustained.com/news/bytedance-ai-model-chief-wu-yonghui-resigns/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/bytedance-ai-model-chief-wu-yonghui-resigns/</guid>
     <pubDate>Fri, 25 Dec 2026 08:44:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Caixin reports ByteDance’s AI model chief Wu Yonghui has resigned, a little over two weeks after chief executive Liang Rubo took over its Seed division.</description>
   </item>
   <item>
@@ -52,7 +52,7 @@
     <link>https://ai-sustained.com/news/anthropic-passes-spacex-market-value/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/anthropic-passes-spacex-market-value/</guid>
     <pubDate>Thu, 24 Dec 2026 16:12:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Anthropic passed SpaceX in market value on 24 December 2026, then closed behind it: about $2.100 trillion against $2.107 trillion, on CNBC’s figures.</description>
   </item>
   <item>
@@ -60,7 +60,7 @@
     <link>https://ai-sustained.com/news/apollo-8-photo-nuclear-test-ai/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/apollo-8-photo-nuclear-test-ai/</guid>
     <pubDate>Thu, 24 Dec 2026 11:25:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>An AI chatbot found the flash of a possible Chinese nuclear test in a 1968 Apollo 8 photo, the NYT reports, as 2026’s closest supermoon lights the sky.</description>
   </item>
   <item>
@@ -68,7 +68,7 @@
     <link>https://ai-sustained.com/news/metr-anthropic-monitors-missed-staged-attacks/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/metr-anthropic-monitors-missed-staged-attacks/</guid>
     <pubDate>Wed, 23 Dec 2026 20:55:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>METR planted 861 staged attacks in Anthropic’s monitoring of its in-house AI agents. 85% got past the blockers and human reviewers flagged none.</description>
   </item>
   <item>
@@ -76,7 +76,7 @@
     <link>https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/</guid>
     <pubDate>Mon, 21 Dec 2026 11:59:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>LatePost reports DeepSeek will add an optional pay-per-use mode to its chatbot website and app once users run out of a free allowance. DeepSeek has not confirmed it.</description>
   </item>
   <item>
@@ -84,7 +84,7 @@
     <link>https://ai-sustained.com/news/faa-whistleblower-ai-planes-crash/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/faa-whistleblower-ai-planes-crash/</guid>
     <pubDate>Fri, 18 Dec 2026 17:30:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>FAA air traffic specialist Michael Rejent has told Congress the rushed rollout of SMART, the FAA’s AI route-planning tool, raises the risk of midair collisions.</description>
   </item>
   <item>
@@ -92,7 +92,7 @@
     <link>https://ai-sustained.com/news/google-pays-1-billion-schools-switch-off-ai/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/google-pays-1-billion-schools-switch-off-ai/</guid>
     <pubDate>Wed, 16 Dec 2026 17:55:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Reuters: Google will pay $1 billion, a record under the US children’s privacy law, over Gemini and under-13s. Schools and parents can switch off AI in search.</description>
   </item>
   <item>
@@ -100,7 +100,7 @@
     <link>https://ai-sustained.com/news/four-states-sue-openai-anthropic-google-meta/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/four-states-sue-openai-anthropic-google-meta/</guid>
     <pubDate>Wed, 16 Dec 2026 15:35:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Four US states have sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI labs to pause new high-risk AI until independent checks show it is safe.</description>
   </item>
   <item>
@@ -108,7 +108,7 @@
     <link>https://ai-sustained.com/news/westpac-ai-agents-12000-offshore-contractors/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/westpac-ai-agents-12000-offshore-contractors/</guid>
     <pubDate>Wed, 16 Dec 2026 07:45:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Westpac CFO Nathan Goonan told staff AI agents will take on work from some of the bank’s 12,000 offshore IT contractors, supplied by TCS, Infosys and Genpact.</description>
   </item>
   <item>
@@ -116,7 +116,7 @@
     <link>https://ai-sustained.com/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/nvidia-halts-china-shipments-of-chips-it-is-allowed/</guid>
     <pubDate>Tue, 15 Dec 2026 16:50:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Reuters: Nvidia is suspending China shipments of four export-compliant AI chips, including the L20 and RTX Pro 5000, and has called off RTX Pro 5500 deliveries.</description>
   </item>
   <item>
@@ -124,7 +124,7 @@
     <link>https://ai-sustained.com/news/finland-s-president-tells-the-g20-an-ai-catastrophe/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/finland-s-president-tells-the-g20-an-ai-catastrophe/</guid>
     <pubDate>Tue, 15 Dec 2026 13:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Finland’s Alexander Stubb told the G20 in Miami he predicts an AI catastrophe within six months, citing cyber, rogue AI agents and rampant frontier models.</description>
   </item>
   <item>
@@ -132,7 +132,7 @@
     <link>https://ai-sustained.com/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/deepseek-trains-its-new-ai-on-nvidia-and-huawei/</guid>
     <pubDate>Mon, 14 Dec 2026 19:35:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>DeepSeek trained its newest open-weight model on Huawei Ascend 950DT and Nvidia chips, the day Senator Josh Hawley introduced the No AI Chips to China Act.</description>
   </item>
   <item>
@@ -140,7 +140,7 @@
     <link>https://ai-sustained.com/news/amodei-ai-threats-actually-happening/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/amodei-ai-threats-actually-happening/</guid>
     <pubDate>Sun, 13 Dec 2026 08:33:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>TIME’s 2026 Person of the Year told 60 Minutes even he is “maybe a little surprised” the AI threats he worried about are now happening.</description>
   </item>
   <item>
@@ -148,7 +148,7 @@
     <link>https://ai-sustained.com/news/deepseek-250-billion-ipo/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/deepseek-250-billion-ipo/</guid>
     <pubDate>Sat, 12 Dec 2026 10:30:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>The Chinese AI lab that rattled Wall Street wants a Shanghai listing at nearly triple its October value, according to two people who spoke to Reuters.</description>
   </item>
   <item>
@@ -156,7 +156,7 @@
     <link>https://ai-sustained.com/news/ai-hackers-breach-80-us-government-websites/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/ai-hackers-breach-80-us-government-websites/</guid>
     <pubDate>Sat, 12 Dec 2026 00:09:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>A UK security firm says Chinese-speaking hackers used an AI tool to breach over 80 US government websites in hours. One source so far: what it says, who was hit.</description>
   </item>
   <item>
@@ -164,7 +164,7 @@
     <link>https://ai-sustained.com/news/anthropic-raises-catastrophic-ai-risk-rating/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/anthropic-raises-catastrophic-ai-risk-rating/</guid>
     <pubDate>Fri, 11 Dec 2026 23:09:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Anthropic now rates the catastrophic risk from AI doing AI research “uncertain” and misalignment risk “low” but rising: Model 7, the training delay and what’s next.</description>
   </item>
   <item>
@@ -172,7 +172,7 @@
     <link>https://ai-sustained.com/news/newsom-orders-emergency-shutoff-plan-rogue-ai/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/newsom-orders-emergency-shutoff-plan-rogue-ai/</guid>
     <pubDate>Fri, 11 Dec 2026 19:09:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Gavin Newsom’s AI executive order: an emergency shutoff plan for rogue AI, disclosure metrics for self-improving AI, stronger encryption and new AI pay scales.</description>
   </item>
   <item>
@@ -180,7 +180,7 @@
     <link>https://ai-sustained.com/news/huang-hearing-counterintelligence-catastrophe/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/huang-hearing-counterintelligence-catastrophe/</guid>
     <pubDate>Fri, 11 Dec 2026 12:44:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Jim Himes called the Jensen Huang saga “a counterintelligence catastrophe” after a classified hearing: the apology, Nvidia’s new server rule and what’s next.</description>
   </item>
   <item>
@@ -188,7 +188,7 @@
     <link>https://ai-sustained.com/news/dow-falls-1587-points-ai-funding-fears-fed/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/dow-falls-1587-points-ai-funding-fears-fed/</guid>
     <pubDate>Thu, 10 Dec 2026 22:11:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>The Dow fell 1,587 points as AI funding fears met a hawkish Fed: Nscale’s paused West Virginia data centre, Nvidia’s warning, CoreWeave and Nebius.</description>
   </item>
   <item>
@@ -196,7 +196,7 @@
     <link>https://ai-sustained.com/news/ai-attacks-unemployment-systems-17-states/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/ai-attacks-unemployment-systems-17-states/</guid>
     <pubDate>Thu, 10 Dec 2026 16:57:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>AI attacks have hit unemployment systems in at least 17 US states since 4 December: which portals went offline, claims in dead people’s names, and the investigation.</description>
   </item>
   <item>
@@ -204,7 +204,7 @@
     <link>https://ai-sustained.com/news/congress-ai-encryption-hearing-not-if-but-when/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/congress-ai-encryption-hearing-not-if-but-when/</guid>
     <pubDate>Thu, 10 Dec 2026 15:15:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Congress’s “Not If, But When” hearing on AI and encryption: the Anthropic findings behind it, the NSA’s warning and the Chrome deadline, explained.</description>
   </item>
   <item>
@@ -212,7 +212,7 @@
     <link>https://ai-sustained.com/news/nvidia-huang-1-dollar-salary/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/nvidia-huang-1-dollar-salary/</guid>
     <pubDate>Thu, 10 Dec 2026 00:40:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Nvidia has cut chief executive Jensen Huang’s salary to $1 a year through fiscal 2028, according to its delayed quarterly report filed on 9 December.</description>
   </item>
   <item>
@@ -220,7 +220,7 @@
     <link>https://ai-sustained.com/news/microsoft-ai-slipping-beyond-our-control/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/microsoft-ai-slipping-beyond-our-control/</guid>
     <pubDate>Tue, 08 Dec 2026 18:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Microsoft’s Brad Smith has asked for a bipartisan US law in the first half of 2027 letting government delay or halt frontier AI models it judges too dangerous.</description>
   </item>
   <item>
@@ -228,7 +228,7 @@
     <link>https://ai-sustained.com/news/huang-i-do-not-recall-138-times/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/huang-i-do-not-recall-138-times/</guid>
     <pubDate>Sat, 05 Dec 2026 00:50:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Two US House committees have published the transcript of the Nvidia chief executive’s closed-door interview on AI chips and China, and counted 260 non-answers.</description>
   </item>
   <item>
@@ -236,7 +236,7 @@
     <link>https://ai-sustained.com/news/nvidia-loses-280-billion-in-a-day/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/nvidia-loses-280-billion-in-a-day/</guid>
     <pubDate>Fri, 04 Dec 2026 21:30:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Nvidia fell about 7.8% on 4 December 2026, wiping out roughly $280 billion, after reports of a delayed 10-Q and an OpenAI revenue shortfall.</description>
   </item>
   <item>
@@ -244,7 +244,7 @@
     <link>https://ai-sustained.com/news/huang-senate-nvidia-chips-smuggled-china/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/huang-senate-nvidia-chips-smuggled-china/</guid>
     <pubDate>Thu, 03 Dec 2026 17:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Nvidia chief executive Jensen Huang told US senators he believes computers containing Nvidia chips are being smuggled into China, a year after the company denied it.</description>
   </item>
   <item>
@@ -252,7 +252,7 @@
     <link>https://ai-sustained.com/news/dwp-confirms-cyber-attack/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/dwp-confirms-cyber-attack/</guid>
     <pubDate>Sat, 28 Nov 2026 17:00:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>The Department for Work and Pensions has confirmed a cyber attack. Universal Credit, PIP and state pension services are offline; regular payments continue.</description>
   </item>
   <item>
@@ -260,7 +260,7 @@
     <link>https://ai-sustained.com/news/anthropic-ipo-83-dollars-a-share/</link>
     <guid isPermaLink="true">https://ai-sustained.com/news/anthropic-ipo-83-dollars-a-share/</guid>
     <pubDate>Wed, 18 Nov 2026 22:30:00 +0000</pubDate>
-    <category>Breaking</category>
+    <category>News</category>
     <description>Anthropic, the company behind Claude, has priced its IPO at $83 a share, above its $70 to $78 range, valuing it at north of $1.4 trillion.</description>
   </item>
 </channel>
