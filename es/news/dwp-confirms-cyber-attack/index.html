@@ -580,6 +580,7 @@ button.tkey:focus-visible::after{content:"";position:absolute;inset:calc(clamp(5
 @supports (width:1cqi){.num{font-size:min(var(--fs),calc(var(--room)/var(--em,5)))}}
 .num-label{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);max-width:32ch;margin-top:4px}
 .headline h1{font-family:var(--sg);font-weight:700;font-size:clamp(30px,7.7vw,54px);line-height:1.03;letter-spacing:-.032em;color:var(--forest);text-wrap:balance;overflow-wrap:break-word}
+.full-title{font-family:var(--sg);font-weight:600;font-size:clamp(16px,2.2vw,19px);line-height:1.3;letter-spacing:-.01em;color:var(--forest);margin-top:10px;max-width:46ch;text-wrap:balance}
 .headline.long h1{font-size:clamp(27px,6.6vw,44px)}
 .deck{font-size:clamp(16.5px,2.2vw,19px);line-height:1.46;font-weight:500;color:var(--text);margin-top:12px;max-width:56ch}
 .byline{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px}
@@ -1083,15 +1084,37 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
 .notice a,.auto-note a,.ed-more a,.breaker a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
 .auto-note{border-color:var(--butter-d);background:var(--butter)}
 .auto-note+.single{margin-top:-4px}
-.edition .sec-h{margin-bottom:6px}
-.ed-list{display:grid;gap:0}
-.ed-item{position:relative;padding:18px 0 20px 20px;border-top:1.5px solid var(--line)}
-.ed-item:first-child{border-top:0}
-.ed-item::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:6px;border-radius:6px;background:linear-gradient(180deg,var(--tone),var(--tone-d))}
-.ed-item h3{font-family:var(--sg);font-weight:700;font-size:clamp(19px,2.6vw,23px);line-height:1.14;letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
-.ed-item h3 a{text-decoration:none}
-.ed-item h3 a:hover{text-decoration:underline;text-decoration-color:var(--acid-mid);text-decoration-thickness:3px;text-underline-offset:4px}
-.ed-item>p{margin-top:8px;font-size:16px;line-height:1.55;max-width:74ch}
+.panel.edition{background:linear-gradient(180deg,#FFFDF6,#fff 340px);padding-top:18px}
+.dn-mast{container-type:inline-size;text-align:center;margin-bottom:22px}
+.dn-rail{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:9px 2px;border-top:4px double var(--forest);border-bottom:1.5px solid var(--forest);font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.dn-name{font-family:var(--fr);font-weight:900;font-size:clamp(34px,10.5vw,64px);line-height:.92;letter-spacing:-.035em;color:var(--forest);padding:.2em 0 .16em;text-wrap:balance}
+@supports (width:1cqi){.dn-name{font-size:clamp(20px,calc(100cqi/var(--em,7.4)),150px);white-space:nowrap}}
+.dn-strap{padding:9px 2px;border-top:1.5px solid var(--forest);border-bottom:4px double var(--forest);font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);line-height:1.5;text-wrap:balance}
+.ed-list{display:grid;gap:26px 18px;grid-template-columns:minmax(0,1fr)}
+.ed-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),var(--soft);overflow:hidden;isolation:isolate}
+.ed-art{text-decoration:none;flex:none}
+.ed-card--lead .ed-art{height:auto;min-height:190px;padding:22px 18px}
+.ed-card--lead .ed-art .num{--fs:clamp(96px,29vw,180px)}
+.ed-card--lead .ed-art .num--s{--fs:clamp(60px,17vw,116px)}
+.ed-card--lead .ed-art .num--xs{--fs:clamp(42px,11vw,80px)}
+.ed-card--lead .ed-art .burst{width:max(120%,420px)}
+.ed-body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0;padding:16px 16px 20px}
+.ed-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ed-rank b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:10px;border:1.5px solid rgba(10,15,12,.13);background:linear-gradient(180deg,var(--tone-hi),var(--tone) 62%);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 3px 0 var(--edge);font-family:var(--sg);font-weight:700;font-size:16px;line-height:1;color:var(--forest)}
+.ed-topic{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
+.ed-card :is(h2,h3){font-family:var(--sg);font-weight:700;font-size:clamp(20px,2.6vw,23px);line-height:1.13;letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
+.ed-card--lead :is(h2,h3){font-size:clamp(23px,3.4vw,32px);line-height:1.08;letter-spacing:-.028em}
+.ed-card :is(h2,h3) a{text-decoration:none}
+.ed-card :is(h2,h3) a:hover{text-decoration:underline;text-decoration-color:var(--acid-mid);text-decoration-thickness:3px;text-underline-offset:4px}
+.ed-sum{font-size:15.5px;line-height:1.55}
+.ed-card--lead .ed-sum{font-size:16.5px}
+.ed-card .ed-keys{margin-top:auto;padding-top:4px}
+@media(min-width:700px){
+  .ed-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ed-card--lead{grid-column:1/-1;flex-direction:row}
+  .ed-card--lead .ed-art{flex:0 0 40%;min-height:0;border-bottom:0;border-right:1.5px solid var(--line)}
+  .ed-card--lead .ed-body{justify-content:center;padding:28px 30px}
+}
 .ed-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
 .ed-by{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
 .ed-open{text-align:center;margin-top:10px}
@@ -1295,7 +1318,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="card-top" data-fx="caustics" data-fx-seed="37" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:2.52">2027</span></div>
         <div class="card-body">
           <div class="card-meta"><span class="tag s-developing" style="--i:1"><i></i>En desarrollo</span><time datetime="2026-12-29T18:41:00Z">29 dic 2026, 18:41 GMT</time></div>
-          <h3>Would-be investors doubt OpenAI’s $1 trillion listing plan, the Financial Times reports</h3>
+          <h3>OpenAI’s $1 trillion float reportedly in doubt</h3>
           <p class="card-impact"><b>Qué significa:</b> People who use OpenAI’s products for free may see more advertising, because the company reportedly hopes ads will cover the cost of all its free users by next year.</p>
           <span class="go" aria-hidden="true">Leer</span>
         </div>
