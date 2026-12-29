@@ -112,8 +112,15 @@ CFG["edition"] = {**{
     "name": "The Daily News",
     "rail_no": "No. {n}",
     "rail_time": "6 pm UK edition",
-    "strap": "{a} stories written up from the source reports · {b} more linked · automated, nobody edits it",
-    "strap_only": "{a} stories written up from the source reports · automated, nobody edits it",
+    "tagline": ": the day's AI news in one place at 6 pm",
+    "step1": "50 sources watched",
+    "step2": "Every headline scored",
+    "step3": "Top five written by AI",
+    "step4": "Nobody edits it",
+    "steps_label": "How this edition is made",
+    "sum_label": "Summary and links",
+    "foot": "Automated and unedited.",
+    "permalink": "This edition's own page",
     "rank": "Story {n} of {a}",
     "h1_prefix": "The Daily News: ",
     "h1": "The day's AI news, <em>in one place at\u00a06\u00a0pm.</em>",
@@ -121,7 +128,6 @@ CFG["edition"] = {**{
     "standfirst_more": " Published at 6 pm UK time. For the long reads, see <a href=\"/articles/\">the editorials</a>.",
     "title": "The day's AI news in one place, daily at 6 pm | AI Sustained",
     "description": "An automated round-up of the day's AI news at 6 pm UK time: the five biggest stories written up by AI from the original reports, and five more as links.",
-    "notice_kick": "How this page is made",
     "cta_heading": "The day's AI news, in one place at 6 pm UK time.",
     "cta_text": "The stories I pick out by hand go on LinkedIn. The longer reads live in the editorials.",
     "feed_desc": "The day's AI news from AI Sustained in one automated edition at 6 pm UK time: five stories written up from the original reports, five more as links.",
@@ -142,7 +148,6 @@ CFG["edition"] = {**{
     "source": "Source",
     "more_label": "More from today",
     "more_note": "The next highest scoring stories. These are links to the original reports only: there is no write-up.",
-    "open": "Open the edition",
     "earlier": "Earlier editions",
     "all": "Every story",
     "breaker": "From {date} this page is an automated daily edition. Stories below this line were chosen and checked by hand.",
@@ -1464,43 +1469,55 @@ def auto_note(link=True):
     return f'{show(E["story_note"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>.'
 
 
-def notice_panel():
-    """How the page is made, always in view: on the index and on every edition, never tucked into a footer."""
-    E = CFG["edition"]
-    return f"""<section class="panel tone t-butter notice" aria-labelledby="made-h">
-    {kick("made-h", E["notice_kick"])}
-    <p>{show(E["notice"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>. <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.</p>
-  </section>"""
+def stat_line(s):
+    """The one number that matters with what it measures beside it (a bare number says nothing). With no number, the
+    story's second sentence takes its place."""
+    if s["hero"]:
+        return f'<p class="st"><b>{show(s["hero"])}</b><span>{show(s["hero_label"])}</span></p>'
+    words = s["card_deck"] or s["deck"]
+    return f'<p class="st st--words"><span>{show(words)}</span></p>' if words else ""
 
 
-def edition_entries(ed, h="h3"):
+def edition_front(ed, page_date=""):
+    """The Daily News: the whole edition as a newspaper front page, and the only header on the page it leads.
+    A compact nameplate, how it is made as four short steps on one line (never a paragraph), the top story with its
+    summary, and the other stories as headline rows that open their summary and links. The coloured band of each
+    story carries its headline. On the index page_date is empty; an edition's own page passes its date for the h1."""
     E = CFG["edition"]
+    n = len(EDITIONS) - EDITIONS.index(ed)
     wide = key_width([E["read"], E["source"]])
-    rows = []
-    for x in ed["items"]:
+    total = len(ed["items"])
+
+    def band(x, i):
+        s = x["story"]
+        rank = show(E["rank"]).replace("{n}", str(i)).replace("{a}", str(total))
+        topic = f'<span class="ed-topic">{show(s["topic"])}</span>' if s["topic"] else ""
+        return (
+            f'<a class="hb" href="{s["url"]}" data-cta="edition_story" data-fx="{s["fx"]}" data-fx-seed="{s["seed"]}" data-fx-still>'
+            f'<i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">{rank}: </span>'
+            f'<b aria-hidden="true">{i}</b></span>{topic}</span><h2 class="hb-h">{show(s["headline"])}</h2></a>'
+        )
+
+    def detail(x):
         s = x["story"]
         src = (
             f'<a class="b3d sm alt" style="--w:{wide}px" href="{esc(x["source"])}" target="_blank" rel="noopener">{show(E["source"])}</a>'
             if x["source"] else ""
         )
         outlet = f'<span class="ed-by">{show(x["outlet"])}</span>' if x["outlet"] else ""
-        n = len(rows) + 1
-        rank = show(E["rank"]).replace("{n}", str(n)).replace("{a}", str(len(ed["items"])))
-        topic = f'<span class="ed-topic">{show(s["topic"])}</span>' if s["topic"] else ""
-        # each story is a card like the ones in the grid below: the picture band with its number, then the words.
-        # The band is a second link to the same page, so it is kept out of the tab order and away from screen readers.
-        rows.append(
-            f'      <li class="ed-item ed-card{" ed-card--lead" if n == 1 else ""} t-{s["tone"]}">\n'
-            f'        <a class="card-top ed-art" href="{s["url"]}" tabindex="-1" aria-hidden="true" data-fx="{s["fx"]}" data-fx-seed="{s["seed"]}" data-fx-still>'
-            f'<i class="pat pat-{s["pat"]}" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i>{num(s, i=n) or tiles()}</a>\n'
-            f'        <div class="ed-body">\n'
-            f'          <p class="ed-meta"><span class="ed-rank" title="{rank}"><span class="vh">{rank}</span><b aria-hidden="true">{n}</b></span>{topic}</p>\n'
-            f'          <{h}><a href="{s["url"]}">{show(s["headline"])}</a></{h}>\n'
-            f'          <p class="ed-sum">{inline(x["summary"])}</p>\n'
-            f'          <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>\n'
-            f"        </div>\n"
-            f"      </li>"
+        return (
+            f'<p class="ed-sum">{inline(x["summary"])}</p>\n'
+            f'          <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>'
         )
+
+    lead = ed["items"][0]
+    rows = "\n".join(
+        f'        <li class="bs-row t-{x["story"]["tone"]}">{band(x, i)}\n'
+        f'          <details><summary>{stat_line(x["story"])}<span class="vh">{show(E["sum_label"])}</span></summary>\n'
+        f"          {detail(x)}</details>\n        </li>"
+        for i, x in enumerate(ed["items"][1:], 2)
+    )
+    rows = f'\n      <ol class="bs-list" start="2">\n{rows}\n      </ol>' if rows else ""
     more = ""
     if ed["more"]:
         links = "\n".join(
@@ -1517,30 +1534,32 @@ def edition_entries(ed, h="h3"):
 {links}
       </ul>
     </details>"""
-    return f'<ol class="ed-list">\n' + "\n".join(rows) + f"\n    </ol>{more}"
-
-
-def masthead(ed, h="h2"):
-    """The edition's nameplate, set like a newspaper's: number, date and time on a rail, the name across the full
-    width, and one line saying what is in it and that it is automated."""
-    E = CFG["edition"]
-    n = len(EDITIONS) - EDITIONS.index(ed)
-    name = show(E["name"])
-    strap = show(E["strap"] if ed["more"] else E["strap_only"]).replace("{a}", str(len(ed["items"]))).replace("{b}", str(len(ed["more"])))
-    return f"""<header class="dn-mast">
-      <p class="dn-rail"><span>{show(E["rail_no"]).replace("{n}", str(n))}</span><time datetime="{ed["key"]}">{long_day(ed["day"])}</time><span>{show(E["rail_time"])}</span></p>
-      <{h} class="dn-name" id="ed-h" style="--em:{max(4.6, len(E["name"]) * 0.53):.2f}">{name}</{h}>
-      <p class="dn-strap">{strap}</p>
-    </header>"""
-
-
-def edition_block(ed):
-    """The newest edition, leading the index."""
-    E = CFG["edition"]
-    return f"""<section class="panel edition" aria-labelledby="ed-h">
-    {masthead(ed)}
-    {edition_entries(ed)}
-    <p class="ed-open"><a class="b3d" href="{ed["url"]}" data-cta="edition_open">{show(E["open"])}</a></p>
+    steps = "".join(f"<li><b>{i}</b>{show(E[f'step{i}'])}</li>" for i in (1, 2, 3, 4))
+    own = "" if page_date else f' <a href="{ed["url"]}" data-cta="edition_open">{show(E["permalink"])}</a>.'
+    suffix = f": {show(E['page_h1']).replace('{date}', page_date)}" if page_date else show(E["tagline"])
+    return f"""<section class="edition bs" aria-labelledby="ed-h">
+    <header class="bs-mast">
+      <div class="bs-top">
+        <h1 class="bs-name" id="ed-h">{show(E["name"])}<span class="vh">{suffix}</span></h1>
+        <p class="bs-meta"><b>{show(E["rail_time"])}</b><time datetime="{ed["key"]}">{long_day(ed["day"])}</time><span>{show(E["rail_no"]).replace("{n}", str(n))}</span></p>
+      </div>
+      <div class="bs-how">
+        <div class="bs-win"><div class="bs-run"><ol aria-label="{esc(E["steps_label"])}">{steps}</ol><ol class="bs-dup" aria-hidden="true">{steps}</ol></div></div>
+        <span class="bs-end"><a href="/ai-disclosure/">{show(E["notice_more"])}</a>{MOTION_KEY}</span>
+      </div>
+    </header>
+    <div class="bs-grid">
+      <article class="fc t-{lead["story"]["tone"]}">
+        {band(lead, 1)}
+        <div class="fb">
+          {stat_line(lead["story"])}
+          {detail(lead)}
+        </div>
+      </article>{rows}
+    </div>
+    <div class="bs-foot">{more}
+      <p class="bs-note">{show(E["foot"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>. <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.{own}</p>
+    </div>
   </section>"""
 
 
@@ -1602,21 +1621,7 @@ def edition_page(ed, n=1):
     <a href="/news/" aria-label="News: every story">{tiles()}</a>
     <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">News</a> / <span aria-current="page">{show(E["day_tag"])}</span></nav><span>{date}</span></div>
   </div>
-  <header class="stage t-mint" data-fx="marble" data-fx-seed="{n}">
-    <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
-    <div class="stage-in">
-      <div class="tags"><span class="tag live" style="--i:0"><i></i>{show(E["day_tag"])}</span><span class="tag auto" style="--i:1"><i></i>{show(E["tag"])}</span>{pass_tag(2)}</div>
-      <div class="times"><time datetime="{iso(ed["published"])}">Published {uk_time(ed["published"])}</time></div>
-      <h1>{show(h1)}</h1>
-      <p class="standfirst">{show(E["page_standfirst"])}</p>
-      {MOTION_KEY}
-    </div>
-  </header>
-  {notice_panel()}
-  <section class="panel edition" aria-labelledby="ed-h">
-    {masthead(ed)}
-    {edition_entries(ed)}
-  </section>
+  {edition_front(ed, date)}
   {earlier}
   <p class="more-all"><a class="b3d alt" href="/news/">{show(E["all"])}</a></p>
   {pass_block()}
@@ -1766,7 +1771,7 @@ def index_page(stories):
     image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else (image_for(stories[0]) if stories else HOST + "/og-card.png")
     ed = EDITIONS[0] if EDITIONS else None
     E = CFG["edition"]
-    lead = edition_block(ed) if ed else (card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>')
+    lead = "" if ed else (card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>')
     cards = day_groups(stories)
     filt_key, filt_now = topic_filter(stories)
     latest = f'<span class="tag live" style="--i:0"><i></i>Latest {uk_short(stories[0]["published"])}</span>' if stories else ""
@@ -1781,10 +1786,8 @@ def index_page(stories):
     else:
         h1 = '<h1><span class="vh">News: </span>AI news, <em>the moment it lands.</em></h1>'
         standfirst = '<p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>'
-    page = head(E["title"] if ed else INDEX_TITLE, E["description"] if ed else INDEX_DESC, "/news/", image, "website", ld)
-    page += site_nav("/news/") + f"""
-<main id="main" class="wrap page home">
-  <header class="stage t-mint" data-fx="marble" data-fx-seed="3">
+    # once an edition exists it is the whole top of the page: no second header, no panel of small print above it
+    front = edition_front(ed) if ed else f"""  <header class="stage t-mint" data-fx="marble" data-fx-seed="3">
     <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
     {SKYLINE}
     <div class="stage-in">
@@ -1795,11 +1798,14 @@ def index_page(stories):
       {MOTION_KEY}
     </div>
   </header>
-  {notice_panel() if ed else ""}
   {marq}
   <div class="lead-wrap">
 {lead}
-  </div>
+  </div>"""
+    page = head(E["title"] if ed else INDEX_TITLE, E["description"] if ed else INDEX_DESC, "/news/", image, "website", ld)
+    page += site_nav("/news/") + f"""
+<main id="main" class="wrap page home">
+{front}
   <section aria-labelledby="all-h"{'' if len(stories) > SKIP else ' hidden'}>
     {kick("all-h", "More stories", f'<div class="sec-tools">{filt_key}{since_key()}</div>')}
     <p class="since-why" data-since-why hidden></p>

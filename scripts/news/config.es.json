@@ -65,7 +65,6 @@
     "standfirst_more": " Se publica a las 18:00, hora del Reino Unido, en inglés. Para las lecturas largas, ve a <a href=\"/articles/\">los editoriales</a>.",
     "title": "Las noticias de IA del día, reunidas a las 18:00 | AI Sustained",
     "description": "Resumen automático de las noticias de IA del día a las 18:00 (Reino Unido): cinco redactadas por IA a partir de las fuentes y cinco enlaces. En inglés.",
-    "notice_kick": "Cómo se hace esta página",
     "notice": "Esta página es un resumen diario automático de las noticias de IA que han saltado durante el día, no una redacción de última hora en directo. Un vigilante de noticias revisa unas 50 fuentes de noticias de IA cada cinco minutos y puntúa cada titular. A las 18:00, hora del Reino Unido, una IA redacta las cinco noticias con más puntuación a partir de las informaciones originales, y las cinco siguientes aparecen como enlaces. Nadie la revisa antes de que se publique. Cada noticia enlaza su fuente. La edición sale en inglés.",
     "notice_error": "¿Has visto un error?",
     "notice_tell": "Dímelo",
@@ -79,7 +78,6 @@
     "source": "Fuente",
     "more_label": "Más de hoy",
     "more_note": "Las siguientes noticias con más puntuación. Son solo enlaces a las informaciones originales: no hay texto propio.",
-    "open": "Abrir la edición",
     "earlier": "Ediciones anteriores",
     "all": "Todas las noticias",
     "breaker": "Desde el {date} esta página es una edición diaria automática. Las noticias que siguen a esta línea se eligieron y comprobaron a mano.",
@@ -89,8 +87,15 @@
     "name": "Las Noticias del Día",
     "rail_no": "N.º {n}",
     "rail_time": "Edición de las 18:00 (Reino Unido)",
-    "strap": "{a} noticias redactadas a partir de las fuentes · {b} más enlazadas · automático, nadie lo edita",
-    "strap_only": "{a} noticias redactadas a partir de las fuentes · automático, nadie lo edita",
-    "rank": "Noticia {n} de {a}"
+    "rank": "Noticia {n} de {a}",
+    "tagline": ": la IA del día en un solo lugar a las 18:00",
+    "step1": "50 fuentes vigiladas",
+    "step2": "Cada titular puntuado",
+    "step3": "Las cinco mejores, redactadas por IA",
+    "step4": "Nadie lo edita",
+    "steps_label": "Cómo se hace esta edición",
+    "sum_label": "Resumen y enlaces",
+    "foot": "Automático y sin editar.",
+    "permalink": "La página de esta edición"
   }
 }
