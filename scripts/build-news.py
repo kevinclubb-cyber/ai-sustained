@@ -108,13 +108,20 @@ CFG["edition"] = {**{
     "byline": "Automated write-up · AI Sustained",
     "day_tag": "Daily edition",
     "kick": "Today's edition",
-    "h1": "AI news, <em>every day at 6 pm.</em>",
-    "standfirst": "The day's five biggest AI stories, written up from the original reports, and five more as links.",
+    "h1_prefix": "Daily edition: ",
+    "h1": "The day's AI news, <em>in one place at\u00a06\u00a0pm.</em>",
+    "standfirst": "An automated round-up of the AI stories that broke through the day. The five biggest are written up from the original reports, and five more are linked.",
     "standfirst_more": " Published at 6 pm UK time. For the long reads, see <a href=\"/articles/\">the editorials</a>.",
-    "title": "AI news today: the daily 6 pm edition | AI Sustained",
-    "description": "The day's five biggest AI stories, chosen by a news watcher and written up by AI from the original reports, with five more as links. Published at 6 pm UK time.",
+    "title": "The day's AI news in one place, daily at 6 pm | AI Sustained",
+    "description": "An automated round-up of the day's AI news at 6 pm UK time: the five biggest stories written up by AI from the original reports, and five more as links.",
     "notice_kick": "How this page is made",
-    "notice": "This page is put together automatically. A news watcher scans around 50 AI news sources every five minutes and scores each headline. At 6 pm UK time the five highest scoring stories are written up by AI from the original reports, and the next five are listed as links. Nobody edits it before it publishes. Every story links to its source.",
+    "cta_heading": "The day's AI news, in one place at 6 pm UK time.",
+    "cta_text": "The stories I pick out by hand go on LinkedIn. The longer reads live in the editorials.",
+    "feed_desc": "The day's AI news from AI Sustained in one automated edition at 6 pm UK time: five stories written up from the original reports, five more as links.",
+    "og_line": "in one place at 6 pm.",
+    "og_top": "DAILY EDITION",
+    "og_small": "FIVE STORIES WRITTEN UP · FIVE MORE LINKED · AUTOMATED",
+    "notice": "This page is an automated daily round-up of the AI stories that broke through the day, not a live breaking news desk. A news watcher scans around 50 AI news sources every five minutes and scores each headline. At 6 pm UK time the five highest scoring stories are written up by AI from the original reports, and the next five are listed as links. Nobody edits it before it publishes. Every story links to its source.",
     "notice_error": "Spot an error?",
     "notice_tell": "Tell me",
     "notice_mail": "mailto:kevin@ai-sustained.com?subject=Daily%20edition%20correction",
@@ -696,8 +703,8 @@ def cta_block():
     """The one shared call to action. Change it here or in scripts/news/config.json."""
     return f"""<section class="panel tone t-mint cta" aria-labelledby="cta-h" data-rv data-fx="threads" data-fx-seed="9">
   <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
-  <h2 id="cta-h">{show(CFG['cta_heading'])}</h2>
-  <p>{show(CFG['cta_text'])}</p>
+  <h2 id="cta-h">{show((CFG['edition'] if EDITIONS else CFG)['cta_heading'])}</h2>
+  <p>{show((CFG['edition'] if EDITIONS else CFG)['cta_text'])}</p>
   <div class="cta-row">
     <a class="b3d" href="{esc(CFG['linkedin_url'])}" target="_blank" rel="noopener" data-cta="linkedin">{show(CFG['cta_primary_label'])}</a>
     <a class="b3d dk" href="{esc(CFG['cta_secondary_url'])}" data-cta="editorials">{show(CFG['cta_secondary_label'])}</a>
@@ -914,7 +921,7 @@ def stage(s):
     return f"""<header class="stage t-{s['tone']}" data-par data-fx="{s['fx']}" data-fx-seed="{s['seed']}">
       <i class="pat pat-{s['pat']}" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{auto}{uk_tag(s)}{topic}{pass_tag()}</div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>{show(CFG["edition"]["day_tag"]) if s["automated"] else "Breaking"}</span>{status_tag(s)}{auto}{uk_tag(s)}{topic}{pass_tag()}</div>
         <div class="times">{times}</div>
         <div class="{cls}">
           {numwrap}
@@ -1736,7 +1743,7 @@ def index_page(stories):
     if ed:
         ld["@graph"][0]["description"] = E["description"]
         ld["@graph"][0]["creditText"] = E["notice"]
-        h1 = f'<h1><span class="vh">Breaking: </span>{E["h1"]}</h1>'
+        h1 = f'<h1><span class="vh">{show(E["h1_prefix"])}</span>{E["h1"]}</h1>'
         standfirst = f'<p class="standfirst">{show(E["standfirst"])}<span class="sf-more">{E["standfirst_more"]}</span></p>'
     else:
         h1 = '<h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>'
@@ -1968,11 +1975,13 @@ def index_image(path):
         d.text((S(x + 31), S(73)), ch, font=tf, fill=FOREST, anchor="mm")
         x += 68
     mono = font("JetBrainsMono-SemiBold.ttf", S(21))
-    d.text((S(W - 44), S(74)), "NEWEST FIRST", font=mono, fill=FOREST, anchor="rm")
+    E = CFG["edition"] if EDITIONS else None
+    d.text((S(W - 44), S(74)), E["og_top"] if E else "NEWEST FIRST", font=mono, fill=FOREST, anchor="rm")
     # the index headline, as on the page: "AI news, the moment it lands."
-    d.text((S(48), S(150)), "AI news,", font=font("SpaceGrotesk-Bold.ttf", S(104)), fill=FOREST)
-    d.text((S(44), S(262)), "the moment it lands.", font=font("Fraunces-SemiBoldItalic.ttf", S(112)), fill=FOREST)
-    d.text((S(50), S(440)), "THE HEADLINE · THE ONE NUMBER · THE FACTS · THE SOURCES", font=font("JetBrainsMono-SemiBold.ttf", S(22)), fill=FOREST)
+    # once an edition exists the picture says what the page now is: the day's news in one place, not news as it lands
+    d.text((S(48), S(150)), "The day's AI news," if E else "AI news,", font=font("SpaceGrotesk-Bold.ttf", S(104)), fill=FOREST)
+    d.text((S(44), S(262)), E["og_line"] if E else "the moment it lands.", font=font("Fraunces-SemiBoldItalic.ttf", S(112)), fill=FOREST)
+    d.text((S(50), S(440)), E["og_small"] if E else "THE HEADLINE · THE ONE NUMBER · THE FACTS · THE SOURCES", font=font("JetBrainsMono-SemiBold.ttf", S(22)), fill=FOREST)
     # brand strip with the real logo files
     d.rectangle((0, S(H - 104), S(W), S(H)), fill=FOREST)
     d.rectangle((0, S(H - 104), S(W), S(H - 98)), fill=ACID)
@@ -2011,7 +2020,7 @@ def feed(stories):
   <title>AI Sustained Breaking</title>
   <link>{HOST}/news/</link>
   <atom:link href="{HOST}/news/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Breaking AI news from AI Sustained: the headline, the number that matters and the sources.</description>
+  <description>{esc(CFG["edition"]["feed_desc"]) if EDITIONS else "Breaking AI news from AI Sustained: the headline, the number that matters and the sources."}</description>
   <language>en-gb</language>
   <lastBuildDate>{rfc822(latest)}</lastBuildDate>
 {items}
@@ -2263,9 +2272,10 @@ def main():
     state = json.loads(read(state_path)) if os.path.exists(state_path) else {}
     no_pillow = False
     index_img = os.path.join(OUT, "og.jpg")
-    if state.get("_index") != INDEX_IMAGE_KEY or not os.path.exists(index_img):
+    index_key = INDEX_IMAGE_KEY + ("-edition" if EDITIONS else "")
+    if state.get("_index") != index_key or not os.path.exists(index_img):
         if index_image(index_img):
-            state["_index"] = INDEX_IMAGE_KEY
+            state["_index"] = index_key
             changed.append(index_img)
     for s in stories:
         img = os.path.join(OUT, s["slug"], "og.jpg")

@@ -60,13 +60,13 @@
     "byline": "Redacción automática · AI Sustained",
     "day_tag": "Edición diaria",
     "kick": "La edición de hoy",
-    "h1": "Noticias de IA, <em>cada día a las 18:00.</em>",
-    "standfirst": "Las cinco noticias de IA más importantes del día, redactadas a partir de las informaciones originales, y cinco más como enlaces.",
+    "h1": "Las noticias de IA del día, <em>reunidas a las 18:00.</em>",
+    "standfirst": "Un resumen automático de las noticias de IA que han saltado durante el día. Las cinco más importantes se redactan a partir de las informaciones originales y otras cinco se enlazan.",
     "standfirst_more": " Se publica a las 18:00, hora del Reino Unido, en inglés. Para las lecturas largas, ve a <a href=\"/articles/\">los editoriales</a>.",
-    "title": "Noticias de IA de hoy: la edición diaria de las 18:00 | AI Sustained",
-    "description": "Las cinco noticias de IA del día, elegidas por un vigilante de noticias y redactadas por IA a partir de las informaciones originales. En inglés.",
+    "title": "Las noticias de IA del día, reunidas a las 18:00 | AI Sustained",
+    "description": "Resumen automático de las noticias de IA del día a las 18:00 (Reino Unido): cinco redactadas por IA a partir de las fuentes y cinco enlaces. En inglés.",
     "notice_kick": "Cómo se hace esta página",
-    "notice": "Esta página se monta de forma automática. Un vigilante de noticias revisa unas 50 fuentes de noticias de IA cada cinco minutos y puntúa cada titular. A las 18:00, hora del Reino Unido, una IA redacta las cinco noticias con más puntuación a partir de las informaciones originales, y las cinco siguientes aparecen como enlaces. Nadie la revisa antes de que se publique. Cada noticia enlaza su fuente. La edición sale en inglés.",
+    "notice": "Esta página es un resumen diario automático de las noticias de IA que han saltado durante el día, no una redacción de última hora en directo. Un vigilante de noticias revisa unas 50 fuentes de noticias de IA cada cinco minutos y puntúa cada titular. A las 18:00, hora del Reino Unido, una IA redacta las cinco noticias con más puntuación a partir de las informaciones originales, y las cinco siguientes aparecen como enlaces. Nadie la revisa antes de que se publique. Cada noticia enlaza su fuente. La edición sale en inglés.",
     "notice_error": "¿Has visto un error?",
     "notice_tell": "Dímelo",
     "notice_more": "Cómo usamos la IA",
@@ -82,6 +82,9 @@
     "open": "Abrir la edición",
     "earlier": "Ediciones anteriores",
     "all": "Todas las noticias",
-    "breaker": "Desde el {date} esta página es una edición diaria automática. Las noticias que siguen a esta línea se eligieron y comprobaron a mano."
+    "breaker": "Desde el {date} esta página es una edición diaria automática. Las noticias que siguen a esta línea se eligieron y comprobaron a mano.",
+    "h1_prefix": "Edición diaria: ",
+    "cta_heading": "Las noticias de IA del día, reunidas a las 18:00, hora del Reino Unido.",
+    "cta_text": "Las noticias que elijo a mano salen en LinkedIn, en inglés. Las lecturas largas están en los editoriales."
   }
 }
