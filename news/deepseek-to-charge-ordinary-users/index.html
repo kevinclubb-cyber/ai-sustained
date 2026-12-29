@@ -1070,6 +1070,39 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
   html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html:not(.motion-on) .rv{opacity:1;transform:none}
 }
+
+/* the automated daily edition (scripts/daily-edition.py): the notice, the lead block, the links list, the divider */
+.tag.auto{background:var(--butter);border-color:rgba(133,122,31,.45)}
+.tag.auto i{background:var(--butter-d);border-radius:2px}
+.notice p{font-size:15.5px;line-height:1.55;max-width:74ch}
+.notice a,.auto-note a,.ed-more a,.breaker a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.auto-note{border-color:var(--butter-d);background:var(--butter)}
+.auto-note+.single{margin-top:-4px}
+.edition .sec-h{margin-bottom:6px}
+.ed-list{display:grid;gap:0}
+.ed-item{position:relative;padding:18px 0 20px 20px;border-top:1.5px solid var(--line)}
+.ed-item:first-child{border-top:0}
+.ed-item::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:6px;border-radius:6px;background:linear-gradient(180deg,var(--tone),var(--tone-d))}
+.ed-item h3{font-family:var(--sg);font-weight:700;font-size:clamp(19px,2.6vw,23px);line-height:1.14;letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
+.ed-item h3 a{text-decoration:none}
+.ed-item h3 a:hover{text-decoration:underline;text-decoration-color:var(--acid-mid);text-decoration-thickness:3px;text-underline-offset:4px}
+.ed-item>p{margin-top:8px;font-size:16px;line-height:1.55;max-width:74ch}
+.ed-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.ed-by{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.ed-open{text-align:center;margin-top:10px}
+.ed-more{margin-top:14px;border-top:1.5px solid var(--line);padding-top:14px}
+.ed-more summary{cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-family:var(--jb);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);list-style:none}
+.ed-more summary::-webkit-details-marker{display:none}
+.ed-more summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;border:1.5px solid var(--line);background:#FFFDF6;font-size:16px;line-height:1;box-shadow:0 3px 0 var(--edge)}
+.ed-more[open] summary::before{content:"\2212"}
+.ed-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:8px;background:var(--mint);color:var(--forest);letter-spacing:0}
+.ed-more .note{margin-top:4px}
+.ed-more ul{display:grid;gap:12px;margin-top:14px}
+.ed-more li{font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.ed-more li .ed-by{display:block;margin-top:3px}
+.ed-earlier .ed-keys{margin-top:4px}
+.edition-page .standfirst{max-width:60ch}
+.breaker{grid-column:1/-1;text-align:center;font-size:14.5px;line-height:1.45;border-radius:14px;border:1.5px dashed var(--butter-d);padding:10px 14px;background:var(--butter);color:var(--text)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "@id": "https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/#article", "headline": "DeepSeek will charge ordinary users for the first time, LatePost reports", "description": "LatePost reports DeepSeek will add an optional pay-per-use mode to its chatbot website and app once users run out of a free allowance. DeepSeek has not confirmed it.", "image": ["https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/og.jpg"], "datePublished": "2026-12-21T11:59:00Z", "dateModified": "2026-12-21T11:59:00Z", "mainEntityOfPage": "https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/", "url": "https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/", "inLanguage": "en-GB", "isAccessibleForFree": true, "articleSection": "Breaking", "articleBody": "DeepSeek made its name by being the free option. Now LatePost, a Chinese tech outlet, reports that it is adding a paid mode to its chatbot website and app. There’s no subscription. Users get a free allowance, and once it runs out they can choose to pay for what they use. Everything known so far comes from LatePost’s report, and DeepSeek hasn’t commented.", "author": {"@type": "Person", "name": "Kevin Clubb", "url": "https://kevinclubb.com/", "sameAs": ["https://www.linkedin.com/in/kevin-clubb"]}, "publisher": {"@type": "Organization", "name": "AI Sustained", "url": "https://ai-sustained.com/", "logo": {"@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo.png", "width": 714, "height": 714}}, "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".headline h1", ".deck", ".facts"]}, "about": {"@type": "Thing", "name": "China AI"}, "keywords": "China AI", "citation": [{"@type": "CreativeWork", "name": "36Kr newsflash, citing LatePost (Chinese)", "url": "https://36kr.com/newsflashes/4121925981638912"}, {"@type": "CreativeWork", "name": "Odaily newsflash (Chinese)", "url": "https://www.odaily.news/zh-CN/newsflash/549445"}, {"@type": "CreativeWork", "name": "ChainCatcher (Chinese)", "url": "https://chaincatcher.com/article/2314543"}], "backstory": "Single-sourced at the time of writing."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Breaking", "item": "https://ai-sustained.com/news/"}, {"@type": "ListItem", "position": 3, "name": "DeepSeek will charge ordinary users for the first time, LatePost reports", "item": "https://ai-sustained.com/news/deepseek-to-charge-ordinary-users/"}]}]}</script>
 </head>
