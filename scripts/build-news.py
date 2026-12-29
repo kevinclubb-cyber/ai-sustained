@@ -2253,21 +2253,17 @@ def home_blocks(HOME, stories, lang, now, choice=None):
     """(choice, blocks) for one language. English decides what leads; another language keeps that lead when the
     story has a translation, and otherwise leads with its own newest translated story or editorial."""
     issue_list = HOME.issues()
+    # Since 29 Dec 2026 an editorial always leads the home page, with The Daily News in the tile beside it. A news
+    # story, automated or not, never takes the first tile.
     if lang != "en":
-        if not choice or not any(s["url"] == choice["url"] and s["translated"] for s in stories):
-            if not (choice and os.path.isfile(os.path.join(lang, choice["url"].strip("/"), "index.html"))):
-                own = [p for p in issue_list if os.path.isfile(os.path.join(lang, p["url"].strip("/"), "index.html"))]
-                choice = HOME.choose([s for s in stories if s["translated"]], now, issue_list=own)
+        if not (choice and os.path.isfile(os.path.join(lang, choice["url"].strip("/"), "index.html"))):
+            own = [p for p in issue_list if os.path.isfile(os.path.join(lang, p["url"].strip("/"), "index.html"))]
+            choice = HOME.choose_front(now, issue_list=own)
     else:
-        # an automated write-up never takes the home page's lead: that place is for pieces Kevin signed off
-        choice = HOME.choose([s for s in stories if not s.get("automated")], now, issue_list=issue_list)
+        choice = HOME.choose_front(now, issue_list=issue_list)
     pair = None
-    if choice and REL:
-        for url in REL.targets(choice["url"]):
-            if url.startswith("/articles/"):
-                pair = {"url": url, "title": REL._title(url, lang)}
-                break
-    blocks = {"lead": HOME.lead_block(choice, stories, lang, pair, issue_list), "more": HOME.more_block(choice, stories, lang, now)}
+    blocks = {"lead": HOME.front_block(choice, stories, lang, now, EDITIONS[0] if EDITIONS else None, issue_list),
+              "more": HOME.front_more(stories, lang, now)}
     if choice is not None:
         choice = dict(choice, pair=pair["url"] if pair else None)
     return choice, blocks

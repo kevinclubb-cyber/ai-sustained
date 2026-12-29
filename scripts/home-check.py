@@ -84,5 +84,36 @@ home.BACK_MAX, keep = 100, home.BACK_MAX
 check("too many stories for the page budget: the line is left out and the plain link stays", flag(home.back_block(many, "en", T("2026-12-19T12:00:00"), ISSUES) == "" and "/news/" in home.more_block(None, many, "en", T("2026-12-19T12:00:00"))), ("True", "x"))
 home.BACK_MAX = keep
 check("no stories: no line", flag(home.back_block([], "en", T("2026-12-19T12:00:00"), ISSUES) == ""), ("True", "x"))
+# the front page (29 Dec 2026): an editorial always leads, The Daily News sits beside it
+PAGES = [{"type": "Case study", "ref": f"Case study {n:03d}", "title": f"case {n}", "url": f"/case-studies/c{n}/", "date": d, "summary": "s"}
+         for n, d in ((1, "2026-06-01"), (2, "2026-07-01"), (3, "2026-12-29"))]
+PAGES += [{"type": "Page", "ref": "Watch", "title": "old film", "url": "/watch/old/", "date": "2026-12-01", "summary": "s"},
+          {"type": "Page", "ref": "Watch", "title": "new <film>", "url": "/watch/new/", "date": "2026-12-25", "summary": "s"},
+          {"type": "Page", "ref": "Watch", "title": "Watch", "url": "/watch/", "date": "2026", "summary": "s"}]
+front_cfg = dict(CFG)
+c = home.choose_front(T("2026-12-19T12:00:00"), front_cfg, ISSUES)
+check("the front page: a fresh news story does not lead, the newest editorial does", c, ("/articles/i9/", "editorial"))
+check("an override to a news story is ignored on the front page", home.choose_front(T("2026-12-19T12:00:00"), dict(CFG, override={"url": "/news/a/", "until": "2026-12-25T00:00:00Z"}), ISSUES), ("/articles/i9/", "editorial"))
+check("an override to an issue still wins", home.choose_front(T("2026-12-19T12:00:00"), dict(CFG, override={"url": "/articles/i5/", "until": "2026-12-25T00:00:00Z"}), ISSUES), ("/articles/i5/", "override"))
+D = datetime.date.fromisoformat
+check("the newest case study holds its tile for 14 days", flag(home.pick_case(home.cases(PAGES), D("2027-01-12"))["url"] == "/case-studies/c3/"), ("True", "x"))
+w1, w2 = home.pick_case(home.cases(PAGES), D("2027-02-01")), home.pick_case(home.cases(PAGES), D("2027-02-08"))
+check("after that a different one each week", flag(w1["url"] != w2["url"]), ("True", "x"))
+check("and the same one all week", flag(home.pick_case(home.cases(PAGES), D("2027-02-03"))["url"] == home.pick_case(home.cases(PAGES), D("2027-02-06"))["url"]), ("True", "x"))
+check("no case studies: no tile", flag(home.pick_case([], D("2027-02-01")) is None), ("True", "x"))
+check("the film list leaves out the Watch hub and puts the newest first", flag([f["url"] for f in home.films(PAGES)] == ["/watch/new/", "/watch/old/"]), ("True", "x"))
+ns = [story(f"e{i}", "2026-12-19T18:00:00", headline=f"short {i}", hero="9", hero_label="things <counted>") for i in range(7)]
+ed = {"published": T("2026-12-19T18:41:00"), "items": [{"story": s} for s in ns[2:]]}
+fb = home.front_block(c, ns, "en", T("2026-12-19T20:00:00"), ed, ISSUES, PAGES)
+check("the news tile follows the edition's own order and stops at five", flag(re.findall(r'href="/news/(e\d)/"', fb) == ["e2", "e3", "e4", "e5", "e6"]), ("True", "x"))
+check("it says the edition is automated and links the disclosure", flag("Automated and unedited." in fb and "/ai-disclosure/" in fb), ("True", "x"))
+check("the first tile keeps the classes the page's scripts read", flag('class="ft ft-ed lead lead--editorial"' in fb and 'class="btn-tone lead-go"' in fb and 'id="lead-h"' in fb), ("True", "x"))
+check("tile words are escaped", flag("new &lt;film&gt;" in fb and "things &lt;counted&gt;" in fb and "<film>" not in fb), ("True", "x"))
+fb0 = home.front_block(c, ns, "en", T("2026-12-19T20:00:00"), None, ISSUES, PAGES)
+check("no edition yet: the newest stories under a plain label, with no automated note", flag("Latest news" in fb0 and "Automated and unedited." not in fb0 and fb0.count("/news/e") == 5), ("True", "x"))
+fbe = home.front_block(c, ns, "es", T("2026-12-19T20:00:00"), ed, ISSUES, PAGES)
+check("another language marks untranslated headlines as English", flag(fbe.count('hreflang="en" lang="en"') == 5 and "Las Noticias del Día" in fbe), ("True", "x"))
+check("nothing to show at all: no block", flag(home.front_block(None, [], "en", T("2026-12-19T20:00:00"), None, [], []) == ""), ("True", "x"))
+check("under the front page only the returning reader's line remains", flag("<details" not in home.front_more(many, "en", T("2026-12-19T12:00:00")) and 'id="brk-back"' in home.front_more(many, "en", T("2026-12-19T12:00:00"))), ("True", "x"))
 print(bad, "failures")
 sys.exit(1 if bad else 0)

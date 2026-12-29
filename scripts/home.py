@@ -37,6 +37,7 @@ NAMES = ("lead", "more")
 REGION = re.compile(r"[ \t]*<!-- ais-home:(\w+):start -->[\s\S]*?<!-- ais-home:\1:end -->\n?")
 HOLD = "<!-- ais-home:%s -->"
 MORE_MAX = 8
+HOME_LINKS = 3   # compact editorial links under the front page
 
 MONTHS = {
     "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
@@ -51,6 +52,10 @@ WORDS = {
         "back_one": "1 new in News since your last visit", "back_many": "{n} new in News since your last visit",
         "back_none": "Nothing new in News since your last visit.", "back_ed": "Latest editorial, {d}", "back_arc": "The archive",
         "back_forget": "Forget my place", "back_why": "The time of your last News visit is kept in this browser only. This deletes it.",
+        "f_plate": "The Daily News", "f_edition": "6 pm edition", "f_latest": "Latest news", "f_auto": "Automated and unedited.",
+        "f_how": "How we use AI", "f_open": "Open the edition", "f_allnews": "Every news story",
+        "f_case": "Case study", "f_case_go": "Read the case study", "f_film": "Short film", "f_film_new": "New film",
+        "f_film_go": "Watch the film", "f_today": "Today on AI Sustained",
     },
     "es": {
         "news": "Últimas noticias", "updated": "Actualizado", "editorial": "Último editorial", "archive": "Del archivo",
@@ -60,6 +65,10 @@ WORDS = {
         "back_one": "1 nueva en Noticias desde tu última visita", "back_many": "{n} nuevas en Noticias desde tu última visita",
         "back_none": "Nada nuevo en Noticias desde tu última visita.", "back_ed": "Último editorial, {d}", "back_arc": "El archivo",
         "back_forget": "Olvidar mi sitio", "back_why": "La hora de tu última visita a Noticias se guarda solo en este navegador. Esto la borra.",
+        "f_plate": "Las Noticias del Día", "f_edition": "edición de las 18:00", "f_latest": "Últimas noticias", "f_auto": "Automática y sin editar. En inglés.",
+        "f_how": "Cómo usamos la IA", "f_open": "Abrir la edición", "f_allnews": "Todas las noticias",
+        "f_case": "Caso práctico", "f_case_go": "Leer el caso práctico", "f_film": "Cortometraje", "f_film_new": "Nueva película",
+        "f_film_go": "Ver la película", "f_today": "Hoy en AI Sustained",
     },
 }
 
@@ -215,6 +224,182 @@ def more_block(choice, stories, lang, now):
     )
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# The front page (29 Dec 2026): four tiles under the slogan, written into the "lead" block. The newest editorial
+# leads (Kevin's choice: his own writing fronts the site), The Daily News sits beside it, then one case study and
+# the newest film. The game of the day is the Daily block under it, which the page's own script arranges.
+# ---------------------------------------------------------------------------------------------------------------
+CASE_DAYS = 14   # how long the newest case study holds its tile before the nine take turns, one a week
+FILM_NEW_DAYS = 14   # how long a film is labelled as new
+NEWS_ROWS = 5
+
+
+def _pages():
+    return [p for p in json.load(open("search-index.json", encoding="utf-8"))["pages"] if isinstance(p, dict)]
+
+
+def cases(pages=None):
+    """Published case studies, newest first, from search-index.json."""
+    pages = _pages() if pages is None else pages
+    out = [p for p in pages if p.get("type") == "Case study" and re.match(r"/case-studies/[^/]+/$", p.get("url", ""))]
+    return sorted(out, key=lambda p: (p["date"], p["ref"]), reverse=True)
+
+
+def films(pages=None):
+    """Published films, newest first, from search-index.json."""
+    pages = _pages() if pages is None else pages
+    out = [p for p in pages if re.match(r"/watch/[^/]+/$", p.get("url", ""))]
+    return sorted(out, key=lambda p: (p["date"], p["url"]), reverse=True)
+
+
+def pick_case(case_list, today):
+    """The newest case study for its first CASE_DAYS days, then a different one each week, in turn."""
+    if not case_list:
+        return None
+    newest = case_list[0]
+    try:
+        if (today - datetime.date.fromisoformat(newest["date"])).days <= CASE_DAYS:
+            return newest
+    except ValueError:
+        pass
+    return case_list[(today.toordinal() // 7) % len(case_list)]
+
+
+def _picture(url, names):
+    """The first of these picture files that the page's folder holds, as a site address; '' if it has none."""
+    folder = url.strip("/")
+    for name in names:
+        if os.path.isfile(os.path.join(folder, name)):
+            return f"/{folder}/{name}"
+    return ""
+
+
+def choose_front(now, cfg=None, issue_list=None):
+    """Which editorial leads the front page: a dated override to an issue, the newest issue while it is younger than
+    `editorial_days`, then one from the reviewed pool by London date. A news story never leads."""
+    return choose([], now, cfg, issue_list)
+
+
+def _news_tile(stories, lang, now, edition):
+    """The Daily News tile: the newest edition's stories in its own order, or the newest stories if there is none yet.
+    Headlines are escaped here. In another language a story with no translation keeps its English headline."""
+    w = WORDS.get(lang, WORDS["en"])
+    by = {s["slug"]: s for s in stories}
+    if edition and edition.get("items"):
+        rows = [by.get(x["story"]["slug"], x["story"]) for x in edition["items"]][:NEWS_ROWS]
+        at = edition["published"]
+        plate, sub, go = w["f_plate"], f'{day(at, lang)} · {w["f_edition"]}', w["f_open"]
+        note = f'<p class="ft-auto">{esc(w["f_auto"])} <a href="/ai-disclosure/">{esc(w["f_how"])}</a></p>'
+    else:
+        rows = [s for s in stories if s["published"] <= now and s.get("status") != "withdrawn"][:NEWS_ROWS]
+        if not rows:
+            return ""
+        at = rows[0]["published"]
+        plate, sub, go, note = w["f_latest"], day(at, lang), w["f_allnews"], ""
+    stamp = at.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def link(s, inner):
+        english = ' hreflang="en" lang="en"' if lang != "en" and not s.get("translated") else ""
+        return f'<a href="{esc(s["url"])}"{english}>{inner}</a>'
+
+    top = rows[0]
+    stat = ""
+    if top.get("hero") and top.get("hero_label"):
+        stat = f'<span class="ft-stat"><b>{esc(top["hero"])}</b> {esc(top["hero_label"])}</span>'
+    first = link(top, f'<span class="ft-top-h">{esc(top.get("headline") or top["title"])}</span>{stat}')
+    rest = "\n".join(
+        f'          <li>{link(s, "<span>" + esc(s.get("headline") or s["title"]) + "</span>")}</li>' for s in rows[1:]
+    )
+    return (
+        '      <section class="ft ft-news" aria-labelledby="ft-news-h">\n'
+        f'        <p class="ft-plate"><a href="/news/" id="ft-news-h">{esc(plate)}</a> <time datetime="{stamp}">{esc(sub)}</time></p>\n'
+        f'        <p class="ft-top">{first}</p>\n'
+        + (f'        <ol class="ft-rows" start="2">\n{rest}\n        </ol>\n' if rest else "")
+        + (f"        {note}\n" if note else "")
+        + f'        <a class="ft-go ft-go--ink" href="/news/">{esc(go)} <span aria-hidden="true">&rarr;</span></a>\n'
+        "      </section>\n"
+    )
+
+
+def _plain_tile(kind, p, lang, label, go, pic, play=False):
+    """A case study or film tile: one link, with the page's own picture if it has one. These pages are English only."""
+    english = ' hreflang="en"' if lang != "en" else ""
+    words = ' lang="en"' if lang != "en" else ""
+    d = ""
+    try:
+        d = f' <i aria-hidden="true">·</i> <time datetime="{p["date"]}">{esc(day(datetime.date.fromisoformat(p["date"]), lang))}</time>'
+    except ValueError:
+        pass
+    art = ""
+    if pic:
+        art = (f'        <span class="ft-pic{" ft-pic--play" if play else ""}"><img src="{esc(pic)}" alt="" loading="lazy" decoding="async" width="640" height="360">'
+               + ("<i aria-hidden=\"true\"></i>" if play else "") + "</span>\n")
+    if kind == "case":   # "Case study 009": the number from the record, the words in the page's language
+        number = re.sub(r"\D", "", p.get("ref", ""))
+        label, d = (f"{label} {number}" if number else label), ""
+    return (
+        f'      <a class="ft ft-{kind}" href="{esc(p["url"])}"{english}>\n'
+        + art
+        + f'        <span class="ft-k"><b>{esc(label)}</b>{d}</span>\n'
+        f'        <span class="ft-h"{words}>{esc(p["title"])}</span>\n'
+        + (f'        <span class="ft-d"{words}>{esc(p["summary"])}</span>\n' if p.get("summary") else "")
+        + f'        <span class="ft-go">{esc(go)} <span aria-hidden="true">&rarr;</span></span>\n'
+        "      </a>\n"
+    )
+
+
+def front_block(choice, stories, lang, now, edition=None, issue_list=None, pages=None):
+    """The front page's four tiles as HTML. Nothing is invented: a tile with nothing to show is left out."""
+    w = WORDS.get(lang, WORDS["en"])
+    issue_list = issues() if issue_list is None else issue_list
+    today = now.astimezone(UK).date()
+    out = []
+    p = next((x for x in issue_list if choice and x["url"] == choice["url"]), None)
+    if p:
+        tr = _translated_issue(p, lang) if lang != "en" else None
+        label = {"override": w["override"], "archive": w["archive"]}.get(choice["kind"], w["editorial"])
+        d = datetime.date.fromisoformat(p["date"])
+        # card text in search-index.json is HTML already (entities allowed), written out as it stands
+        # a translated page's words are read from its HTML, so their entities are undone before they are escaped again
+        title = esc(html.unescape(tr["title"])) if tr else (p["card"].get("title") or p["title"])
+        deck = esc(html.unescape(tr["deck"])) if tr else p["card"].get("deck", "")
+        url, img = esc(p["url"]), p["card"].get("img", "")
+        out.append(
+            '      <article class="ft ft-ed lead lead--editorial" aria-labelledby="lead-h">\n'
+            + (f'        <a class="ft-pic" href="{url}" tabindex="-1" aria-hidden="true"><img src="{esc(img)}" alt="" width="1200" height="675" decoding="async"></a>\n' if img else "")
+            + f'        <p class="ft-k"><b>{label}</b> <i aria-hidden="true">·</i> <span>{esc(p["ref"])}</span> <i aria-hidden="true">·</i> '
+            f'<time datetime="{p["date"]}">{esc(day(d, lang))}</time></p>\n'
+            f'        <h2 class="ft-h lead-h" id="lead-h"><a href="{url}">{title}</a></h2>\n'
+            + (f'        <p class="ft-d">{deck}</p>\n' if deck else "")
+            + f'        <a class="btn-tone lead-go" href="{url}" aria-describedby="lead-h"><span class="face">{w["read_editorial"]}</span></a>\n'
+            "      </article>\n"
+        )
+    out.append(_news_tile(stories, lang, now, edition))
+    pages = _pages() if pages is None else pages
+    c = pick_case(cases(pages), today)
+    if c:
+        out.append(_plain_tile("case", c, lang, w["f_case"], w["f_case_go"], _picture(c["url"], ("cover.webp", "tile.webp"))))
+    f = (films(pages) or [None])[0]
+    if f:
+        fresh = False
+        try:
+            fresh = (today - datetime.date.fromisoformat(f["date"])).days <= FILM_NEW_DAYS
+        except ValueError:
+            pass
+        out.append(_plain_tile("film", f, lang, w["f_film_new"] if fresh else w["f_film"], w["f_film_go"],
+                               _picture(f["url"], ("thumb.webp", "poster.webp")), play=True))
+    body = "".join(x for x in out if x)
+    if not body:
+        return ""
+    return f'<div class="front" aria-label="{esc(w["f_today"])}" role="group">\n{body}    </div>'
+
+
+def front_more(stories, lang, now):
+    """Under the front page: only the returning reader's line. The closed "More news" list went on 29 Dec 2026,
+    because the Daily News tile now carries the day's headlines."""
+    return back_block(stories, lang, now).rstrip()
+
+
 BACK_MAX = 6000   # bytes of story times the home page may carry; past that the line is left out and the plain link stays
 
 # Reads the reader's own "Remember my place" time (set only on /news/, only if they pressed the key) and counts the
@@ -305,7 +490,8 @@ def grid(exclude=None, cfg=None, issue_list=None, only=None):
         state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
         exclude = set(state.get("exclude") or [])
     chosen = issue_list if only == "all" else six(issue_list, exclude, cfg)
-    top, rest = (chosen, chosen) if only == "all" else (chosen[:3], chosen[3:])
+    # home shows compact links only since 29 Dec 2026 (the newest issue has the front page's first tile)
+    top, rest = (chosen, chosen) if only == "all" else ([], chosen[:HOME_LINKS])
     cards = "\n".join(_card(i, p) for i, p in enumerate(top))
     rows = "\n".join(
         # the same pieces of text as a card's meta line, so a translation already made for the card is reused
@@ -320,7 +506,7 @@ def grid(exclude=None, cfg=None, issue_list=None, only=None):
             '<i aria-hidden="true">&rarr;</i></a>') if issue_list else ""
     if start:
         foot += f'<a class="ed-start" href="{start["url"]}"><b>Start here</b> <span>{start["card"].get("title") or start["title"]}</span></a>'
-    return cards + (f'\n    <ul class="ed-more">\n{rows}\n    </ul>' if rows else "") + (f'\n    <p class="ed-foot">{foot}</p>' if foot else "")
+    return cards + (f'{chr(10) if cards else ""}    <ul class="ed-more">\n{rows}\n    </ul>' if rows else "") + (f'\n    <p class="ed-foot">{foot}</p>' if foot else "")
 
 
 GRID = re.compile(r'(<section class="grid" id="editorial-grid">\n)([\s\S]*?)(\n  </section>)')

@@ -402,6 +402,19 @@ The home page still shows every issue and its own filter until the homepage patc
 - `switcher()` in `i18n.py` blanks the navigation block before it looks for the end of a header: the block has a `</nav>` of its own, and the toggle once landed inside the menu.
 - Test every header type in both languages from 320 to 1600px, including 641 to 1180, with the menu open.
 
+## The front page (added 29 Dec 2026)
+
+Kevin's choice on 29 Dec 2026: the home page features five things, and **an editorial leads, with the news beside it**. This replaces the single dated lead described in the next section; where the two disagree, this section wins.
+
+- **What a reader sees, in order:** the slogan, then four tiles written by `front_block()` in `scripts/home.py` into the `ais-home:lead` block: (1) the newest editorial, (2) The Daily News (the newest edition's five headlines in its own order, labelled "Automated and unedited"), (3) one case study, (4) the newest film. Then (5) the Daily block, where the page's own script makes one game the game of the day.
+- **A news story never takes the first tile**, automated or not. `choose_front()` picks a dated override to an issue, the newest issue while it is under `editorial_days` old, then the reviewed `pool`. An override to a `/news/` address is ignored.
+- **The case study** is the newest for 14 days (`CASE_DAYS`), then a different one each week. **The film** is the newest, labelled "New film" for 14 days. Both come from `search-index.json`; pictures are the page's own `cover.webp`, `tile.webp`, `thumb.webp` or `poster.webp`, and a tile with no picture is still written.
+- **The game of the day** is chosen in the browser by the London date from the cards that are not hidden, so it turns at UK midnight with no build. Its label comes from `data-label` on `.daily-grid`, which is a translated unit. With no script all the cards show as before. `assets/daily.js` is untouched.
+- **Classes that must stay:** the first tile carries `lead`, `lead-h` and `lead-go`, because the Daily block's script and the key's click sound read them. `.daily-also a[href$="/watch/"]` is also read there.
+- **What left the home page:** the closed "More news" list (`front_more()` keeps only the returning reader's line), the temporary Film 005 strip, the Reader Ledger strip, the nine-card case study carousel and the three illustrated editorial cards (`HOME_LINKS` compact links remain under "More editorial"). All are still in the menu.
+- **Spanish:** the tile labels are in `WORDS` in `scripts/home.py`. Edition headlines, case studies and films have no Spanish pages, so they keep their English words and carry `hreflang="en"`.
+- **Checks:** `python3 scripts/home-check.py`. Never hand-edit between the `ais-home` markers.
+
 ## A home page that changes (added 20 Dec 2026)
 
 Order of `index.html`: masthead, slogan H1 (with the full stop), **the dated lead**, **More Breaking** (closed list), **Daily**, the standing introduction and byline, **six editorial links**, Reader Ledger strip, case studies, subscribe, About. No outside-headline ticker on home or on `/watch/` pages.

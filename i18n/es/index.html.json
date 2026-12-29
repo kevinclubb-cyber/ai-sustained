@@ -170,24 +170,6 @@
    "tr": "Gracias por leernos este año. Feliz Navidad.<span>Kevin Clubb · AI Sustained</span>"
   },
   {
-   "id": "a5d45a95ea",
-   "kind": "text",
-   "src": "New film &middot; 1 min",
-   "tr": "Vídeo nuevo &middot; en inglés"
-  },
-  {
-   "id": "d034d9fe26",
-   "kind": "text",
-   "src": "One yes at a time",
-   "tr": "Un sí tras otro"
-  },
-  {
-   "id": "6a9c886c05",
-   "kind": "text",
-   "src": "Claude&rsquo;s little piece on AGI, influenced by ChatGPT.",
-   "tr": "La pequeña pieza de Claude sobre la IA general, con la influencia de ChatGPT."
-  },
-  {
    "id": "1c6eeef3d9",
    "kind": "text",
    "src": "Daily <b>·</b> two minutes each",
@@ -198,6 +180,12 @@
    "kind": "text",
    "src": "New every midnight",
    "tr": "Nuevos cada medianoche"
+  },
+  {
+   "id": "c78d7e9861",
+   "kind": "attr:data-label",
+   "src": "Today's game",
+   "tr": "El juego de hoy"
   },
   {
    "id": "6bcc32cf03",
@@ -362,70 +350,16 @@
    "tr": "Escrito con IA"
   },
   {
-   "id": "80d8d2ec6c",
+   "id": "b3450c6150",
    "kind": "text",
-   "src": "The <em>editorial</em>.",
-   "tr": "El <em>editorial</em>."
-  },
-  {
-   "id": "5d70ce4839",
-   "kind": "attr:alt",
-   "src": "Eye-level view into a dark under-stairs cupboard at night, a holly wreath on its half-open door, where an old electricity meter glows acid green above a pair of slippers left on the hallway floor.",
-   "tr": "Vista a la altura de los ojos de un armario oscuro bajo la escalera, de noche, con una corona de acebo en la puerta entreabierta, donde un viejo contador de la luz brilla en verde ácido sobre unas zapatillas de casa olvidadas en el suelo del pasillo."
-  },
-  {
-   "id": "805fc76ed5",
-   "kind": "text",
-   "src": "Issue 032",
-   "tr": "Número 032"
-  },
-  {
-   "id": "02a8fa68df",
-   "kind": "text",
-   "src": "Prompt safety",
-   "tr": "Prompts seguros"
-  },
-  {
-   "id": "236e8d46d6",
-   "kind": "text",
-   "src": "10 min read &middot; 25 Dec 2026",
-   "tr": "10 min de lectura &middot; 25 dic 2026"
-  },
-  {
-   "id": "391b66b35e",
-   "kind": "text",
-   "src": "The super prompt works while you sleep. So does the meter.",
-   "tr": "El superprompt trabaja mientras duermes. El contador, también."
-  },
-  {
-   "id": "4057064ca5",
-   "kind": "text",
-   "src": "A viral prompt tells GPT-6.3 Astra to build you a team of AI agents. Most of it is sound. Three lines could drain your allowance overnight, and the safety catch is in the wrong place.",
-   "tr": "Un prompt viral le pide a GPT-6.3 Astra que te monte un equipo de agentes de IA. Casi todo es sensato. Tres líneas podrían agotar tu cuota en una noche, y el seguro está en el sitio equivocado."
-  },
-  {
-   "id": "f64bdeba15",
-   "kind": "text",
-   "src": "Read",
-   "tr": "Leer"
-  },
-  {
-   "id": "c3992fe5bb",
-   "kind": "attr:alt",
-   "src": "Eye-level view of a dark green Victorian pillar box in a narrow brick street, with fog settled down to the wet cobbles around it and acid-green light glowing from its posting slot.",
-   "tr": "Vista a la altura de los ojos de un buzón victoriano de color verde oscuro en una estrecha calle de ladrillo, con la niebla posada sobre los adoquines mojados y una luz verde ácido que sale de la ranura."
+   "src": "More <em>editorial</em>.",
+   "tr": "Más <em>editorial</em>."
   },
   {
    "id": "6c3bf8e716",
    "kind": "text",
    "src": "Issue 031",
    "tr": "Número 031"
-  },
-  {
-   "id": "fb71f65f84",
-   "kind": "text",
-   "src": "Big picture",
-   "tr": "Panorama general"
   },
   {
    "id": "c911ebd5c7",
@@ -440,28 +374,10 @@
    "tr": "La nube tiene código postal."
   },
   {
-   "id": "21f59cf2c4",
-   "kind": "text",
-   "src": "AI is built in four ways: by venture money, by states, on foreign payrolls and in hubs that others own. Britain ranks second in the world and funds a tenth of its own growth.",
-   "tr": "La IA se construye de cuatro maneras: con capital riesgo, desde el Estado, con nóminas extranjeras y en polos que pertenecen a otros. El Reino Unido es el segundo del mundo y financia una décima parte de su propio crecimiento."
-  },
-  {
-   "id": "a75c42bb70",
-   "kind": "attr:alt",
-   "src": "Seen through the eyes of someone ill in bed at night: hands in jumper sleeves typing on a laptop whose screen is the only light, an acid-green glow falling on a hot water bottle, a box of tissues, a mug of honey and lemon, a thermometer and a strip of paracetamol.",
-   "tr": "Visto con los ojos de alguien enfermo en la cama por la noche: unas manos dentro de las mangas del jersey teclean en un portátil cuya pantalla es la única luz, y un resplandor verde ácido cae sobre una bolsa de agua caliente, una caja de pañuelos, una taza de miel con limón, un termómetro y una tira de paracetamol."
-  },
-  {
    "id": "763f0ea992",
    "kind": "text",
    "src": "Issue 030",
    "tr": "Número 030"
-  },
-  {
-   "id": "aef56f0c15",
-   "kind": "text",
-   "src": "Health",
-   "tr": "Salud"
   },
   {
    "id": "8811199550",
@@ -474,12 +390,6 @@
    "kind": "text",
    "src": "The waiting room has moved to your phone. The doctor hasn’t.",
    "tr": "La sala de espera se ha mudado a tu móvil. El médico, no."
-  },
-  {
-   "id": "410b0fd799",
-   "kind": "text",
-   "src": "One in seven UK adults has asked a chatbot instead of the GP. It beats the surgery, the pharmacy and the video call on everything you can feel, and loses on everything you cannot see. Who is checking its answers?",
-   "tr": "Uno de cada siete adultos británicos ha preguntado a un chatbot en lugar de al médico de cabecera. Gana a la consulta, a la farmacia y a la videollamada en todo lo que puedes sentir, y pierde en todo lo que no puedes ver. ¿Quién revisa sus respuestas?"
   },
   {
    "id": "300b5d06c2",
@@ -500,42 +410,6 @@
    "tr": "Las diez personas que mandaron en la IA en 2026. Ninguna se portó bien."
   },
   {
-   "id": "90f2d352fd",
-   "kind": "text",
-   "src": "Issue 028",
-   "tr": "Número 028"
-  },
-  {
-   "id": "2509810bb0",
-   "kind": "text",
-   "src": "9 min read &middot; 21 Nov 2026",
-   "tr": "9 min de lectura &middot; 21 nov 2026"
-  },
-  {
-   "id": "4a3c07651d",
-   "kind": "text",
-   "src": "The search box became a teacher. Nobody interviewed it.",
-   "tr": "El buscador se convirtió en profesor. Nadie lo entrevistó."
-  },
-  {
-   "id": "a6ecf40d5d",
-   "kind": "text",
-   "src": "Issue 027",
-   "tr": "Número 027"
-  },
-  {
-   "id": "8c1b6ed785",
-   "kind": "text",
-   "src": "14 min read &middot; 7 Nov 2026",
-   "tr": "14 min de lectura &middot; 7 nov 2026"
-  },
-  {
-   "id": "99e36bd0b7",
-   "kind": "text",
-   "src": "AI is now building AI twice as fast. The frightening part is what got redacted.",
-   "tr": "La IA ya construye IA el doble de rápido. Lo inquietante es lo que se tachó."
-  },
-  {
    "id": "38423a74de",
    "kind": "text",
    "src": "issues in the archive, by topic",
@@ -552,360 +426,6 @@
    "kind": "text",
    "src": "AI made simple.",
    "tr": "La IA sin complicaciones."
-  },
-  {
-   "id": "fe5e160124",
-   "kind": "attr:aria-label",
-   "src": "Open the Reader Ledger",
-   "tr": "Abrir el Registro de lectores"
-  },
-  {
-   "id": "679edd48ed",
-   "kind": "text",
-   "src": "Reader Ledger",
-   "tr": "Registro de lectores"
-  },
-  {
-   "id": "20e2852040",
-   "kind": "text",
-   "src": "<b id=\"rlMins\">0</b> min/week reclaimed",
-   "tr": "<b id=\"rlMins\">0</b> min/semana recuperados"
-  },
-  {
-   "id": "007071ede5",
-   "kind": "text",
-   "src": "<span id=\"rlCount\">0</span> receipts filed &middot; moderated<span class=\"rl-cursor\"></span>",
-   "tr": "<span id=\"rlCount\">0</span> recibos registrados &middot; moderado<span class=\"rl-cursor\"></span>"
-  },
-  {
-   "id": "97b3eb7faa",
-   "kind": "text",
-   "src": "Open the ledger",
-   "tr": "Abrir el registro"
-  },
-  {
-   "id": "90d637496b",
-   "kind": "text",
-   "src": "Case&nbsp;studies&nbsp;· Built&nbsp;and&nbsp;shipped&nbsp;in&nbsp;the&nbsp;UK",
-   "tr": "Casos&nbsp;prácticos&nbsp;· Construidos&nbsp;y&nbsp;entregados&nbsp;en&nbsp;el&nbsp;Reino&nbsp;Unido"
-  },
-  {
-   "id": "d5489ddc76",
-   "kind": "text",
-   "src": "Proof, not <em>promises</em>.",
-   "tr": "Pruebas, no <em>promesas</em>."
-  },
-  {
-   "id": "253b23f0ac",
-   "kind": "text",
-   "src": "View all case studies &#8594;",
-   "tr": "Ver todos los casos prácticos &#8594;"
-  },
-  {
-   "id": "605377053d",
-   "kind": "text",
-   "src": "The receipts for everything in the editorial. Real platform, BI, CRM and AI-skills work, setting out what was broken, what got built, what shipped and what changed afterwards.",
-   "tr": "Los recibos de todo lo que se dice en el editorial. Trabajo real con plataformas, BI, CRM y habilidades de IA, que explica qué estaba roto, qué se construyó, qué se entregó y qué cambió después."
-  },
-  {
-   "id": "737e87689a",
-   "kind": "attr:aria-label",
-   "src": "Case studies carousel",
-   "tr": "Carrusel de casos prácticos"
-  },
-  {
-   "id": "c9486483e7",
-   "kind": "attr:alt",
-   "src": "A cream ballot box with one acid-striped card half-posted into the slot.",
-   "tr": "Una urna de color crema con una tarjeta de rayas ácidas a medio introducir en la ranura."
-  },
-  {
-   "id": "6f76a28118",
-   "kind": "text",
-   "src": "Case study 001",
-   "tr": "Caso práctico 001"
-  },
-  {
-   "id": "0f49811b17",
-   "kind": "text",
-   "src": "Agentic AI · Shadow AI",
-   "tr": "IA agéntica · IA en la sombra"
-  },
-  {
-   "id": "2d73910914",
-   "kind": "text",
-   "src": "Before you write an AI policy, <em>ask the people already using it</em>.",
-   "tr": "Antes de escribir una política de IA, <em>pregunta a quienes ya la usan</em>."
-  },
-  {
-   "id": "56db96ac0d",
-   "kind": "text",
-   "src": "~15 min",
-   "tr": "~15 min"
-  },
-  {
-   "id": "bbf11213b7",
-   "kind": "text",
-   "src": "Agent-built survey",
-   "tr": "Encuesta creada por un agente"
-  },
-  {
-   "id": "7928d7d383",
-   "kind": "attr:alt",
-   "src": "Worn mismatched pipes converging into one polished brass manifold with an acid valve handle.",
-   "tr": "Tuberías gastadas y desparejadas que convergen en un colector de latón pulido con una llave de paso ácida."
-  },
-  {
-   "id": "2080b4420f",
-   "kind": "text",
-   "src": "Case study 002",
-   "tr": "Caso práctico 002"
-  },
-  {
-   "id": "0d9ac1fede",
-   "kind": "text",
-   "src": "Data platform · Integration",
-   "tr": "Plataforma de datos · Integración"
-  },
-  {
-   "id": "74f02162a8",
-   "kind": "text",
-   "src": "Before you overlay AI, build the <em>single source of truth</em>.",
-   "tr": "Antes de añadir IA, construye la <em>fuente única de la verdad</em>."
-  },
-  {
-   "id": "8c52dd4688",
-   "kind": "text",
-   "src": "Sites, one warehouse",
-   "tr": "Centros, un solo almacén de datos"
-  },
-  {
-   "id": "7739b2482d",
-   "kind": "attr:alt",
-   "src": "An empty new starter's desk at night, finished paperwork in the out-tray, one standby light glowing.",
-   "tr": "El escritorio vacío de un recién llegado, de noche, con el papeleo terminado en la bandeja de salida y un piloto de reposo encendido."
-  },
-  {
-   "id": "d645e80cc0",
-   "kind": "text",
-   "src": "Case study 003",
-   "tr": "Caso práctico 003"
-  },
-  {
-   "id": "121a65772e",
-   "kind": "text",
-   "src": "Agentic AI · Virtual agents",
-   "tr": "IA agéntica · Agentes virtuales"
-  },
-  {
-   "id": "56a02020ca",
-   "kind": "text",
-   "src": "Bolster the team: <em>hire a semi-autonomous agent</em>.",
-   "tr": "Refuerza el equipo: <em>contrata a un agente semiautónomo</em>."
-  },
-  {
-   "id": "20dc1815b4",
-   "kind": "text",
-   "src": "First virtual hire",
-   "tr": "Primera contratación virtual"
-  },
-  {
-   "id": "3a6bdba0a7",
-   "kind": "attr:alt",
-   "src": "A tabbed binder of written procedures open on a dark desk under a single lamp beam.",
-   "tr": "Un archivador con separadores, lleno de procedimientos escritos, abierto sobre un escritorio oscuro bajo el haz de una sola lámpara."
-  },
-  {
-   "id": "38f788c318",
-   "kind": "text",
-   "src": "Case study 004",
-   "tr": "Caso práctico 004"
-  },
-  {
-   "id": "e642d70314",
-   "kind": "text",
-   "src": "Practical AI · Skills",
-   "tr": "IA práctica · Skills"
-  },
-  {
-   "id": "bc2efff749",
-   "kind": "text",
-   "src": "Prompts forget. <em>Skills remember</em>.",
-   "tr": "Los prompts olvidan. <em>Las skills recuerdan</em>."
-  },
-  {
-   "id": "55299089b8",
-   "kind": "text",
-   "src": "Days&#8594;~5min",
-   "tr": "Días&#8594;~5&nbsp;min"
-  },
-  {
-   "id": "82f251a928",
-   "kind": "text",
-   "src": "Compliance run",
-   "tr": "Proceso de cumplimiento"
-  },
-  {
-   "id": "9f3acc2637",
-   "kind": "attr:alt",
-   "src": "A laptop showing a grid of quiz results with one row highlighted in acid yellow, a phone propped beside it mid-screenshot.",
-   "tr": "Un portátil que muestra una cuadrícula de resultados de un test con una fila resaltada en amarillo ácido y, al lado, un móvil apoyado a media captura de pantalla."
-  },
-  {
-   "id": "43752b05fd",
-   "kind": "text",
-   "src": "Case study 005",
-   "tr": "Caso práctico 005"
-  },
-  {
-   "id": "a3321e3bef",
-   "kind": "text",
-   "src": "AI Made Simple · No-code",
-   "tr": "IA sin complicaciones · Sin código"
-  },
-  {
-   "id": "c504beafc4",
-   "kind": "text",
-   "src": "Screenshot. Paste. <em>Build</em>.",
-   "tr": "Captura. Pega. <em>Construye</em>."
-  },
-  {
-   "id": "f8d3ed1d38",
-   "kind": "text",
-   "src": "0 hrs",
-   "tr": "0 h"
-  },
-  {
-   "id": "ee70d85f69",
-   "kind": "text",
-   "src": "HubSpot training",
-   "tr": "Formación en HubSpot"
-  },
-  {
-   "id": "bd4f938c5a",
-   "kind": "attr:alt",
-   "src": "A single desk lamp lighting a stack of printed code, a green ring binder marked Review open beside it, one page pulled out and marked in acid-yellow highlighter.",
-   "tr": "Un único flexo ilumina una pila de código impreso; al lado, un archivador verde de anillas con la etiqueta «Review», abierto, con una página extraída y marcada con rotulador amarillo ácido."
-  },
-  {
-   "id": "314e523678",
-   "kind": "text",
-   "src": "Case study 006",
-   "tr": "Caso práctico 006"
-  },
-  {
-   "id": "a664a479b5",
-   "kind": "text",
-   "src": "Vibe coding · Code review",
-   "tr": "Vibe coding · Revisión de código"
-  },
-  {
-   "id": "58bbda7bd0",
-   "kind": "text",
-   "src": "A working app is not <em>a shippable one</em>.",
-   "tr": "Una aplicación que funciona no es <em>una que se pueda publicar</em>."
-  },
-  {
-   "id": "8591ac17cf",
-   "kind": "text",
-   "src": "Risks, two critical",
-   "tr": "Riesgos, dos críticos"
-  },
-  {
-   "id": "ec20096b6c",
-   "kind": "attr:alt",
-   "src": "An open office photocopier in a dark room, the lid raised and a sheet of printed rows on the glass, the scan bar halted at the edge of the page, its thin acid-lime line the only light. A mug sits beside it.",
-   "tr": "Una fotocopiadora de oficina abierta en una sala oscura, con la tapa levantada y una hoja de filas impresas sobre el cristal; la barra del escáner, detenida al borde de la página, es una fina línea lima ácido y la única luz. Al lado hay una taza."
-  },
-  {
-   "id": "d4d1da9355",
-   "kind": "text",
-   "src": "Case study 007",
-   "tr": "Caso práctico 007"
-  },
-  {
-   "id": "ddf2c70fe4",
-   "kind": "text",
-   "src": "AI governance &middot; Shadow AI",
-   "tr": "Gobernanza de la IA &middot; IA en la sombra"
-  },
-  {
-   "id": "f2ac3482dc",
-   "kind": "text",
-   "src": "Pause before you <em>paste</em>.",
-   "tr": "Párate antes de <em>pegar</em>."
-  },
-  {
-   "id": "8de21384cd",
-   "kind": "text",
-   "src": "Live tests correct",
-   "tr": "Pruebas reales acertadas"
-  },
-  {
-   "id": "c30e8418d7",
-   "kind": "attr:alt",
-   "src": "A dim back office at night: a deep filing drawer pulled open and packed with worn cream record wallets, a sheet with a pencil-drawn flowchart lying on top of the cabinet, and a closed laptop with one small acid-lime status light glowing.",
-   "tr": "Una trastienda en penumbra, de noche: un cajón archivador profundo, abierto y repleto de carpetas gastadas de color crema, una hoja con un diagrama de flujo a lápiz sobre el mueble y un portátil cerrado con un pequeño piloto lima ácido encendido."
-  },
-  {
-   "id": "1c043bbd28",
-   "kind": "text",
-   "src": "Case study 008",
-   "tr": "Caso práctico 008"
-  },
-  {
-   "id": "e663a07e36",
-   "kind": "text",
-   "src": "Data residency &middot; Practical AI",
-   "tr": "Residencia de datos &middot; IA práctica"
-  },
-  {
-   "id": "615e2ea7da",
-   "kind": "text",
-   "src": "Do you have to navigate <em>data residency</em>?",
-   "tr": "¿Tienes que lidiar con la <em>residencia de datos</em>?"
-  },
-  {
-   "id": "00aa455761",
-   "kind": "text",
-   "src": "Pages read on the laptop",
-   "tr": "Páginas leídas en el portátil"
-  },
-  {
-   "id": "bcec8f8c08",
-   "kind": "attr:alt",
-   "src": "A railway track ending at an old buffer stop under a station canopy at night, a single acid-lime lamp glowing on the buffer beam beside a cream-painted platform edge.",
-   "tr": "Una vía de tren que termina en un viejo tope bajo la marquesina de una estación, de noche; una sola lámpara lima ácido encendida sobre el tope, junto al borde del andén pintado de color crema."
-  },
-  {
-   "id": "d31d871e67",
-   "kind": "text",
-   "src": "Case study 009",
-   "tr": "Caso práctico 009"
-  },
-  {
-   "id": "03aa3a8b6a",
-   "kind": "text",
-   "src": "Learning from failure &middot; LinkedIn",
-   "tr": "Aprender de los fallos &middot; LinkedIn"
-  },
-  {
-   "id": "d686f05dd9",
-   "kind": "text",
-   "src": "I mistook a lucky streak for a strategy. <em>So I stopped</em>.",
-   "tr": "Confundí una buena racha con una estrategia. <em>Así que paré</em>."
-  },
-  {
-   "id": "4fe5856c1e",
-   "kind": "text",
-   "src": "Alerts in 114 hourly runs",
-   "tr": "Alertas en 114 ejecuciones horarias"
-  },
-  {
-   "id": "50fd92f14b",
-   "kind": "text",
-   "src": "Scroll &#8594;",
-   "tr": "Desliza &#8594;"
   },
   {
    "id": "9122748e34",
@@ -1200,14 +720,6 @@
   {
    "find": "'Would you switch if the AI disagreed?'",
    "replace": "'¿Cambiarías de respuesta si la IA no estuviera de acuerdo?'"
-  },
-  {
-   "find": "total.toLocaleString(\"en-GB\")",
-   "replace": "total.toLocaleString(\"es-ES\")"
-  },
-  {
-   "find": ".textContent = \"Filed\";",
-   "replace": ".textContent = \"Registrado\";"
   },
   {
    "find": "statusEl.textContent = \"Please enter your email.\";",
