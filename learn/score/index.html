@@ -504,15 +504,6 @@ h1 .accent{font-style:italic;color:var(--acid);font-weight:500}
 .footer{margin-top:64px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
 .footer a{color:var(--acid);text-decoration:none}
 
-/* ===== Reader Ledger receipt link — prints, then tears off ===== */
-.rcpt-link{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(180deg,var(--acid-hi) 0%,var(--acid) 45%,var(--acid-mid) 100%);color:var(--ink);padding:16px 26px;border-radius:2px 2px 6px 6px;text-decoration:none;border-left:2px dashed rgba(10,15,12,.5);box-shadow:0 6px 0 var(--acid-shadow),0 14px 26px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(110,127,20,.4);transition:transform .12s ease,box-shadow .12s ease}
-.rcpt-link::before{content:"RECEIPT";position:absolute;top:-9px;left:14px;font-size:9px;letter-spacing:.22em;background:var(--ink);color:var(--acid);padding:2px 8px;border-radius:2px}
-.rcpt-link::after{content:"→";transition:transform .15s ease}
-.rcpt-link:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 0 var(--acid-shadow),0 16px 32px rgba(232,255,58,.3),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(110,127,20,.4)}
-.rcpt-link:hover::after{transform:translateX(5px)}
-.rcpt-link:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acid-shadow),0 5px 12px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.35),inset 0 2px 5px rgba(110,127,20,.35)}
-.rcpt-link.tearing{animation:rcptTear .62s cubic-bezier(.5,.05,.8,.4) forwards}
-@keyframes rcptTear{0%{transform:rotate(0) translate(0,0);opacity:1}30%{transform:rotate(-7deg) translate(-6px,3px)}100%{transform:rotate(16deg) translate(34px,60px);opacity:0}}
 
 /* ===== "Take me to the editorial" — full-screen acid wipe ===== */
 .page-wipe{position:fixed;inset:0;background:var(--acid);z-index:9999;display:flex;align-items:center;justify-content:center;transform:translateY(101%);pointer-events:none}
@@ -521,7 +512,7 @@ h1 .accent{font-style:italic;color:var(--acid);font-weight:500}
 .page-wipe.on span{animation:wipeText .45s .3s ease forwards}
 @keyframes wipeUp{to{transform:translateY(0)}}
 @keyframes wipeText{to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.rcpt-link.tearing,.page-wipe.on,.page-wipe.on span{animation:none}.rcpt-link:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.page-wipe.on,.page-wipe.on span{animation:none}}
 
 /* --- footer link row (added 15 Aug 2026) --- */
 .ais-fl{display:block;margin-bottom:7px}
@@ -685,14 +676,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="btn-key w260" onclick="calOpen('outlook')"><span class="base"></span><span class="face">Outlook</span></button>
       </div>
       <span class="btn-sub" id="cal-sub">One click &middot; links straight back to the quiz</span>
-    </div>
-  </div>
-
-  <div class="next" id="first-receipt" style="border-left:3px solid var(--acid)">
-    <h3>Your first receipt</h3>
-    <div class="tk-point"><span class="tk-label">PROVE IT</span><span class="tk-text">Try one technique this week. When it saves you real time, file it on the Reader Ledger: minutes saved, linked to the technique that saved them.</span></div>
-    <div style="text-align:center;margin-top:26px">
-      <a class="rcpt-link" id="ledger-link" href="https://ai-sustained.com/ledger/?utm_source=score&amp;utm_medium=results">See what readers saved</a>
     </div>
   </div>
 
@@ -1091,16 +1074,6 @@ function copyChallenge(){
 document.querySelectorAll('.btn-key').forEach(function(k){
   k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')k.classList.add('pressed')});
   k.addEventListener('keyup',function(){k.classList.remove('pressed')});
-});
-
-// ===== Reader Ledger link: tear the receipt off, then go =====
-document.getElementById('ledger-link').addEventListener('click', function(ev){
-  if(typeof gtag==='function') gtag('event','score_to_ledger_click',{tier:tier?tier.name:''});
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ev.preventDefault();
-  const link = this;
-  link.classList.add('tearing');
-  setTimeout(()=>{ window.location.href = link.href; }, 640);
 });
 
 // ===== "Take me to the editorial": full-screen acid wipe, then go =====

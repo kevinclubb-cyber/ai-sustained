@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One navigation for the whole site.
 
-The seven destinations, their order, their words in each language and their
+The six destinations, their order, their words in each language and their
 section colours are defined once, here. Every header on the site is written
 from this list:
 
@@ -9,8 +9,8 @@ from this list:
   brand    Watch, privacy, AI disclosure and the few
            pieces with a brand bar                     (nav.brand-nav .nav-links)
   news     the Breaking pages                          (build-news.py's template)
-  strip    articles, case studies and the Ledger,
-           which had no site links at all              (a slim bar above the masthead)
+  strip    articles and case studies, which had
+           no site links at all                        (a slim bar above the masthead)
   games    the daily games                             (beside the home link, above the switcher)
 
 Wide screens show the links in a row where the header has one. Everywhere else,
@@ -40,10 +40,9 @@ ITEMS = [
     ("cases", "/case-studies/", "Case studies", "Casos prácticos", "#F2ECD9"),
     ("watch", "/watch/", "Watch", "Vídeos", "#C9B8FF"),
     ("play", "/#daily", "Play", "Jugar", "#FFC9A8"),
-    ("ledger", "/ledger/", "Ledger", "Registro", "#A8D8FF"),
     ("about", "/#about", "About", "Autor", "#F7E7A0"),
 ]
-# Kept reachable from the menu on every page, below the seven.
+# Kept reachable from the menu on every page, below the six.
 MORE = [
     ("learn", "/learn/", "Learn", "Aprender"),
     ("score", "/learn/score/", "AI Survival Score · 3 min", "AI Survival Score · 3 min"),
@@ -145,7 +144,7 @@ def esc(t):
 
 
 def section(url):
-    """Which of the seven a page belongs to, or None (home, privacy and the like)."""
+    """Which of the six a page belongs to, or None (home, privacy and the like)."""
     if url.startswith("/news/"):
         return "breaking"
     if url.startswith("/articles/"):
@@ -156,8 +155,6 @@ def section(url):
         return "watch"
     if url in GAMES:
         return "play"
-    if url.startswith("/ledger/"):
-        return "ledger"
     return None
 
 
@@ -173,7 +170,7 @@ def _href(href, url):
 
 
 def links(url, lang="en", shell="topbar"):
-    """The seven as a row of links, in the classes the given header already styles."""
+    """The six as a row of links, in the classes the given header already styles."""
     col = 3 if lang == "es" else 2
     out = []
     for item in ITEMS:

@@ -6,14 +6,13 @@ of the site's own coverage. One record makes the link on both pages, so the two
 ends can never disagree. build-discovery.py (articles, case studies, films) and
 build-news.py (Breaking stories) both read it through this module.
 
-Three kinds of record:
+Two kinds of record:
 
   follow-up  an earlier piece and a later one on the same question. The earlier
              page asks what happened next, the later page points back, and a
              raised date key turns over a paper tab: Then, Later, Still open.
   film       a short film that stages a scenario, and the editorial with the
              evidence. The editorial offers the film, the film page the evidence.
-  receipt    a case study and its dated receipt on the Reader Ledger.
 
 Rules the build enforces:
 
@@ -57,9 +56,6 @@ WORDS = {
         "days_later": "{n} days later", "day_later": "The next day", "same_later": "Later that day",
         "days_back": "Go back {n} days", "day_back": "Go back a day", "same_back": "Earlier that day",
         "film_k": "The scenario, on film", "evidence_k": "The evidence behind the film",
-        "receipt_k": "Reader Ledger", "receipt_key": "Pull the receipt", "receipt_no": "Receipt No. {n}",
-        "reported": "Reader-reported", "filed": "Filed {date}", "saved": "{mins} minutes {cadence}",
-        "ledger_go": "See it on the Reader Ledger",
         "game": 'Two minutes spare? <a href="/#daily">Today\'s daily games</a>.',
         "Breaking": "News", "Watch": "Short film", "english": "in English",
         "cadence": {"per day": "per day", "per week": "per week", "per month": "per month", "one-off": "one-off"},
@@ -70,9 +66,6 @@ WORDS = {
         "days_later": "{n} días después", "day_later": "Al día siguiente", "same_later": "Ese mismo día, más tarde",
         "days_back": "Vuelve {n} días atrás", "day_back": "Vuelve un día atrás", "same_back": "Ese mismo día, antes",
         "film_k": "El escenario, en película", "evidence_k": "Las pruebas tras la película",
-        "receipt_k": "Reader Ledger", "receipt_key": "Saca el recibo", "receipt_no": "Recibo n.º {n}",
-        "reported": "Dato aportado por un lector", "filed": "Registrado el {date}", "saved": "{mins} minutos {cadence}",
-        "ledger_go": "Verlo en el Reader Ledger",
         "game": '¿Tienes dos minutos? <a href="/#daily">Los juegos de hoy</a>.',
         "Breaking": "Noticias", "Watch": "Película corta", "english": "en inglés",
         "cadence": {"per day": "al día", "per week": "a la semana", "per month": "al mes", "one-off": "una sola vez"},
@@ -168,13 +161,12 @@ def nice_date(iso, lang="en"):
 class Relations:
     """The checked list. `problems` holds what would stop a public build; `notes` what is only worth saying."""
 
-    def __init__(self, index=None, today=None, preview=None, receipts=None, made=()):
+    def __init__(self, index=None, today=None, preview=None, made=()):
         self.made = set(made)   # pages this build is about to write, so not yet on disk
         self.preview = PREVIEW if preview is None else preview
         self.today = today or datetime.date.today().isoformat()
         pages = index if index is not None else json.loads(_read("search-index.json"))["pages"]
         self.index = {p["url"]: p for p in pages if p.get("date")}
-        self.receipts = receipts
         self.problems, self.notes = [], []
         raw = json.loads(_read("content/relations.json")) if os.path.exists(FILE) else {"relations": []}
         self.records = []
@@ -235,10 +227,6 @@ class Relations:
             if a == b:
                 errs.append("a page cannot link itself")
             self._labels(r, FILM_LABELS, errs)
-        elif kind == "receipt":
-            self._page(r.get("page", ""), errs, "page")
-            if self.receipt(r.get("receipt")) is None:
-                errs.append(f"receipt {r.get('receipt')!r} is not on the Ledger")
         else:
             errs.append(f"unknown kind {kind!r}")
         return errs
@@ -250,12 +238,7 @@ class Relations:
             return [(r.get("earlier"), "next"), (r.get("later"), "back")]
         if kind == "film":
             return [(r.get("film"), "evidence"), (r.get("evidence"), "film")]
-        return [(r.get("page"), "receipt")]
-
-    def receipt(self, rid):
-        if self.receipts is None:
-            self.receipts = json.loads(_read("ledger/receipts.json")).get("entries", [])
-        return next((e for e in self.receipts if e.get("id") == rid), None)
+        return []
 
     # ---- what a page gets
     def targets(self, url):
@@ -279,8 +262,6 @@ class Relations:
                 parts.append(self._follow(r, url, lang, news))
             elif kind == "film" and url in (r["film"], r["evidence"]):
                 parts.append(self._film(r, url, lang, news))
-            elif kind == "receipt" and url == r["page"]:
-                parts.append(self._receipt(r, lang, news))
         if not parts:
             return ""
         style = f"<style>{CSS}</style>\n" if first else ""
@@ -369,25 +350,6 @@ class Relations:
         return (
             f'{self._open(r, "evidence" if on_film else "film", kick, news)}\n'
             f'  <p class="ais-rel-k">{kick}</p>\n{self._go(target, q, lang)}\n</aside>'
-        )
-
-    def _receipt(self, r, lang, news):
-        w, e = self._words(lang), self.receipt(r["receipt"])
-        no = w["receipt_no"].format(n=str(e["id"]).zfill(3))
-        cadence = w["cadence"].get(e["cadence"], e["cadence"])
-        saved = w["saved"].format(mins=e["minutes"], cadence=cadence)
-        return (
-            f'{self._open(r, "receipt", w["receipt_k"], news)}\n'
-            f'  <p class="ais-rel-k">{w["receipt_k"]} &middot; {no}</p>\n'
-            f'  <details class="ais-rel-flip">\n'
-            f'    <summary><span class="ais-rel-key"><span class="ais-rel-n">{w["receipt_key"]}</span></span>'
-            f'<span class="ais-rel-hint">{w["filed"].format(date=nice_date(e["date"], lang))}</span></summary>\n'
-            f'    <dl class="ais-rel-tab"><div><dt>{w["reported"]}</dt><dd><span class="ais-rel-big">{esc(saved)}</span></dd></div>'
-            f'<div><dt>{w["filed"].format(date=nice_date(e["date"], lang))}</dt><dd>{esc(e["task"])}</dd></div></dl>\n'
-            f"  </details>\n"
-            f'  <a class="ais-rel-go" href="/ledger/#receipt-{e["id"]}"><span class="ais-rel-q">{w["ledger_go"]}</span>'
-            f'<span class="ais-rel-m">{no} &middot; {nice_date(e["date"], lang)}</span>'
-            f'<span class="ais-rel-arrow" aria-hidden="true">&rarr;</span></a>\n</aside>'
         )
 
     def report(self, out):

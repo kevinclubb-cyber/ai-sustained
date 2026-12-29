@@ -739,7 +739,7 @@ for url in rel.pages() + [u for u in (p["url"] for p in index if p.get("ref") ==
         changed.append(path)
 
 # Other indexable pages: feed link and any missing social tags.
-for url in ("/", "/case-studies/", "/learn/", "/learn/score/", "/learn/programme/", "/learn/terms/", "/ledger/", "/advertise/", "/privacy/"):
+for url in ("/", "/case-studies/", "/learn/", "/learn/score/", "/learn/programme/", "/learn/terms/", "/advertise/", "/privacy/"):
     path = page_file(url)
     text = ensure_ga_guard(strip_markers(read(path)))
     title = meta_of(text, r"<title>(.*?)</title>")

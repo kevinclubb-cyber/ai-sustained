@@ -65,7 +65,7 @@ To render locally: `python3 -m http.server 8787` from the repo root. Force `load
 ```
 index.html          landing page          articles/<slug>/index.html + cover.webp/.jpg
 case-studies/       case studies          cover-set/       reusable cover art
-learn/              learning hub          ledger/          receipts.json
+learn/              learning hub          _redirects       old addresses (/ledger/)
 advertise/          partners page         scripts/         fetch-scores.mjs (CI)
 resource/ docs/ privacy/                  _headers         Cloudflare headers
 llms.txt  robots.txt  sitemap.xml
@@ -178,7 +178,7 @@ Current carousel order: `shadow-ai-ask-the-workforce` · `single-source-of-truth
 ## Site plumbing (added 5 Sep 2026)
 
 - **`404.html`** at the repo root. Cloudflare Pages serves it with a genuine 404 status; before it existed, unknown paths returned the homepage with a 200. Don't delete it.
-- **`og-card.png`** (1200x630) is the social card for the homepage, `/ledger/` and `/advertise/`. Built from `learn/wordmark_white.png` + `learn/logo_mark_white.png`. Note both of those assets carry a semi-opaque backing plate at alpha 1-31 across the whole canvas — strip anything under alpha 40 or you get a faint box. `ai_sustained_wordmark.png` is the **dark** version and disappears on forest.
+- **`og-card.png`** (1200x630) is the social card for the homepage and `/advertise/`. Built from `learn/wordmark_white.png` + `learn/logo_mark_white.png`. Note both of those assets carry a semi-opaque backing plate at alpha 1-31 across the whole canvas — strip anything under alpha 40 or you get a faint box. `ai_sustained_wordmark.png` is the **dark** version and disappears on forest.
 - **Discovery plumbing is generated (added 20 Nov 2026).** `python3 -I scripts/build-discovery.py` reads `search-index.json` and rewrites `articles/index.html` (the index of every issue), `feed.xml`, `sitemap.xml` (now with `lastmod`), `llms.txt` (appends missing pages) and, inside every article and case study, three marker blocks: `<!-- ais-head -->` (feed link, breadcrumb data, any missing social tags), `<!-- ais-next -->` (Read next, after the takeaway) and `<!-- ais-more -->` (the "Keep reading" block of three related pieces before the footer, plus the onward click tracking; see "Article onward links"). **After adding an article: add its `search-index.json` entry and homepage card, then run the script.** Never edit inside the markers or `articles/index.html` by hand. The root `<32 hex>.txt` file is the IndexNow key for Bing; don't delete it.
 - **`sitemap.xml` was hand-maintained until then** — 42 entries as of 17 Oct 2026, `changefreq`/`priority`, no `lastmod`. Add new articles and case studies when you publish them.
 - **Never inline images as base64.** Two pages did and were 563KB and 372KB, ~90% of which was one data URI. They are now 55KB and 53KB with WebP files alongside.
@@ -187,7 +187,7 @@ Current carousel order: `shadow-ai-ask-the-workforce` · `single-source-of-truth
 
 Every `Article` JSON-LD block carries `publisher.logo` pointing at `ai_sustained_logo.png` (714x714). Added across 17 files on 6 Sep 2026. Keep it on new articles and case studies — it is a Google-recommended Article property.
 
-Deliberately without it: `learn/score/` is `@type: Quiz` and `ledger/` is `@type: WebPage`, where it is not the Article rich-result property.
+Deliberately without it: `learn/score/` is `@type: Quiz`, where it is not the Article rich-result property.
 
 **Deleted 6 Sep 2026: `articles/openai-hugging-face-hack/openai_hugging_face_hack.html`** — a 49KB older copy of the 73KB real article in the same folder, live and unlinked with no canonical. Zero of its 139 substantive sentences were absent from the real article, so nothing was lost. Recoverable from git. Don't re-add it.
 
@@ -349,7 +349,7 @@ English is the root. Each other language is a folder of static pages with the sa
 
 Two pieces of the site's own coverage can be joined by hand. One record in `content/relations.json` makes the link on both pages; `scripts/relations.py` checks the list and writes the markup, and `build-discovery.py` (articles, case studies, films), `build-news.py` (Breaking stories) and `i18n.py` (Spanish pages) all call it. Never hand-edit a block between `<!-- ais-rel:start -->` and `<!-- ais-rel:end -->`.
 
-- **Three kinds.** `follow-up`: an earlier and a later piece. The earlier page asks "What happened next", the later one says "Where this started". A raised date key ("25 days later" / "Go back 25 days") is a native `<details>`: Enter, Space or a tap turns over a paper tab with Then, Later and Still open. The destination is an ordinary link beside it and never depends on the key. `film`: a scenario film and the editorial with the evidence, each offering the other. `receipt`: a case study and its dated Reader Ledger receipt ("Pull the receipt"), which shows the reader-reported time, its real period and the filing date, and links to `/ledger/#receipt-<id>`. The Ledger gives every receipt that id.
+- **Two kinds (the third, `receipt`, went with the Reader Ledger on 29 Dec 2026).** `follow-up`: an earlier and a later piece. The earlier page asks "What happened next", the later one says "Where this started". A raised date key ("25 days later" / "Go back 25 days") is a native `<details>`: Enter, Space or a tap turns over a paper tab with Then, Later and Still open. The destination is an ordinary link beside it and never depends on the key. `film`: a scenario film and the editorial with the evidence, each offering the other. `receipt`: a case study and its dated Reader Ledger receipt ("Pull the receipt"), which shows the reader-reported time, its real period and the filing date, and links to `/ledger/#receipt-<id>`. The Ledger gives every receipt that id.
 - **The off switch is `"reviewed"`.** Only a record with `"reviewed": true` reaches a public page. Every label in a record is an editorial judgement, so Kevin reads it and checks for later reporting first. To take a link down, set it back to `false` and run the build sequence. `AIS_RELATIONS_PREVIEW=1` builds the unreviewed records as well, for a local preview: never commit pages built that way.
 - **Titles and dates are never typed in the list.** They come from `search-index.json`, so a draft, future-dated or withdrawn page cannot be linked. The gap is counted between the two published calendar dates.
 - **What stops the build:** a reviewed record that names a missing or future page, links a page to itself, runs the wrong way round in time, gives one page a second link of the same kind, uses an id twice, lacks a label, or has an `"es"` block with a label missing. Unreviewed records are only listed as notes.
@@ -390,12 +390,12 @@ The home page still shows every issue and its own filter until the homepage patc
 
 ## One navigation (added 19 Dec 2026)
 
-`scripts/nav.py` is the only place the site's destinations are written: **Breaking · Editorial · Case studies · Watch · Play · Ledger · About**, then the language toggle. It holds their order, addresses, English and Spanish words and section colours, plus the four kept reachable in the menu (Learn, the quiz as "AI Survival Score · 3 min", Subscribe, Search).
+`scripts/nav.py` is the only place the site's destinations are written: **News · Editorial · Case studies · Watch · Play · About**, then the language toggle. It holds their order, addresses, English and Spanish words and section colours, plus the four kept reachable in the menu (Learn, the quiz as "AI Survival Score · 3 min", Subscribe, Search).
 
 - **Never hand-edit between `<!-- ais-nav:…:start -->` and `<!-- ais-nav:…:end -->`**, and never add a link to one header only. Change `ITEMS` or `MORE` in `nav.py` and run the usual build (news, discovery, i18n).
 - `build-discovery.py` writes the block into every hand-written page (`nav.apply()`), `build-news.py` takes its header links from the same list (`site_nav()`), and `i18n.py` lifts the block out before translating and writes it again in the page's language, so the labels are not translation units.
-- Five header types: `links-topbar` (home, /articles/, /case-studies/), `links-brand` (Watch, privacy, AI disclosure, older pieces with a brand bar), the Breaking template, `strip` (issues, case studies and the Ledger, which had no site links: a slim bar above the masthead) and `menu-games` (beside the home link on the five games, never a second row above the board). `/learn/` and `/advertise/` keep their own headers and are skipped (`NAV_SKIP`).
-- Wide screens show the seven as a row where the header has one. Narrower (860px for the top bar, 1179px for the brand and Breaking headers) the same list is one **Menu** key: a native `<details>`, so it opens with scripts off, takes Enter and Space, and Escape closes it and returns focus. On Breaking and the games the key is drawn 28px tall so those headers keep their height, with a 44px touch area.
+- Five header types: `links-topbar` (home, /articles/, /case-studies/), `links-brand` (Watch, privacy, AI disclosure, older pieces with a brand bar), the Breaking template, `strip` (issues and case studies, which had no site links: a slim bar above the masthead) and `menu-games` (beside the home link on the five games, never a second row above the board). `/learn/` and `/advertise/` keep their own headers and are skipped (`NAV_SKIP`).
+- Wide screens show the six as a row where the header has one. Narrower (860px for the top bar, 1179px for the brand and Breaking headers) the same list is one **Menu** key: a native `<details>`, so it opens with scripts off, takes Enter and Space, and Escape closes it and returns focus. On Breaking and the games the key is drawn 28px tall so those headers keep their height, with a 44px touch area.
 - The current section carries `aria-current` (`page` on the section's own page, `true` beneath it) and a paper-coloured bar, deliberately not the acid of the Breaking key, which is a promotion and not a "you are here".
 - Play is `/#daily` and About is `/#about` (in-page on home). A section with no Spanish page keeps its real English address; `i18n.py` marks it `hreflang="en"` and the menu adds "en inglés".
 - The floating Search key is hidden up to 640px because it sat on the content; Search is in the menu, and `/articles/#search` opens the search box on arrival.
@@ -489,3 +489,14 @@ Built from Kevin's spec v1.1. A 3 x 3 brick wall sits at the foot of the Daily b
 - **Audio in place (21 Dec 2026):** six of Kevin's ElevenLabs files, trimmed and re-encoded (see `gr/audio/CREDITS.md` for what was kept of each): `tunnel_journey`, `hatch` (played once per robot as it drops in), `walk_loop`, `shipped`, and two level tracks, `music_level` and `music_level_b`. `TRACKS` in `manifest.js` lists the level tracks; the game plays one per visit and swaps on the next (`gr:track`), so a visitor downloads only one. `lost` plays when a robot is lost (the same cue cannot start twice within 0.12 s, so a crowd lost together does not stack). `brick` is the one sound on the home page wall (Kevin, 21 Dec 2026; his spec had the bricks silent): `loader.js` calls `brick()` in `game.js` on every push, full pitch going in and 0.8 of it coming out; the file arrives with the first push, so that first push only sounds if it is ready within half a second. It obeys the game's mute. `unlock` is the fanfare for the right two bricks: it plays the moment the wall is solved and cuts the last brick sound short. The other cues are still silent until files arrive.
 - **Checks:** `python3 -I scripts/gr.py check` (size budgets, nothing gives the game away) and `node scripts/gr-check.mjs` (replays the recorded solution three times: identical, at least 8 shipped). Run both after any change to `/gr/`. If the map or the simulation changes, re-record `RUN` in `gr-check.mjs`.
 - **While the game is open** the page is `inert`, hidden and scroll-locked, a history entry is pushed (Back closes the game), and a capturing key listener stops every key reaching the site's own shortcuts.
+
+## Reader Ledger retired (29 Dec 2026)
+
+Kevin, 29 Dec 2026: the Ledger had no impact (three receipts in five months, all his own) and is gone. Older notes above that mention it describe the site as it was.
+
+- `ledger/` (the page and `receipts.json`) is deleted. `_redirects` sends `/ledger` and `/ledger/*` to `/case-studies/` (301), so old links and the search engines land somewhere useful.
+- It left `scripts/nav.py` (six destinations now), `search-index.json`, `sitemap.xml`, `llms.txt` and the page list in `build-discovery.py`.
+- The `receipt` kind left `scripts/relations.py` and `content/relations.json` (it was on Case Study 004 only).
+- The "File a receipt" cards left Issues 002 (`ai-curious`) and 013 (`ai-made-simple`), and "Your first receipt" left the AI Survival Score results page. Nothing on the site posts to the HubSpot receipt form any more.
+- Case Study 005 (`screenshot-paste-build`) still names the receipt form in its account of what was built; that sentence is history and was left, without its link.
+- Do not bring back a public tally of reader numbers, a proof strip or stat boxes.
