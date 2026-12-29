@@ -1075,40 +1075,95 @@ html.motion-off .stage-in>*,html.motion-off .cap.swap{animation:none!important}
 .notice a,.auto-note a,.ed-more a,.breaker a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
 .auto-note{border-color:var(--butter-d);background:var(--butter)}
 .auto-note+.single{margin-top:-4px}
-.panel.edition{background:linear-gradient(180deg,#FFFDF6,#fff 340px);padding-top:18px}
-.dn-mast{container-type:inline-size;text-align:center;margin-bottom:22px}
-.dn-rail{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:9px 2px;border-top:4px double var(--forest);border-bottom:1.5px solid var(--forest);font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
-.dn-name{font-family:var(--fr);font-weight:900;font-size:clamp(34px,10.5vw,64px);line-height:.92;letter-spacing:-.035em;color:var(--forest);padding:.2em 0 .16em;text-wrap:balance}
-@supports (width:1cqi){.dn-name{font-size:clamp(20px,calc(100cqi/var(--em,7.4)),150px);white-space:nowrap}}
-.dn-strap{padding:9px 2px;border-top:1.5px solid var(--forest);border-bottom:4px double var(--forest);font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);line-height:1.5;text-wrap:balance}
-.ed-list{display:grid;gap:26px 18px;grid-template-columns:minmax(0,1fr)}
-.ed-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),var(--soft);overflow:hidden;isolation:isolate}
-.ed-art{text-decoration:none;flex:none}
-.ed-card--lead .ed-art{height:auto;min-height:190px;padding:22px 18px}
-.ed-card--lead .ed-art .num{--fs:clamp(96px,29vw,180px)}
-.ed-card--lead .ed-art .num--s{--fs:clamp(60px,17vw,116px)}
-.ed-card--lead .ed-art .num--xs{--fs:clamp(42px,11vw,80px)}
-.ed-card--lead .ed-art .burst{width:max(120%,420px)}
-.ed-body{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0;padding:16px 16px 20px}
-.ed-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.ed-rank b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:10px;border:1.5px solid rgba(10,15,12,.13);background:linear-gradient(180deg,var(--tone-hi),var(--tone) 62%);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 3px 0 var(--edge);font-family:var(--sg);font-weight:700;font-size:16px;line-height:1;color:var(--forest)}
-.ed-topic{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);overflow-wrap:anywhere}
-.ed-card :is(h2,h3){font-family:var(--sg);font-weight:700;font-size:clamp(20px,2.6vw,23px);line-height:1.13;letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
-.ed-card--lead :is(h2,h3){font-size:clamp(23px,3.4vw,32px);line-height:1.08;letter-spacing:-.028em}
-.ed-card :is(h2,h3) a{text-decoration:none}
-.ed-card :is(h2,h3) a:hover{text-decoration:underline;text-decoration-color:var(--acid-mid);text-decoration-thickness:3px;text-underline-offset:4px}
-.ed-sum{font-size:15.5px;line-height:1.55}
-.ed-card--lead .ed-sum{font-size:16.5px}
-.ed-card .ed-keys{margin-top:auto;padding-top:4px}
+.bs{display:flex;flex-direction:column;gap:18px}
+.bs-mast{container-type:inline-size;border-top:4px double var(--forest);border-bottom:4px double var(--forest);padding:8px 2px 9px}
+.bs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 18px;flex-wrap:wrap}
+.home .bs-name{margin:0;font-family:var(--fr);font-weight:900;font-size:clamp(34px,11.6cqi,84px);line-height:.9;letter-spacing:-.04em;color:var(--forest);padding-bottom:.08em;overflow-wrap:anywhere}
+.bs-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);padding-bottom:8px}
+.bs-meta b{background:linear-gradient(180deg,var(--acid-hi),var(--acid));padding:3px 8px;border-radius:7px;color:var(--ink)}
+.bs-how{display:flex;align-items:center;gap:8px 14px;margin-top:8px;padding-top:8px;border-top:1.5px solid var(--forest);min-height:42px}
+.bs-win{flex:1;min-width:0;overflow:hidden}
+.bs-run{display:flex;width:max-content}
+.bs-run ol{display:flex;align-items:center;gap:8px;list-style:none;padding-right:8px}
+.bs-run li{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--forest);white-space:nowrap}
+.bs-run li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--mint);font-family:var(--sg);font-size:12px;letter-spacing:0}
+.bs-run li::after{content:"\2192";color:var(--muted)}
+.bs-run ol:not(.bs-dup) li:last-child::after{content:none}
+.bs-dup{display:none!important}
+.bs-end{flex:none;display:inline-flex;align-items:center;gap:10px;font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.bs-end a,.bs-note a{color:var(--forest);font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--acid-mid)}
+.home .bs-end .motion{position:relative;top:auto;right:auto;flex:none}
+.bs-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.fc{display:flex;flex-direction:column;min-width:0;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 7px 0 var(--edge),var(--soft);overflow:hidden;isolation:isolate}
+.hb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px 16px 15px;background:linear-gradient(165deg,var(--tone-hi),var(--tone));text-decoration:none;overflow:hidden;isolation:isolate}
+.hb .burst{width:420px;top:30%;left:78%}
+.hb-meta{display:flex;align-items:center;gap:10px}
+.ed-rank b{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;border-radius:10px;border:1.5px solid rgba(10,15,12,.13);background:#FFFDF6;box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 3px 0 var(--edge);font-family:var(--sg);font-weight:700;font-size:15px;line-height:1;color:var(--forest)}
+.ed-topic{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);overflow-wrap:anywhere}
+.hb-h{font-family:var(--sg);font-weight:700;font-size:clamp(19px,5vw,21px);line-height:1.08;letter-spacing:-.025em;color:var(--forest);text-wrap:balance;overflow-wrap:break-word}
+.hb:hover .hb-h{text-decoration:underline;text-decoration-color:var(--acid-mid);text-decoration-thickness:3px;text-underline-offset:4px}
+.fc .hb{min-height:128px;border-bottom:1.5px solid var(--line);padding:16px 16px 18px}
+.fc .hb-h{font-size:clamp(26px,7vw,40px);line-height:1.02;letter-spacing:-.03em}
+.fb{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0;padding:14px 16px 18px}
+.st{display:flex;align-items:center;gap:12px;min-width:0}
+.st b{flex:none;font-family:var(--fr);font-weight:900;font-size:22px;line-height:1;letter-spacing:-.04em;color:var(--forest)}
+.st span{font-family:var(--jb);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.fc .st b{font-size:34px}
+.ed-sum{font-size:15.5px;line-height:1.5}
+.fb .ed-keys{margin-top:auto}
+.bs-list{display:grid;gap:12px;list-style:none;align-content:start}
+.bs-row{min-width:0;border-radius:18px;background:#fff;border:1.5px solid var(--line);box-shadow:0 5px 0 var(--edge);overflow:hidden}
+.bs-row details{padding:0 14px}
+.bs-row summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 0}
+.bs-row summary::-webkit-details-marker{display:none}
+.bs-row summary::after{content:"+";flex:none;margin-left:auto;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;border:1.5px solid var(--line);background:#FFFDF6;box-shadow:0 3px 0 var(--edge);font-family:var(--jb);font-size:16px;color:var(--forest)}
+.bs-row details[open] summary::after{content:"\2212"}
+.bs-row summary:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:8px}
+.bs-row details .ed-sum{font-size:15px;padding:2px 0 2px}
+.bs-row details .ed-keys{padding-bottom:14px}
+.bs-foot{border-radius:20px;background:#fff;border:1.5px solid var(--line);padding:6px 16px 14px}
+.bs-foot .ed-more{border-top:0;margin-top:0;padding-top:6px}
+.bs-note{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8px}
+@media(max-width:699px){
+  .bs-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:0}
+  .bs-meta span{display:none}
+  .bs-end a{display:none}
+}
 @media(min-width:700px){
-  .ed-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ed-card--lead{grid-column:1/-1;flex-direction:row}
-  .ed-card--lead .ed-art{flex:0 0 40%;min-height:0;border-bottom:0;border-right:1.5px solid var(--line)}
-  .ed-card--lead .ed-body{justify-content:center;padding:28px 30px}
+  .home .bs-name{font-size:clamp(34px,10.2cqi,84px)}
+}
+/* The steps line never takes more than it needs. Where the four steps cannot sit on one line they slide past as a
+   short ticker; with motion paused or not wanted they wrap instead, so nothing is ever cut off. */
+@media(max-width:999px){
+  .bs-dup{display:flex!important}
+  .bs-run{animation:slide 22s linear infinite}
+  .bs-run ol li:last-child::after{content:"\2192"!important}
+  html.motion-off .bs-run{animation:none!important;width:auto}
+  html.motion-off .bs-run ol{flex-wrap:wrap;gap:5px 10px}
+  html.motion-off .bs-run li{font-size:10px;letter-spacing:.02em;gap:5px}
+  html.motion-off .bs-run li::after{content:none!important}
+  html.motion-off .bs-dup{display:none!important}
+}
+@media(max-width:999px) and (prefers-reduced-motion:reduce){
+  html:not(.motion-on) .bs-run{animation:none!important;width:auto}
+  html:not(.motion-on) .bs-run ol{flex-wrap:wrap;gap:5px 10px}
+  html:not(.motion-on) .bs-run li{font-size:10px;letter-spacing:.02em;gap:5px}
+  html:not(.motion-on) .bs-run li::after{content:none!important}
+  html:not(.motion-on) .bs-dup{display:none!important}
+}
+@media(min-width:1000px){
+  .bs-run{width:auto}
+  .bs-run ol{flex-wrap:wrap;row-gap:6px}
+}
+@media(min-width:900px){
+  .bs-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px}
+  .fc .hb{min-height:190px;padding:22px 24px}
+  .fc .fb{padding:18px 24px 22px}
+  .fc .ed-sum{font-size:17px;line-height:1.55}
+  .fc .st b{font-size:40px}
 }
 .ed-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
 .ed-by{font-family:var(--jb);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
-.ed-open{text-align:center;margin-top:10px}
 .ed-more{margin-top:14px;border-top:1.5px solid var(--line);padding-top:14px}
 .ed-more summary{cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-family:var(--jb);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);list-style:none}
 .ed-more summary::-webkit-details-marker{display:none}
@@ -1156,73 +1211,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="/news/" aria-label="News: every story"><span class="tiles" aria-hidden="true"><span class="tile t-butter" style="--i:0">N</span><span class="tile t-mint" style="--i:1">E</span><span class="tile t-lilac" style="--i:2">W</span><span class="tile t-peach" style="--i:3">S</span></span></a>
     <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">News</a> / <span aria-current="page">The Daily News</span></nav><span>Tuesday 29 December 2026</span></div>
   </div>
-  <header class="stage t-mint" data-fx="marble" data-fx-seed="1">
-    <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
-    <div class="stage-in">
-      <div class="tags"><span class="tag live" style="--i:0"><i></i>The Daily News</span><span class="tag auto" style="--i:1"><i></i>Automated write-up</span><span class="pass-hop"><span class="pass-splash" aria-hidden="true"><b></b><b></b></span><a class="tag pass-tag" href="#pass" data-pass-go style="--i:2"><svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5V4a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 9.5V8a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 2.2v7.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 1.6"/></svg>Free pass</a></span></div>
-      <div class="times"><time datetime="2026-12-29T18:41:00Z">Published 29 Dec 2026, 18:41 GMT</time></div>
-      <h1>AI news for Tuesday 29 December 2026</h1>
-      <p class="standfirst">The five highest scoring AI stories from the 24 hours to 6 pm UK time, written up from the original reports.</p>
-      <button type="button" class="motion" data-motion hidden aria-label="Pause motion" title="Pause motion"><i aria-hidden="true"></i></button>
-    </div>
-  </header>
-  <section class="panel tone t-butter notice" aria-labelledby="made-h">
-    <div class="sec-h"><h2 class="kick" id="made-h"><i></i>How this page is made</h2></div>
-    <p>This page is an automated daily round-up of the AI stories that broke through the day, not a live breaking news desk. A news watcher scans around 50 AI news sources every five minutes and scores each headline. At 6 pm UK time the five highest scoring stories are written up by AI from the original reports, and the next five are listed as links. Nobody edits it before it publishes. Every story links to its source. Spot an error? <a href="mailto:kevin@ai-sustained.com?subject=Daily%20edition%20correction">Tell me</a>. <a href="/ai-disclosure/">How we use AI</a>.</p>
-  </section>
-  <section class="panel edition" aria-labelledby="ed-h">
-    <header class="dn-mast">
-      <p class="dn-rail"><span>No. 1</span><time datetime="2026-12-29">Tuesday 29 December 2026</time><span>6 pm UK edition</span></p>
-      <h2 class="dn-name" id="ed-h" style="--em:7.42">The Daily News</h2>
-      <p class="dn-strap">5 stories written up from the source reports · 5 more linked · automated, nobody edits it</p>
+  <section class="edition bs" aria-labelledby="ed-h">
+    <header class="bs-mast">
+      <div class="bs-top">
+        <h1 class="bs-name" id="ed-h">The Daily News<span class="vh">: AI news for Tuesday 29 December 2026</span></h1>
+        <p class="bs-meta"><b>6 pm UK edition</b><time datetime="2026-12-29">Tuesday 29 December 2026</time><span>No. 1</span></p>
+      </div>
+      <div class="bs-how">
+        <div class="bs-win"><div class="bs-run"><ol aria-label="How this edition is made"><li><b>1</b>50 sources watched</li><li><b>2</b>Every headline scored</li><li><b>3</b>Top five written by AI</li><li><b>4</b>Nobody edits it</li></ol><ol class="bs-dup" aria-hidden="true"><li><b>1</b>50 sources watched</li><li><b>2</b>Every headline scored</li><li><b>3</b>Top five written by AI</li><li><b>4</b>Nobody edits it</li></ol></div></div>
+        <span class="bs-end"><a href="/ai-disclosure/">How we use AI</a><button type="button" class="motion" data-motion hidden aria-label="Pause motion" title="Pause motion"><i aria-hidden="true"></i></button></span>
+      </div>
     </header>
-    <ol class="ed-list">
-      <li class="ed-item ed-card ed-card--lead t-mint">
-        <a class="card-top ed-art" href="/news/investors-doubt-openai-s-1-trillion-listing-ft-reports/" tabindex="-1" aria-hidden="true" data-fx="caustics" data-fx-seed="37" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:1;--em:2.52">2027</span></a>
-        <div class="ed-body">
-          <p class="ed-meta"><span class="ed-rank" title="Story 1 of 5"><span class="vh">Story 1 of 5</span><b aria-hidden="true">1</b></span><span class="ed-topic">OpenAI</span></p>
-          <h3><a href="/news/investors-doubt-openai-s-1-trillion-listing-ft-reports/">OpenAI’s $1 trillion float reportedly in doubt</a></h3>
+    <div class="bs-grid">
+      <article class="fc t-mint">
+        <a class="hb" href="/news/investors-doubt-openai-s-1-trillion-listing-ft-reports/" data-cta="edition_story" data-fx="caustics" data-fx-seed="37" data-fx-still><i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">Story 1 of 5: </span><b aria-hidden="true">1</b></span><span class="ed-topic">OpenAI</span></span><h2 class="hb-h">OpenAI’s $1 trillion float reportedly in doubt</h2></a>
+        <div class="fb">
+          <p class="st"><b>2027</b><span>the year OpenAI now aims to join the stock market, according to the Financial Times’ sources</span></p>
           <p class="ed-sum">Prospective investors in OpenAI, the company behind ChatGPT, reportedly doubt that its revenue justifies a stock market valuation of more than $1 trillion, according to the Financial Times. OpenAI is now aiming to list in the first half of 2027, the paper’s sources say, though some investors reportedly call that unrealistic. The Wall Street Journal reported earlier in December that its annualised revenue was stuck at about $50 billion. The doubts add pressure on OpenAI to cut costs and earn more from its users.</p>
           <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/investors-doubt-openai-s-1-trillion-listing-ft-reports/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/" target="_blank" rel="noopener">Source</a><span class="ed-by">SiliconANGLE</span></div>
         </div>
-      </li>
-      <li class="ed-item ed-card t-butter">
-        <a class="card-top ed-art" href="/news/claude-ai-makes-18-predictions-for-2027-in-viral/" tabindex="-1" aria-hidden="true" data-fx="threads" data-fx-seed="36" data-fx-still><i class="pat pat-dots" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--l" style="--i:2;--em:1.15">18</span></a>
-        <div class="ed-body">
-          <p class="ed-meta"><span class="ed-rank" title="Story 2 of 5"><span class="vh">Story 2 of 5</span><b aria-hidden="true">2</b></span><span class="ed-topic">Anthropic</span></p>
-          <h3><a href="/news/claude-ai-makes-18-predictions-for-2027-in-viral/">Claude’s 18 predictions for 2027 go viral</a></h3>
+      </article>
+      <ol class="bs-list" start="2">
+        <li class="bs-row t-butter"><a class="hb" href="/news/claude-ai-makes-18-predictions-for-2027-in-viral/" data-cta="edition_story" data-fx="threads" data-fx-seed="36" data-fx-still><i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">Story 2 of 5: </span><b aria-hidden="true">2</b></span><span class="ed-topic">Anthropic</span></span><h2 class="hb-h">Claude’s 18 predictions for 2027 go viral</h2></a>
+          <details><summary><p class="st"><b>18</b><span>predictions for 2027 made by Anthropic’s Claude Opus 5.6, The Economic Times reports</span></p><span class="vh">Summary and links</span></summary>
           <p class="ed-sum">Claude Opus 5.6, an AI model made by Anthropic, has produced 18 predictions for 2027 that spread widely on X, The Economic Times reports. Kevin Xu, chief executive of Alpha AI, asked for the list, which includes a 54% probability of OpenAI joining the stock market on 10 June. The outlet says the predictions are not backed by independently verified research, and that Anthropic has not endorsed them. That matters because exact percentages can make guesses look like evidence.</p>
-          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/claude-ai-makes-18-predictions-for-2027-in-viral/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/claudes-newest-ai-model-predicts-trump-impeachment-openai-ipo-in-2027-what-does-it-see-for-bitcoin-and-the-stock-market/articleshow/137132569.cms?from=mdr" target="_blank" rel="noopener">Source</a><span class="ed-by">The Economic Times</span></div>
-        </div>
-      </li>
-      <li class="ed-item ed-card t-sky">
-        <a class="card-top ed-art" href="/news/deepseek-finds-more-flaws-in-1-000-test-ramp/" tabindex="-1" aria-hidden="true" data-fx="silk" data-fx-seed="35" data-fx-still><i class="pat pat-grid" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s num--tail" style="--i:3;--em:3.46">$1,000</span></a>
-        <div class="ed-body">
-          <p class="ed-meta"><span class="ed-rank" title="Story 3 of 5"><span class="vh">Story 3 of 5</span><b aria-hidden="true">3</b></span><span class="ed-topic">Cyber security</span></p>
-          <h3><a href="/news/deepseek-finds-more-flaws-in-1-000-test-ramp/">Ramp: DeepSeek beat top AI in $1,000 bug hunt</a></h3>
+          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/claude-ai-makes-18-predictions-for-2027-in-viral/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/claudes-newest-ai-model-predicts-trump-impeachment-openai-ipo-in-2027-what-does-it-see-for-bitcoin-and-the-stock-market/articleshow/137132569.cms?from=mdr" target="_blank" rel="noopener">Source</a><span class="ed-by">The Economic Times</span></div></details>
+        </li>
+        <li class="bs-row t-sky"><a class="hb" href="/news/deepseek-finds-more-flaws-in-1-000-test-ramp/" data-cta="edition_story" data-fx="silk" data-fx-seed="35" data-fx-still><i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">Story 3 of 5: </span><b aria-hidden="true">3</b></span><span class="ed-topic">Cyber security</span></span><h2 class="hb-h">Ramp: DeepSeek beat top AI in $1,000 bug hunt</h2></a>
+          <details><summary><p class="st"><b>$1,000</b><span>test budget in which DeepSeek found more security flaws than two top rivals, Ramp’s economist says</span></p><span class="vh">Summary and links</span></summary>
           <p class="ed-sum">DeepSeek, a Chinese AI model, found three times as many security flaws as the top models from OpenAI and Anthropic in a $1,000 test on Ramp’s own code, Ramp economist Ara Kharazian told Yahoo Finance. He said the two rivals ran out of budget before finishing. The result comes from one company’s internal test. Kharazian argues that cheap models could limit what OpenAI and Anthropic can charge for security work, which some investors expect to drive their growth.</p>
-          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/deepseek-finds-more-flaws-in-1-000-test-ramp/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://finance.yahoo.com/video/deepseek-outperforms-mythos-and-astra-in-1000-cybersecurity-test-215139413.html" target="_blank" rel="noopener">Source</a><span class="ed-by">Yahoo Finance</span></div>
-        </div>
-      </li>
-      <li class="ed-item ed-card t-peach">
-        <a class="card-top ed-art" href="/news/musk-altman-and-zuckerberg-to-testify-to-us-congress/" tabindex="-1" aria-hidden="true" data-fx="contours" data-fx-seed="34" data-fx-still><i class="pat pat-stripes" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:4;--em:2.84">Feb. 9</span></a>
-        <div class="ed-body">
-          <p class="ed-meta"><span class="ed-rank" title="Story 4 of 5"><span class="vh">Story 4 of 5</span><b aria-hidden="true">4</b></span><span class="ed-topic">AI regulation</span></p>
-          <h3><a href="/news/musk-altman-and-zuckerberg-to-testify-to-us-congress/">Musk, Altman, Zuckerberg to face Congress on AI</a></h3>
+          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/deepseek-finds-more-flaws-in-1-000-test-ramp/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://finance.yahoo.com/video/deepseek-outperforms-mythos-and-astra-in-1000-cybersecurity-test-215139413.html" target="_blank" rel="noopener">Source</a><span class="ed-by">Yahoo Finance</span></div></details>
+        </li>
+        <li class="bs-row t-peach"><a class="hb" href="/news/musk-altman-and-zuckerberg-to-testify-to-us-congress/" data-cta="edition_story" data-fx="contours" data-fx-seed="34" data-fx-still><i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">Story 4 of 5: </span><b aria-hidden="true">4</b></span><span class="ed-topic">AI regulation</span></span><h2 class="hb-h">Musk, Altman, Zuckerberg to face Congress on AI</h2></a>
+          <details><summary><p class="st"><b>Feb. 9</b><span>the date tech chiefs are due to testify on AI before a US House committee</span></p><span class="vh">Summary and links</span></summary>
           <p class="ed-sum">The heads of SpaceX, Anthropic, Alphabet, OpenAI and Meta have agreed to testify about AI before a US House committee on 9 February, according to an announcement on Tuesday. Frank Pallone, the committee’s incoming Democratic chairman, says lawmakers are ready to deliver “strong, enforceable guardrails”. NBC News says it is set to be the first major AI hearing of the new Congress, after midterm elections in which data centres and AI safety were major issues.</p>
-          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/musk-altman-and-zuckerberg-to-testify-to-us-congress/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://www.nbcnews.com/business/corporations/musk-altman-zuckerberg-amodei-testify-house-ai-hearing-rcna616915" target="_blank" rel="noopener">Source</a><span class="ed-by">NBC News</span></div>
-        </div>
-      </li>
-      <li class="ed-item ed-card t-lilac">
-        <a class="card-top ed-art" href="/news/openai-staff-invited-to-screening-of-sam-altman-film/" tabindex="-1" aria-hidden="true" data-fx="caustics" data-fx-seed="33" data-fx-still><i class="pat pat-rings" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i><span class="num num--s" style="--i:5;--em:3.46">Invited</span></a>
-        <div class="ed-body">
-          <p class="ed-meta"><span class="ed-rank" title="Story 5 of 5"><span class="vh">Story 5 of 5</span><b aria-hidden="true">5</b></span><span class="ed-topic">OpenAI</span></p>
-          <h3><a href="/news/openai-staff-invited-to-screening-of-sam-altman-film/">OpenAI staff invited to watch Altman film</a></h3>
+          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/musk-altman-and-zuckerberg-to-testify-to-us-congress/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://www.nbcnews.com/business/corporations/musk-altman-zuckerberg-amodei-testify-house-ai-hearing-rcna616915" target="_blank" rel="noopener">Source</a><span class="ed-by">NBC News</span></div></details>
+        </li>
+        <li class="bs-row t-lilac"><a class="hb" href="/news/openai-staff-invited-to-screening-of-sam-altman-film/" data-cta="edition_story" data-fx="caustics" data-fx-seed="33" data-fx-still><i class="burst" aria-hidden="true"></i><span class="hb-meta"><span class="ed-rank"><span class="vh">Story 5 of 5: </span><b aria-hidden="true">5</b></span><span class="ed-topic">OpenAI</span></span><h2 class="hb-h">OpenAI staff invited to watch Altman film</h2></a>
+          <details><summary><p class="st"><b>Invited</b><span>AI workers, and OpenAI staff in particular, to a San Francisco screening of a film about Sam Altman</span></p><span class="vh">Summary and links</span></summary>
           <p class="ed-sum">The makers of Artificial, a film about OpenAI and its chief executive Sam Altman, have invited AI workers to a San Francisco screening on 4 January. Distributor Neon posted the invitation on X in a video featuring Andrew Garfield, who plays Altman, Business Insider reports. The outlet says the portrayal is not necessarily flattering, and Altman told CNBC in September that the film looked “awful”. The event asks people who build AI to discuss a critical view of their own industry.</p>
-          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/openai-staff-invited-to-screening-of-sam-altman-film/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://www.businessinsider.com/openai-artificial-movie-sam-altman-andrew-garfield-invites-employees-screening-2026-12" target="_blank" rel="noopener">Source</a><span class="ed-by">Business Insider</span></div>
-        </div>
-      </li>
-    </ol>
+          <div class="ed-keys"><a class="b3d sm" style="--w:138px" href="/news/openai-staff-invited-to-screening-of-sam-altman-film/" data-cta="edition_story">Our write-up</a><a class="b3d sm alt" style="--w:138px" href="https://www.businessinsider.com/openai-artificial-movie-sam-altman-andrew-garfield-invites-employees-screening-2026-12" target="_blank" rel="noopener">Source</a><span class="ed-by">Business Insider</span></div></details>
+        </li>
+      </ol>
+    </div>
+    <div class="bs-foot">
     <details class="ed-more">
       <summary>More from today<span class="ed-n">5</span></summary>
       <p class="note">The next highest scoring stories. These are links to the original reports only: there is no write-up.</p>
@@ -1234,6 +1266,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/" target="_blank" rel="noopener nofollow">Google says attacker stole code of two Gemini AI models in testing environment breach</a> <span class="ed-by">Reuters</span></li>
       </ul>
     </details>
+      <p class="bs-note">Automated and unedited. Spot an error? <a href="mailto:kevin@ai-sustained.com?subject=Daily%20edition%20correction">Tell me</a>. <a href="/ai-disclosure/">How we use AI</a>.</p>
+    </div>
   </section>
   <p class="more-all"><a class="b3d alt" href="/news/">Every story</a></p>
   <aside class="pass t-butter" id="pass" aria-labelledby="pass-h" data-rv data-pass data-pass-source="news" data-pass-bad="That does not look like an email address." data-pass-sending="Sending…" data-pass-done="Pass issued. Check your inbox to confirm." data-pass-fail="That did not go through. Please try again.">
