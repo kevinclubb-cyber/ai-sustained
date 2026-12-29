@@ -162,14 +162,14 @@ An article or case study opens with its own headline. `build-discovery.py` enfor
 
 Not regressions; don't "fix" them by accident, and don't count them as new:
 
-- **`case-studies/ifg-data-platform/`** is a **draft scaffold**, not a finished page — `[bracketed]` placeholder copy and a visible coral DRAFT banner — and it references a `cover.png` that has never existed, with no source art anywhere in the repo. It carries `noindex, nofollow` so search engines leave it alone, but it is **still publicly reachable at its URL**. Finishing it needs new artwork and real copy; unpublishing it is Kevin's editorial call, not a fix to make unprompted. Its `<head>` also has a duplicated `<meta charset>`.
+- **`case-studies/ifg-data-platform/`** was a draft scaffold (noindex, never linked). Kevin had it removed on 29 Dec 2026. Do not recreate it; the address now returns the 404 page.
 - **`README.md`** contains `/articles/<slug>/cover.webp` as a template placeholder. A link checker will flag it; it isn't a real reference.
 
 ## Case study numbering — two systems, don't "fix" them
 
 The homepage carousel numbers cards **by display order** (001–005). Each case study's own page carries a different internal number, and they don't line up — `shadow-ai-ask-the-workforce` is carousel 001 but its own page says 004, and both `shadow-ai-ask-the-workforce` and `teach-it-once` claim 004 internally. Leave the carousel numbering alone; it is the sequence a reader sees.
 
-Current carousel order: `shadow-ai-ask-the-workforce` · `single-source-of-truth` · `charles-virtual-agent` · `teach-it-once` · `screenshot-paste-build`. `ifg-data-platform` is deliberately absent (draft). When you add a case study, it needs a card in `index.html`, a card in `case-studies/index.html`, **and** a `sitemap.xml` entry — `screenshot-paste-build` was live and listed on `/case-studies/` but missing from both the homepage and the sitemap for some time.
+Current carousel order: `shadow-ai-ask-the-workforce` · `single-source-of-truth` · `charles-virtual-agent` · `teach-it-once` · `screenshot-paste-build`. When you add a case study, it needs a card in `index.html`, a card in `case-studies/index.html`, **and** a `sitemap.xml` entry — `screenshot-paste-build` was live and listed on `/case-studies/` but missing from both the homepage and the sitemap for some time.
 
 ### Fixed 21 Aug 2026 — don't re-report these
 
@@ -180,7 +180,7 @@ Current carousel order: `shadow-ai-ask-the-workforce` · `single-source-of-truth
 - **`404.html`** at the repo root. Cloudflare Pages serves it with a genuine 404 status; before it existed, unknown paths returned the homepage with a 200. Don't delete it.
 - **`og-card.png`** (1200x630) is the social card for the homepage, `/ledger/` and `/advertise/`. Built from `learn/wordmark_white.png` + `learn/logo_mark_white.png`. Note both of those assets carry a semi-opaque backing plate at alpha 1-31 across the whole canvas — strip anything under alpha 40 or you get a faint box. `ai_sustained_wordmark.png` is the **dark** version and disappears on forest.
 - **Discovery plumbing is generated (added 20 Nov 2026).** `python3 -I scripts/build-discovery.py` reads `search-index.json` and rewrites `articles/index.html` (the index of every issue), `feed.xml`, `sitemap.xml` (now with `lastmod`), `llms.txt` (appends missing pages) and, inside every article and case study, three marker blocks: `<!-- ais-head -->` (feed link, breadcrumb data, any missing social tags), `<!-- ais-next -->` (Read next, after the takeaway) and `<!-- ais-more -->` (the "Keep reading" block of three related pieces before the footer, plus the onward click tracking; see "Article onward links"). **After adding an article: add its `search-index.json` entry and homepage card, then run the script.** Never edit inside the markers or `articles/index.html` by hand. The root `<32 hex>.txt` file is the IndexNow key for Bing; don't delete it.
-- **`sitemap.xml` was hand-maintained until then** — 42 entries as of 17 Oct 2026, `changefreq`/`priority`, no `lastmod`. Add new articles and case studies when you publish them. `case-studies/ifg-data-platform/` is deliberately excluded: it is a DRAFT scaffold carrying `noindex, nofollow`.
+- **`sitemap.xml` was hand-maintained until then** — 42 entries as of 17 Oct 2026, `changefreq`/`priority`, no `lastmod`. Add new articles and case studies when you publish them.
 - **Never inline images as base64.** Two pages did and were 563KB and 372KB, ~90% of which was one data URI. They are now 55KB and 53KB with WebP files alongside.
 
 ### Structured data
