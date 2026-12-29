@@ -532,13 +532,19 @@
     btn.className = first.className;
     btn.style.setProperty('--i', '0');
     btn.setAttribute('data-chime-b', '');
-    btn.setAttribute('aria-label', 'B: play the news chime');
+    btn.setAttribute('aria-label', (first.textContent || '').trim() + ': play the news chime');
     btn.title = 'Play the news chime';
     while (first.firstChild) btn.appendChild(first.firstChild);
     group.replaceChild(btn, first);
     group.removeAttribute('aria-hidden');
     var keys = $$('.tkey', group), faces = keys.map(function (k) { return k.firstElementChild; });
     keys.forEach(function (k, i) { (i ? k : faces[0]).setAttribute('aria-hidden', 'true'); });
+    /* one note for each letter: a shorter name plays the first notes of the phrase (four letters: E C D G) */
+    if (keys.length < CHIME.notes.length) {
+      CHIME.notes = CHIME.notes.slice(0, keys.length);
+      CHIME.onsets = CHIME.onsets.slice(0, keys.length);
+      CHIME.length = CHIME.onsets[keys.length - 1] + 2200;
+    }
     note.className = 'vh';
     note.setAttribute('role', 'status');
     group.appendChild(note);
@@ -673,11 +679,11 @@
       schedule();
     }
     function frame() {
-      var now = performance.now(), ms, i, at, len, last = CHIME.onsets[7] + CHIME.hop;   /* the time now, not the frame's start: a busy page can run this late */
+      var now = performance.now(), ms, i, at, len, last = CHIME.onsets[CHIME.onsets.length - 1] + CHIME.hop;   /* the time now, not the frame's start: a busy page can run this late */
       raf = 0;
       if (!chimeBusy) return;
       ms = t0 === null ? -1 : heard(now);
-      for (i = 0; i < 8; i++) {
+      for (i = 0; i < faces.length; i++) {
         len = i ? CHIME.hop : CHIME.press;
         /* a B that went down before the sound was ready waits at the bottom, then only springs back with its note */
         at = i || !held ? ms - CHIME.onsets[i] : ms < 0 ? Math.min(now - pressedAt, 100) : 125 + ms;
@@ -706,7 +712,7 @@
       rest = m ? -parseFloat(m[1].split(',')[5]) || 0 : 0;   /* how far a key face stands above its foot */
       H = faces[1].offsetHeight;
       tracks = faces.map(function (f, i) { return i ? hopKey(H) : pressB(H); });
-      phase = [0, 0, 0, 0, 0, 0, 0, 0];
+      phase = faces.map(function () { return 0; });
       t0 = null;
       held = false;
       bottomed = false;

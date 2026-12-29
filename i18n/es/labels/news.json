@@ -50,8 +50,8 @@
    "tr": "Pausar el movimiento"
   },
   {
-   "src": "Breaking: every story",
-   "tr": "Última hora: todas las noticias"
+   "src": "News: every story",
+   "tr": "Noticias: todas las noticias"
   },
   {
    "src": "Breadcrumb",
@@ -142,8 +142,8 @@
    "tr": "<i></i>Compartir"
   },
   {
-   "src": "<i></i>More breaking",
-   "tr": "<i></i>Más de última hora"
+   "src": "<i></i>More news",
+   "tr": "<i></i>Más noticias"
   },
   {
    "src": "<i></i>More stories",
@@ -290,20 +290,24 @@
    "tr": "Redactado con IA; después Kevin lo revisó y lo editó. La versión en español es una traducción hecha con IA. <a href=\"/ai-disclosure/\">Cómo usamos la IA</a>."
   },
   {
-   "src": "<span class=\"vh\">Breaking: </span>AI news, <em>the moment it lands.</em>",
-   "tr": "<span class=\"vh\">Última hora: </span>Noticias de IA, <em>en cuanto saltan.</em>"
+   "src": "<span class=\"vh\">News: </span>AI news, <em>the moment it lands.</em>",
+   "tr": "<span class=\"vh\">Noticias: </span>Noticias de IA, <em>en cuanto saltan.</em>"
   },
   {
    "src": "The headline, the one number that matters, the key facts and the sources.<span class=\"sf-more\"> Short reads, newest first. For the long reads, see <a href=\"/articles/\">the editorials</a>.</span>",
    "tr": "El titular, la cifra que importa, los datos clave y las fuentes.<span class=\"sf-more\"> Lecturas cortas, la más reciente primero. Para las lecturas largas, ve a <a href=\"/articles/\">los editoriales</a>.</span>"
   },
   {
-   "src": "Breaking AI news, the moment it lands | AI Sustained",
-   "tr": "Noticias de IA de última hora, en cuanto saltan | AI Sustained"
+   "src": "AI news, the moment it lands | AI Sustained",
+   "tr": "Noticias de IA, en cuanto saltan | AI Sustained"
   },
   {
-   "src": "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.",
-   "tr": "Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero."
+   "src": "AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.",
+   "tr": "Noticias de IA de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero."
+  },
+  {
+   "src": "News",
+   "tr": "Noticias"
   }
  ],
  "patterns": [
@@ -348,8 +352,8 @@
    "to": "<i></i>\\1 noticias"
   },
   {
-   "match": "AI Sustained · Breaking · (\\d{4})",
-   "to": "AI Sustained · Última hora · \\1"
+   "match": "AI Sustained · News · (\\d{4})",
+   "to": "AI Sustained · Noticias · \\1"
   },
   {
    "match": "(.*) <small>a second</small>",
@@ -406,8 +410,8 @@
    "replace": "rel = day === today ? 'Hoy' : day === yesterday ? 'Ayer' : ''"
   },
   {
-   "find": "btn.setAttribute('aria-label', 'B: play the news chime');",
-   "replace": "btn.setAttribute('aria-label', 'B: tocar la sintonía de las noticias');"
+   "find": "btn.setAttribute('aria-label', (first.textContent || '').trim() + ': play the news chime');",
+   "replace": "btn.setAttribute('aria-label', (first.textContent || '').trim() + ': tocar la sintonía de las noticias');"
   },
   {
    "find": "btn.title = 'Play the news chime';",
@@ -450,32 +454,32 @@
    "replace": "\"inLanguage\": \"es\""
   },
   {
-   "find": "\"articleSection\": \"Breaking\"",
-   "replace": "\"articleSection\": \"Última hora\""
+   "find": "\"articleSection\": \"News\"",
+   "replace": "\"articleSection\": \"Noticias\""
   },
   {
    "find": "\"name\": \"Home\"",
    "replace": "\"name\": \"Inicio\""
   },
   {
-   "find": "\"name\": \"Breaking\"",
-   "replace": "\"name\": \"Última hora\""
+   "find": "\"name\": \"News\"",
+   "replace": "\"name\": \"Noticias\""
   },
   {
-   "find": "\"name\": \"Breaking AI news\"",
-   "replace": "\"name\": \"Noticias de IA de última hora\""
+   "find": "\"name\": \"AI news\"",
+   "replace": "\"name\": \"Noticias de IA\""
   },
   {
-   "find": "\"description\": \"Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.\"",
-   "replace": "\"description\": \"Noticias de IA de última hora de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero.\""
+   "find": "\"description\": \"AI news from AI Sustained: the headline, the one number that matters, the key facts, why it matters and the sources. Short reads, newest first.\"",
+   "replace": "\"description\": \"Noticias de IA de AI Sustained: el titular, la cifra que importa, los datos clave, por qué importa y las fuentes. La más reciente primero.\""
   },
   {
    "find": "\"backstory\": \"Single-sourced at the time of writing.\"",
    "replace": "\"backstory\": \"Una sola fuente en el momento de escribir.\""
   },
   {
-   "find": "<meta property=\"article:section\" content=\"Breaking\">",
-   "replace": "<meta property=\"article:section\" content=\"Última hora\">"
+   "find": "<meta property=\"article:section\" content=\"News\">",
+   "replace": "<meta property=\"article:section\" content=\"Noticias\">"
   }
  ],
  "dates": {
@@ -521,7 +525,7 @@
   "with_day": "{weekday}, {date}"
  },
  "same": [
-  "AI Sustained Breaking",
+  "AI Sustained News",
   "AI Sustained",
   "AI Sustained. AI that survives Monday morning.",
   "ai-sustained.com",

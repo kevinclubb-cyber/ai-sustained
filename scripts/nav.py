@@ -35,7 +35,7 @@ import re
 
 # key, address, English, Spanish, section colour
 ITEMS = [
-    ("breaking", "/news/", "Breaking", "Última hora", "#E8FF3A"),
+    ("breaking", "/news/", "News", "Noticias", "#E8FF3A"),
     ("editorial", "/articles/", "Editorial", "Editorial", "#D8F3DC"),
     ("cases", "/case-studies/", "Case studies", "Casos prácticos", "#F2ECD9"),
     ("watch", "/watch/", "Watch", "Vídeos", "#C9B8FF"),

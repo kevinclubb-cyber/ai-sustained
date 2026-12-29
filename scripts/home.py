@@ -44,22 +44,22 @@ MONTHS = {
 }
 WORDS = {
     "en": {
-        "news": "Latest from Breaking", "updated": "Updated", "editorial": "Latest editorial", "archive": "From the archive",
+        "news": "Latest news", "updated": "Updated", "editorial": "Latest editorial", "archive": "From the archive",
         "override": "Editor's choice", "read_story": "Read the story", "read_editorial": "Read the editorial",
-        "impact": "What it means", "pair": "The editorial behind it", "more": "More Breaking", "one": "1 story", "many": "{n} stories",
-        "all": "Every Breaking story", "min": "{n} min read", "lead": "The lead story",
-        "back_one": "1 new in Breaking since your last visit", "back_many": "{n} new in Breaking since your last visit",
-        "back_none": "Nothing new in Breaking since your last visit.", "back_ed": "Latest editorial, {d}", "back_arc": "The archive",
-        "back_forget": "Forget my place", "back_why": "The time of your last Breaking visit is kept in this browser only. This deletes it.",
+        "impact": "What it means", "pair": "The editorial behind it", "more": "More news", "one": "1 story", "many": "{n} stories",
+        "all": "Every news story", "min": "{n} min read", "lead": "The lead story",
+        "back_one": "1 new in News since your last visit", "back_many": "{n} new in News since your last visit",
+        "back_none": "Nothing new in News since your last visit.", "back_ed": "Latest editorial, {d}", "back_arc": "The archive",
+        "back_forget": "Forget my place", "back_why": "The time of your last News visit is kept in this browser only. This deletes it.",
     },
     "es": {
-        "news": "Lo más reciente en Última hora", "updated": "Actualizado", "editorial": "Último editorial", "archive": "Del archivo",
+        "news": "Últimas noticias", "updated": "Actualizado", "editorial": "Último editorial", "archive": "Del archivo",
         "override": "Selección del editor", "read_story": "Leer la noticia", "read_editorial": "Leer el editorial",
-        "impact": "Qué significa", "pair": "El editorial que lo explica", "more": "Más de Última hora", "one": "1 noticia", "many": "{n} noticias",
-        "all": "Todas las noticias de Última hora", "min": "{n} min de lectura", "lead": "La noticia principal",
-        "back_one": "1 nueva en Última hora desde tu última visita", "back_many": "{n} nuevas en Última hora desde tu última visita",
-        "back_none": "Nada nuevo en Última hora desde tu última visita.", "back_ed": "Último editorial, {d}", "back_arc": "El archivo",
-        "back_forget": "Olvidar mi sitio", "back_why": "La hora de tu última visita a Última hora se guarda solo en este navegador. Esto la borra.",
+        "impact": "Qué significa", "pair": "El editorial que lo explica", "more": "Más noticias", "one": "1 noticia", "many": "{n} noticias",
+        "all": "Todas las noticias", "min": "{n} min de lectura", "lead": "La noticia principal",
+        "back_one": "1 nueva en Noticias desde tu última visita", "back_many": "{n} nuevas en Noticias desde tu última visita",
+        "back_none": "Nada nuevo en Noticias desde tu última visita.", "back_ed": "Último editorial, {d}", "back_arc": "El archivo",
+        "back_forget": "Olvidar mi sitio", "back_why": "La hora de tu última visita a Noticias se guarda solo en este navegador. Esto la borra.",
     },
 }
 

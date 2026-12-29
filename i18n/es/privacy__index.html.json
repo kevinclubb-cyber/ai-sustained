@@ -332,10 +332,10 @@
    "tr": "<strong>Formularios y chat</strong>: las instala HubSpot cuando interactúas con el formulario de suscripción, el AI Survival Score, el formulario &ldquo;Want more details?&rdquo; o las páginas de reserva, y si aceptas iniciar un chat en directo para que la conversación te siga de una página a otra. Se te pregunta antes de instalarlas."
   },
   {
-   "id": "49a6252103",
+   "id": "82521f7fed",
    "kind": "text",
-   "src": "The Breaking pages also keep two small settings in your browser&rsquo;s own storage, never sent to me or anyone else: whether you paused the moving patterns (<code>ais_motion</code>, set when you press the pause key), and, only if you press <strong>Remember my place</strong>, the time of your last visit (<code>ais_news_last_visit</code>), so stories that are new next time can be marked. <strong>Forget my place</strong> deletes it.",
-   "tr": "Las páginas de Última hora también guardan dos pequeños ajustes en el almacenamiento de tu propio navegador, que nunca se me envían ni a mí ni a nadie: si has pausado los patrones en movimiento (<code>ais_motion</code>, que se fija al pulsar la tecla de pausa) y, solo si pulsas <strong>Remember my place</strong>, la hora de tu última visita (<code>ais_news_last_visit</code>), para poder marcar las noticias que sean nuevas la próxima vez. <strong>Forget my place</strong> la borra."
+   "src": "The News pages also keep two small settings in your browser&rsquo;s own storage, never sent to me or anyone else: whether you paused the moving patterns (<code>ais_motion</code>, set when you press the pause key), and, only if you press <strong>Remember my place</strong>, the time of your last visit (<code>ais_news_last_visit</code>), so stories that are new next time can be marked. <strong>Forget my place</strong> deletes it.",
+   "tr": "Las páginas de Noticias también guardan dos pequeños ajustes en el almacenamiento de tu propio navegador, que nunca se me envían ni a mí ni a nadie: si has pausado los patrones en movimiento (<code>ais_motion</code>, que se fija al pulsar la tecla de pausa) y, solo si pulsas <strong>Remember my place</strong>, la hora de tu última visita (<code>ais_news_last_visit</code>), para poder marcar las noticias que sean nuevas la próxima vez. <strong>Forget my place</strong> la borra."
   },
   {
    "id": "106944fe1c",
@@ -350,10 +350,10 @@
    "tr": "Al terminar una partida también se ofrece una casilla para recibir por correo un recordatorio diario de ese juego y los nuevos números. Es opcional y funciona como el formulario de suscripción de más arriba: la dirección va a HubSpot y no se guarda en tu navegador. El navegador solo recuerda que te apuntaste o que dijiste que no (<code>ais:mail</code>), para no volver a mostrar la casilla."
   },
   {
-   "id": "45c06e91a5",
+   "id": "228f9b2189",
    "kind": "text",
-   "src": "The Breaking pages offer the same thing as a &ldquo;reader&rsquo;s pass&rdquo;: an optional box for an email when a new editorial or case study is published. It works the same way: the address goes to HubSpot and is not kept in your browser, which only remembers (<code>ais:mail</code>) that you signed up or said no thanks.",
-   "tr": "Las páginas de Última hora ofrecen lo mismo en forma de &ldquo;pase de lector&rdquo;: una casilla opcional para recibir un correo cuando se publique un nuevo editorial o caso práctico. Funciona igual: la dirección va a HubSpot y no se guarda en tu navegador, que solo recuerda (<code>ais:mail</code>) que te apuntaste o que dijiste que no."
+   "src": "The News pages offer the same thing as a &ldquo;reader&rsquo;s pass&rdquo;: an optional box for an email when a new editorial or case study is published. It works the same way: the address goes to HubSpot and is not kept in your browser, which only remembers (<code>ais:mail</code>) that you signed up or said no thanks.",
+   "tr": "Las páginas de Noticias ofrecen lo mismo en forma de &ldquo;pase de lector&rdquo;: una casilla opcional para recibir un correo cuando se publique un nuevo editorial o caso práctico. Funciona igual: la dirección va a HubSpot y no se guarda en tu navegador, que solo recuerda (<code>ais:mail</code>) que te apuntaste o que dijiste que no."
   },
   {
    "id": "0a8abcfb9b",

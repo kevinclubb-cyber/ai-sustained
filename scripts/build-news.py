@@ -53,6 +53,7 @@ UTC = datetime.timezone.utc
 STATUS = {"developing": "Developing", "updated": "Updated", "settled": "Settled"}
 TONES = ["sky", "butter", "mint", "lilac", "peach"]
 PATS = ["dots", "rings", "stripes", "grid"]
+TILES = "NEWS"   # the section's name in letter tiles (Kevin, 29 Dec 2026: the section is News, no longer Breaking)
 FLUIDS = ["threads", "caustics", "contours", "silk"]   # the moving patterns in scripts/news/fluid.js
 SECONDS = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 604800, "year": 31536000}
 # Other languages (scripts/i18n.py, i18n/languages.json). LANG is the one being built: None is English.
@@ -664,7 +665,7 @@ NAV = """<a class="skip" href="#main">Skip to the story</a>
 
 FOOTER = """<footer class="foot">
   <div class="foot-in">
-    <div class="ais-fl"><a href="/">ai-sustained.com</a> · <a href="/news/">Breaking</a> · <a href="/articles/">Editorial</a> · <a href="/news/feed.xml">News feed</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div><div class="ais-fc">AI Sustained · Breaking · {year}</div>
+    <div class="ais-fl"><a href="/">ai-sustained.com</a> · <a href="/news/">News</a> · <a href="/articles/">Editorial</a> · <a href="/news/feed.xml">News feed</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div><div class="ais-fc">AI Sustained · News · {year}</div>
   </div>
 </footer>"""
 
@@ -681,10 +682,10 @@ def site_nav(url):
 
 
 def tiles(cls="", chime=False):
-    """The eight BREAKING letter tiles. With chime=True (the index hero) each letter is a holder with a face inside,
-    and scripts/news/news.js turns the B into a button that plays the chime. With no script they stay decoration."""
+    """The letter tiles that spell the section's name (NEWS since 29 Dec 2026; BREAKING before). With chime=True (the index hero) each letter is a holder with a face inside,
+    and scripts/news/news.js turns the first letter into a button that plays the chime. With no script they stay decoration."""
     tones = ["butter", "mint", "lilac", "peach", "sky", "butter", "mint", "lilac"]
-    letters = list(enumerate(zip("BREAKING", tones)))
+    letters = list(enumerate(zip(TILES, tones)))
     if chime:
         spans = "".join(f'<span class="tkey t-{t}" style="--i:{i}"><span class="tile">{c}</span></span>' for i, (c, t) in letters)
         return f'<span class="tiles{" " + cls if cls else ""}" data-chime aria-hidden="true">{spans}</span>'
@@ -857,7 +858,7 @@ def head(title, desc, url, image, og_type, ld, extra="", author="Kevin Clubb"):
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-<link rel="alternate" type="application/rss+xml" title="AI Sustained Breaking" href="/news/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI Sustained News" href="/news/feed.xml">
 <meta property="og:site_name" content="AI Sustained">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="{og_type}">
@@ -1160,7 +1161,7 @@ def story_page(s, stories):
                 "url": HOST + s["url"],
                 "inLanguage": "en-GB",
                 "isAccessibleForFree": True,
-                "articleSection": "Breaking",
+                "articleSection": "News",
                 "articleBody": s["plain"],
                 "author": AUTHOR,
                 "publisher": PUBLISHER,
@@ -1171,7 +1172,7 @@ def story_page(s, stories):
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": HOST + "/"},
-                    {"@type": "ListItem", "position": 2, "name": "Breaking", "item": HOST + "/news/"},
+                    {"@type": "ListItem", "position": 2, "name": "News", "item": HOST + "/news/"},
                     {"@type": "ListItem", "position": 3, "name": typo(s["seo_title"]), "item": HOST + s["url"]},
                 ],
             },
@@ -1322,7 +1323,7 @@ def story_page(s, stories):
     more = ""
     if others:
         more = (
-            f'<section class="more" aria-labelledby="more-h" data-rv>\n    {kick("more-h", "More breaking")}\n    <div class="cards">\n'
+            f'<section class="more" aria-labelledby="more-h" data-rv>\n    {kick("more-h", "More news")}\n    <div class="cards">\n'
             + "\n".join(card(o, i) for i, o in enumerate(others))
             + '\n    </div>\n  </section>\n  <p class="more-all"><a class="b3d alt" href="/news/">Every story</a></p>'
         )
@@ -1332,12 +1333,12 @@ def story_page(s, stories):
     page = head(page_title(typo(s["seo_title"])), typo(s["description"]), s["url"], image, "article", ld,
                 f'<meta property="article:published_time" content="{iso(s["published"])}">\n'
                 f'<meta property="article:modified_time" content="{iso(modified)}">\n'
-                f'<meta property="article:author" content="{who}">\n<meta property="article:section" content="Breaking">\n', author=who)
+                f'<meta property="article:author" content="{who}">\n<meta property="article:section" content="News">\n', author=who)
     page += site_nav(s["url"]) + f"""
 <main id="main" class="wrap page">
   <div class="bar">
-    <a href="/news/" aria-label="Breaking: every story">{tiles()}</a>
-    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">Breaking</a> / <span aria-current="page">{show(s["seo_title"])}</span></nav><span>{uk_day(s["published"])}</span></div>
+    <a href="/news/" aria-label="News: every story">{tiles()}</a>
+    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">News</a> / <span aria-current="page">{show(s["seo_title"])}</span></nav><span>{uk_day(s["published"])}</span></div>
   </div>
   <article class="page">
     {stage(s)}
@@ -1546,7 +1547,7 @@ def edition_page(ed, n=1):
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": HOST + "/"},
-                    {"@type": "ListItem", "position": 2, "name": "Breaking", "item": HOST + "/news/"},
+                    {"@type": "ListItem", "position": 2, "name": "News", "item": HOST + "/news/"},
                     {"@type": "ListItem", "position": 3, "name": typo(h1), "item": HOST + ed["url"]},
                 ],
             },
@@ -1566,8 +1567,8 @@ def edition_page(ed, n=1):
     page += site_nav(ed["url"]) + f"""
 <main id="main" class="wrap page home edition-page">
   <div class="bar">
-    <a href="/news/" aria-label="Breaking: every story">{tiles()}</a>
-    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">Breaking</a> / <span aria-current="page">{show(E["day_tag"])}</span></nav><span>{date}</span></div>
+    <a href="/news/" aria-label="News: every story">{tiles()}</a>
+    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">News</a> / <span aria-current="page">{show(E["day_tag"])}</span></nav><span>{date}</span></div>
   </div>
   <header class="stage t-mint" data-fx="marble" data-fx-seed="{n}">
     <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
@@ -1690,9 +1691,9 @@ def since_key():
     )
 
 
-INDEX_TITLE = "Breaking AI news, the moment it lands | AI Sustained"
+INDEX_TITLE = "AI news, the moment it lands | AI Sustained"
 INDEX_DESC = (
-    "Breaking AI news from AI Sustained: the headline, the one number that matters, the key facts, "
+    "AI news from AI Sustained: the headline, the one number that matters, the key facts, "
     "why it matters and the sources. Short reads, newest first."
 )
 
@@ -1704,7 +1705,7 @@ def index_page(stories):
             {
                 "@type": "CollectionPage",
                 "@id": HOST + "/news/",
-                "name": "Breaking AI news",
+                "name": "AI news",
                 "description": INDEX_DESC,
                 "url": HOST + "/news/",
                 "inLanguage": "en-GB",
@@ -1724,7 +1725,7 @@ def index_page(stories):
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": HOST + "/"},
-                    {"@type": "ListItem", "position": 2, "name": "Breaking", "item": HOST + "/news/"},
+                    {"@type": "ListItem", "position": 2, "name": "News", "item": HOST + "/news/"},
                 ],
             },
         ],
@@ -1746,7 +1747,7 @@ def index_page(stories):
         h1 = f'<h1><span class="vh">{show(E["h1_prefix"])}</span>{E["h1"]}</h1>'
         standfirst = f'<p class="standfirst">{show(E["standfirst"])}<span class="sf-more">{E["standfirst_more"]}</span></p>'
     else:
-        h1 = '<h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>'
+        h1 = '<h1><span class="vh">News: </span>AI news, <em>the moment it lands.</em></h1>'
         standfirst = '<p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>'
     page = head(E["title"] if ed else INDEX_TITLE, E["description"] if ed else INDEX_DESC, "/news/", image, "website", ld)
     page += site_nav("/news/") + f"""
@@ -1862,7 +1863,7 @@ def share_image(s, path):
     tones = ["butter", "mint", "lilac", "peach", "sky", "butter", "mint", "lilac"]
     tf = font("SpaceGrotesk-Bold.ttf", S(40))
     x = 44
-    for ch, tn in zip("BREAKING", tones):
+    for ch, tn in zip(TILES, tones):
         t_tone, t_hi, t_edge = RGB[tn]
         d.rounded_rectangle((S(x), S(50), S(x + 62), S(112)), radius=S(17), fill=t_edge)
         d.rounded_rectangle((S(x), S(42), S(x + 62), S(104)), radius=S(17), fill=t_tone, outline=tuple(int(c * 0.86) for c in t_edge), width=S(1.5))
@@ -1919,10 +1920,10 @@ def share_image(s, path):
 
 
 def image_key(s):
-    return "|".join(["v3", s["title"], s["hero"], s["hero_label"], s["tone"], iso(s["published"])[:10]])
+    return "|".join(["v4", s["title"], s["hero"], s["hero_label"], s["tone"], iso(s["published"])[:10]])
 
 
-INDEX_IMAGE_KEY = "index-v1"   # bump to redraw news/og.jpg
+INDEX_IMAGE_KEY = "index-v2"   # bump to redraw news/og.jpg
 
 
 def index_image(path):
@@ -1968,7 +1969,7 @@ def index_image(path):
     tones = ["butter", "mint", "lilac", "peach", "sky", "butter", "mint", "lilac"]
     tf = font("SpaceGrotesk-Bold.ttf", S(40))
     x = 44
-    for ch, tn in zip("BREAKING", tones):
+    for ch, tn in zip(TILES, tones):
         t_tone, t_hi, t_edge = RGB[tn]
         d.rounded_rectangle((S(x), S(50), S(x + 62), S(112)), radius=S(17), fill=t_edge)
         d.rounded_rectangle((S(x), S(42), S(x + 62), S(104)), radius=S(17), fill=t_tone, outline=tuple(int(c * 0.86) for c in t_edge), width=S(1.5))
@@ -2002,7 +2003,7 @@ def feed(stories):
     items = "\n".join(
         f"  <item>\n    <title>{esc(typo(s['title']))}</title>\n    <link>{HOST}{s['url']}</link>\n"
         f"    <guid isPermaLink=\"true\">{HOST}{s['url']}</guid>\n    <pubDate>{rfc822(s['published'])}</pubDate>\n"
-        f"    <category>Breaking</category>\n    <description>{esc(typo(s['description']))}</description>\n  </item>"
+        f"    <category>News</category>\n    <description>{esc(typo(s['description']))}</description>\n  </item>"
         for s in stories
     )
     # one item per daily edition (category Edition), so a feed reader or a poster can follow the edition alone
@@ -2017,10 +2018,10 @@ def feed(stories):
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>AI Sustained Breaking</title>
+  <title>AI Sustained News</title>
   <link>{HOST}/news/</link>
   <atom:link href="{HOST}/news/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>{esc(CFG["edition"]["feed_desc"]) if EDITIONS else "Breaking AI news from AI Sustained: the headline, the number that matters and the sources."}</description>
+  <description>{esc(CFG["edition"]["feed_desc"]) if EDITIONS else "AI news from AI Sustained: the headline, the number that matters and the sources."}</description>
   <language>en-gb</language>
   <lastBuildDate>{rfc822(latest)}</lastBuildDate>
 {items}
@@ -2066,11 +2067,11 @@ def update_sitemap(stories):
 
 
 def update_llms(stories):
-    text = re.sub(r"\n## Breaking news\n[\s\S]*?(?=\n## |\Z)", "\n", read("llms.txt")).rstrip("\n")
+    text = re.sub(r"\n## (?:Breaking news|News)\n[\s\S]*?(?=\n## |\Z)", "\n", read("llms.txt")).rstrip("\n")
     lines = [
         "",
         "",
-        "## Breaking news",
+        "## News",
         f"Short, dated news entries: headline, key facts, why it matters and sources. Index: {HOST}/news/ . Feed: {HOST}/news/feed.xml",
     ]
     if EDITIONS:
@@ -2090,7 +2091,7 @@ def update_search(stories):
     entries = [
         {
             "type": "Page",
-            "ref": "Breaking",
+            "ref": "News",
             "title": typo(s["title"]),
             "url": s["url"],
             "date": s["published"].strftime("%Y-%m-%d"),

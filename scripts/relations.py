@@ -61,7 +61,7 @@ WORDS = {
         "reported": "Reader-reported", "filed": "Filed {date}", "saved": "{mins} minutes {cadence}",
         "ledger_go": "See it on the Reader Ledger",
         "game": 'Two minutes spare? <a href="/#daily">Today\'s daily games</a>.',
-        "Breaking": "Breaking", "Watch": "Short film", "english": "in English",
+        "Breaking": "News", "Watch": "Short film", "english": "in English",
         "cadence": {"per day": "per day", "per week": "per week", "per month": "per month", "one-off": "one-off"},
     },
     "es": {
@@ -74,7 +74,7 @@ WORDS = {
         "reported": "Dato aportado por un lector", "filed": "Registrado el {date}", "saved": "{mins} minutos {cadence}",
         "ledger_go": "Verlo en el Reader Ledger",
         "game": '¿Tienes dos minutos? <a href="/#daily">Los juegos de hoy</a>.',
-        "Breaking": "Última hora", "Watch": "Película corta", "english": "en inglés",
+        "Breaking": "Noticias", "Watch": "Película corta", "english": "en inglés",
         "cadence": {"per day": "al día", "per week": "a la semana", "per month": "al mes", "one-off": "una sola vez"},
     },
 }
