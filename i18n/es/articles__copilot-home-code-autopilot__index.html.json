@@ -1436,10 +1436,10 @@
    "tr": "¿Tienes que lidiar con la residencia de datos?"
   },
   {
-   "id": "be55e7828f",
+   "id": "f64d5d1cbb",
    "kind": "text",
-   "src": "UK-only data does not belong in a chatbot. Ask the model for a tool instead, test it on a fake, and run it where the data lives.",
-   "tr": "Los datos que deben quedarse en el Reino Unido no tienen sitio en un chatbot. Pídele al modelo una herramienta, pruébala con datos falsos y ejecútala donde viven los datos."
+   "src": "UK-only data does not belong in a chatbot, so ask the model for a tool, test it on a fake and run it where the data lives.",
+   "tr": "Los datos que no pueden salir del Reino Unido no van en un chatbot: pídele al modelo una herramienta, pruébala con un archivo falso y ejecútala donde están los datos."
   },
   {
    "id": "ff807a587a",
@@ -1454,10 +1454,10 @@
    "tr": "Captura. Pega. Construye."
   },
   {
-   "id": "f842f1a162",
+   "id": "93748820fa",
    "kind": "text",
-   "src": "55+ quiz results and counting, one CRM data warehouse. A complete HubSpot beginner built it by pasting screenshots into an AI, with zero training.",
-   "tr": "Más de 55 resultados de test y subiendo, un único almacén de datos de CRM. Lo construyó una persona que no había usado HubSpot nunca, pegando capturas de pantalla en una IA, sin ninguna formación."
+   "src": "A complete HubSpot beginner built a results warehouse for a quiz by pasting screenshots into an AI and asking what to click.",
+   "tr": "Un principiante total en HubSpot montó un almacén de resultados para un cuestionario pegando capturas de pantalla en una IA y preguntando dónde hacer clic."
   },
   {
    "id": "e41ccb7315",

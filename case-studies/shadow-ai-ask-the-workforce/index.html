@@ -2,7 +2,9 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<!-- AI Sustained consent — paste immediately after <meta charset>, BEFORE the GTM snippet -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- AI Sustained cookie consent + Google Consent Mode v2 (must precede GTM/GA4) -->
 <script>
 (function(){
   "use strict";
@@ -41,7 +43,7 @@
   };
 
   /* Defaults are DENIED for everything non-essential. Nothing fires until
-     the visitor chooses. security_storage stays granted — it is strictly
+     the visitor chooses. security_storage stays granted: it is strictly
      necessary and exempt under PECR. */
   gtag('consent','default', DENIED);
 
@@ -261,7 +263,7 @@
       return;
     }
 
-    /* Footer markup varies page to page, so target the LAST div — on every
+    /* Footer markup varies page to page, so target the LAST div: on every
        template that is the links / colophon column, not the brand block. */
     var divs = f.querySelectorAll('div');
     var host = divs.length ? divs[divs.length-1] : f;
@@ -291,12 +293,12 @@
     host.appendChild(wrap);
   }
 
-  /* Public re-opener — also usable directly:
+  /* Public re-opener, also usable directly:
      <a href="#" onclick="AISConsent.open();return false">Cookie choices</a>  */
   window.AISConsent = {
     open: function(){
       /* Deliberately does NOT clear the stored choice. Reopening the banner
-         must never silently revoke consent the visitor already gave — they
+         must never silently revoke consent the visitor already gave. They
          revoke it by choosing, not by looking. */
       var ex = document.querySelector('.ais-cc');
       if (ex) ex.remove();
@@ -311,7 +313,7 @@
   else init();
 })();
 </script>
-<!-- End AI Sustained consent -->
+
 <!-- ais-ga-guard: analytics on the live site only, never on previews or localhost -->
 <script>if(!/^(www\.)?ai-sustained\.com$/.test(location.hostname))window['ga-disable-G-L3WZNV09BB']=true;</script>
 <!-- Google Tag Manager -->
@@ -320,8 +322,8 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-K3HFQT6S');</script>
-<!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
+
+<!-- Google Analytics: site-wide ID, leave as-is -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3WZNV09BB"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -329,47 +331,73 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   gtag('js', new Date());
   gtag('config', 'G-L3WZNV09BB');
 </script>
-<!-- HubSpot (EU) — powers the Live Chat button in the "Just ask" card -->
-<script async defer id="hs-script-loader" src="https://js-eu1.hs-scripts.com/148698319.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SLOT: seo_meta -->
 <title>Before You Write an AI Policy, Ask the People Already Using It</title>
 <meta name="description" content="A field note on building a workforce AI-usage survey by delegating the whole job to an AI agent that did it in about fifteen minutes, through a browser.">
 <meta name="keywords" content="AI adoption, shadow AI, agentic AI, workplace AI, BYOAI, Claude, Cowork, Microsoft Forms, future of work, AI policy, AI case study">
 <meta name="author" content="Kevin Clubb">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#1B4332">
 <link rel="canonical" href="https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="Before You Write an AI Policy, Ask the People Already Using It">
-<meta property="og:description" content="The workforce is already using AI on personal and business accounts. The smart first move isn't a policy. It's a question.">
+<meta property="og:title" content="Before you write an AI policy, ask the people already using it.">
+<meta property="og:description" content="A field note on building a workforce AI-usage survey by delegating the whole job to an AI agent that did it in about fifteen minutes, through a browser.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/">
-<meta property="og:site_name" content="AI Sustained">
+<!-- Social image URLs must be ABSOLUTE: relative paths break link previews. -->
 <meta property="og:image" content="https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Case Study 001 title card: Before you write an AI policy, ask the people already using it.">
+<meta property="og:site_name" content="AI Sustained">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-06-22T09:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+00:00">
+<meta property="article:author" content="Kevin Clubb">
+<meta property="article:section" content="Agentic AI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Before You Write an AI Policy, Ask the People Already Using It">
-<meta name="twitter:description" content="A field note on shadow AI, and on handing the survey build to an agent that ran my browser for me.">
+<meta name="twitter:title" content="Before you write an AI policy, ask the people already using it.">
+<meta name="twitter:description" content="A field note on building a workforce AI-usage survey by delegating the whole job to an AI agent that did it in about fifteen minutes, through a browser.">
 <meta name="twitter:image" content="https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/cover.png">
-<meta name="theme-color" content="#1B4332">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="twitter:image:alt" content="Case Study 001 title card: Before you write an AI policy, ask the people already using it.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Before You Write an AI Policy, Ask the People Already Using It",
-  "alternativeHeadline": "A field note on shadow AI and handing a survey build to an agent.",
-  "author": { "@type": "Person", "name": "Kevin Clubb", "jobTitle": "Head of AI and Automation" },
+  "headline": "Before you write an AI policy, ask the people already using it.",
+  "author": {
+    "@type": "Person",
+    "name": "Kevin Clubb",
+    "url": "https://www.linkedin.com/in/kevin-clubb"
+  },
   "datePublished": "2026-06-22",
-  "dateModified": "2026-06-22",
-  "description": "A field note on building a workforce AI-usage survey by delegating the job to an AI agent that did it in about fifteen minutes, through a browser.",
-  "keywords": "AI adoption, shadow AI, agentic AI, workplace AI, BYOAI, Claude, Cowork",
-  "image": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/cover.png",
-  "articleSection": "Case study",
+  "dateModified": "2026-12-29",
+  "url": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/",
+  "description": "A field note on building a workforce AI-usage survey by delegating the whole job to an AI agent that did it in about fifteen minutes, through a browser.",
+  "keywords": "AI adoption, shadow AI, agentic AI, workplace AI, BYOAI, Claude, Cowork, Microsoft Forms, future of work, AI policy, AI case study",
+  "inLanguage": "en-GB",
+  "articleSection": "Agentic AI",
+  "wordCount": 593,
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/cover.png",
+    "width": 1200,
+    "height": 630
+  },
   "publishingPrinciples": "https://ai-sustained.com/ai-disclosure/",
-  "publisher": { "@type": "Organization", "name": "AI Sustained", "logo": { "@type": "ImageObject", "url": "https://ai-sustained.com/ai_sustained_logo_mark.png" } },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/" }
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Sustained",
+    "url": "https://ai-sustained.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ai-sustained.com/ai_sustained_logo.png"
+    }
+  },
+  "mainEntityOfPage": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/"
 }
 </script>
+<script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -389,7 +417,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --rule: rgba(242,236,217,0.16);
     --rule-soft: rgba(242,236,217,0.09);
     --panel: rgba(242,236,217,0.04);
-    --acid-hi: #F4FF7A; --acid-mid: #CFE62E; --acid-deep: #9DB324; --acid-shadow: #6E7F14;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -402,24 +429,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     -webkit-font-smoothing: antialiased;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+    border-top: 3px solid var(--acid);
   }
-  a { color: inherit; }
 
-  /* ============ SITE NAV ============ */
-  nav.brand-nav { background: rgba(27,67,50,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); border-top: 4px solid var(--acid); position: sticky; top: 0; z-index: 50; }
-  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); }
-  .nav-brand { color: var(--paper); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; }
-  .nav-links { display: flex; gap: 22px; }
-  .nav-links a { color: var(--mint); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: all 0.15s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--acid); border-bottom-color: var(--acid); }
-  @media (max-width: 720px) { .nav-links a.opt { display: none; } }
+  .page { max-width: 860px; margin: 0 auto; padding: 32px 28px 48px; }
 
-  .page { max-width: 860px; margin: 0 auto; padding: 24px 28px 48px; }
-
-  /* ============ BREADCRUMB ============ */
-  .breadcrumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding: 14px 0 0; }
-  .breadcrumb a { color: var(--mint); text-decoration: none; }
-  .breadcrumb a:hover { color: var(--acid); }
+  /* ============ BACK NAV ============ */
+  .backnav {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    text-decoration: none; display: inline-block; padding: 10px 0 4px;
+  }
+  .backnav:hover { color: var(--acid); }
 
   /* ============ MASTHEAD ============ */
   .masthead {
@@ -438,8 +459,81 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .masthead-left, .masthead-right { display: flex; gap: 18px; align-items: baseline; }
   .wordmark { color: var(--acid); font-weight: 600; }
 
+  /* ============ TOP SUBSCRIBE BAR ============ */
+  /* Inline sign-up at the head of the article. Posts to the same HubSpot form as
+     the homepage (#subscribe), so there is still one list; ai_lead_source records
+     which placement the sign-up came from. */
+  .sub-bar {
+    background: var(--acid); color: var(--ink);
+    border-radius: 4px; margin: 22px 0 0; padding: 16px 18px 14px 22px;
+    display: flex; align-items: center; gap: 12px 26px; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+    box-shadow: 0 18px 48px -20px rgba(232,255,58,0.6);
+  }
+  .sub-bar::before {
+    content: ''; position: absolute; top: -64px; right: -48px;
+    width: 160px; height: 160px; border: 28px solid var(--ink);
+    border-radius: 50%; opacity: 0.07; pointer-events: none;
+  }
+  .sub-bar-copy { flex: 1 1 260px; min-width: 0; position: relative; }
+  .sub-bar-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.72; margin-bottom: 4px;
+  }
+  .sub-bar-line {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px;
+    line-height: 1.22; letter-spacing: -0.01em; margin: 0;
+  }
+  .sub-bar-line em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+  .sub-bar-action { flex: 1 1 340px; min-width: 0; position: relative; }
+  .sub-bar-form { display: flex; gap: 8px; }
+  .sub-bar-form input {
+    flex: 1; min-width: 0; font-family: 'Inter', sans-serif; font-size: 16px;
+    padding: 11px 14px; color: var(--ink); background: rgba(255,255,255,0.62);
+    border: 1.5px solid var(--ink); border-radius: 3px;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .sub-bar-form input::placeholder { color: rgba(10,15,12,0.5); }
+  .sub-bar-form input:focus { outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(10,15,12,0.2); }
+  .sub-bar-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+    padding: 0 18px; background: var(--ink); color: var(--acid);
+    border: 0; border-radius: 3px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    animation: ctaPulse 2.6s ease-out infinite;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .sub-bar-btn span { transition: transform 0.15s ease; }
+  .sub-bar-btn:hover { background: #000; transform: translateY(-1px); }
+  .sub-bar-btn:hover span { transform: translateX(3px); }
+  .sub-bar-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .sub-bar-btn[disabled] { opacity: 0.6; cursor: progress; animation: none; }
+  .sub-bar-note { font-size: 11px; line-height: 1.45; opacity: 0.75; margin: 7px 0 0; }
+  .sub-bar-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .sub-bar-status {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; margin: 6px 0 0;
+  }
+  .sub-bar-status:empty { display: none; }
+  .sub-bar.is-done .sub-bar-form, .sub-bar.is-done .sub-bar-note { display: none; }
+  .sub-bar.is-done .sub-bar-status {
+    font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700;
+    letter-spacing: 0; margin: 0;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  @media (max-width: 720px) {
+    .sub-bar { padding: 16px 16px 14px; margin-top: 18px; }
+    .sub-bar-line { font-size: 17px; }
+    .sub-bar-btn { padding: 0 14px; }
+  }
+
   /* ============ HERO (centred) ============ */
   .hero {
+    overflow-x: clip;   /* the headline stamp starts oversized; keep that inside the page */
     padding: 64px 0 48px;
     border-bottom: 1px solid var(--rule);
     text-align: center;
@@ -485,37 +579,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     margin: 0 auto;
   }
   .deck .accent { color: var(--acid); font-weight: 500; }
+  .reading-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    margin-top: 22px;
+  }
 
-  /* ============ STAT GRID ============ */
-  .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 14px;
-    margin: 44px 0 48px;
-  }
-  .stat-box {
-    background: var(--panel);
-    padding: 22px 24px;
+  /* ============ HERO FIGURE (cover art) ============ */
+  .hero-figure { margin: 44px 0 10px; }
+  .hero-figure img {
+    width: 100%; height: auto; display: block;
+    border-top: 3px solid var(--acid);
     border-radius: 4px;
-    border: 1px solid var(--rule);
-    border-bottom: 3px solid var(--acid);
   }
-  .stat-label {
+  .hero-figure figcaption {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--sage); margin-bottom: 10px;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px;
   }
-  .stat-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 30px; font-weight: 600;
-    color: var(--acid); line-height: 1; display: block;
-  }
-  .stat-value .unit { font-size: 14px; font-weight: 500; color: var(--sage); margin-left: 3px; }
-  .stat-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; font-family: 'Inter', sans-serif; }
 
   /* ============ BODY CONTENT ============ */
-  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: 680px; margin: 48px 0; }
+  /* Text runs the full page width so paragraphs share a right edge with the callouts and cards (Kevin, 29 Nov 2026). */
+  .content { font-size: 18px; line-height: 1.7; color: var(--paper); max-width: none; margin: 48px 0; }
   .content p { margin-bottom: 20px; }
   .content p strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
   .content p em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
@@ -535,6 +621,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .inline-highlight { color: var(--acid); font-weight: 500; }
 
+  /* ============ CROSS-REFERENCE LINKS ============ */
+  /* Internal links to other AI Sustained work carry a mono badge so they read
+     as "more of this site", not as another citation heading off-platform. */
+  .content a.xref {
+    color: var(--acid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,255,58,0.45);
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  @media (max-width: 600px) { .content a.xref { white-space: normal; } }   /* a long link wraps on a phone */
+  .content a.xref::before {
+    content: 'AIS';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--ink); background: var(--acid);
+    padding: 2px 5px; border-radius: 2px; margin-right: 7px;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .content a.xref:hover { color: var(--paper); border-bottom-color: var(--paper); }
+
+  /* ============ DEFINITION CALLOUT ============ */
+  /* Plain-English definitions pulled out of the prose so a first-time reader
+     meets the word and its meaning in the same glance. Same idiom as the
+     stat box: panel surface, mono acid label, one acid edge. */
+  .define {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--acid);
+    border-radius: 4px;
+    padding: 18px 22px 16px;
+    margin: 28px 0 32px;
+  }
+  .define-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--acid); margin-bottom: 8px;
+  }
+  .define-term {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 22px; line-height: 1.2;
+    color: var(--paper); margin-bottom: 6px;
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  }
+  .define-term .say {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--muted); text-transform: none;
+  }
+  .define-text {
+    font-size: 16px; line-height: 1.55; color: var(--paper-2); margin: 0;
+  }
+  .define-text strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--paper); }
+  .define-text em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
+  .define-also {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule-soft);
+    font-size: 14px; line-height: 1.5; color: var(--muted);
+  }
+  .define-also strong { color: var(--paper-2); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  @media (max-width: 720px) {
+    .define { padding: 16px 18px 14px; }
+    .define-term { font-size: 20px; }
+  }
+
   /* ============ PULL QUOTE ============ */
   .pull-quote {
     font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
@@ -548,7 +699,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     line-height: 0.5; margin-bottom: 14px; font-family: 'Fraunces', serif;
   }
 
-  /* ============ TACTICAL TAKEAWAY (ink panel — signature) ============ */
+  /* ============ TACTICAL TAKEAWAY (ink panel, signature) ============ */
   .takeaway {
     background: var(--ink); color: var(--paper);
     padding: 44px 40px; border-radius: 4px; margin: 72px 0 48px;
@@ -593,37 +744,543 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .toc a:hover { border-bottom-color: var(--acid); color: var(--acid); }
   .toc .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--acid); margin-right: 10px; }
 
-  /* ============ SOFT CTA ============ */
-  .cta { margin: 56px 0 8px; background: var(--acid); color: var(--ink); border-radius: 6px; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .cta-text { flex: 1 1 340px; }
-  .cta .cta-kicker { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
-  .cta h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); color: var(--ink); letter-spacing: -0.015em; margin-bottom: 6px; }
-  .cta h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--forest); }
-  .cta p { color: var(--ink); font-size: 15px; line-height: 1.5; margin: 0; }
-  .cta a.btn { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--ink); color: var(--acid); padding: 16px 24px; border-radius: 4px; border: 1px solid var(--ink); text-decoration: none; transition: all 0.15s; white-space: nowrap; }
-  .cta a.btn:hover { background: var(--forest); color: var(--acid); border-color: var(--forest); }
+  /* ============ SUBSCRIBE SLAB ============ */
+  /* The one deliberate acid fill in the page. It works because nothing else does it. */
+  .cta-slab {
+    background: var(--acid); color: var(--ink);
+    border-radius: 4px; padding: 44px 40px; margin: 64px 0 8px;
+    position: relative; overflow: hidden;
+  }
+  .cta-slab::before {
+    content: ''; position: absolute; bottom: -70px; left: -40px;
+    width: 200px; height: 200px; border: 36px solid var(--ink);
+    border-radius: 50%; opacity: 0.08;
+  }
+  .cta-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.72; margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .cta-slab h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 32px; line-height: 1.15; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 14px; position: relative; z-index: 1;
+  }
+  .cta-slab h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+  .cta-slab p {
+    font-size: 16px; line-height: 1.6; color: var(--ink); opacity: 0.84;
+    max-width: 540px; margin-bottom: 26px; position: relative; z-index: 1;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border-radius: 3px;
+    border: 1.5px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-btn span { transition: transform 0.15s ease; }
+  .cta-btn:hover { background: rgba(10,15,12,0.08); transform: translateY(-2px); }
+  .cta-btn:hover span { transform: translateX(4px); }
+  .cta-btn.primary { background: var(--ink); color: var(--acid); animation: ctaPulse 2.6s ease-out infinite; }
+  .cta-btn.primary:hover { background: #000; box-shadow: 0 10px 28px rgba(10,15,12,0.35); }
+  @keyframes ctaPulse {
+    0% { box-shadow: 0 0 0 0 rgba(10,15,12,0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(10,15,12,0); }
+    100% { box-shadow: 0 0 0 0 rgba(10,15,12,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn.primary { animation: none; }
+    .cta-btn:hover, .cta-btn:hover span { transform: none; }
+  }
 
-  /* ============ JUST ASK CARD — matches case study 004 / learn ============ */
-  .ask-card {
-    background: #123024; border: 1px solid rgba(242,236,217,0.14);
-    border-radius: 12px; padding: 44px 36px; text-align: center;
-    margin: 64px 0 8px;
+  /* ============ FOOTER ============ */
+  .footer { padding: 36px 0 24px; border-top: 1px solid var(--rule); margin-top: 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .footer-left { flex: 1; min-width: 280px; }
+  .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
+  .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
+  /* Sources: a collapsible box under the footer, closed by default (Kevin, 29 Nov 2026). */
+  .sources { flex: 1 1 100%; order: 3; margin-top: 10px; max-width: none; border: 1px solid var(--rule); border-radius: 8px; background: rgba(10,15,12,0.28);
+    font-size: 11px; color: var(--muted); line-height: 1.6; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+  .sources > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--paper); }
+  .sources > summary::-webkit-details-marker { display: none; }
+  .sources > summary::before { content: '+'; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid rgba(232,255,58,0.5); color: var(--acid); font-size: 14px; line-height: 1; transition: transform .25s ease; }
+  .sources[open] > summary::before { content: '\2013'; }
+  .sources-k { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .sources-n { color: var(--muted); letter-spacing: 0.04em; }
+  .sources-hint { margin-left: auto; color: var(--muted); letter-spacing: 0.08em; }
+  .sources[open] .sources-hint .s-show, .sources:not([open]) .sources-hint .s-hide { display: none; }
+  .sources > summary:hover .sources-k, .sources > summary:focus-visible .sources-k { color: var(--acid-hi, #F4FF7A); }
+  .sources > summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; border-radius: 8px; }
+  .sources-body { padding: 2px 18px 18px 52px; column-width: 230px; column-gap: 28px; }
+  @media (max-width: 640px) { .sources-body { padding: 2px 16px 16px; } .sources-hint { display: none; } }
+  .sources a { color: var(--sage); text-decoration: none; border-bottom: 1px solid rgba(116,198,157,0.35); }
+  .sources a:hover { color: var(--acid); border-bottom-color: var(--acid); }
+
+  /* ============ FOOTER LINK ROW ============ */
+  .footer-links {
+    margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
   }
-  .ask-card h2 {
-    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
-    font-size: clamp(28px, 4vw, 42px); line-height: 1.15;
-    color: var(--paper); margin-bottom: 14px;
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--acid); }
+
+  .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
+  .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .hashtag-list { font-size: 12px; line-height: 1.75; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
+  .hashtag-list span { font-weight: 500; }
+
+  .colophon { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--acid); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .colophon .wordmark { color: var(--acid); font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .takeaway-grid { grid-template-columns: 1fr; gap: 18px; }
+    .takeaway { padding: 32px 26px; }
+    .pull-quote { font-size: 22px; padding: 28px 0; }
+    .hero h1 { font-size: 44px; }
+    .deck { font-size: 19px; }
+    .cta-slab { padding: 32px 26px; }
+    .cta-slab h2 { font-size: 26px; }
+    .cta-btn { width: 100%; justify-content: space-between; }
   }
-  .ask-card p {
-    font-size: 16px; line-height: 1.6; color: rgba(242,236,217,0.72);
-    max-width: 600px; margin: 0 auto 30px;
+
+  @media print {
+    @page { size: A3; margin: 14mm; }
+    body { background: var(--forest); padding: 0; }
+    .page { max-width: none; padding: 0; }
+    .takeaway-point, .pull-quote, .takeaway, .cta-slab { page-break-inside: avoid; break-inside: avoid; }
+    .sub-bar { display: none; }
   }
-  .ask-buttons { display: grid; grid-template-columns: repeat(3, 204px); gap: 18px; justify-content: center; }
-  .ask-note {
-    font-family: 'JetBrains Mono', monospace; font-size: 12px;
-    color: rgba(242,236,217,0.72); margin-top: 18px;
+
+  /* ============ CALLOUTS: the key statements, front and centre ============ */
+  /* Four idioms, so a dozen callouts never read as one repeated trick:
+       .slam      the author's own line, set huge on an acid rule
+       .doc       a primary-source excerpt on cream "paper", like the cover;
+                  its words sit under black bars that peel off on scroll
+       .duel      two numbers that turned out to be the same number
+       .slam-num  one number too big to leave in a sentence
+       .voice     a spoken quote with a named speaker
+     The text column is the full page width, so they need no breakout. */
+
+  .content .slam {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(34px, 5.4vw, 56px);
+    line-height: 1.06; letter-spacing: -0.022em; color: var(--paper);
+    margin: 64px 0; padding: 6px 0 8px 30px; border-left: 4px solid var(--acid);
   }
-  /* Tactile 3D Key (WhatsApp, Live Chat) */
+  .content .slam em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; color: var(--acid); }
+  .content .slam .danger { font-style: italic; font-weight: 600; color: var(--coral); }
+  .content .slam--centre {
+    border-left: 0; padding: 46px 0; text-align: center;
+    border-top: 1px solid var(--acid); border-bottom: 1px solid var(--acid);
+  }
+  .content .slam--huge { font-size: clamp(38px, 6.6vw, 70px); line-height: 1.02; }
+  .content .slam--close { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; font-weight: 600; }
+
+  .doc {
+    margin: 56px 0; background: var(--paper); color: var(--ink);
+    border-radius: 3px; padding: 22px 30px 20px;
+    box-shadow: -5px 6px 0 var(--acid), 0 34px 70px -34px rgba(0,0,0,0.65);
+  }
+  .doc-head {
+    display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: rgba(10,15,12,0.62);
+    padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid rgba(10,15,12,0.18);
+  }
+  .doc-text { margin: 0; }
+  .content .doc-text p {
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.3; letter-spacing: -0.012em; color: var(--ink); margin: 0;
+  }
+  .doc-foot { margin-top: 16px; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5; color: rgba(10,15,12,0.66); }
+  .content .doc-foot a { color: var(--ink); text-decoration-color: rgba(10,15,12,0.45); }
+  .redact {
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat;
+    background-position: 100% 62%; background-size: 0% 0.95em;
+  }
+  html.js .doc.rv .redact { background-size: 100% 0.95em; transition: background-size 1.2s cubic-bezier(.75,0,.2,1) .55s; }
+  html.js .doc.rv.in .redact { background-size: 0% 0.95em; }
+  .doc--redacted .doc-body { font-size: clamp(22px, 3vw, 31px); }
+  .doc-bar { display: block; height: 0.8em; background: var(--ink); border-radius: 1px; margin: 0 0 0.5em; }
+  .doc--redacted .doc-text { margin: 0.35em 0 0.85em; outline: 1px solid rgba(10,15,12,0.5); outline-offset: 7px; }
+
+  .duel {
+    margin: 60px 0; background: var(--ink); border-radius: 4px; padding: 30px 32px 26px;
+    position: relative; overflow: hidden;
+  }
+  .duel::before {
+    content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px;
+    border: 36px solid var(--acid); border-radius: 50%; opacity: 0.08; pointer-events: none;
+  }
+  .duel-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: start; position: relative; }
+  .duel-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); }
+  .duel-src { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 4px 0 12px; }
+  .duel-fig { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(76px, 12vw, 128px); line-height: 0.9; letter-spacing: -0.04em; color: var(--paper); }
+  .duel-fig .x { font-style: italic; font-weight: 500; font-size: 0.55em; color: var(--acid); margin-left: 4px; }
+  .duel-fig .num-anim { font-variant-numeric: tabular-nums; }
+  .content .duel-side p { font-size: 14px; line-height: 1.5; color: var(--paper-2); margin: 14px 0 0; }
+  .duel-eq { font-family: 'Fraunces', serif; font-size: clamp(56px, 8vw, 92px); line-height: 1; color: var(--acid); align-self: center; padding-top: 28px; }
+  .duel-cap {
+    margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(232,255,58,0.3); position: relative;
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: clamp(22px, 3.2vw, 31px);
+    line-height: 1.22; color: var(--paper);
+  }
+  .duel-cap em { color: var(--acid); }
+  .duel-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 10px; position: relative; }
+
+  .slam-num {
+    margin: 60px 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 36px; align-items: center;
+    padding: 28px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  .slam-num-fig {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(120px, 21vw, 210px);
+    line-height: 0.82; letter-spacing: -0.05em; color: var(--acid);
+    text-shadow: 0 0 60px rgba(232,255,58,0.22); white-space: nowrap;
+    width: fit-content; max-width: 100%;   /* the box is the figure, so its tilt before it is revealed cannot push the page sideways */
+  }
+  .slam-num-fig .num-anim { min-width: 2ch; text-align: right; }
+  .slam-num-fig .x { font-style: italic; font-weight: 500; font-size: 0.5em; color: var(--paper); margin-left: 6px; }
+  .slam-num figcaption { display: flex; flex-direction: column; gap: 9px; }
+  .slam-num-lead { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.25; color: var(--paper); margin-bottom: 6px; }
+  .slam-num-row { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); display: flex; gap: 14px; align-items: baseline; }
+  .slam-num-row b { color: var(--paper); font-weight: 600; min-width: 5ch; }
+  .slam-num-row.is-hot, .slam-num-row.is-hot b { color: var(--acid); }
+
+  .voice { margin: 64px 0; position: relative; padding: 16px 0 0 76px; }
+  .voice::before {
+    content: '\201C'; position: absolute; left: -2px; top: -30px;
+    font-family: 'Fraunces', serif; font-size: 156px; line-height: 1; color: var(--acid);
+  }
+  .voice blockquote { margin: 0; }
+  .content .voice blockquote p {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: clamp(27px, 4vw, 41px);
+    line-height: 1.2; letter-spacing: -0.015em; color: var(--paper); margin: 0;
+  }
+  .voice figcaption {
+    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--muted);
+  }
+  .voice figcaption strong { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--paper); }
+
+  @media (max-width: 720px) {
+    .content .slam { padding-left: 18px; margin: 48px 0; border-left-width: 3px; }
+    .content .slam--centre { padding: 32px 0; }
+    .doc { padding: 18px 18px 16px; margin: 44px 0; }
+    .duel { padding: 24px 20px 22px; }
+    .duel-grid { grid-template-columns: 1fr; gap: 6px; }
+    .duel-eq { padding-top: 0; font-size: 48px; }
+    .slam-num { grid-template-columns: 1fr; }
+    .voice { padding: 0; }
+    .voice::before { position: static; display: block; font-size: 96px; line-height: 0.62; margin-bottom: 4px; }
+  }
+
+  /* ============ LISTEN (audio commentary) ============ */
+  /* Sits in the hero, under the reading meta, so it is the first thing a reader
+     can act on. Without JS the native <audio controls> shows instead; with JS
+     the custom player takes over and the native control is hidden. The
+     waveform is the real loudness envelope of the MP3, 72 buckets. */
+  .listen { margin: 30px auto 0; max-width: 620px; text-align: left; }
+  .listen audio { width: 100%; display: block; }
+  html.js .listen audio { display: none; }
+  .listen-ui {
+    display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+    background: var(--ink); border: 1px solid rgba(232,255,58,0.22); border-radius: 6px;
+    padding: 16px 20px 14px 16px; position: relative;
+    box-shadow: 0 26px 60px -34px rgba(232,255,58,0.45);
+  }
+  .listen-ui[hidden] { display: none; }
+  .listen-btn {
+    width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; padding: 0;
+    background: var(--acid); color: var(--ink); display: grid; place-items: center;
+    animation: listenRing 2.4s ease-out 1.6s 3; transition: transform .15s ease, background .15s ease;
+  }
+  .listen-btn:hover { transform: scale(1.05); background: #F4FF7A; }
+  .listen-btn:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+  .listen-btn svg { width: 24px; height: 24px; fill: currentColor; display: block; }
+  .listen-btn .i-pause, .listen.is-playing .listen-btn .i-play { display: none; }
+  .listen.is-playing .listen-btn .i-pause { display: block; }
+  .listen.is-playing .listen-btn { animation: none; }
+  @keyframes listenRing { from { box-shadow: 0 0 0 0 rgba(232,255,58,0.5); } to { box-shadow: 0 0 0 16px rgba(232,255,58,0); } }
+  .listen-main { min-width: 0; }
+  .listen-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .listen-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid);
+  }
+  .listen-speed {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--paper-2); background: transparent; border: 1px solid var(--rule); border-radius: 3px;
+    padding: 3px 8px; cursor: pointer; min-width: 46px;
+  }
+  .listen-speed:hover, .listen-speed:focus-visible { color: var(--acid); border-color: var(--acid); outline: none; }
+  .listen-title {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; line-height: 1.3;
+    color: var(--paper); margin: 5px 0 10px;
+  }
+  .listen-title em { font-style: italic; color: var(--acid); }
+  .listen-wave {
+    display: flex; align-items: center; gap: 2px; height: 34px; cursor: pointer;
+    touch-action: none; border-radius: 2px;
+  }
+  .listen-wave:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+  .listen-wave i { flex: 1 1 0; min-width: 0; background: rgba(242,236,217,0.2); border-radius: 1px; transition: background .2s ease; }
+  .listen-wave i.on { background: var(--acid); }
+  .listen-foot {
+    display: flex; justify-content: space-between; margin-top: 7px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .listen-script { margin-top: 12px; }
+  .listen-script summary {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--paper-2);
+    cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0;
+  }
+  .listen-script summary::-webkit-details-marker { display: none; }
+  .listen-script summary::before { content: '+'; color: var(--acid); font-size: 13px; }
+  .listen-script[open] summary::before { content: '\2013'; }
+  .listen-script summary:hover { color: var(--acid); }
+  .listen-script-body {
+    margin-top: 10px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--rule);
+    border-left: 3px solid var(--acid); border-radius: 4px; max-height: 360px; overflow-y: auto;
+    font-size: 15px; line-height: 1.6; color: var(--paper-2);
+  }
+  .listen-script-body p { margin: 0 0 12px; }
+  .listen-script-body .note { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+
+  /* Docked mini-player: appears once the commentary has started and the main
+     player has scrolled away, so a reader can keep listening while reading. */
+  .listen-dock {
+    position: fixed; left: 50%; bottom: 18px; z-index: 70;
+    width: min(440px, calc(100vw - 32px)); transform: translate(-50%, 160%);
+    display: flex; align-items: center; gap: 12px;
+    background: var(--ink); border: 1px solid rgba(232,255,58,0.35); border-radius: 999px;
+    padding: 7px 16px 7px 7px; box-shadow: 0 18px 44px rgba(0,0,0,0.5);
+    visibility: hidden; transition: transform .35s cubic-bezier(.2,.9,.25,1.1), visibility 0s linear .35s;
+  }
+  .listen-dock.show { transform: translate(-50%, 0); visibility: visible; transition: transform .35s cubic-bezier(.2,.9,.25,1.1), visibility 0s; }
+  .listen-dock-btn {
+    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: var(--acid); color: var(--ink); display: grid; place-items: center;
+  }
+  .listen-dock-btn svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  .listen-dock-btn .i-pause, .listen-dock.is-playing .listen-dock-btn .i-play { display: none; }
+  .listen-dock.is-playing .listen-dock-btn .i-pause { display: block; }
+  .listen-dock-btn:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+  .listen-dock-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--acid); text-decoration: none; white-space: nowrap;
+  }
+  .listen-dock-bar { flex: 1; height: 3px; background: rgba(242,236,217,0.18); border-radius: 2px; position: relative; overflow: hidden; }
+  .listen-dock-bar i { position: absolute; inset: 0; background: var(--acid); transform-origin: 0 50%; transform: scaleX(0); }
+  .listen-dock-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ============ MOTION KIT (carried from Issue 027) ============ */
+    .readbar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--acid);
+    transform: scaleX(0); transform-origin: 0 50%; z-index: 60; pointer-events: none;
+    box-shadow: 0 0 12px rgba(232,255,58,0.55); }
+
+  .hero-photo { position: relative; overflow: hidden; border-top: 3px solid var(--acid); border-radius: 4px; background: #0A0F0C; }
+  .hero-photo img { border-top: 0; border-radius: 0; transform-origin: 55% 62%; animation: heroDrift 28s ease-in-out infinite alternate; }
+  .hero-bulb { position: absolute; left: 55.5%; top: 61.8%; width: 32%; height: 13%; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(ellipse, rgba(232,255,58,0.30) 0%, rgba(232,255,58,0.09) 30%, rgba(232,255,58,0) 64%);
+    animation: bulbBreathe 5.6s ease-in-out infinite; }
+  .hero-pool { position: absolute; left: 47.5%; top: 79.5%; width: 58%; height: 9%; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(ellipse, rgba(232,255,58,0.14) 0%, rgba(232,255,58,0) 66%);
+    animation: bulbBreathe 5.6s ease-in-out infinite; }
+  @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.05); } }
+  @keyframes bulbBreathe { 0%, 100% { opacity: .55; } 38% { opacity: 1; } 44% { opacity: .72; } 50% { opacity: 1; } 78% { opacity: .8; } }
+
+  .hero .kicker, .hero h1, .hero .deck, .hero .reading-meta, .hero .listen, .hero-figure, .backnav, .masthead {
+    animation: heroIn .9s cubic-bezier(.2,.7,.2,1) both; }
+  .backnav { animation-delay: 0s; } .masthead { animation-delay: .04s; }
+  .hero .kicker { animation-delay: .08s; } .hero h1 { animation-delay: .18s; }
+  .hero .deck { animation-delay: .32s; } .hero .reading-meta { animation-delay: .44s; }
+  .hero .listen { animation-delay: .52s; }
+  .hero-figure { animation-delay: .4s; animation-duration: 1.1s; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .sub-bar { animation: subIn .7s cubic-bezier(.2,.9,.25,1.15) .55s both, subRing 1.8s ease-out 1.3s 2; }
+  @keyframes subIn { from { opacity: 0; transform: translateY(-12px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes subRing { from { box-shadow: 0 0 0 0 rgba(232,255,58,0.55); } to { box-shadow: 0 0 0 18px rgba(232,255,58,0); } }
+
+  /* scroll reveal: only once JS has confirmed it can run, so nothing is ever hidden without it */
+  html.js .rv { opacity: 0; transform: translateY(20px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+  html.js .rv.in { opacity: 1; transform: none; will-change: auto; }
+  html.js .content h2.rv { transform: translateX(-14px); }
+  html.js .content h2.rv.in { transform: none; }
+  html.js .content h2.rv::after { content: ''; display: block; width: 0; height: 2px; background: var(--acid); margin-top: 10px; transition: width .9s cubic-bezier(.2,.7,.2,1) .25s; }
+  html.js .content h2.rv.in::after { width: 56px; }
+  html.js .content .slam.rv { transform: translateY(28px); transition-duration: 1s; }
+  html.js .content .slam.rv.in { transform: none; }
+  html.js .slam-num.rv, html.js .duel.rv, html.js .voice.rv { transition-duration: 1s; }
+  .slam-num-fig .num-anim { display: inline-block; font-variant-numeric: tabular-nums; }
+  html.js .takeaway-point.rv { transform: translateY(26px); }
+  html.js .takeaway-point.rv.in { transform: none; }
+
+  @media (max-width: 640px) {
+    .listen-ui { gap: 14px; padding: 14px 14px 12px 12px; }
+    .listen-btn { width: 52px; height: 52px; }
+    .listen-title { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .readbar { display: none; }
+    .hero-photo img, .hero-bulb, .hero-pool, .hero .kicker, .hero h1, .hero .deck, .hero .reading-meta, .hero .listen, .hero-figure, .backnav, .masthead, .sub-bar, .sub-bar-btn, .listen-btn { animation: none; }
+    .listen-dock, .listen-dock.show { transition: none; }
+    .sub-bar-btn:hover, .sub-bar-btn:hover span { transform: none; }
+    html.js .rv, html.js .content h2.rv, html.js .content .slam.rv { opacity: 1; transform: none; transition: none; }
+    html.js .content h2.rv::after { width: 56px; transition: none; }
+    html.js .doc.rv .redact, html.js .doc.rv.in .redact { background-size: 0% 0.95em; transition: none; }
+  }
+  @media print {
+    .readbar, .listen-ui, .listen-dock, .listen-script { display: none; }
+    html.js .rv { opacity: 1; transform: none; }
+    .hero-bulb, .hero-pool { display: none; }
+    .redact, html.js .doc.rv .redact { background-size: 0% 0.95em; }
+    .slam, .doc, .duel, .slam-num, .voice { break-inside: avoid; }
+  }
+
+  /* ============ V3 KIT (Issue 028 onward) ============ */
+  /* Additions to the Issue 027 motion kit: a themed headline accent, the
+     under-the-hero opener, charts, pop-out callouts, 3D source cards and the
+     house 3D keys. Everything is transform/opacity only, gated on html.js, and
+     switched off under prefers-reduced-motion. */
+  :root { --acid-hi:#F4FF7A; --acid-mid:#CFE62E; --acid-deep:#9DB324; --acid-shadow:#6E7F14; }
+
+  /* ---- Hero: light on the cover, and a headline accent that switches on ---- */
+  .hero-bulb { left: var(--bulb-x, 50%); top: var(--bulb-y, 62%); }
+  .hero-pool { left: var(--pool-x, 50%); top: var(--pool-y, 74%); }
+  .hero h1 .accent { display: inline-block; animation: meterTick 1.5s steps(1, end) .8s both; }
+  @keyframes meterTick {
+    0% { opacity: 0; text-shadow: none; }
+    18% { opacity: 1; text-shadow: 0 0 34px rgba(232,255,58,0.75); }
+    36% { opacity: .35; text-shadow: none; }
+    54% { opacity: 1; text-shadow: 0 0 34px rgba(232,255,58,0.75); }
+    72% { opacity: .35; text-shadow: none; }
+    100% { opacity: 1; text-shadow: 0 0 0 rgba(232,255,58,0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero h1 .accent { animation: none; } }
+
+  /* ---- Opener: the one attention device under the hero ---- */
+  .try { margin: 44px 0 8px; background: var(--ink); border-radius: 6px; padding: 30px 32px 22px; position: relative; overflow: hidden; overflow: clip; }
+  .try::before { content: ''; position: absolute; top: -70px; right: -70px; width: 220px; height: 220px; border: 36px solid var(--acid); border-radius: 50%; opacity: 0.08; pointer-events: none; }
+  .try-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acid); position: relative; }
+  .try-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.08; letter-spacing: -0.02em; color: var(--paper); margin: 8px 0 24px; position: relative; }
+  .try-title em { font-style: italic; font-weight: 600; color: var(--acid); }
+  .try-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: center; perspective: 1100px; position: relative; }
+  .try-panel { background: rgba(242,236,217,0.05); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px 14px; }
+  .try-panel-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; }
+  .try-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule-soft); }
+  .try-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--paper); }
+  .try-name small { display: block; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .sw { position: relative; flex: none; width: 64px; height: 34px; border-radius: 17px; border: 0; padding: 0; cursor: pointer; background: linear-gradient(180deg, #040705, #17221b); box-shadow: inset 0 2px 5px rgba(0,0,0,0.75), inset 0 -1px 0 rgba(242,236,217,0.14), 0 1px 0 rgba(242,236,217,0.08); -webkit-tap-highlight-color: transparent; }
+  .sw-knob { position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, #f7f3e6, #bdb7a2); box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -2px 2px rgba(0,0,0,0.18); transition: transform .24s cubic-bezier(.3,1.45,.5,1), background .2s ease, box-shadow .2s ease; }
+  .sw[aria-checked="true"] .sw-knob { transform: translateX(30px); background: linear-gradient(180deg, var(--acid-hi), var(--acid) 45%, var(--acid-mid)); box-shadow: 0 3px 6px rgba(0,0,0,0.55), 0 0 14px rgba(232,255,58,0.45), inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 2px rgba(110,127,20,0.5); }
+  .sw:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+  .sw[aria-disabled="true"] { opacity: 0.4; }
+  .sw.shake .sw-knob { animation: swShake .46s cubic-bezier(.3,.7,.4,1); }
+  @keyframes swShake { 0% { transform: translateX(30px); } 24% { transform: translateX(15px); } 46% { transform: translateX(30px); } 64% { transform: translateX(22px); } 82%, 100% { transform: translateX(30px); } }
+  .try-msg { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--rule-soft); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0.03em; color: var(--acid); min-height: 4.1em; }
+  .try-screen { position: relative; background: var(--paper); border-radius: 8px; padding: 14px 14px 18px; transform: rotateY(-9deg) rotateX(4deg); box-shadow: -8px 10px 0 var(--acid), 0 44px 70px -30px rgba(0,0,0,0.85); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .try-chip { position: absolute; top: -11px; right: 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; background: var(--ink); color: var(--muted); padding: 5px 9px; border-radius: 3px; transition: color .2s ease, box-shadow .2s ease; }
+  .try.is-gemini-on .try-chip { color: var(--acid); box-shadow: 0 0 14px rgba(232,255,58,0.45); }
+  .try-bar { height: 30px; border-radius: 15px; border: 1.5px solid rgba(10,15,12,0.5); display: flex; align-items: center; padding: 0 13px; font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(10,15,12,0.62); white-space: nowrap; overflow: hidden; }
+  .try-ai { margin-top: 12px; background: var(--ink); border-radius: 6px; padding: 10px 12px 13px; }
+  .try-ai-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); }
+  .try-ai i, .try-links i { display: block; border-radius: 4px; }
+  .try-ai i { height: 8px; margin-top: 8px; background: rgba(232,255,58,0.78); }
+  .try-ai i:nth-of-type(2) { width: 88%; } .try-ai i:nth-of-type(3) { width: 61%; }
+  .try-links { margin-top: 14px; }
+  .try-links i { height: 9px; background: rgba(10,15,12,0.55); width: 58%; margin-top: 11px; }
+  .try-links i + i { height: 6px; background: rgba(10,15,12,0.2); width: 84%; margin-top: 5px; }
+  .try-links i:nth-of-type(3) { height: 9px; background: rgba(10,15,12,0.55); width: 46%; margin-top: 13px; }
+  .try-links i:nth-of-type(5) { height: 9px; background: rgba(10,15,12,0.55); width: 66%; margin-top: 13px; }
+  .try-bar, .try-ai, .try-links { transition: opacity .3s ease, filter .3s ease; }
+  .try-off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .try.is-search-off .try-bar, .try.is-search-off .try-ai, .try.is-search-off .try-links { opacity: 0.1; filter: grayscale(1); }
+  .try.is-search-off .try-off { opacity: 1; }
+  .try-note { margin: 22px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); position: relative; }
+
+  /* ---- Charts: only where a number or trend reads better drawn ---- */
+  .chart { margin: 56px 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 26px 18px; }
+  .chart-head { display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--rule-soft); }
+  .content .chart-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(23px, 3.1vw, 30px); line-height: 1.15; letter-spacing: -0.012em; color: var(--paper); margin: 0 0 20px; }
+  .content .chart-title em { font-family: 'Fraunces', serif; font-style: italic; color: var(--acid); }
+  .chart-foot { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .content .chart-foot a { color: var(--sage); }
+  .chart-key { display: flex; gap: 18px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .chart-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; border: 2px solid var(--paper-2); }
+  .chart-key .k-b::before { border: 0; background: var(--acid); box-shadow: 0 0 10px rgba(232,255,58,0.5); }
+
+  /* Bars: one shared scale, a zero line, coral for a fall */
+  .bars { --span: 145; --zero: calc(18 / 145 * 100%); }
+  .bars-group + .bars-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule-soft); }
+  .bars-label { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: var(--paper); margin-bottom: 8px; }
+  .bar-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) 96px; gap: 12px; align-items: center; margin: 8px 0; }
+  .bar-key { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .bar-track { position: relative; height: 22px; }
+  .bar-track::before { content: ''; position: absolute; left: var(--zero); top: -5px; bottom: -5px; width: 1px; background: rgba(242,236,217,0.42); }
+  .bar { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+  .bar.pos { left: var(--zero); width: calc(var(--v) / var(--span) * 100%); transform-origin: 0 50%; background: linear-gradient(180deg, var(--acid-hi), var(--acid) 50%, var(--acid-mid)); box-shadow: 0 8px 16px -8px rgba(232,255,58,0.55), inset 0 1px 0 rgba(255,255,255,0.5); }
+  .bar.neg { right: calc(100% - var(--zero)); width: calc(var(--v) / var(--span) * 100%); transform-origin: 100% 50%; background: linear-gradient(180deg, #ff8a72, var(--coral)); box-shadow: 0 8px 16px -8px rgba(255,90,60,0.6); }
+  .bar.nil { left: calc(var(--zero) - 4px); width: 9px; top: 6px; bottom: 7px; border-radius: 50%; background: var(--paper); }
+  .bar-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--paper); white-space: nowrap; }
+  .bar-val.neg { color: var(--coral); }
+  html.js .chart.rv .bar.pos, html.js .chart.rv .bar.neg { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.8,.2,1) .25s; }
+  html.js .chart.rv.in .bar.pos, html.js .chart.rv.in .bar.neg { transform: none; }
+  html.js .chart.rv .bars-group:nth-of-type(2) .bar { transition-delay: .5s; }
+
+  /* Dumbbell: the same measure a year apart */
+  .dumb-row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 112px; gap: 16px; align-items: center; margin: 16px 0; }
+  .dumb-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3; color: var(--paper); }
+  .dumb-track { position: relative; height: 22px; }
+  .dumb-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .dumb-line { position: absolute; top: calc(50% - 2px); height: 4px; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); border-radius: 2px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(232,255,58,0.3), var(--acid)); }
+  .dumb-a, .dumb-b { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
+  .dumb-a { left: calc(var(--a) * 1%); border: 2px solid var(--paper-2); background: var(--forest); }
+  .dumb-b { left: calc(var(--b) * 1%); background: radial-gradient(circle at 35% 30%, var(--acid-hi), var(--acid) 55%, var(--acid-mid)); box-shadow: 0 0 14px rgba(232,255,58,0.55), 0 3px 6px rgba(0,0,0,0.4); }
+  .dumb-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .dumb-val b { color: var(--acid); font-weight: 600; }
+  .dumb-axis { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 112px; gap: 16px; margin-top: 4px; }
+  .dumb-axis span { grid-column: 2; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--rule-soft); }
+  html.js .chart.rv .dumb-line { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.8,.2,1) .3s; }
+  html.js .chart.rv.in .dumb-line { transform: none; }
+  html.js .chart.rv .dumb-b { left: calc(var(--a) * 1%); transition: left 1.1s cubic-bezier(.2,.8,.2,1) .3s; }
+  html.js .chart.rv.in .dumb-b { left: calc(var(--b) * 1%); }
+
+  /* ---- Pop-out callouts: the key sentence arrives in 3D ---- */
+  .content .slam { position: relative; border-left: 0; }
+  .content .slam::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 10px; width: 4px; background: var(--acid); transform-origin: 50% 0; }
+  .content .slam--centre::before { display: none; }
+  html.js .content .slam.rv { transform: perspective(900px) translateY(34px) scale(.93) rotateX(8deg); transform-origin: 0 100%; transition: opacity .6s ease, transform .95s cubic-bezier(.2,.9,.25,1.22); }
+  html.js .content .slam--centre.rv { transform-origin: 50% 100%; }
+  html.js .content .slam.rv.in { transform: none; }
+  html.js .content .slam.rv::before { transform: scaleY(0); transition: transform .8s cubic-bezier(.2,.7,.2,1) .3s; }
+  html.js .content .slam.rv.in::before { transform: none; }
+
+  /* ---- Source cards: tip up off the page, acid edge slides out ---- */
+  html.js .doc.rv { transform: perspective(1100px) translateY(26px) rotateX(11deg); transform-origin: 50% 100%; box-shadow: 0 0 0 var(--acid), 0 12px 30px -22px rgba(0,0,0,0.5); transition: opacity .7s ease, transform .95s cubic-bezier(.2,.8,.2,1), box-shadow .9s cubic-bezier(.2,.8,.2,1) .2s; }
+  html.js .doc.rv.in { transform: none; box-shadow: -5px 6px 0 var(--acid), 0 34px 70px -34px rgba(0,0,0,0.65); }
+
+  /* ---- Stat animation: the figure swings in, the rows follow ---- */
+  html.js .slam-num.rv .slam-num-fig { transform: perspective(800px) rotateY(-22deg) scale(.88); transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2,.9,.25,1.15) .1s; }
+  html.js .slam-num.rv.in .slam-num-fig { transform: none; }
+  html.js .slam-num.rv .slam-num-lead, html.js .slam-num.rv .slam-num-row { opacity: 0; transform: translateX(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  @media (max-width: 720px) { html.js .slam-num.rv .slam-num-lead, html.js .slam-num.rv .slam-num-row { transform: translateY(10px); } }   /* on a phone the lines rise in, so nothing waits off the right edge */
+  html.js .slam-num.rv.in .slam-num-lead, html.js .slam-num.rv.in .slam-num-row { opacity: 1; transform: none; }
+  html.js .slam-num.rv.in .slam-num-lead { transition-delay: .35s; }
+  html.js .slam-num.rv.in .slam-num-row:nth-of-type(2) { transition-delay: .5s; }
+  html.js .slam-num.rv.in .slam-num-row:nth-of-type(3) { transition-delay: .62s; }
+  html.js .slam-num.rv.in .slam-num-row:nth-of-type(4) { transition-delay: .74s; }
+  .slam-num-fig .x { color: var(--paper); }
+
+  /* ---- Closing slab: house Tactile 3D Keys on an ink dock ---- */
+  .cta-dock { background: var(--ink); border-radius: 4px; padding: 30px 26px 22px; display: flex; gap: 22px; flex-wrap: wrap; position: relative; z-index: 1; }
   .btn-key{position:relative;display:inline-flex;width:204px;height:58px;background:transparent;border:none;padding:0;cursor:pointer;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;user-select:none;-webkit-tap-highlight-color:transparent}
   .btn-key .base{position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,var(--acid-deep) 0%,var(--acid-shadow) 100%);box-shadow:0 14px 28px rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.3)}
   .btn-key .face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);background:linear-gradient(180deg,var(--acid-hi) 0%,var(--acid) 42%,var(--acid-mid) 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -3px 4px rgba(110,127,20,.55),inset 2px 0 3px rgba(255,255,255,.25),inset -2px 0 3px rgba(110,127,20,.3);transform:translateY(-7px);transition:transform .09s cubic-bezier(.4,0,.6,1),box-shadow .09s}
@@ -633,68 +1290,226 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .btn-key:active .base,.btn-key.pressed .base{box-shadow:0 5px 12px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.35),inset 0 -1px 2px rgba(0,0,0,.3)}
   .btn-key:focus-visible{outline:none}
   .btn-key:focus-visible .face{outline:2px solid var(--paper);outline-offset:3px}
-  .btn-key:disabled{opacity:.7;cursor:wait}
-  /* Envelope Send (Email) */
-  .btn-mail{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border:2px solid rgba(232,255,58,.55);border-radius:10px;color:var(--paper);background:rgba(10,15,12,.92);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em;cursor:pointer;overflow:visible;transition:color .25s,border-color .25s,transform .2s;animation:mailBreathe 2.8s ease-out infinite;user-select:none;-webkit-tap-highlight-color:transparent;text-decoration:none}
-  @keyframes mailBreathe{0%{box-shadow:0 0 0 0 rgba(232,255,58,.32)}70%{box-shadow:0 0 0 14px rgba(232,255,58,0)}100%{box-shadow:0 0 0 0 rgba(232,255,58,0)}}
-  .btn-mail .env{display:inline-flex;color:var(--acid);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-  .btn-mail .env svg{display:block}
-  .btn-mail .lbl{transition:transform .3s ease,color .25s}
-  .btn-mail:hover{color:var(--acid);border-color:var(--acid);transform:translateY(-2px)}
-  .btn-mail:hover .env{transform:rotate(-10deg) translateY(-2px)}
-  .btn-mail:active{transform:translateY(1px) scale(.97)}
-  .btn-mail:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
-  .btn-mail.sending .env{animation:envFly .85s cubic-bezier(.5,-.2,.75,.4) forwards,envBack .45s cubic-bezier(.34,1.56,.64,1) 1.05s forwards}
-  @keyframes envFly{0%{transform:rotate(0) translate(0,0) scale(1);opacity:1;filter:blur(0)}25%{transform:rotate(-14deg) translate(-4px,2px) scale(1.05);opacity:1}100%{transform:rotate(28deg) translate(110px,-80px) scale(.35);opacity:0;filter:blur(6px)}}
-  @keyframes envBack{from{transform:translateY(10px) scale(.5);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:blur(0)}}
-  .btn-mail.sending .lbl{transform:translateX(-4px)}
-  .btn-mail .pt{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--acid);pointer-events:none;animation:ptFly .75s ease-out forwards}
-  @keyframes ptFly{from{transform:translate(0,0) scale(1);opacity:.9}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
-  .ask-mail{width:204px;height:58px;padding:0 20px}
-  @media (max-width: 720px) {
-    .ask-card { padding: 32px 24px; }
-    .ask-buttons { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
-    .ask-buttons .btn-key, .ask-buttons .btn-mail { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce){.btn-mail{animation:none}.btn-mail.sending .env,.btn-mail .pt{animation:none}}
-
-  /* ============ FOOTER ============ */
-  .footer { padding: 36px 0 24px; border-top: 1px solid var(--rule); margin-top: 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
-  .footer-left { flex: 1; min-width: 280px; }
-  .footer-cta { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.3; color: var(--paper); margin-bottom: 14px; }
-  .footer-cta strong { font-style: normal; font-weight: 600; color: var(--acid); }
-  .sources { font-size: 11px; color: var(--muted); line-height: 1.55; max-width: 300px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
-
-  .hashtags { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
-  .hashtag-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  .hashtag-list { font-size: 12px; line-height: 1.75; color: var(--sage); font-family: 'JetBrains Mono', monospace; }
-  .hashtag-list span { font-weight: 500; }
-
-  .colophon { margin-top: 20px; padding-top: 16px; border-top: 3px solid var(--acid); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-  .colophon a { color: var(--muted); text-decoration: none; }
-  .colophon a:hover { color: var(--acid); }
-  .colophon .wordmark { color: var(--acid); font-weight: 600; }
+  .btn-key--wide { width: 286px; }
+  .btn-key .face { white-space: nowrap; }
 
   @media (max-width: 720px) {
-    .takeaway-grid { grid-template-columns: 1fr; gap: 18px; }
-    .takeaway { padding: 32px 26px; }
-    .pull-quote { font-size: 22px; padding: 28px 0; }
-    .hero h1 { font-size: 44px; }
-    .deck { font-size: 19px; }
+    .try { padding: 24px 20px 20px; }
+    .try-grid { grid-template-columns: 1fr; gap: 30px; }
+    .try-screen { transform: rotateX(3deg); margin: 0 4px 6px 10px; }
+    .chart { padding: 18px 16px 16px; margin: 44px 0; }
+    .bar-row { grid-template-columns: 58px minmax(0, 1fr) 82px; gap: 8px; }
+    .bar-val { font-size: 12px; }
+    .dumb-row { grid-template-columns: minmax(0, 1fr) 104px; gap: 4px 12px; margin: 18px 0; }
+    .dumb-name { grid-column: 1 / -1; }
+    .dumb-axis { grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; }
+    .dumb-axis span { grid-column: 1; }
+    .content .slam::before { width: 3px; }
+    .cta-dock { padding: 28px 20px 20px; gap: 24px; }
+    .btn-key, .btn-key--wide { width: 100%; font-size: 16px; }
+    .sources { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1 .accent { animation: none; }
+    .sw-knob { transition: none; } .sw.shake .sw-knob { animation: none; }
+    .try-screen { transform: none; transition: none; }
+    html.js .content .slam.rv, html.js .doc.rv, html.js .slam-num.rv .slam-num-fig, html.js .slam-num.rv .slam-num-lead, html.js .slam-num.rv .slam-num-row { opacity: 1; transform: none; transition: none; }
+    html.js .doc.rv { box-shadow: -5px 6px 0 var(--acid), 0 34px 70px -34px rgba(0,0,0,0.65); }
+    html.js .content .slam.rv::before { transform: none; transition: none; }
+    html.js .chart.rv .bar.pos, html.js .chart.rv .bar.neg, html.js .chart.rv .dumb-line { transform: none; transition: none; }
+    html.js .chart.rv .dumb-b { left: calc(var(--b) * 1%); transition: none; }
+  }
+  @media print {
+    .try, .chart, .cta-dock { break-inside: avoid; }
+    .try-screen { transform: none; }
+    html.js .content .slam.rv, html.js .doc.rv, html.js .slam-num.rv .slam-num-fig, html.js .slam-num.rv .slam-num-lead, html.js .slam-num.rv .slam-num-row { opacity: 1; transform: none; }
+    html.js .content .slam.rv::before, html.js .chart.rv .bar.pos, html.js .chart.rv .bar.neg, html.js .chart.rv .dumb-line { transform: none; }
+    html.js .chart.rv .dumb-b { left: calc(var(--b) * 1%); }
   }
 
-/* --- footer link row (added 15 Aug 2026) --- */
-.ais-fl{display:block;margin-bottom:7px}
-.ais-fl a{white-space:nowrap;display:inline-block}
-.ais-fc{display:block}
-@media(max-width:640px){.ais-fl{line-height:2.1}}
+  .dumb-axis i { font-style: normal; }
 
-/* --- footer utility link row: match the small-print footer treatment (21 Aug 2026) --- */
-.ais-fl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.02em;color:var(--muted,#8FA398)}
-.ais-fl a{color:var(--acid,#E8FF3A);text-decoration:none;border-bottom:1px solid transparent}
-.ais-fl a:hover,.ais-fl a:focus-visible{border-bottom-color:var(--acid,#E8FF3A)}
+  /* ---- Share row: four Tactile 3D Keys in a recessed tray ----
+     Facebook and X are plain links. Instagram and Copy need script, so they
+     only show when script is running. Every key travels down onto its base
+     when pressed and springs back on release. Labels, never brand logos. */
+  .share { margin: 0 0 8px; }
+  .share-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--acid); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .share-kicker::after { content: ''; flex: 1; height: 1px; background: rgba(232,255,58,0.3); }
+  .share-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.2; letter-spacing: -0.01em; color: var(--paper); margin: 0 0 22px; }
+  .share-title em { font-style: italic; color: var(--acid); }
+  .share-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; padding: 30px 22px 20px; border-radius: 10px; background: linear-gradient(180deg, rgba(10,15,12,0.62), rgba(10,15,12,0.36)); box-shadow: inset 0 3px 12px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(242,236,217,0.07), 0 1px 0 rgba(242,236,217,0.06); perspective: 900px; }
+  html:not(.js) .share-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not(.js) .btn-key--share[data-share="instagram"], html:not(.js) .btn-key--share[data-share="copy"] { display: none; }
 
-  /* ============ BACKGROUND: AURORA (house background from Issue 029; site pages from 29 Nov 2026) ============ */
+  .btn-key--share { width: 100%; height: 56px; font-size: 16px; line-height: 1.2; }
+  .btn-key--share .face { overflow: hidden; transition: transform .36s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease; }
+  .btn-key--share .lbl, .btn-key--share .done { display: flex; align-items: center; justify-content: center; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+  .btn-key--share .done { position: absolute; inset: 0; transform: translateY(105%); opacity: 0; }
+  .btn-key--share .done::before { content: ''; width: 6px; height: 12px; margin: -4px 10px 0 0; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+
+  /* done: the key stays part of the way down and the label swaps */
+  .btn-key--share.is-done .face { transform: translateY(-3px); }
+  .btn-key--share.is-done .lbl { transform: translateY(-105%); opacity: 0; }
+  .btn-key--share.is-done .done { transform: none; opacity: 1; }
+
+  /* depress: fast down, flush with the base, then a sprung release */
+  .btn-key--share:active .face, .btn-key--share.pressed .face { transform: translateY(0); transition: transform .07s cubic-bezier(.4,0,.6,1), box-shadow .07s; box-shadow: inset 0 1px 1px rgba(255,255,255,.3), inset 0 -1px 2px rgba(110,127,20,.5), inset 0 4px 8px rgba(110,127,20,.45); }
+  .btn-key--share:active .lbl, .btn-key--share.pressed .lbl { transform: translateY(1px) scale(.96); }
+
+  /* fired: one acid ring leaves the key */
+  .btn-key--share::after { content: ''; position: absolute; inset: -7px 0 0; border-radius: 14px; border: 2px solid var(--acid); opacity: 0; pointer-events: none; }
+  .btn-key--share.fired::after { animation: shareRing .6s ease-out; }
+  @keyframes shareRing { from { opacity: .85; transform: scale(1); } to { opacity: 0; transform: scale(1.1, 1.45); } }
+
+  .share-status { margin: 14px 2px 0; min-height: 1.5em; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.5; color: var(--muted); }
+  .share-status.is-live { color: var(--acid); }
+  .share-status a { color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--acid); white-space: nowrap; }
+  .share-url { -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+
+  /* reveal: the keys tip up out of the tray one after another */
+  html.js .share.rv .btn-key--share { opacity: 0; transform: rotateX(-58deg) translateY(16px); transform-origin: 50% 100%; transition: opacity .45s ease, transform .75s cubic-bezier(.2,.9,.25,1.25); }
+  html.js .share.rv.in .btn-key--share { opacity: 1; transform: none; }
+  html.js .share.rv.in .btn-key--share:nth-child(1) { transition-delay: .18s; }
+  html.js .share.rv.in .btn-key--share:nth-child(2) { transition-delay: .28s; }
+  html.js .share.rv.in .btn-key--share:nth-child(3) { transition-delay: .38s; }
+  html.js .share.rv.in .btn-key--share:nth-child(4) { transition-delay: .48s; }
+
+  @media (max-width: 720px) {
+    .share-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px 16px 18px; gap: 24px 14px; }
+    .btn-key--share { height: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-key--share .face, .btn-key--share .lbl, .btn-key--share .done { transition: none; }
+    .btn-key--share.fired::after { animation: none; }
+    html.js .share.rv .btn-key--share { opacity: 1; transform: none; transition: none; }
+  }
+  @media print {
+    .share-keys { display: none; }
+    .share { break-inside: avoid; }
+  }
+
+  /* ============ ISSUE 032 ADDITIONS (same idiom as the V3 kit) ============ */
+  .hero .in-short { max-width: 720px; margin: 26px auto 0; padding-top: 18px; border-top: 1px solid var(--rule); text-align: left; font-size: 16px; line-height: 1.6; color: var(--paper-2); }
+  @media (max-width: 640px) { .hero .in-short { box-sizing: border-box; padding: 16px 18px 0; font-size: 15px; } }
+  .hero .in-short strong { color: var(--acid); font-family: 'Space Grotesk', sans-serif; }
+  /* Opener: the prompt, block by block. Reuses the .try shell. */
+  .px-list { list-style: none; margin: 0; padding: 0; position: relative; perspective: 1100px; }
+  .px-row { border-top: 1px solid var(--rule-soft); margin: 0; }
+  .px-row:last-child { border-bottom: 1px solid var(--rule-soft); }
+  .px-tag { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 12px 4px; background: none; border: 0; color: var(--paper); text-align: left; font: inherit; cursor: default; }
+  .px.is-live .px-tag { cursor: pointer; transition: background .15s ease, transform .12s ease; }
+  .px.is-live .px-tag:hover { background: rgba(242,236,217,0.05); }
+  .px.is-live .px-tag:active { transform: translateY(1px) scale(.995); }
+  .px-tag:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+  .px-n { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
+  .px-tag code { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--paper); background: none; padding: 0; overflow-wrap: anywhere; }
+  .px-v { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border-radius: 3px; padding: 5px 9px; min-width: 62px; text-align: center; box-sizing: border-box; }
+  .px-row[data-v="keep"] .px-v { color: var(--ink); background: var(--acid); }
+  .px-row[data-v="change"] .px-v { color: var(--ink); background: var(--paper); }
+  .px-row[data-v="cut"] .px-v { color: var(--ink); background: var(--coral); }
+  .px-row[data-v="cut"] .px-tag code { color: var(--coral); }
+  .px-body { padding: 0 4px 16px 42px; }
+  .px .px-ask { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; line-height: 1.4; color: var(--paper); margin: 0 0 6px; }
+  .px .px-why { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.55; color: var(--paper-2); margin: 0; }
+  .px.is-live .px-body { display: none; }
+  .px.is-live .px-row.is-open .px-body { display: block; animation: pxOpen .32s cubic-bezier(.2,.9,.25,1.1) both; transform-origin: 50% 0; }
+  .px.is-live .px-row.is-open { background: rgba(242,236,217,0.04); }
+  @keyframes pxOpen { from { opacity: 0; transform: rotateX(-18deg) translateY(-6px); } to { opacity: 1; transform: none; } }
+  .px .try-msg { min-height: 0; margin-top: 16px; }
+  @media (max-width: 640px) { .px-body { padding-left: 4px; } .px-tag { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; } .px-tag code { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .px.is-live .px-row.is-open .px-body { animation: none; } }
+  @media print { .px.is-live .px-body { display: block; } }
+  /* Two prompts side by side */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 44px 0 48px; perspective: 1200px; }
+  .pair-card { position: relative; background: var(--ink); border-radius: 6px; border-top: 3px solid var(--acid); padding: 18px 20px 16px; box-shadow: 0 30px 50px -34px rgba(0,0,0,0.9); }
+  .pair-k { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); }
+  .pair-name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 24px; line-height: 1.12; letter-spacing: -0.01em; color: var(--paper); margin: 8px 0 12px; }
+  .content .pair-card dl { margin: 0; }
+  .content .pair-card dt { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--rule-soft); }
+  .content .pair-card dd { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; color: var(--paper-2); margin: 3px 0 10px; }
+  .content .pair-card dd b { font-family: 'Space Grotesk', sans-serif; color: var(--paper); }
+  /* Five questions before you paste */
+  .ask5 { list-style: none; counter-reset: ask; margin: 40px 0 44px; padding: 0; perspective: 1200px; }
+  .content .ask5 li { counter-increment: ask; position: relative; background: var(--ink); border-left: 4px solid var(--acid); border-radius: 0 6px 6px 0; padding: 16px 20px 16px 72px; margin: 0 0 10px; }
+  .content .ask5 li::before { content: counter(ask, decimal-leading-zero); position: absolute; left: 18px; top: 14px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 30px; line-height: 1; color: var(--acid); }
+  .ask5 b { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; line-height: 1.25; color: var(--paper); margin-bottom: 4px; }
+  .ask5 span { display: block; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.55; color: var(--paper-2); }
+  /* Do and do not */
+  .dd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 44px 0 48px; perspective: 1200px; }
+  .dd-card { background: var(--ink); border-radius: 6px; border-top: 3px solid var(--acid); padding: 18px 20px 12px; box-shadow: 0 30px 50px -34px rgba(0,0,0,0.9); }
+  .dd-card.is-dont { border-top-color: var(--coral); }
+  .dd-k { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acid); }
+  .dd-card.is-dont .dd-k { color: var(--coral); }
+  .content .dd-card ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .content .dd-card li { position: relative; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.5; color: var(--paper-2); padding: 10px 0 10px 24px; border-top: 1px solid var(--rule-soft); margin: 0; }
+  .content .dd-card li::before { content: ''; position: absolute; left: 2px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); }
+  .content .dd-card.is-dont li::before { border-radius: 1px; background: var(--coral); }
+  .content .dd-card li strong { color: var(--paper); }
+  html.js .pair-card.rv, html.js .dd-card.rv, html.js .ask5 li.rv { opacity: 0; transform: translateY(24px) rotateX(14deg); transform-origin: 50% 100%; transition: opacity .5s ease, transform .8s cubic-bezier(.2,.9,.25,1.15); }
+  html.js .pair-card.rv.in, html.js .dd-card.rv.in, html.js .ask5 li.rv.in { opacity: 1; transform: none; }
+  html.js .pair-card.rv:nth-child(2), html.js .dd-card.rv:nth-child(2) { transition-delay: .14s; }
+  .duel.is-risk .duel-side:last-child .duel-fig { color: var(--coral); }
+  @media (max-width: 640px) { .pair, .dd { grid-template-columns: 1fr; } .content .ask5 li { padding: 14px 16px 14px 58px; } .content .ask5 li::before { left: 14px; font-size: 26px; } }
+  @media (max-width: 560px) { .duel.is-risk .duel-grid { grid-template-columns: 1fr; } .duel.is-risk .duel-eq { padding-top: 0; justify-self: start; transform: rotate(90deg); } }
+  @media (prefers-reduced-motion: reduce) { html.js .pair-card.rv, html.js .dd-card.rv, html.js .ask5 li.rv { opacity: 1; transform: none; transition: none; } }
+  @media print { html.js .pair-card.rv, html.js .dd-card.rv, html.js .ask5 li.rv { opacity: 1; transform: none; } }
+
+  /* ---- From Issue 030: key points, highlights, pick a side ---- */
+  @keyframes askPop { from { transform: scale(.95) rotateX(8deg); opacity: .4; } to { transform: none; opacity: 1; } }
+  .key { position: relative; margin: 40px 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: center; padding: 22px 24px 20px 26px; border-radius: 8px; background: linear-gradient(120deg, rgba(232,255,58,0.13), rgba(232,255,58,0.03) 60%); border: 1px solid rgba(232,255,58,0.4); border-left: 6px solid var(--acid); box-shadow: 0 26px 50px -34px rgba(0,0,0,0.85); }
+  .key.is-risk { background: linear-gradient(120deg, rgba(255,90,60,0.16), rgba(255,90,60,0.03) 60%); border-color: rgba(255,90,60,0.5); border-left-color: var(--coral); }
+  .key-k { grid-column: 1 / -1; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acid); }
+  .key.is-risk .key-k, .key.is-risk .key-fig { color: var(--coral); }
+  .key-fig { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(44px, 7vw, 68px); line-height: 1; letter-spacing: -0.03em; color: var(--acid); white-space: nowrap; }
+  .key-fig small { font-size: .5em; letter-spacing: 0; }
+  .content .key-say { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.32; color: var(--paper); margin: 0; }
+  .key-src { grid-column: 1 / -1; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  html.js .key.rv { opacity: 0; transform: perspective(900px) translateX(-22px) rotateY(7deg); transition: opacity .5s ease, transform .8s cubic-bezier(.2,.9,.25,1.2); }
+  html.js .key.rv.in { opacity: 1; transform: none; }
+  html.js .key.rv .key-fig { transform: scale(.6); opacity: 0; transition: transform .6s cubic-bezier(.3,1.7,.5,1) .3s, opacity .3s ease .3s; transform-origin: 0 60%; }
+  html.js .key.rv.in .key-fig { transform: none; opacity: 1; }
+  @media (max-width: 640px) { .key { grid-template-columns: 1fr; padding: 18px 16px 16px 18px; } }
+  .content mark.hl { color: inherit; font-weight: 600; background: linear-gradient(rgba(232,255,58,0.3), rgba(232,255,58,0.3)) no-repeat 0 88% / 100% 46%; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  html.js .content mark.hl.rv { opacity: 1; transform: none; background-size: 0% 46%; transition: background-size 1.1s cubic-bezier(.2,.7,.2,1) .25s; }
+  html.js .content mark.hl.rv.in { background-size: 100% 46%; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .key.rv, html.js .key.rv .key-fig { opacity: 1; transform: none; transition: none; }
+    html.js .content mark.hl.rv { background-size: 100% 46%; transition: none; }
+  }
+  @media print { html.js .key.rv, html.js .key.rv .key-fig { opacity: 1; transform: none; } html.js .content mark.hl.rv { background-size: 100% 46%; } }
+
+  /* ---- Pick a side: three claims, two keys each, and the best case against whichever you press ---- */
+  .argue { margin: 64px 0 24px; background: var(--ink); border-radius: 8px; border: 1px solid var(--rule); padding: 30px 32px 26px; box-shadow: 0 34px 70px -40px rgba(0,0,0,0.9); }
+  .argue-k { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--coral); }
+  .content .argue-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.08; letter-spacing: -0.02em; color: var(--paper); margin: 8px 0 8px; }
+  .content .argue-title em { font-style: italic; font-weight: 600; color: var(--acid); }
+  .content .argue-lede { font-size: 16px; line-height: 1.5; color: var(--paper-2); margin: 0 0 8px; }
+  .argue-item { padding: 22px 0 20px; border-top: 1px solid var(--rule-soft); margin-top: 14px; }
+  .argue-n { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: var(--muted); }
+  .content .argue-claim { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(21px, 2.9vw, 27px); line-height: 1.22; color: var(--paper); margin: 6px 0 16px; }
+  .argue-keys { display: none; gap: 12px; flex-wrap: wrap; }
+  html.js .argue-keys { display: flex; }
+  .argue-key { min-width: 132px; height: 50px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; font: 700 15px/1 'Space Grotesk', sans-serif; letter-spacing: 0.02em; color: var(--ink); background: var(--acid); box-shadow: 0 6px 0 var(--acid-shadow), 0 14px 20px -10px rgba(0,0,0,0.8); transition: transform .09s ease, box-shadow .09s ease, opacity .3s ease; }
+  .argue-key[data-side="no"] { background: var(--paper); box-shadow: 0 6px 0 #8d876f, 0 14px 20px -10px rgba(0,0,0,0.8); }
+  .argue-key:active, .argue-key[aria-pressed="true"] { transform: translateY(6px); box-shadow: 0 0 0 var(--acid-shadow), 0 4px 8px -6px rgba(0,0,0,0.8); }
+  .argue-item.voted .argue-key[aria-pressed="false"] { opacity: .4; }
+  .argue-key:focus-visible, .argue-copy:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  .argue-back { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--coral); background: rgba(255,90,60,0.09); border-radius: 0 6px 6px 0; }
+  html.js .argue-back { display: none; }
+  html.js .argue-back.on { display: block; animation: askPop .45s cubic-bezier(.3,1.5,.5,1); }
+  .argue-back b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); margin-bottom: 4px; }
+  .content .argue-back p { font-size: 16px; line-height: 1.5; color: var(--paper); margin: 0; }
+  .argue-end { display: none; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--rule-soft); }
+  .argue-end.on { display: block; }
+  .content .argue-verdict { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--acid); margin: 0 0 14px; }
+  .argue-copy { height: 46px; padding: 0 18px; border: 0; border-radius: 10px; cursor: pointer; font: 700 14px/1 'Space Grotesk', sans-serif; color: var(--ink); background: var(--acid); box-shadow: 0 5px 0 var(--acid-shadow); transition: transform .09s ease, box-shadow .09s ease; }
+  .argue-copy:active { transform: translateY(5px); box-shadow: 0 0 0 var(--acid-shadow); }
+  @media (max-width: 640px) { .argue { padding: 24px 18px 20px; } .argue-key { flex: 1; min-width: 0; } }
+  @media (prefers-reduced-motion: reduce) { html.js .argue-back.on { animation: none; } }
+  @media print { html.js .argue-back { display: block; } .argue-keys, .argue-end { display: none !important; } }
+
+  /* ============ BACKGROUND: AURORA (house background, from Issue 029) ============ */
   /* One fixed layer behind the page: a lit ground, slow CSS light fields, and a WebGL canvas that
      replaces the fields when script and WebGL are available (html[data-fx="gl"]).
      A veil keeps the reading column calm. Without script the page still gets the ground and the fields. */
@@ -723,12 +1538,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (prefers-reduced-motion: reduce) { .fx__field { animation: none !important; } }
   @media print { .fx { display: none !important; } }
 </style>
+<style>
+  /* Case study template: the copyable steps, the routes list and in-page screenshots. */
+  .content ol.steps { list-style: none; margin: 22px 0 30px; padding: 0; counter-reset: step; }
+  .content ol.steps > li { counter-increment: step; position: relative; margin: 0; padding: 14px 0 14px 54px; border-top: 1px solid var(--rule); }
+  .content ol.steps > li:last-child { border-bottom: 1px solid var(--rule); }
+  .content ol.steps > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--acid); }
+  .content ol.steps > li strong { color: var(--paper); }
+  .content .prompt { display: block; margin: 10px 0 2px; padding: 12px 14px; border-left: 3px solid var(--acid); border-radius: 4px; background: rgba(10,15,12,0.42); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: var(--paper); overflow-wrap: anywhere; }
+  .content dl.routes { margin: 22px 0 30px; }
+  .content dl.routes > div { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .content dl.routes > div:last-child { border-bottom: 1px solid var(--rule); }
+  .content dl.routes dt { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: var(--paper); margin: 0 0 6px; }
+  .content dl.routes dt span { display: block; margin-top: 4px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acid); }
+  .content dl.routes dd { margin: 0; }
+  .content figure.shot { margin: 34px 0; }
+  .content figure.shot img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--rule); }
+  .content figure.shot figcaption { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .hero .deck a { color: var(--acid); text-decoration: underline; text-underline-offset: 3px; }
+  .doc-text p + p { margin-top: 10px; }
+  .doc-text ul { margin: 6px 0 0 20px; }
+  .doc-text li { margin-bottom: 6px; }
+</style>
 <!-- ais-head:start -->
 <link rel="alternate" type="application/rss+xml" title="AI Sustained" href="/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ai-sustained.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://ai-sustained.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Before you write an AI policy, ask the people already using it.", "item": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/"}]}</script>
 <!-- ais-head:end -->
 </head>
 <body>
+<!-- ais-nav:strip:start -->
+<nav class="ais-strip" aria-label="Site"><a class="ais-strip-home" href="/" aria-label="AI Sustained, home"><img src="/learn/logo_mark_white.png" alt="" width="30" height="30"><span>AI Sustained</span></a><style>.ais-menu{position:relative;display:inline-block;vertical-align:middle;text-align:left}.ais-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(242,236,217,.34);border-radius:10px;background:rgba(10,15,12,.3);color:#F2ECD9;cursor:pointer;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;user-select:none;-webkit-tap-highlight-color:transparent}.ais-menu>summary::-webkit-details-marker{display:none}.ais-menu>summary svg{width:18px;height:18px;flex:none}.ais-menu>summary:hover{border-color:#F2ECD9}.ais-menu[open]>summary{background:#F2ECD9;border-color:#F2ECD9;color:#0A0F0C}.ais-menu>summary:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-menu-panel{position:absolute;z-index:120;top:calc(100% + 10px);left:0;width:min(304px,calc(100vw - 24px));padding:10px;border-radius:14px;background:#10291F;border:1px solid rgba(242,236,217,.24);box-shadow:0 26px 54px -18px rgba(0,0,0,.8);letter-spacing:0;text-transform:none}.ais-menu--right .ais-menu-panel{left:auto;right:0}.ais-menu-panel ul{list-style:none;margin:0;padding:0}.ais-menu-panel li{margin:0;padding:0}.ais-menu-panel a{display:flex!important;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border:0;border-radius:9px;color:#F2ECD9;text-decoration:none;font:600 15px/1.25 'Space Grotesk',system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;background:none;box-shadow:none;transform:none}.ais-menu-panel a::before,.ais-menu-panel a::after{content:none!important}.ais-menu-panel a:hover{background:rgba(242,236,217,.09);color:#F2ECD9}.ais-menu-panel a:focus-visible{outline:2px solid #E8FF3A;outline-offset:-2px}.ais-menu-dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c,#F2ECD9)}.ais-menu-l{flex:1 1 auto;min-width:0}.ais-menu-here{flex:none;font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,217,.72)}.ais-menu-panel a[aria-current]{background:rgba(242,236,217,.1);box-shadow:inset 3px 0 0 #F2ECD9}.ais-menu-more{margin-top:8px!important;padding-top:8px!important;border-top:1px solid rgba(242,236,217,.16)}.ais-menu-more a{font:500 14px/1.25 'Inter',system-ui,sans-serif;color:#D8F3DC}html[lang="es"] .ais-menu-panel a[hreflang="en"] .ais-menu-l::after{content:" · en inglés";font-weight:400;font-size:12px;opacity:.7}.topbar-nav>a[aria-current],.nav-links>a[aria-current]{position:relative}.topbar-nav>a[aria-current]:not(.nav-breaking){color:#F2ECD9}.topbar-nav>a[aria-current]::after,.nav-links>a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#F2ECD9}.ais-menu--bar{display:none}@media(max-width:860px){.topbar-nav>.ais-menu--bar{display:inline-block}.topbar-nav>a:not(.nav-breaking){display:none!important}}@media(max-width:1179px){.nav-links{display:flex!important;align-items:center}.nav-links>.ais-menu--bar{display:inline-block}.nav-links>a:not(.on):not([aria-current]){display:none!important}}@media(max-width:640px){.nav-links>a:not(.on){display:none!important}}@media(max-width:380px){.ais-menu--bar>summary{padding:0 10px}.ais-menu--bar .ais-menu-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}@media(max-width:560px){.ais-menu--games{margin-left:8px}.ais-menu--games>summary{padding:0 10px}.ais-menu--games .ais-menu-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}@media(max-width:350px){.bar{gap:5px}.bar .home{letter-spacing:.02em}.ais-menu--games{margin-left:0}.ais-menu--games>summary{min-width:40px;padding:0 8px}}.ais-strip{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;max-width:1320px;margin:0 auto;padding:4px 20px 0}.ais-strip *{box-sizing:border-box}.ais-strip-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#F2ECD9;text-decoration:none;border:0;font:700 16px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}.ais-strip-home img{width:30px;height:30px;display:block}.ais-strip-home:hover{color:#E8FF3A}.ais-strip-home:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}@media(max-width:640px){.ais-strip{padding:2px 14px 0}}.ais-menu--games{margin:0 auto 0 12px}.ais-menu--slim>summary,.ais-menu--games>summary{position:relative;min-height:28px;padding:0 11px;border-radius:8px}.ais-menu--slim>summary::before,.ais-menu--games>summary::before{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}@media(max-width:640px){.ss-root .ss-fab{display:none!important}}@media print{.ais-menu,.ais-strip{display:none!important}}</style><details class="ais-menu ais-menu--right"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ais-menu-w">Menu</span></summary><nav class="ais-menu-panel" aria-label="Site"><ul><li><a href="/news/" style="--c:#E8FF3A"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Breaking</span></a></li><li><a href="/articles/" style="--c:#D8F3DC"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Editorial</span></a></li><li><a href="/case-studies/" aria-current="true" style="--c:#F2ECD9"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Case studies</span><span class="ais-menu-here">You are here</span></a></li><li><a href="/watch/" style="--c:#C9B8FF"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Watch</span></a></li><li><a href="/#daily" style="--c:#FFC9A8"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Play</span></a></li><li><a href="/ledger/" style="--c:#A8D8FF"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Ledger</span></a></li><li><a href="/#about" style="--c:#F7E7A0"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">About</span></a></li></ul><ul class="ais-menu-more"><li><a href="/learn/"><span class="ais-menu-l">Learn</span></a></li><li><a href="/learn/score/"><span class="ais-menu-l">AI Survival Score · 3 min</span></a></li><li><a href="/#subscribe"><span class="ais-menu-l">Subscribe</span></a></li><li><a href="/articles/#search" data-ais-search><span class="ais-menu-l">Search</span></a></li></ul></nav></details><script>(function(){var ms=[].slice.call(document.querySelectorAll('details.ais-menu'));if(!ms.length)return;ms.forEach(function(d){var s=d.querySelector('summary'),p=d.querySelector('.ais-menu-panel');d.addEventListener('toggle',function(){if(!d.open)return;p.style.transform='';var r=p.getBoundingClientRect(),w=document.documentElement.clientWidth,x=0;if(r.right>w-8)x=w-8-r.right;if(r.left+x<8)x=8-r.left;if(x)p.style.transform='translateX('+x+'px)';});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();e.stopPropagation();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});p.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(a.hasAttribute('data-ais-search')&&typeof window.ssOpen==='function'){e.preventDefault();d.open=false;window.ssOpen();return;}d.open=false;});});function hash(){if(location.hash==='#search'&&typeof window.ssOpen==='function')window.ssOpen();}if(document.readyState==='complete')hash();else window.addEventListener('load',hash);})();</script></nav>
+<!-- ais-nav:strip:end -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="readbar" aria-hidden="true"></div>
 <!-- Background: aurora. Decorative; the page reads the same without it. -->
 <div class="fx" aria-hidden="true">
   <div class="fx__base"></div>
@@ -736,151 +1580,153 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <canvas class="fx__gl"></canvas>
   <div class="fx__veil"></div>
 </div>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3HFQT6S"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<nav class="brand-nav">
-  <div class="nav-inner">
-    <a href="/" class="nav-brand">AI Sustained</a>
-    <div class="nav-links">
-<!-- ais-nav:links-brand:start -->
-      <style>.ais-menu{position:relative;display:inline-block;vertical-align:middle;text-align:left}.ais-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(242,236,217,.34);border-radius:10px;background:rgba(10,15,12,.3);color:#F2ECD9;cursor:pointer;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;user-select:none;-webkit-tap-highlight-color:transparent}.ais-menu>summary::-webkit-details-marker{display:none}.ais-menu>summary svg{width:18px;height:18px;flex:none}.ais-menu>summary:hover{border-color:#F2ECD9}.ais-menu[open]>summary{background:#F2ECD9;border-color:#F2ECD9;color:#0A0F0C}.ais-menu>summary:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-menu-panel{position:absolute;z-index:120;top:calc(100% + 10px);left:0;width:min(304px,calc(100vw - 24px));padding:10px;border-radius:14px;background:#10291F;border:1px solid rgba(242,236,217,.24);box-shadow:0 26px 54px -18px rgba(0,0,0,.8);letter-spacing:0;text-transform:none}.ais-menu--right .ais-menu-panel{left:auto;right:0}.ais-menu-panel ul{list-style:none;margin:0;padding:0}.ais-menu-panel li{margin:0;padding:0}.ais-menu-panel a{display:flex!important;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border:0;border-radius:9px;color:#F2ECD9;text-decoration:none;font:600 15px/1.25 'Space Grotesk',system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;background:none;box-shadow:none;transform:none}.ais-menu-panel a::before,.ais-menu-panel a::after{content:none!important}.ais-menu-panel a:hover{background:rgba(242,236,217,.09);color:#F2ECD9}.ais-menu-panel a:focus-visible{outline:2px solid #E8FF3A;outline-offset:-2px}.ais-menu-dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c,#F2ECD9)}.ais-menu-l{flex:1 1 auto;min-width:0}.ais-menu-here{flex:none;font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,217,.72)}.ais-menu-panel a[aria-current]{background:rgba(242,236,217,.1);box-shadow:inset 3px 0 0 #F2ECD9}.ais-menu-more{margin-top:8px!important;padding-top:8px!important;border-top:1px solid rgba(242,236,217,.16)}.ais-menu-more a{font:500 14px/1.25 'Inter',system-ui,sans-serif;color:#D8F3DC}html[lang="es"] .ais-menu-panel a[hreflang="en"] .ais-menu-l::after{content:" · en inglés";font-weight:400;font-size:12px;opacity:.7}.topbar-nav>a[aria-current],.nav-links>a[aria-current]{position:relative}.topbar-nav>a[aria-current]:not(.nav-breaking){color:#F2ECD9}.topbar-nav>a[aria-current]::after,.nav-links>a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#F2ECD9}.ais-menu--bar{display:none}@media(max-width:860px){.topbar-nav>.ais-menu--bar{display:inline-block}.topbar-nav>a:not(.nav-breaking){display:none!important}}@media(max-width:1179px){.nav-links{display:flex!important;align-items:center}.nav-links>.ais-menu--bar{display:inline-block}.nav-links>a:not(.on):not([aria-current]){display:none!important}}@media(max-width:640px){.nav-links>a:not(.on){display:none!important}}@media(max-width:380px){.ais-menu--bar>summary{padding:0 10px}.ais-menu--bar .ais-menu-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}@media(max-width:560px){.ais-menu--games{margin-left:8px}.ais-menu--games>summary{padding:0 10px}.ais-menu--games .ais-menu-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}@media(max-width:350px){.bar{gap:5px}.bar .home{letter-spacing:.02em}.ais-menu--games{margin-left:0}.ais-menu--games>summary{min-width:40px;padding:0 8px}}.ais-strip{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;max-width:1320px;margin:0 auto;padding:4px 20px 0}.ais-strip *{box-sizing:border-box}.ais-strip-home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#F2ECD9;text-decoration:none;border:0;font:700 16px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}.ais-strip-home img{width:30px;height:30px;display:block}.ais-strip-home:hover{color:#E8FF3A}.ais-strip-home:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}@media(max-width:640px){.ais-strip{padding:2px 14px 0}}.ais-menu--games{margin:0 auto 0 12px}.ais-menu--slim>summary,.ais-menu--games>summary{position:relative;min-height:28px;padding:0 11px;border-radius:8px}.ais-menu--slim>summary::before,.ais-menu--games>summary::before{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}@media(max-width:640px){.ss-root .ss-fab{display:none!important}}@media print{.ais-menu,.ais-strip{display:none!important}}</style><details class="ais-menu ais-menu--bar"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ais-menu-w">Menu</span></summary><nav class="ais-menu-panel" aria-label="Site"><ul><li><a href="/news/" style="--c:#E8FF3A"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Breaking</span></a></li><li><a href="/articles/" style="--c:#D8F3DC"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Editorial</span></a></li><li><a href="/case-studies/" aria-current="true" style="--c:#F2ECD9"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Case studies</span><span class="ais-menu-here">You are here</span></a></li><li><a href="/watch/" style="--c:#C9B8FF"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Watch</span></a></li><li><a href="/#daily" style="--c:#FFC9A8"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Play</span></a></li><li><a href="/ledger/" style="--c:#A8D8FF"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">Ledger</span></a></li><li><a href="/#about" style="--c:#F7E7A0"><i class="ais-menu-dot" aria-hidden="true"></i><span class="ais-menu-l">About</span></a></li></ul><ul class="ais-menu-more"><li><a href="/learn/"><span class="ais-menu-l">Learn</span></a></li><li><a href="/learn/score/"><span class="ais-menu-l">AI Survival Score · 3 min</span></a></li><li><a href="/#subscribe"><span class="ais-menu-l">Subscribe</span></a></li><li><a href="/articles/#search" data-ais-search><span class="ais-menu-l">Search</span></a></li></ul></nav></details><script>(function(){var ms=[].slice.call(document.querySelectorAll('details.ais-menu'));if(!ms.length)return;ms.forEach(function(d){var s=d.querySelector('summary'),p=d.querySelector('.ais-menu-panel');d.addEventListener('toggle',function(){if(!d.open)return;p.style.transform='';var r=p.getBoundingClientRect(),w=document.documentElement.clientWidth,x=0;if(r.right>w-8)x=w-8-r.right;if(r.left+x<8)x=8-r.left;if(x)p.style.transform='translateX('+x+'px)';});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();e.stopPropagation();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});p.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;if(a.hasAttribute('data-ais-search')&&typeof window.ssOpen==='function'){e.preventDefault();d.open=false;window.ssOpen();return;}d.open=false;});});function hash(){if(location.hash==='#search'&&typeof window.ssOpen==='function')window.ssOpen();}if(document.readyState==='complete')hash();else window.addEventListener('load',hash);})();</script>
-      <a href="/news/">Breaking</a>
-      <a href="/articles/">Editorial</a>
-      <a href="/case-studies/" aria-current="true">Case studies</a>
-      <a href="/watch/">Watch</a>
-      <a href="/#daily">Play</a>
-      <a href="/ledger/">Ledger</a>
-      <a href="/#about">About</a>
-<!-- ais-nav:links-brand:end -->
-    </div>
-  </div>
-</nav>
-
 <article class="page">
 
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Home</a> &nbsp;/&nbsp; <a href="/case-studies/">Case studies</a> &nbsp;/&nbsp; Ask the workforce
-  </nav>
+  <a class="backnav" href="/case-studies/">&#8592; All case studies</a>
 
+  <!-- SLOT: masthead -->
   <header class="masthead">
     <div class="masthead-left">
       <span class="wordmark">AI Sustained.</span>
       <span>Case Study 001</span>
     </div>
     <div class="masthead-right">
-      <span>Agentic AI · 22 Jun 2026</span>
+      <span>22 Jun 2026</span>
+      <span>Agentic AI</span>
     </div>
   </header>
 
+  <!-- SLOT: hero -->
   <section class="hero">
-    <div class="kicker">Practical AI · Case Study</div>
-    <h1>Before you write an AI policy, <span class="accent">ask the people already using it</span>.</h1>
-    <p class="deck">A field note on building a workforce AI-usage survey &mdash; by handing the whole job to an agent that did it in <span class="accent">about fifteen minutes</span>, through a browser, while I sat in an unrelated meeting.</p>
+    <div class="kicker">001 &middot; Agentic AI &middot; June 2026</div>
+    <h1>Before you write an AI policy, <span class="accent">ask the people already using&nbsp;it.</span></h1>
+    <p class="deck">Staff were already using AI on accounts nobody managed. Before writing a rule I asked them what they were doing, and an AI agent built the survey in about fifteen minutes.</p>
 <!-- ais-ai:start -->
 <aside class="ais-ai" role="note" aria-label="AI disclosure">
 <style>.ais-ai{box-sizing:border-box;display:block;max-width:100%;margin:18px 0 0;padding:9px 14px 9px 12px;border:1px solid rgba(242,236,217,.18);border-left:3px solid #E8FF3A;border-radius:6px;background:rgba(10,15,12,.92);color:#F2ECD9;text-align:left;position:relative;z-index:2}.ais-ai *{box-sizing:border-box}.ais-ai p{margin:0;max-width:none;font:400 13.5px/1.55 'Inter',system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:#F2ECD9;overflow-wrap:break-word}.ais-ai-k{display:inline-block;margin-right:8px;font:600 10.5px/1.4 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#E8FF3A}.ais-ai a{color:#E8FF3A;text-decoration:none;border-bottom:1px solid rgba(232,255,58,.45)}.ais-ai a:hover,.ais-ai a:focus-visible{border-bottom-color:#E8FF3A}.ais-ai--foot{width:calc(100% - 32px);max-width:1100px;margin:40px auto 28px;padding:14px 18px 14px 16px}.ais-ai--foot p{font-size:14px}.ais-ai--foot p+p{margin-top:8px}.ais-ai-media{display:block;margin:6px 0 0;font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:none;color:rgba(242,236,217,.72)}figcaption .ais-ai-media{display:inline;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}@media(max-width:640px){.ais-ai{margin-top:14px}.ais-ai p{font-size:13px}.ais-ai--foot{width:calc(100% - 24px);margin:32px auto 22px}}@media print{.ais-ai{background:none;color:#000;border-color:#000}.ais-ai p,.ais-ai-k,.ais-ai a{color:#000}}</style>
 <p><span class="ais-ai-k">AI disclosure</span>AI drafted this case study. Kevin Clubb edited it and checked the facts. <a href="/ai-disclosure/">How we use AI</a></p>
 </aside>
 <!-- ais-ai:end -->
+    <div class="reading-meta">&asymp;593 words &middot; 2 min at 238 wpm</div>
   </section>
 
-  <section class="stat-grid" aria-label="Headline figures">
-    <div class="stat-box">
-      <div class="stat-label">Shadow access</div>
-      <span class="stat-value">47<span class="unit">%</span></span>
-      <div class="stat-note">Of workers use AI via personal or unmanaged accounts (Netskope, 2024&ndash;25)</div>
+  <!-- SLOT: hero figure -->
+  <figure class="hero-figure">
+    <div class="hero-photo">
+      <img src="tile.webp" width="1920" height="1071" fetchpriority="high" decoding="async"
+           alt="A cream ballot box on a dark office counter at night, one acid-striped card half-posted into the slot and four folded cards on the counter in front of it.">
     </div>
-    <div class="stat-box">
-      <div class="stat-label">Bring-your-own-AI</div>
-      <span class="stat-value">78<span class="unit">%</span></span>
-      <div class="stat-note">Of AI users bring their own tools to work (Microsoft Work Trend Index)</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Our signal</div>
-      <span class="stat-value">~150</span>
-      <div class="stat-note">Active AI users on company hardware, outside the digital team</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Build time</div>
-      <span class="stat-value">~15<span class="unit">min</span></span>
-      <div class="stat-note">For the agent to design, build and configure the survey</div>
-    </div>
-  </section>
+    <figcaption>Cover &middot; AI Sustained &middot; Case Study 001 <span class="ais-ai-media">&middot; AI-generated image</span></figcaption>
+  </figure>
 
-  <nav class="toc" aria-label="Table of contents">
-    <div class="toc-label">In this note</div>
-    <ol>
-      <li><span class="toc-num">01</span><a href="#section-1">The workforce didn't wait for permission</a></li>
-      <li><span class="toc-num">02</span><a href="#section-2">Ask, don't police</a></li>
-      <li><span class="toc-num">03</span><a href="#section-3">I handed the build to an agent</a></li>
+  <!-- SLOT: body content -->
+  <section class="content">
+    <h2 id="the-problem">The problem.</h2>
+
+    <p>Somewhere in your organisation, someone is pasting a real document into a chatbot they pay for themselves. They are being efficient, and almost nobody has asked them what they are doing.</p>
+
+    <p>We could see the outline in our own web activity: roughly 150 active AI users on company hardware, well beyond the digital team. ChatGPT did most of the work, with a spread across Claude, Gemini and Adobe Firefly. The national figures agree. Netskope found that 47% of people using generative AI at work do so through personal or unmanaged accounts, and Microsoft puts “bring your own AI” at 78% of AI users.</p>
+
+    <p>Most businesses respond by writing a policy and restricting the tools. A policy written without knowing what people do tends to ban the wrong things and miss the real risk.</p>
+
+    <h2 id="what-i-built">What I built.</h2>
+
+    <p>A short, anonymous survey for the people outside the digital team, built by an AI agent. These are the steps you could copy.</p>
+
+    <ol class="steps">
+      <li><strong>Start with the signal you already hold.</strong> Web activity, single sign-on logs and expense claims show who is using what. That told us who to ask.</li>
+      <li><strong>Ask five things.</strong> What people use, how they use it, how it helps, how it benefits the day job, and what value it brings.</li>
+      <li><strong>Never ask about sensitive data head on.</strong> Nobody answers “yes, I share sensitive data”. Ask what kinds of content they usually paste in, and what they do when a task involves real company data. Frame it as workflow.</li>
+      <li><strong>Brief an agent to build it.</strong> My AI adoption work lives in one workspace that holds months of context, so I briefed the agent there (Claude in Cowork). It had no direct connection to our forms platform, so it opened a browser and drove Microsoft Forms’ own AI to generate all twelve questions.</li>
+      <li><strong>Check the settings that decide whether people tell the truth.</strong> Anonymous responses, a closing thank you, and distribution left to a human.</li>
     </ol>
-  </nav>
 
-  <section class="content" id="section-1">
-    <p>Somewhere in your organisation, right now, someone is pasting a real document into a chatbot they pay for themselves. They are not being reckless. They are being <em>efficient</em>. And almost nobody has asked them what they're doing.</p>
+    <h2 id="what-happened">What happened.</h2>
 
-    <p>We could see the shape of it from our own telemetry: roughly <span class="inline-highlight">150 active AI users</span> on company hardware, well beyond the digital team. ChatGPT doing the heavy lifting, with a spread across Claude, Gemini and Adobe Firefly. The national picture says the same. <strong>Netskope</strong> found 47% of people using generative AI at work do so through personal or unmanaged accounts. <strong>Microsoft</strong> puts "bring-your-own-AI" at 78% of AI users. This is not a pilot waiting for sign-off. It already happened.</p>
+    <p>The build took about fifteen minutes. I watched it in a side window while I sat in a meeting about something else, and the survey was ready for review when I looked back. The standard was what I would accept from a junior analyst. Agentic AI is no longer limited to drafting text in a box. Here it operated our real tools on my behalf.</p>
 
-    <h2 id="section-2">Ask, don't police.</h2>
+    <p class="slam">The tool that measures our AI use <em>was itself built by AI.</em></p>
 
-    <p>The instinct in most businesses is to reach for a policy. Write the rules, restrict the tools, move on. But you cannot govern what you do not understand, and a policy written in the dark tends to ban the wrong things while missing the real risk.</p>
+    <p>One thing nearly went wrong. The form was set to record respondents’ names, which would have ended the honesty the survey depended on. The agent caught it and switched the form to anonymous.</p>
 
-    <p>So we went the other way. Before regulating, we wanted to <em>listen</em>. A short, anonymous workforce survey aimed at the people outside the digital team, built to surface five things: what they're using, how they're using it, how it helps them, how it benefits the day job, and what value it actually brings.</p>
+    <p>This note covers the build. It does not report what the survey found.</p>
 
-    <p>The design has one quiet trick. Nobody answers "yes, I share sensitive data" when you ask them directly. So you don't ask directly. You ask what kinds of content they typically paste in, and what they do when a task involves real company data &mdash; framed as workflow, not interrogation. Make it anonymous, and people tell you the truth.</p>
+    <h2 id="differently">What I’d do differently.</h2>
 
-    <blockquote class="pull-quote">The tool that measures our AI usage was itself built by AI &mdash; while I was looking the other way.</blockquote>
-
-    <h2 id="section-3">I handed the build to an agent.</h2>
-
-    <p>Here's the part that still feels slightly absurd. The whole AI-adoption programme lives in a workspace I've been feeding for months &mdash; context layered over time about each work package as I've shipped it. So I didn't brief a person to build the survey. I briefed the <em>agent</em>.</p>
-
-    <p>It had no direct line into our forms platform, so it did what a capable colleague would: it opened a browser, drove the form builder's own AI to generate all twelve questions, then went back and fixed what mattered. It caught that responses were set to record names &mdash; which would have quietly killed the honesty the survey depended on &mdash; and switched it to anonymous. It added a closing thank-you. It left the distribution to me.</p>
-
-    <p>Total time: about fifteen minutes. I watched it happen in a side window <em>while I was in a meeting about something else entirely</em>. The deliverable was sitting there, ready for review, by the time I looked back. That is the shift worth noticing: agentic AI is no longer just drafting text in a box. It is operating your actual tools, on your behalf, to a standard you'd accept from a junior analyst.</p>
+    <ol class="steps">
+      <li><strong>Put the critical settings in the brief.</strong> The agent caught the names setting. I would not leave that to chance a second time, so anonymity goes in the brief as a check to confirm.</li>
+      <li><strong>Review with full attention.</strong> Half watching from another meeting was fine for the build. The review before a survey goes to staff deserves the whole of someone’s attention.</li>
+    </ol>
   </section>
 
-  <section class="takeaway" aria-label="Tactical takeaway for leaders">
+  <!-- SLOT: tactical takeaway (MANDATORY) -->
+  <section class="takeaway" aria-label="Tactical takeaway">
     <div class="takeaway-label">Tactical takeaway</div>
-    <h2>The fastest route to a sane AI policy is <em>evidence from your own people</em>, gathered fast.</h2>
+    <h2 id="takeaway">Evidence from your own people, <em>gathered fast</em>.</h2>
     <div class="takeaway-grid">
       <div class="takeaway-point">
-        <div class="takeaway-point-num">01 · SIGNAL</div>
-        <div class="takeaway-point-text">You already hold shadow-AI telemetry &mdash; <strong>web activity, SSO logs, expense claims</strong>. Start there, not from zero.</div>
+        <div class="takeaway-point-num">01 &middot; Signal</div>
+        <div class="takeaway-point-text"><strong>You already hold shadow AI evidence.</strong> Web activity, sign-on logs and expense claims. Start there.</div>
       </div>
       <div class="takeaway-point">
-        <div class="takeaway-point-num">02 · METHOD</div>
-        <div class="takeaway-point-text">Ask before you regulate, anonymously, and frame data-handling questions as <strong>workflow, not interrogation</strong>.</div>
+        <div class="takeaway-point-num">02 &middot; Method</div>
+        <div class="takeaway-point-text"><strong>Ask before you regulate, anonymously.</strong> Frame data-handling questions as workflow, never as an interrogation.</div>
       </div>
       <div class="takeaway-point">
-        <div class="takeaway-point-num">03 · LEVERAGE</div>
-        <div class="takeaway-point-text">Agents can now run your real tools. <strong>Delegate the build</strong>, not just the draft &mdash; then check the settings that matter.</div>
+        <div class="takeaway-point-num">03 &middot; Agents</div>
+        <div class="takeaway-point-text"><strong>Agents can now run your real tools.</strong> Delegate the build, then check the settings that matter.</div>
       </div>
     </div>
   </section>
 <!-- ais-next:start -->
 <aside class="ais-next" aria-label="Read next">
 <style>.ais-next{box-sizing:border-box;clear:both;margin:36px 0 30px;text-align:left}.ais-next *{box-sizing:border-box}.ais-next a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center;padding:22px 24px;border-radius:8px;background:#143326;border:1px solid rgba(242,236,217,.18);border-left:4px solid #E8FF3A;color:#F2ECD9;text-decoration:none;transition:border-color .15s,transform .15s}.ais-next a:hover,.ais-next a:focus-visible{border-color:#E8FF3A;transform:translateY(-2px)}.ais-next a:focus-visible{outline:2px solid #E8FF3A;outline-offset:3px}.ais-next-k{grid-column:1;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E8FF3A}.ais-next-t{grid-column:1;font:600 22px/1.25 'Fraunces',Georgia,serif;color:#F2ECD9}.ais-next-s{grid-column:1;font:400 14px/1.55 'Inter',system-ui,sans-serif;color:#D8F3DC}.ais-next-go{grid-column:2;grid-row:1/span 3;font:600 28px/1 'Space Grotesk',system-ui,sans-serif;color:#E8FF3A;transition:transform .15s}.ais-next a:hover .ais-next-go,.ais-next a:focus-visible .ais-next-go{transform:translateX(4px)}@media(max-width:640px){.ais-next{margin:28px 0 24px}.ais-next a{padding:18px 18px 18px 16px;column-gap:12px}.ais-next-t{font-size:19px}.ais-next-go{font-size:22px}}@media(prefers-reduced-motion:reduce){.ais-next a,.ais-next-go{transition:none}.ais-next a:hover,.ais-next a:focus-visible,.ais-next a:hover .ais-next-go{transform:none}}</style>
-  <a href="/case-studies/pause-before-you-paste/" data-ais-src="next_key" data-ais-id="case007" data-ais-type="case_study" data-ais-pos="1"><span class="ais-next-k">Read next &middot; Case study 007</span><span class="ais-next-t">Pause before you paste.</span><span class="ais-next-s">Nobody opens the AI policy at the moment they paste a spreadsheet into a chatbot, so the policy went into the chatbot instead: organisation instructions plus one skill that pause a risky prompt, name the data type and offer a safer route. Three live tests, three correct calls.</span><span class="ais-next-go" aria-hidden="true">&rarr;</span></a>
+  <a href="/case-studies/single-source-of-truth/" data-ais-src="next_key" data-ais-id="case002" data-ais-type="case_study" data-ais-pos="1"><span class="ais-next-k">Read next &middot; Case study 002</span><span class="ais-next-t">Before you overlay AI, build the single source of truth.</span><span class="ais-next-s">What it takes to get one trustworthy set of numbers, from a £5k setup to a build across 1,400 to 1,800 sites.</span><span class="ais-next-go" aria-hidden="true">&rarr;</span></a>
 </aside>
 <!-- ais-next:end -->
 
-  <!-- SLOT: just ask — matches case study 004 / learn -->
-  <section class="ask-card" aria-label="Ask a question">
-    <h2>Just ask.</h2>
-    <p>One question, plain-English answer from a real person, usually within a day. Nothing is too small. Want to take it further? We can discuss it, or you can request the options any time.</p>
-    <div class="ask-buttons">
-      <a class="btn-mail ask-mail" id="ask-email-btn" href="mailto:kevin@ai-sustained.com?subject=Just%20asking" onclick="gtag('event','ask_email_click')"><span class="env"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">Email</span></a>
-      <a class="btn-key" href="https://wa.me/447731734157?text=Hi%20Kevin%2C%20quick%20AI%20question%3A%20" onclick="gtag('event','ask_whatsapp_click')"><span class="base"></span><span class="face">WhatsApp</span></a>
-      <button class="btn-key" id="livechat-btn" onclick="openChat()"><span class="base"></span><span class="face">Live Chat</span></button>
+  <!-- SLOT: share. Four Tactile 3D Keys in a tray. Facebook and X are plain links; Instagram and Copy need script. -->
+  <section class="share" id="share" data-issue="" data-item="case001" aria-labelledby="share-title">
+    <div class="share-kicker">Share this case study</div>
+    <p class="share-title" id="share-title">Know someone about to write an AI policy? <em>Send them this.</em></p>
+    <div class="share-keys">
+      <a class="btn-key btn-key--share" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fai-sustained.com%2Fcase-studies%2Fshadow-ai-ask-the-workforce%2F" target="_blank" rel="noopener" aria-label="Share on Facebook, opens in a new tab"><span class="base"></span><span class="face"><span class="lbl">Facebook</span></span></a>
+      <a class="btn-key btn-key--share" data-share="x" href="https://x.com/intent/tweet?text=Before%20you%20write%20an%20AI%20policy%2C%20ask%20the%20people%20already%20using%C2%A0it.&amp;url=https%3A%2F%2Fai-sustained.com%2Fcase-studies%2Fshadow-ai-ask-the-workforce%2F" target="_blank" rel="noopener" aria-label="Post on X, opens in a new tab"><span class="base"></span><span class="face"><span class="lbl">Post on X</span></span></a>
+      <button type="button" class="btn-key btn-key--share" data-share="instagram" aria-describedby="share-status"><span class="base"></span><span class="face"><span class="lbl">Instagram</span><span class="done" aria-hidden="true">Copied</span></span></button>
+      <button type="button" class="btn-key btn-key--share" data-share="copy" aria-describedby="share-status"><span class="base"></span><span class="face"><span class="lbl">Copy link</span><span class="done" aria-hidden="true">Copied</span></span></button>
     </div>
-    <div class="ask-note">free · no obligation · no jargon</div>
+    <p class="share-status" id="share-status" role="status" aria-live="polite"><span class="share-url">ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/</span></p>
   </section>
 
-  <!-- ais-ai-foot:start -->
+  <!-- SLOT: subscribe slab. Subscribe plus one related case study, as house Tactile 3D Keys. -->
+  <section class="cta-slab" aria-label="Read more and subscribe">
+    <div class="cta-kicker">Read more &middot; Subscribe</div>
+    <h2 id="subscribe-slab">The next step was a guardrail, <em>built where people paste</em>.</h2>
+    <p>New case studies and issues land the day they publish. No paywall and no pitch.</p>
+    <!-- ais-sub: the sign-up bar, moved here from above the headline by build-discovery.py -->
+    <style>.cta-slab .sub-bar{background:rgba(10,15,12,.08);box-shadow:none;animation:none;margin:6px 0 22px;padding:14px 16px 12px;position:relative;z-index:1}.cta-slab .sub-bar::before{display:none}.cta-slab .sub-bar-copy{display:none}.cta-slab .sub-bar-action{flex:1 1 100%}.cta-slab .sub-bar-form{flex-wrap:wrap}.cta-slab .sub-bar-form input{flex:1 1 190px;min-width:0;min-height:44px}.cta-slab .sub-bar-form .sub-bar-btn{flex:0 1 auto;min-height:44px}@media(max-width:520px){.cta-slab .sub-bar-form .sub-bar-btn{flex:1 1 100%;justify-content:center}}.cta-slab .sub-bar p{max-width:none;margin:7px 0 0;font-size:11px;line-height:1.45}.cta-slab .sub-bar p.sub-bar-status{font-size:13px}</style>
+  <aside class="sub-bar" id="sub-top" aria-labelledby="sub-top-line">
+    <div class="sub-bar-copy">
+      <div class="sub-bar-kicker">Subscribe &middot; Free</div>
+      <p class="sub-bar-line" id="sub-top-line">Never miss an article or case study. <em>Straight to your inbox.</em></p>
+    </div>
+    <div class="sub-bar-action">
+      <form class="sub-bar-form" novalidate>
+        <label class="sr-only" for="sub-top-email">Email address</label>
+        <input type="email" name="email" id="sub-top-email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit" class="sub-bar-btn">Subscribe <span aria-hidden="true">&#8594;</span></button>
+      </form>
+      <p class="sub-bar-note">By subscribing you agree to receive AI Sustained emails. Unsubscribe any time. <a href="/privacy/">Privacy note</a>.</p>
+      <p class="sub-bar-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+    <div class="cta-dock">
+      <a class="btn-key btn-key--wide" id="cta-related" href="/case-studies/pause-before-you-paste/"><span class="base"></span><span class="face">Case 007 &middot; Pause before you paste &#8594;</span></a>
+    </div>
+  </section>
+
+  <!-- SLOT: footer -->
+<!-- ais-ai-foot:start -->
 <aside class="ais-ai ais-ai--foot" role="note" aria-label="AI disclosure in full">
 <p><span class="ais-ai-k">AI disclosure</span>This case study was drafted with AI tools (ChatGPT, Claude and Gemini) from Kevin Clubb's notes on real project work, client details generalised. Kevin directed, edited and fact-checked it, and is responsible for every word. Cover images are AI-generated. <a href="/ai-disclosure/">How we use AI</a></p>
 <p>Edited by <a href="/#about">Kevin Clubb</a>. Spotted an error? Email <a href="mailto:kevin@ai-sustained.com">kevin@ai-sustained.com</a> and the page will be corrected.</p>
@@ -894,21 +1740,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ais-more-g">
     <a href="/articles/astra-super-prompt/" data-ais-src="keep_reading" data-ais-id="issue032" data-ais-type="article" data-ais-pos="1"><span class="ais-more-r">Issue 032 &middot; 25 Dec 2026</span><span class="ais-more-t">The super prompt works while you sleep. So does the meter.</span><span class="ais-more-s">The viral GPT-6.3 Astra agent team prompt, block by block: nine to keep, three to change, one to cut, and five questions to ask before you paste any prompt.</span></a>
     <a href="/articles/A-British-Prompt/" data-ais-src="keep_reading" data-ais-id="issue005" data-ais-type="article" data-ais-pos="2"><span class="ais-more-r">Issue 005 &middot; 9 May 2026</span><span class="ais-more-t">A British prompt.</span><span class="ais-more-s">AI doesn&#x27;t care about please and thank you. So why do British professionals still write prompts like apologetic emails?</span></a>
-    <a href="/case-studies/single-source-of-truth/" data-ais-src="keep_reading" data-ais-id="case002" data-ais-type="case_study" data-ais-pos="3"><span class="ais-more-r">Case study 002 &middot; 27 Jun 2026</span><span class="ais-more-t">Before you overlay AI, build the single source of truth.</span><span class="ais-more-s">Finance, CRM, sales, till and app data across 1,400 to 1,800 sites joined into one governed warehouse.</span></a>
+    <a href="/case-studies/teach-it-once/" data-ais-src="keep_reading" data-ais-id="case004" data-ais-type="case_study" data-ais-pos="3"><span class="ais-more-r">Case study 004 &middot; 24 Jul 2026</span><span class="ais-more-t">Prompts forget. Skills remember.</span><span class="ais-more-s">Twelve reusable AI skills in plain English turned a compliance run of several days into about five minutes.</span></a>
     </div>
     <p class="ais-more-all"><a href="/articles/">All articles &rarr;</a><a href="/case-studies/">All case studies &rarr;</a></p>
   </div>
-<script>(function(){var M={};document.addEventListener('click',function(e){if(typeof gtag!=='function'||!e.target||!e.target.closest)return;var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),h=a.getAttribute('href');if(!s){if(/\bbacknav\b/.test(a.className)){s='backnav';id='articles';ty='index';}else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}});})();</script>
+<script>(function(){var M={"/case-studies/pause-before-you-paste/":["case007","case_study"]};document.addEventListener('click',function(e){if(typeof gtag!=='function'||!e.target||!e.target.closest)return;var a=e.target.closest('a[data-ais-src],.cta-slab a[href],a.backnav');if(!a)return;var s=a.getAttribute('data-ais-src'),id=a.getAttribute('data-ais-id'),ty=a.getAttribute('data-ais-type'),h=a.getAttribute('href');if(!s){if(/\bbacknav\b/.test(a.className)){s='backnav';id='articles';ty='index';}else if(M[h]){s='slab_related';id=M[h][0];ty=M[h][1];}else return;}try{gtag('event','select_content',{content_type:ty,content_id:id,source:s,position:+(a.getAttribute('data-ais-pos')||1),transport_type:'beacon'});}catch(x){}});})();</script>
 </aside>
 <!-- ais-more:end -->
 <footer class="footer">
     <div class="footer-left">
-      <p class="footer-cta">What is your workforce already doing with AI &mdash; <strong>that you've never thought to ask about?</strong></p>
+      <p class="footer-cta">What is your workforce already doing with AI <strong>that you have never asked about</strong>?</p>
+      <div class="footer-links">
+        <a href="/">ai-sustained.com</a> &middot; <a href="/ai-disclosure/">How we use AI</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="#" data-ais-reopen>Cookie choices</a>
+      </div>
     </div>
-    <div class="ais-fl" style="width:100%;margin-bottom:10px"><a href="/">ai-sustained.com</a> · <a href="/ai-disclosure/">How we use AI</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-ais-reopen>Cookie choices</a></div>
-    <div class="sources">
-      Sources &middot; Netskope Cloud &amp; Threat Report, 2025 &middot; Microsoft Work Trend Index &middot; Internal web-activity observation &middot; Survey built with Claude in Cowork via Microsoft Forms.
-    </div>
+    <details class="sources">
+      <summary><span class="sources-k">Sources</span><span class="sources-n">Notes</span><span class="sources-hint"><span class="s-show">Show</span><span class="s-hide">Hide</span></span></summary>
+      <div class="sources-body">
+      Netskope Cloud and Threat Report, 2025 &middot; Microsoft Work Trend Index &middot; The 150 figure is from internal web-activity observation &middot; Survey built with Claude in Cowork, through Microsoft Forms.
+      </div>
+    </details>
   </footer>
 
   <div class="hashtags">
@@ -919,96 +1770,291 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="colophon">
-    <span><span class="wordmark">AI Sustained.</span> · By Kevin Clubb · <a href="/case-studies/">All case studies</a></span>
+    <span><span class="wordmark">AI Sustained.</span> &middot; By Kevin Clubb</span>
     <span>2026</span>
   </div>
 
 </article>
 
-<script>
-/* ---- Live chat (HubSpot Conversations) — same behaviour as /learn ----
-   NOTE: do NOT push to window.hsConversationsOnReady from here. HubSpot reads that
-   array once, when the embed script boots. A push made later (i.e. on click) sits in
-   the array and never fires. Poll instead - works whichever order things load in. */
-(function(){
-  var pending = false;
-  var btn, label;
 
-  function ready(){
-    return !!(window.HubSpotConversations && window.HubSpotConversations.widget);
-  }
-  function doOpenChat(){
-    window.HubSpotConversations.widget.load();
-    window.HubSpotConversations.widget.open();
-    if (typeof gtag === 'function') gtag('event','ask_livechat_click');
-  }
-  function faceOf(b){ return b ? (b.querySelector('.face') || b) : null; }
-  function restore(){
-    pending = false;
-    if (btn) { faceOf(btn).textContent = label; btn.disabled = false; }
-  }
-  function giveUp(){
-    restore();
-    var note = document.querySelector('.ask-note');
-    if (note && !note.dataset.chatFailed) {
-      note.dataset.chatFailed = '1';
-      note.innerHTML = 'Chat didn\'t load &mdash; <a href="mailto:kevin@ai-sustained.com?subject=Just%20asking" style="color:inherit;text-decoration:underline">email me instead</a> and I\'ll come straight back to you.';
-    }
-    if (typeof gtag === 'function') gtag('event','ask_livechat_failed');
-  }
 
-  window.openChat = function(){
-    btn = btn || document.getElementById('livechat-btn');
-    if (label === undefined && btn) label = faceOf(btn).textContent;
-
-    if (ready()) { doOpenChat(); return; }
-    if (pending) return;
-
-    pending = true;
-    if (btn) { faceOf(btn).textContent = 'Starting chat…'; btn.disabled = true; }
-
-    var waited = 0, step = 200, limit = 8000;
-    var timer = setInterval(function(){
-      waited += step;
-      if (ready())              { clearInterval(timer); restore(); doOpenChat(); }
-      else if (waited >= limit) { clearInterval(timer); giveUp(); }
-    }, step);
-  };
-})();
-</script>
-
-<!-- ============ HOUSE BUTTONS: 3D key press + envelope fly-off ============ -->
-<script>
-(function(){
-  document.querySelectorAll('.btn-key').forEach(function(k){
-    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')k.classList.add('pressed')});
-    k.addEventListener('keyup',function(){k.classList.remove('pressed')});
-  });
-  function flyEnvelope(btn){
-    if(!btn || btn.classList.contains('sending')) return;
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    btn.classList.add('sending');
-    var env = btn.querySelector('.env');
-    var ex = env ? env.offsetLeft + 9 : 24, ey = env ? env.offsetTop + 9 : btn.offsetHeight/2;
-    for(var i=0;i<6;i++){
-      var p=document.createElement('span');
-      p.className='pt';
-      p.style.left=ex+'px'; p.style.top=ey+'px';
-      p.style.setProperty('--dx',(20+Math.random()*80)+'px');
-      p.style.setProperty('--dy',(-15-Math.random()*60)+'px');
-      p.style.animationDelay=(Math.random()*0.2)+'s';
-      btn.appendChild(p);
-      (function(pp){setTimeout(function(){pp.remove()},1100)})(p);
-    }
-    setTimeout(function(){btn.classList.remove('sending')},1600);
-  }
-  var em = document.getElementById('ask-email-btn');
-  if(em) em.addEventListener('click', function(){ flyEnvelope(em); });
-})();
-</script>
 <script>
 (function () {
-  /* ---------- Background: aurora ----------
+  /* ---------- Motion kit: reveal, count-up, reading bar ---------- */
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RV_SEL = '.pair-card, .dd-card, .ask5 li, .key, .argue, .content mark.hl, .try, .content h2, .slam, .doc, .duel, .slam-num, .voice, .chart, .takeaway-point, .takeaway h2, .share, .cta-slab, .toc';
+  var rvIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      rvIO.unobserve(e.target);
+      countUp(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function fmt(n, dp) {
+    var s = n.toFixed(dp);
+    return dp === 0 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s;
+  }
+  function countUp(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('.num-anim:not(.done)'), function (el) {
+      el.classList.add('done');
+      var target = parseFloat(el.getAttribute('data-count'));
+      var dp = parseInt(el.getAttribute('data-dp') || '0', 10);
+      var prefix = el.getAttribute('data-prefix') || '';
+      if (REDUCED || isNaN(target) || !('requestAnimationFrame' in window)) return;
+      var t0 = null, dur = 1500;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur);
+        el.textContent = prefix + fmt(target * ease(k), dp);
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function reveal(root) {
+    var els = (root || document).querySelectorAll(RV_SEL);
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var p = el.parentNode, i = 0, sib = el;
+      while ((sib = sib.previousElementSibling)) i++;
+      if (p && (p.classList.contains('takeaway-grid'))) {
+        el.style.transitionDelay = ((i % 6) * 90) + 'ms';
+      }
+      if (rvIO) rvIO.observe(el); else { el.classList.add('in'); countUp(el); }
+    });
+  }
+
+  var readbar = document.querySelector('.readbar');
+  if (readbar && !REDUCED) {
+    var ticking = false;
+    function paintBar() {
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - doc.clientHeight) || 1;
+      var p = Math.min(1, Math.max(0, (window.pageYOffset || doc.scrollTop) / max));
+      readbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paintBar); } }, { passive: true });
+    window.addEventListener('resize', paintBar);
+    paintBar();
+  }
+
+  reveal();
+})();
+</script>
+
+<script>
+(function () {
+  /* ---------- Top subscribe bar ----------
+     Same HubSpot form as the homepage sign-up (index.html #subscribe).
+     Resilient send, as on the case-study forms: the full payload first, then
+     email only, so a missing ai_lead_source property never loses a sign-up. */
+  var HS_PORTAL_ID = "148698319";
+  var HS_FORM_GUID = "fb5e2a95-a0e8-44c1-9529-571631ff2843";
+  var SRC = "case001-top";
+  var ENDPOINT = "https://api-eu1.hsforms.com/submissions/v3/integration/submit/" + HS_PORTAL_ID + "/" + HS_FORM_GUID;
+
+  var bar = document.getElementById("sub-top");
+  if (!bar) return;
+  var form = bar.querySelector("form");
+  var input = bar.querySelector("input[type=email]");
+  var btn = bar.querySelector("button");
+  var statusEl = bar.querySelector(".sub-bar-status");
+
+  function say(text, cls) { statusEl.className = "sub-bar-status" + (cls ? " " + cls : ""); statusEl.textContent = text; }
+  function readCookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function payload(email, full) {
+    var fields = [{ objectTypeId: "0-1", name: "email", value: email }];
+    if (full) fields.push({ objectTypeId: "0-1", name: "ai_lead_source", value: SRC });
+    var body = { fields: fields, context: { pageUri: location.href.split("#")[0], pageName: document.title } };
+    var hutk = readCookie("hubspotutk");
+    if (hutk) body.context.hutk = hutk;
+    return body;
+  }
+  function post(body) {
+    return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("Please enter a valid email address.", "err"); input.focus(); return; }
+    btn.disabled = true;
+    say("Subscribing\u2026");
+    post(payload(email, true)).then(function (r) {
+      if (r.ok) return r;
+      return post(payload(email, false));
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HubSpot " + r.status);
+      bar.classList.add("is-done");
+      say("You\u2019re in. Check your inbox to confirm.", "ok");
+      if (typeof gtag === "function") gtag("event", "generate_lead", { resource: "newsletter", placement: SRC });
+    }).catch(function () {
+      btn.disabled = false;
+      say("That didn\u2019t go through. Please try again.", "err");
+    });
+  });
+})();
+</script>
+
+<script>(function () {
+  /* ---------- Pointer tilt on the 3D cards (desktop, motion allowed) ---------- */
+  if (!window.matchMedia) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.doc, .try-screen'), function (el) {
+    var isScreen = el.classList.contains('try-screen');
+    var bx = isScreen ? 4 : 0, by = isScreen ? -9 : 0;
+    el.addEventListener('pointermove', function (e) {
+      if (!isScreen && !el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = 'transform .12s linear, box-shadow .3s ease';
+      el.style.transform = 'perspective(1000px) rotateX(' + (bx - py * 6).toFixed(2) + 'deg) rotateY(' + (by + px * 8).toFixed(2) + 'deg)';
+    });
+    el.addEventListener('pointerleave', function () { el.style.transition = ''; el.style.transform = ''; });
+  });
+})();
+
+(function () {
+  /* ---------- House buttons: keyboard press state for the Tactile 3D Key ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.btn-key'), function (k) {
+    k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') k.classList.add('pressed'); });
+    k.addEventListener('keyup', function () { k.classList.remove('pressed'); });
+    k.addEventListener('blur', function () { k.classList.remove('pressed'); });
+  });
+})();
+
+(function () {
+  /* ---------- Share row: Facebook, X, Instagram, Copy link ----------
+     Facebook and X are ordinary links, so they work without script. Instagram
+     has no web page for sharing a link: on a phone that key opens the phone's
+     own share sheet, and anywhere else it copies the link. The page URL and
+     title are read from the canonical link and og:title, so the only per-issue
+     values are in the markup. */
+  var root = document.getElementById('share');
+  if (!root) return;
+  var status = root.querySelector('.share-status');
+  var canon = document.querySelector('link[rel="canonical"]');
+  var url = (canon && canon.href) || location.href.split('#')[0].split('?')[0];
+  var ogt = document.querySelector('meta[property="og:title"]');
+  var title = (ogt && ogt.getAttribute('content')) || document.title;
+  var item = root.getAttribute('data-item') || ('issue' + (root.getAttribute('data-issue') || ''));
+  var MIN_PRESS = 160;
+
+  function track(method) {
+    if (typeof gtag === 'function') gtag('event', 'share', { method: method, content_type: 'article', item_id: item });
+  }
+  function say(text, linkText, linkHref) {
+    if (!status) return;
+    status.textContent = text;
+    status.classList.add('is-live');
+    if (linkText && linkHref) {
+      var a = document.createElement('a');
+      a.href = linkHref; a.target = '_blank'; a.rel = 'noopener'; a.textContent = linkText;
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(a);
+    }
+  }
+  function ring(key) {
+    key.classList.remove('fired');
+    void key.offsetWidth;
+    key.classList.add('fired');
+    setTimeout(function () { key.classList.remove('fired'); }, 650);
+  }
+  function done(key) {
+    key.classList.add('is-done');
+    clearTimeout(key._doneTimer);
+    key._doneTimer = setTimeout(function () { key.classList.remove('is-done'); }, 2200);
+  }
+  function legacyCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, url.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyLink(then) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { then(true); }, function () { then(legacyCopy()); });
+    } else {
+      then(legacyCopy());
+    }
+  }
+  function instagramByCopy(key) {
+    copyLink(function (ok) {
+      ring(key);
+      if (ok) {
+        done(key);
+        say('Link copied. Instagram has no share page for links, so paste it into a story or a message.', 'Open Instagram', 'https://www.instagram.com/');
+      } else {
+        say('Copy this link for Instagram: ' + url);
+      }
+    });
+  }
+
+  var actions = {
+    facebook: function (key) { ring(key); track('facebook'); say('Opening Facebook in a new tab.'); },
+    x: function (key) { ring(key); track('x'); say('Opening X in a new tab.'); },
+    copy: function (key) {
+      track('copy');
+      copyLink(function (ok) {
+        ring(key);
+        if (ok) { done(key); say('Link copied. Paste it wherever you like.'); }
+        else say('Copy this link: ' + url);
+      });
+    },
+    instagram: function (key) {
+      track('instagram');
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (phone && navigator.share) {
+        ring(key);
+        say('Pick Instagram from the share menu.');
+        navigator.share({ title: title, url: url }).then(
+          function () { say('Thanks for passing it on.'); },
+          function (err) { if (err && err.name === 'AbortError') return; instagramByCopy(key); }
+        );
+        return;
+      }
+      instagramByCopy(key);
+    }
+  };
+
+  Array.prototype.forEach.call(root.querySelectorAll('.btn-key--share'), function (key) {
+    var t0 = 0;
+    /* hold the key down for a moment even on a quick tap, so the travel is seen */
+    function release() {
+      var wait = Math.max(0, MIN_PRESS - (Date.now() - t0));
+      setTimeout(function () { key.classList.remove('pressed'); }, wait);
+    }
+    key.addEventListener('pointerdown', function (e) { if (e.button) return; t0 = Date.now(); key.classList.add('pressed'); });
+    key.addEventListener('pointerup', release);
+    key.addEventListener('pointerleave', release);
+    key.addEventListener('pointercancel', release);
+    key.addEventListener('click', function () {
+      var fn = actions[key.getAttribute('data-share')];
+      if (fn) fn(key);
+    });
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  /* ---------- Background: aurora (house background from Issue 029) ----------
      One fixed layer behind the page. A WebGL shader (ported from kevinclubb.com, recoloured to
      Forest & Acid) drifts light fields and bends acid signal lines toward the pointer.
      Kept cheap on purpose: 30 frames a second (20 when nobody has moved for a while), capped
@@ -1156,5 +2202,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 })();
 </script>
+
+<script>addEventListener('beforeprint',function(){document.querySelectorAll('details.sources').forEach(function(d){d.open=true;});});</script>
 </body>
 </html>

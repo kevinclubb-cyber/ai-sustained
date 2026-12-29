@@ -331,19 +331,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI case studies: real builds, plainly explained | AI Sustained</title>
-<meta name="description" content="AI case studies from real work in retail, hospitality and education, by Kevin Clubb. What was broken, what got built, what shipped and what changed.">
+<meta name="description" content="AI case studies from real work, by Kevin Clubb. Each one sets out the problem, what was built, what happened and what he would do differently.">
 <meta name="keywords" content="AI case studies, AI case study UK, data platform case study, Snowflake case study, Power BI case study, CRM rollout case study, HubSpot case study, no-code CRM, business intelligence case study, AI adoption case study, AI skills case study, hospitality data, education catering data, Kevin Clubb, AI Sustained">
 <meta name="author" content="Kevin Clubb">
 <link rel="canonical" href="https://ai-sustained.com/case-studies/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="AI &amp; Data Case Studies — Real Builds, Plainly Explained">
-<meta property="og:description" content="The receipts: data platforms, BI, CRM rollouts and AI sized to the job. What was broken, what got built, what shipped and what changed afterwards.">
+<meta property="og:title" content="AI case studies: real builds, plainly explained">
+<meta property="og:description" content="Things built with AI, written up the same way each time: the problem, what was built, what happened and what I would do differently.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ai-sustained.com/case-studies/cs-hero.jpg">
 <meta property="og:url" content="https://ai-sustained.com/case-studies/">
 <meta property="og:site_name" content="AI Sustained">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI &amp; Data Case Studies — AI Sustained">
+<meta name="twitter:title" content="AI case studies | AI Sustained">
 <meta name="twitter:description" content="Real builds, plainly explained: data platforms, BI, CRM, AI skills and right-sized AI adoption.">
 <meta name="twitter:image" content="https://ai-sustained.com/case-studies/cs-hero.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -453,42 +453,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hero .deck { font-family: 'Fraunces', serif; font-style: italic; font-size: 21px; line-height: 1.5; color: var(--mint); max-width: 640px; }
   .hero .deck strong { color: var(--paper); font-weight: 500; font-style: normal; font-family: 'Space Grotesk', sans-serif; }
 
-  /* Proof strip — the aggregate receipts, straight off the cards below */
-  .proof-strip { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: start; column-gap: 24px; margin-top: 40px; border-top: 1px solid var(--paper-18); border-bottom: 1px solid var(--paper-18); }
-  .proof { padding: 18px 24px 18px 0; border-right: 1px solid var(--paper-18); min-width: 0; }
-  .proof:last-child { border-right: none; padding-right: 0; }
-  .proof .p-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: clamp(17px, 1.6vw, 22px); color: var(--acid); line-height: 1; white-space: nowrap; }
-  .proof .p-lab { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-60); margin-top: 7px; }
-  @media (max-width: 560px) {
-    .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
-    .proof:nth-child(2) { border-right: none; }
-    .proof:nth-child(n+3) { border-top: 1px solid var(--paper-18); }
-  }
-
-  /* Hero figure — drops in the moment cs-hero.png exists */
-  .hero-figure { position: relative; margin: 0 auto; max-width: 480px; width: 100%; text-align: center; }
-  .hero-figure img { width: 100%; display: block; margin: 0 auto; border-radius: 6px; border-top: 3px solid var(--acid); }
-  .hero-figure figcaption { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); margin-top: 12px; }
-  @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
-    .hero-figure { max-width: 560px; }
-    .hero-figure img { aspect-ratio: 16 / 10; object-fit: cover; }
-  }
-
-  /* ============ THE LOOP — thinking → doing → proof ============ */
-  .loop { max-width: 1280px; margin: 0 auto; padding: 36px 32px 8px; }
-  .loop-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--paper-18); border-radius: 6px; overflow: hidden; }
-  .loop-step { padding: 26px 30px; border-right: 1px solid var(--paper-18); background: var(--paper-06); position: relative; }
-  .loop-step:last-child { border-right: none; }
-  .loop-step .l-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin-bottom: 10px; }
-  .loop-step h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: var(--paper); margin-bottom: 6px; letter-spacing: -0.01em; }
-  .loop-step p { font-size: 13.5px; color: var(--mint); line-height: 1.5; }
-  .loop-step p a { color: var(--acid); border-bottom: 1px solid var(--acid-30); }
-  .loop-step p a:hover { border-bottom-color: var(--acid); }
-  .loop-step.active { background: rgba(232,255,58,0.07); }
-  .loop-step.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--acid); }
-  @media (max-width: 860px) { .loop-inner { grid-template-columns: 1fr; } .loop-step { border-right: none; border-bottom: 1px solid var(--paper-18); } .loop-step:last-child { border-bottom: none; } }
-
   /* ============ GRID — image-led evidence cards ============ */
   .cs-grid { max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
   @media (max-width: 940px) { .cs-grid { grid-template-columns: 1fr; } }
@@ -511,35 +475,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cs-card h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 27px; line-height: 1.12; color: var(--paper); letter-spacing: -0.015em; margin-bottom: 13px; }
   .cs-card h2 em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--acid); }
   .cs-card p.blurb { font-family: 'Inter', sans-serif; font-size: 14.5px; color: var(--mint); line-height: 1.55; flex: 1; }
-  .cs-metrics { display: flex; gap: 26px; margin: 22px 0 4px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--paper-18); }
-  .cs-metric .m-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 26px; color: var(--acid); line-height: 1; }
-  .cs-metric .m-lab { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-60); margin-top: 6px; }
   .c-cta { margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acid); display: flex; align-items: center; gap: 8px; transition: gap 0.15s; }
   a.cs-card:hover .c-cta { gap: 14px; }
   .c-cta::after { content: '→'; }
 
-  /* ============ CASE STUDY CARDS v2 (30 Nov 2026): frameless, to match the home catalogue ============ */
-  .cs-grid.cs-proof { column-gap: 40px; row-gap: 60px; padding-top: 32px; }
-  .cs-proof .cs-card { background: none; border: 0; border-radius: 0; overflow: visible; }
-  .cs-proof a.cs-card:hover { transform: none; background: none; border-color: transparent; box-shadow: none; }
-  .cs-proof a.cs-card:active { transform: scale(.99); }
-  .cs-proof a.cs-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; border-radius: 12px; }
-  .cs-proof .c-img { aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: rgba(10,15,12,.5); box-shadow: 0 22px 44px -26px rgba(0,0,0,.75), 0 0 0 1px rgba(242,236,217,.08); transition: transform .25s ease, box-shadow .25s ease; }
-  .cs-proof a.cs-card:hover .c-img { transform: translateY(-4px); box-shadow: 0 30px 54px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(232,255,58,.35), 0 0 36px -8px rgba(232,255,58,.18); }
-  .cs-proof a.cs-card:hover .c-img img { transform: scale(1.04); }
-  .cs-proof .c-num, .cs-proof .c-cta { display: none; }
-  .cs-proof .c-body { padding: 20px 4px 0; }
-  .cs-proof .c-meta { font-size: 11px; letter-spacing: .14em; gap: 5px 10px; margin-bottom: 10px; color: var(--mint); }
-  .cs-proof .c-meta .dot { background: var(--mint); }
-  .cs-proof .c-meta .dot ~ .dot { display: none; }
-  .cs-proof .c-meta .muted { flex-basis: 100%; letter-spacing: .1em; }
-  .cs-proof .cs-card h2 { text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
-  .cs-proof a.cs-card:hover h2, .cs-proof a.cs-card:focus-visible h2 { text-decoration-color: var(--acid); }
-  .cs-proof .cs-card p.blurb { flex: none; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-  .cs-proof .cs-metrics { margin: 18px 0 0; padding-top: 16px; border-top-color: rgba(242,236,217,.12); }
-  @media (min-width: 720px) and (max-width: 940px) { .cs-grid.cs-proof { grid-template-columns: repeat(2, 1fr); column-gap: 28px; } .cs-proof .cs-card h2 { font-size: 22px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .cs-proof .cs-metric .m-val { font-size: 18px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
-  @media (max-width: 640px) { .cs-grid.cs-proof { row-gap: 48px; padding-left: 20px; padding-right: 20px; } .cs-proof .cs-card h2 { font-size: 23px; } .cs-proof .cs-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .cs-proof .cs-metric .m-val { font-size: 19px; white-space: nowrap; } .cs-proof .cs-metric .m-lab { font-size: 9px; letter-spacing: .12em; line-height: 1.35; } }
-  @media (prefers-reduced-motion: reduce) { .cs-proof a.cs-card:hover .c-img, .cs-proof a.cs-card:hover .c-img img { transform: none; } }
+  /* ============ CASE STUDY LIST (29 Dec 2026): title, one line, a grid of cards. No stats. ============ */
+  .hero.hero--plain { display: block; padding: 56px 32px 8px; }
+  .hero.hero--plain .breadcrumb { margin-bottom: 22px; }
+  .hero.hero--plain h1 { font-size: clamp(44px, 5.6vw, 76px); margin-bottom: 18px; }
+  .hero.hero--plain .deck { max-width: 720px; }
+  .cs-grid.cs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; row-gap: 56px; padding-top: 40px; padding-bottom: 56px; }
+  .cs-list .cs-card { background: none; border: 0; border-radius: 0; overflow: visible; min-width: 0; }
+  .cs-list a.cs-card:hover { transform: none; background: none; border-color: transparent; box-shadow: none; }
+  .cs-list a.cs-card:active { transform: scale(.99); }
+  .cs-list a.cs-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 6px; border-radius: 12px; }
+  .cs-list .c-img { aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: rgba(10,15,12,.5); box-shadow: 0 22px 44px -26px rgba(0,0,0,.75), 0 0 0 1px rgba(242,236,217,.08); transition: transform .25s ease, box-shadow .25s ease; }
+  .cs-list .c-img img { height: 100%; }
+  .cs-list a.cs-card:hover .c-img { transform: translateY(-4px); box-shadow: 0 30px 54px -26px rgba(0,0,0,.8), 0 0 0 1px rgba(232,255,58,.35), 0 0 36px -8px rgba(232,255,58,.18); }
+  .cs-list a.cs-card:hover .c-img img { transform: scale(1.04); }
+  .cs-list .c-body { padding: 18px 4px 0; }
+  .cs-list .c-meta { font-size: 11px; letter-spacing: .14em; gap: 5px 10px; margin-bottom: 10px; color: var(--mint); }
+  .cs-list .c-meta span:first-child { color: var(--acid); }
+  .cs-list .c-meta .dot { background: var(--mint); }
+  .cs-list .cs-card h2 { font-size: 23px; overflow-wrap: break-word; text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
+  .cs-list a.cs-card:hover h2, .cs-list a.cs-card:focus-visible h2 { text-decoration-color: var(--acid); }
+  .cs-list .cs-card p.blurb { flex: none; font-size: 15px; }
+  .cs-list .c-cta { margin-top: 16px; }
+  @media (max-width: 1080px) { .cs-grid.cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } }
+  @media (max-width: 640px) { .cs-grid.cs-list { grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding-left: 20px; padding-right: 20px; } .hero.hero--plain { padding: 40px 20px 0; } }
+  @media (prefers-reduced-motion: reduce) { .cs-list a.cs-card:hover .c-img, .cs-list a.cs-card:hover .c-img img { transform: none; } }
 
   /* ============ WORK-WITH-ME ============ */
   .work { max-width: 1280px; margin: 0 auto; padding: 16px 32px 8px; }
@@ -661,235 +625,156 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><style>#ai-ticker{display:none}</style></noscript>
 <!-- ais-ticker:end -->
 
-<header class="hero">
+<header class="hero hero--plain">
   <div class="hero-copy">
     <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; Case studies</div>
-    <div class="hero-kicker">Case&nbsp;studies&nbsp;· Built&nbsp;and&nbsp;shipped&nbsp;in&nbsp;the&nbsp;UK</div>
-    <h1>Proof, not <em>promises</em>.</h1>
-    <p class="deck">The receipts for everything in the editorial. Real work on real systems: <strong>data platforms, BI, CRM rollouts, reusable AI skills and AI sized to the job</strong>. Each one sets out what was broken, what got built, what shipped and what changed afterwards, warts and all.</p>
-    <div class="proof-strip" aria-label="Across the case studies">
-      <div class="proof"><div class="p-val">05</div><div class="p-lab">Real builds</div></div>
-      <div class="proof"><div class="p-val">1,400+</div><div class="p-lab">Sites, one warehouse</div></div>
-      <div class="proof"><div class="p-val">~150</div><div class="p-lab">Shadow AI users heard</div></div>
-      <div class="proof"><div class="p-val">Days→min</div><div class="p-lab">Compliance run</div></div>
-    </div>
+    <h1>Case <em>studies</em>.</h1>
+    <p class="deck">Things I built with AI, written up the same way each time: the problem, what I built, what happened and what I would do differently.</p>
   </div>
-  <figure class="hero-figure">
-    <img src="/case-studies/cs-hero.webp"
-         alt="A drafting desk at night: a cream systems schematic unrolled across it, four tabbed binders standing behind, one route across the drawing marked in acid-lime under a single lamp."
-         onerror="this.closest('figure').style.display='none'">
-    <figcaption>From the build · AI Sustained</figcaption>
-  </figure>
 </header>
 
-<section class="loop" aria-label="How the editorial becomes a case study">
-  <div class="loop-inner">
-    <div class="loop-step">
-      <div class="l-num">01 · Think</div>
-      <h3>The editorial.</h3>
-      <p>Every method starts as a written argument, tested against evidence rather than enthusiasm. <a href="/#editorial">Read the issues</a>.</p>
-    </div>
-    <div class="loop-step">
-      <div class="l-num">02 · Apply</div>
-      <h3>The day job.</h3>
-      <p>The idea gets run in a real business, on real systems, with real constraints and no demo data.</p>
-    </div>
-    <div class="loop-step active">
-      <div class="l-num">03 · Prove</div>
-      <h3>The case study.</h3>
-      <p>What shipped, what it cost, what broke, what changed. The receipts, written up below.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cs-grid cs-proof">
-  <!-- CASE STUDY 001 — Shadow AI / ask the workforce (live) -->
-  <a class="cs-card" href="/case-studies/shadow-ai-ask-the-workforce/">
+<section class="cs-grid cs-list" aria-label="All case studies, newest first">
+  <a class="cs-card" href="/case-studies/lucky-streak-not-a-strategy/">
     <div class="c-img">
-      <img src="/case-studies/shadow-ai-ask-the-workforce/tile.webp" alt="Tile art for case study 001, asking the workforce about shadow AI use." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/shadow-ai-ask-the-workforce/cover.png'">
+      <img src="/case-studies/lucky-streak-not-a-strategy/cover.webp" alt="A railway track ending at an old buffer stop under a station canopy at night, a single acid-lime lamp glowing on the buffer beam beside a cream-painted platform edge." width="1920" height="1080">
     </div>
     <div class="c-body">
       <div class="c-meta">
-        <span>Case 001</span>
+        <span>Case 009</span>
         <span class="dot"></span>
-        <span>Agentic AI · Shadow AI</span>
-        <span class="dot"></span>
-        <span class="muted">AI adoption</span>
+        <span>Learning from failure</span>
       </div>
-      <h2>Before you write an AI policy, <em>ask the people already using it</em>.</h2>
-      <p class="blurb">The workforce is already using AI on personal and business accounts. Rather than a policy written in the dark, we ran an anonymous workforce survey, and handed the build to an AI agent that designed and configured it through a browser in about fifteen minutes.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">~150</div><div class="m-lab">Shadow AI users</div></div>
-        <div class="cs-metric"><div class="m-val">~15 min</div><div class="m-lab">Agent build time</div></div>
-        <div class="cs-metric"><div class="m-val">12</div><div class="m-lab">Survey questions</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <!-- CASE STUDY 002 — Single source of truth (live) -->
-  <a class="cs-card" href="/case-studies/single-source-of-truth/">
-    <div class="c-img">
-      <img src="/case-studies/single-source-of-truth/tile.webp" alt="Tile art for case study 002, many source systems joined into one governed warehouse." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/single-source-of-truth/cover.png'">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 002</span>
-        <span class="dot"></span>
-        <span>Data platform · Integration</span>
-        <span class="dot"></span>
-        <span class="muted">Multi-site · 1,400–1,800 sites</span>
-      </div>
-      <h2>Before you overlay AI, build the <em>single source of truth</em>.</h2>
-      <p class="blurb">A group of 1,400–1,800 sites taking till and app sales, running on disconnected systems and load-bearing spreadsheets, joined up into one governed warehouse (finance, CRM, sales and more), so AI finally had trustworthy data to stand on.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">1,400+</div><div class="m-lab">Sites/stores</div></div>
-        <div class="cs-metric"><div class="m-val">£180–300m</div><div class="m-lab">Revenue</div></div>
-        <div class="cs-metric"><div class="m-val">~£2–3m</div><div class="m-lab">To one source</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <!-- CASE STUDY 003 — Meet Charles / virtual agent team (live) -->
-  <a class="cs-card" href="/case-studies/charles-virtual-agent/">
-    <div class="c-img">
-      <img src="/case-studies/charles-virtual-agent/tile.webp?v=2" alt="Tile art for case study 003, Charles, a semi-autonomous virtual agent." loading="lazy" onerror="this.onerror=null;this.src='/case-studies/charles-virtual-agent/cover.png'">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 003</span>
-        <span class="dot"></span>
-        <span>Agentic AI · Virtual agents</span>
-        <span class="dot"></span>
-        <span class="muted">AI adoption</span>
-      </div>
-      <h2>Bolster the team: <em>hire a semi-autonomous agent</em>.</h2>
-      <p class="blurb">"Charles", named after Charles Babbage, is my first virtual hire: he runs my Jira backlog, drafts meeting notes and books meetings. When the email and Teams connectors turned out read-only, a Power Automate, OneNote and SharePoint bridge did the sending. No engineers required.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">001</div><div class="m-lab">First agent</div></div>
-        <div class="cs-metric"><div class="m-val">Jira</div><div class="m-lab">Backlog owned</div></div>
-        <div class="cs-metric"><div class="m-val">No-code</div><div class="m-lab">Send bridge</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <!-- CASE STUDY 004 — Teach it once / skills library (live) -->
-  <a class="cs-card" href="/case-studies/teach-it-once/">
-    <div class="c-img">
-      <img src="/case-studies/teach-it-once/cover.webp" alt="Cover art for case study 004 — a tabbed binder of written procedures under a single desk lamp." loading="lazy">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 004</span>
-        <span class="dot"></span>
-        <span>Practical AI · Skills</span>
-        <span class="dot"></span>
-        <span class="muted">AI adoption</span>
-      </div>
-      <h2>Prompts forget. <em>Skills remember</em>.</h2>
-      <p class="blurb">Twelve reusable skills, written in plain English by an analyst with no engineering background, turned repeat work into one-line commands. That includes a safety-critical compliance run that went from days to minutes, and once refused to proceed when the source contradicted the instruction.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">12</div><div class="m-lab">Skills, no code</div></div>
-        <div class="cs-metric"><div class="m-val">Days→~5min</div><div class="m-lab">Compliance run</div></div>
-        <div class="cs-metric"><div class="m-val">30–60 min</div><div class="m-lab">To build one</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <!-- CASE STUDY 005 — Screenshot. Paste. Build. / HubSpot quiz warehouse (live) -->
-  <a class="cs-card" href="/case-studies/screenshot-paste-build/">
-    <div class="c-img">
-      <img src="/case-studies/screenshot-paste-build/cover_cs005.webp" alt="Cover art for case study 005, a laptop showing a grid of quiz results with one row highlighted in acid yellow, a phone propped beside it mid-screenshot." loading="lazy">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 005</span>
-        <span class="dot"></span>
-        <span>AI Made Simple · No-code</span>
-        <span class="dot"></span>
-        <span class="muted">HubSpot · Quiz analytics</span>
-      </div>
-      <h2>Screenshot. Paste. <em>Build.</em></h2>
-      <p class="blurb">The AI Survival Quiz needed somewhere to put 55+ results, so a complete HubSpot beginner built a CRM data warehouse that scores every submission against the field and replies on its own. Built by pasting screenshots into an AI, with zero training, and the quiz stays live to keep feeding the analytics.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">55+</div><div class="m-lab">Quiz submissions</div></div>
-        <div class="cs-metric"><div class="m-val">0 hrs</div><div class="m-lab">HubSpot training</div></div>
-        <div class="cs-metric"><div class="m-val">~0 min</div><div class="m-lab">Ongoing admin</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <!-- CASE STUDY 006 — A working app is not a shippable one / independent code review (live) -->
-  <a class="cs-card" href="/case-studies/working-is-not-shipped/">
-    <div class="c-img">
-      <img src="/case-studies/working-is-not-shipped/cover.webp" alt="A single desk lamp lighting a stack of printed code, a green ring binder marked Review open beside it, one page pulled out and marked in acid-yellow highlighter." loading="lazy">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 006</span>
-        <span class="dot"></span>
-        <span>Vibe coding · Code review</span>
-        <span class="dot"></span>
-        <span class="muted">Production readiness · AI governance</span>
-      </div>
-      <h2>A working app is not <em>a shippable one.</em></h2>
-      <p class="blurb">A business analyst vibe coded an internal tool, put it in front of real users, then asked independent engineers to mark the homework. The verdict: keep the core, build the plumbing. Ten risks logged, two critical, and none of them about code style — what a demo cannot tell you, and how much of that gap a non-engineer can close alone.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">Red/Amber</div><div class="m-lab">Readiness verdict</div></div>
-        <div class="cs-metric"><div class="m-val">10</div><div class="m-lab">Risks, two critical</div></div>
-        <div class="cs-metric"><div class="m-val">3,200</div><div class="m-lab">Lines, one file</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
-    </div>
-  </a>
-
-  <a class="cs-card" href="/case-studies/pause-before-you-paste/">
-    <div class="c-img">
-      <img src="/case-studies/pause-before-you-paste/cover.webp" alt="An open office photocopier in a dark room, the lid raised and a sheet of printed rows on the glass, the scan bar halted at the edge of the page, its thin acid-lime line the only light. A mug sits beside it." loading="lazy">
-    </div>
-    <div class="c-body">
-      <div class="c-meta">
-        <span>Case 007</span>
-        <span class="dot"></span>
-        <span>AI governance &middot; Shadow AI</span>
-        <span class="dot"></span>
-        <span class="muted">Claude Team &middot; UK GDPR</span>
-      </div>
-      <h2>Pause before you <em>paste.</em></h2>
-      <p class="blurb">Nobody opens the AI policy at the moment they paste a spreadsheet into a chatbot, so the policy went into the chatbot instead: 2,660 characters of organisation instructions and one provisioned skill that pause a risky prompt, name the data and offer a safer route. Three live tests, three correct calls &mdash; and an honest account of why it is a nudge and not a control.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">71%</div><div class="m-lab">UK shadow AI use</div></div>
-        <div class="cs-metric"><div class="m-val">5</div><div class="m-lab">Data types named</div></div>
-        <div class="cs-metric"><div class="m-val">3 / 3</div><div class="m-lab">Live tests correct</div></div>
-      </div>
-      <span class="c-cta">Read the case study</span>
+      <h2>I mistook a lucky streak for a strategy. <em>So I stopped.</em></h2>
+      <p class="blurb">A few viral LinkedIn posts, an AI news desk that got faster every week and still missed, and why stopping beat another tweak.</p>
+      <span class="c-cta">Read</span>
     </div>
   </a>
 
   <a class="cs-card" href="/case-studies/the-tool-reads-the-data/">
     <div class="c-img">
-      <img src="/case-studies/the-tool-reads-the-data/cover.webp" alt="A dim back office at night: a deep filing drawer pulled open and packed with worn cream record wallets, a sheet with a pencil-drawn flowchart lying on top of the cabinet, and a closed laptop with one small acid-lime status light glowing." loading="lazy">
+      <img src="/case-studies/the-tool-reads-the-data/cover.webp" alt="A dim back office at night: a deep filing drawer pulled open and packed with worn cream record wallets, a sheet with a pencil-drawn flowchart lying on top of the cabinet, and a closed laptop with one small acid-lime status light glowing." width="1920" height="1080">
     </div>
     <div class="c-body">
       <div class="c-meta">
         <span>Case 008</span>
         <span class="dot"></span>
-        <span>Data residency &middot; Practical AI</span>
-        <span class="dot"></span>
-        <span class="muted">Claude Code &middot; UK GDPR</span>
+        <span>Data residency</span>
       </div>
       <h2>Do you have to navigate <em>data residency?</em></h2>
-      <p class="blurb">A contract said UK-only processing, and 21 client reports each needed a page taken out. Pasting them into a chatbot would have broken that promise on enter. So Claude Code wrote a small script, tested it on a fake file, and the script ran on the laptop. The model wrote the tool, and the tool read the data where it lives.</p>
-      <div class="cs-metrics">
-        <div class="cs-metric"><div class="m-val">105 / 105</div><div class="m-lab">Pages read on the laptop</div></div>
-        <div class="cs-metric"><div class="m-val">21</div><div class="m-lab">Files cleaned locally</div></div>
-        <div class="cs-metric"><div class="m-val">0 / 3</div><div class="m-lab">ChatGPT UK inference</div></div>
+      <p class="blurb">UK-only data does not belong in a chatbot, so ask the model for a tool, test it on a fake and run it where the data lives.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/pause-before-you-paste/">
+    <div class="c-img">
+      <img src="/case-studies/pause-before-you-paste/cover.webp" alt="An open office photocopier in a dark room, the lid raised and a sheet of printed rows on the glass, the scan bar halted at the edge of the page, its thin acid-lime line the only light. A mug sits beside it." width="1920" height="1080">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 007</span>
+        <span class="dot"></span>
+        <span>AI governance</span>
       </div>
-      <span class="c-cta">Read the case study</span>
+      <h2>Pause before you <em>paste.</em></h2>
+      <p class="blurb">An AI data policy written into the chatbot: it pauses a risky prompt, names the data and offers a safer route.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/working-is-not-shipped/">
+    <div class="c-img">
+      <img src="/case-studies/working-is-not-shipped/cover.webp" alt="A single desk lamp lighting a stack of printed code, a green ring binder marked Review open beside it, one page pulled out and marked in acid-yellow highlighter." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 006</span>
+        <span class="dot"></span>
+        <span>Vibe coding</span>
+      </div>
+      <h2>A working app is not <em>a shippable one.</em></h2>
+      <p class="blurb">A business analyst vibe coded an internal tool, then asked independent engineers to review it before anyone depended on it.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/screenshot-paste-build/">
+    <div class="c-img">
+      <img src="/case-studies/screenshot-paste-build/cover_cs005.webp" alt="A laptop showing a grid of quiz results with one row highlighted in acid yellow, a phone propped beside it mid-screenshot." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 005</span>
+        <span class="dot"></span>
+        <span>AI Made Simple</span>
+      </div>
+      <h2>Screenshot. Paste. <em>Build.</em></h2>
+      <p class="blurb">A complete HubSpot beginner built a results warehouse for a quiz by pasting screenshots into an AI and asking what to click.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/teach-it-once/">
+    <div class="c-img">
+      <img src="/case-studies/teach-it-once/cover.webp" alt="A tabbed binder of written procedures open on a dark desk under a single lamp beam." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 004</span>
+        <span class="dot"></span>
+        <span>Practical AI</span>
+      </div>
+      <h2>Prompts forget. <em>Skills remember.</em></h2>
+      <p class="blurb">Twelve reusable AI skills in plain English turned a compliance run of several days into about five minutes.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/charles-virtual-agent/">
+    <div class="c-img">
+      <img src="/case-studies/charles-virtual-agent/tile.webp?v=2" alt="An empty new starter&#x27;s desk at night, finished paperwork in the out-tray, one standby light glowing." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 003</span>
+        <span class="dot"></span>
+        <span>Agentic AI</span>
+      </div>
+      <h2>Meet Charles, <em>my first virtual hire.</em></h2>
+      <p class="blurb">A supervised agent runs the Jira backlog, drafts notes and books meetings, with a low-code bridge to do the sending.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/single-source-of-truth/">
+    <div class="c-img">
+      <img src="/case-studies/single-source-of-truth/tile.webp" alt="Worn mismatched pipes converging into one polished brass manifold with an acid valve handle." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 002</span>
+        <span class="dot"></span>
+        <span>Data platform</span>
+      </div>
+      <h2>Before you overlay AI, build the <em>single source of truth.</em></h2>
+      <p class="blurb">What it takes to get one trustworthy set of numbers, from a £5k setup to a build across 1,400 to 1,800 sites.</p>
+      <span class="c-cta">Read</span>
+    </div>
+  </a>
+
+  <a class="cs-card" href="/case-studies/shadow-ai-ask-the-workforce/">
+    <div class="c-img">
+      <img src="/case-studies/shadow-ai-ask-the-workforce/tile.webp" alt="A cream ballot box with one acid-striped card half-posted into the slot." width="1920" height="1080" loading="lazy">
+    </div>
+    <div class="c-body">
+      <div class="c-meta">
+        <span>Case 001</span>
+        <span class="dot"></span>
+        <span>Agentic AI</span>
+      </div>
+      <h2>Before you write an AI policy, <em>ask the people already using it.</em></h2>
+      <p class="blurb">An anonymous staff survey on shadow AI, built by an AI agent through a browser in about fifteen minutes.</p>
+      <span class="c-cta">Read</span>
     </div>
   </a>
 </section>

@@ -560,10 +560,10 @@
    "tr": "¿Tienes que lidiar con la residencia de datos?"
   },
   {
-   "id": "be55e7828f",
+   "id": "f64d5d1cbb",
    "kind": "text",
-   "src": "UK-only data does not belong in a chatbot. Ask the model for a tool instead, test it on a fake, and run it where the data lives.",
-   "tr": "Los datos que deben quedarse en el Reino Unido no tienen sitio en un chatbot. Pídele al modelo una herramienta, pruébala con datos falsos y ejecútala donde viven los datos."
+   "src": "UK-only data does not belong in a chatbot, so ask the model for a tool, test it on a fake and run it where the data lives.",
+   "tr": "Los datos que no pueden salir del Reino Unido no van en un chatbot: pídele al modelo una herramienta, pruébala con un archivo falso y ejecútala donde están los datos."
   },
   {
    "id": "2f45571456",

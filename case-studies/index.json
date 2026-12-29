@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-17",
+  "updated": "2026-12-29",
   "source": "https://ai-sustained.com/case-studies/",
   "caseStudies": [
     {
@@ -9,22 +9,9 @@
       "title": "Before you write an AI policy, ask the people already using it.",
       "category": "Agentic AI · Shadow AI",
       "date": "2026-06-22",
-      "summary": "The workforce was already using AI on personal and business accounts. Rather than a policy written in the dark, we ran an anonymous workforce survey — and handed the build to an AI agent that designed and configured it through a browser in about fifteen minutes.",
+      "summary": "An anonymous staff survey on shadow AI, built by an AI agent through a browser in about fifteen minutes.",
       "url": "https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/",
-      "metrics": [
-        {
-          "value": "~150",
-          "label": "Shadow AI users"
-        },
-        {
-          "value": "~15 min",
-          "label": "Agent build time"
-        },
-        {
-          "value": "12",
-          "label": "Survey questions"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "AI adoption",
         "Agentic AI",
@@ -41,22 +28,9 @@
       "title": "Before you overlay AI, build the single source of truth.",
       "category": "Data platform · Integration",
       "date": "2026-06-27",
-      "summary": "A group of 1,400–1,800 sites taking till and app sales, running on disconnected systems and load-bearing spreadsheets — joined up into one governed warehouse (finance, CRM, sales and more), so AI finally had trustworthy data to stand on. With the part nobody publishes: what it costs at every size of business.",
+      "summary": "What it takes to get one trustworthy set of numbers, from a £5k setup to a build across 1,400 to 1,800 sites.",
       "url": "https://ai-sustained.com/case-studies/single-source-of-truth/",
-      "metrics": [
-        {
-          "value": "1,400+",
-          "label": "Sites / stores"
-        },
-        {
-          "value": "£180–300m",
-          "label": "Revenue scale"
-        },
-        {
-          "value": "3 routes",
-          "label": "From £5k to £3m"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Data platform",
         "Business intelligence",
@@ -70,25 +44,12 @@
     {
       "id": "charles-virtual-agent",
       "number": "003",
-      "title": "Bolster the team — hire a semi-autonomous agent.",
+      "title": "Bolster the team: hire a semi-autonomous agent.",
       "category": "Agentic AI · Virtual agents",
       "date": "2026-06-30",
-      "summary": "\"Charles\" — my first virtual hire — runs a Jira backlog, drafts meeting notes and books meetings. When the email and Teams connectors turned out read-only, a Power Automate, OneNote and SharePoint bridge did the sending. No engineers required.",
+      "summary": "A supervised agent runs the Jira backlog, drafts notes and books meetings, with a low-code bridge to do the sending.",
       "url": "https://ai-sustained.com/case-studies/charles-virtual-agent/",
-      "metrics": [
-        {
-          "value": "001",
-          "label": "First agent"
-        },
-        {
-          "value": "Jira",
-          "label": "Backlog owned"
-        },
-        {
-          "value": "No-code",
-          "label": "Send bridge"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Agentic AI",
         "Automation",
@@ -105,22 +66,9 @@
       "title": "Prompts forget. Skills remember.",
       "category": "Practical AI · Skills",
       "date": "2026-08-03",
-      "summary": "A compliance task that took days of repeated prompting was taught once as a reusable skill, then ran in about five minutes.",
+      "summary": "Twelve reusable AI skills in plain English turned a compliance run of several days into about five minutes.",
       "url": "https://ai-sustained.com/case-studies/teach-it-once/",
-      "metrics": [
-        {
-          "value": "Days→~5min",
-          "label": "Compliance run"
-        },
-        {
-          "value": "12",
-          "label": "Steps captured"
-        },
-        {
-          "value": "30–60 min",
-          "label": "To teach it once"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Practical AI",
         "AI skills",
@@ -137,22 +85,9 @@
       "title": "Screenshot. Paste. Build.",
       "category": "AI Made Simple · No-code",
       "date": "2026-08-17",
-      "summary": "55+ quiz results needed a home, so a complete HubSpot beginner built a CRM data warehouse by pasting screenshots into an AI, with zero training.",
+      "summary": "A complete HubSpot beginner built a results warehouse for a quiz by pasting screenshots into an AI and asking what to click.",
       "url": "https://ai-sustained.com/case-studies/screenshot-paste-build/",
-      "metrics": [
-        {
-          "value": "55+",
-          "label": "Quiz submissions"
-        },
-        {
-          "value": "0 hrs",
-          "label": "HubSpot training"
-        },
-        {
-          "value": "~0 min",
-          "label": "Ongoing admin"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Practical AI",
         "No-code",
@@ -169,22 +104,9 @@
       "title": "A working app is not a shippable one.",
       "category": "Vibe coding · Code review",
       "date": "2026-09-08",
-      "summary": "A business analyst vibe coded an internal tool, put it in front of real users, then commissioned an independent engineering review. Keep the core, build the plumbing.",
+      "summary": "A business analyst vibe coded an internal tool, then asked independent engineers to review it before anyone depended on it.",
       "url": "https://ai-sustained.com/case-studies/working-is-not-shipped/",
-      "metrics": [
-        {
-          "value": "Red/Amber",
-          "label": "Readiness verdict"
-        },
-        {
-          "value": "10",
-          "label": "Risks, two critical"
-        },
-        {
-          "value": "3,200",
-          "label": "Lines, one file"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Vibe coding",
         "AI governance",
@@ -201,22 +123,9 @@
       "title": "Pause before you paste.",
       "category": "AI governance · Shadow AI",
       "date": "2026-09-23",
-      "summary": "Nobody opens the AI policy at the moment they paste a spreadsheet into a chatbot, so the policy went into the chatbot instead — 2,660 characters of organisation instructions plus one provisioned skill that pause a risky prompt, name the data type and offer a safer route. Three live tests, three correct calls, and a candid account of why it is a nudge rather than a control.",
+      "summary": "An AI data policy written into the chatbot: it pauses a risky prompt, names the data and offers a safer route.",
       "url": "https://ai-sustained.com/case-studies/pause-before-you-paste/",
-      "metrics": [
-        {
-          "value": "71%",
-          "label": "UK shadow AI use"
-        },
-        {
-          "value": "5",
-          "label": "Data types named"
-        },
-        {
-          "value": "3 / 3",
-          "label": "Live tests correct"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "AI governance",
         "AI policy",
@@ -235,22 +144,9 @@
       "title": "Do you have to navigate data residency?",
       "category": "Data residency · Practical AI",
       "date": "2026-10-17",
-      "summary": "A contract said UK-only processing, and 21 client reports each needed a page removed. Rather than paste them into a chatbot, Claude Code wrote and tested a script against a fake file, and the script ran on the laptop. The script did the reading, on the laptop.",
+      "summary": "UK-only data does not belong in a chatbot, so ask the model for a tool, test it on a fake and run it where the data lives.",
       "url": "https://ai-sustained.com/case-studies/the-tool-reads-the-data/",
-      "metrics": [
-        {
-          "value": "105 / 105",
-          "label": "Pages read on the laptop"
-        },
-        {
-          "value": "21",
-          "label": "Files cleaned locally"
-        },
-        {
-          "value": "0 / 3",
-          "label": "ChatGPT UK inference"
-        }
-      ],
+      "metrics": [],
       "capabilities": [
         "Practical AI",
         "Data residency",
@@ -261,6 +157,22 @@
         "Team Training",
         "AI Adoption Programme"
       ]
+    },
+    {
+      "id": "lucky-streak-not-a-strategy",
+      "number": "009",
+      "title": "I mistook a lucky streak for a strategy. So I stopped.",
+      "category": "Learning from failure · LinkedIn",
+      "date": "2026-12-29",
+      "summary": "A few viral LinkedIn posts, an AI news desk that got faster every week and still missed, and why stopping beat another tweak.",
+      "url": "https://ai-sustained.com/case-studies/lucky-streak-not-a-strategy/",
+      "metrics": [],
+      "capabilities": [
+        "AI automation",
+        "Knowing when to stop",
+        "Measuring what matters"
+      ],
+      "tiers": []
     }
   ]
 }

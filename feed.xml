@@ -6,7 +6,15 @@
   <atom:link href="https://ai-sustained.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>AI that survives Monday morning. Plain-English articles and real case studies on AI at work in the UK, by Kevin Clubb.</description>
   <language>en-gb</language>
-  <lastBuildDate>Fri, 25 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>I mistook a lucky streak for a strategy. So I stopped.</title>
+    <link>https://ai-sustained.com/case-studies/lucky-streak-not-a-strategy/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/case-studies/lucky-streak-not-a-strategy/</guid>
+    <pubDate>Tue, 29 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Case study</category>
+    <description>A few viral LinkedIn posts, an AI news desk that got faster every week and still missed, and why stopping beat another tweak.</description>
+  </item>
   <item>
     <title>The super prompt works while you sleep. So does the meter.</title>
     <link>https://ai-sustained.com/articles/astra-super-prompt/</link>
@@ -117,7 +125,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/the-tool-reads-the-data/</guid>
     <pubDate>Sat, 17 Oct 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>UK-only data does not belong in a chatbot. Ask the model for a tool instead, test it on a fake, and run it where the data lives.</description>
+    <description>UK-only data does not belong in a chatbot, so ask the model for a tool, test it on a fake and run it where the data lives.</description>
   </item>
   <item>
     <title>AI did what World Book Day couldn&#x27;t: it got British adults reading again.</title>
@@ -141,7 +149,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/pause-before-you-paste/</guid>
     <pubDate>Wed, 23 Sep 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>Nobody opens the AI policy at the moment they paste a spreadsheet into a chatbot, so the policy went into the chatbot instead: organisation instructions plus one skill that pause a risky prompt, name the data type and offer a safer route. Three live tests, three correct calls.</description>
+    <description>An AI data policy written into the chatbot: it pauses a risky prompt, names the data and offers a safer route.</description>
   </item>
   <item>
     <title>Grok 4.7 is built for the idea on your napkin.</title>
@@ -173,7 +181,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/working-is-not-shipped/</guid>
     <pubDate>Tue, 08 Sep 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>A business analyst vibe coded an internal tool, then had independent engineers review it. Keep the core, build the plumbing, and what a demo cannot tell you.</description>
+    <description>A business analyst vibe coded an internal tool, then asked independent engineers to review it before anyone depended on it.</description>
   </item>
   <item>
     <title>Claude now signs your work. ChatGPT wants your mouse.</title>
@@ -197,7 +205,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/screenshot-paste-build/</guid>
     <pubDate>Mon, 17 Aug 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>55+ quiz results and counting, one CRM data warehouse. A complete HubSpot beginner built it by pasting screenshots into an AI, with zero training.</description>
+    <description>A complete HubSpot beginner built a results warehouse for a quiz by pasting screenshots into an AI and asking what to click.</description>
   </item>
   <item>
     <title>The Engine Under the Bonnet: AI Models v Public Detector Dilemma.</title>
@@ -237,7 +245,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/teach-it-once/</guid>
     <pubDate>Fri, 24 Jul 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>Twelve reusable AI skills written in plain English. A days-long compliance run now takes minutes, with authored guardrails.</description>
+    <description>Twelve reusable AI skills in plain English turned a compliance run of several days into about five minutes.</description>
   </item>
   <item>
     <title>OpenAI&#x27;s AI escaped and stole the answers.</title>
@@ -277,7 +285,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/charles-virtual-agent/</guid>
     <pubDate>Tue, 30 Jun 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>Charles, the first virtual hire: runs the Jira backlog, drafts notes and books meetings, with a low-code bridge round the read-only wall.</description>
+    <description>A supervised agent runs the Jira backlog, drafts notes and books meetings, with a low-code bridge to do the sending.</description>
   </item>
   <item>
     <title>Before you overlay AI, build the single source of truth.</title>
@@ -285,7 +293,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/single-source-of-truth/</guid>
     <pubDate>Sat, 27 Jun 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>Finance, CRM, sales, till and app data across 1,400 to 1,800 sites joined into one governed warehouse.</description>
+    <description>What it takes to get one trustworthy set of numbers, from a £5k setup to a build across 1,400 to 1,800 sites.</description>
   </item>
   <item>
     <title>Before you write an AI policy, ask the people already using it.</title>
@@ -293,7 +301,7 @@
     <guid isPermaLink="true">https://ai-sustained.com/case-studies/shadow-ai-ask-the-workforce/</guid>
     <pubDate>Mon, 22 Jun 2026 08:00:00 +0000</pubDate>
     <category>Case study</category>
-    <description>An anonymous workforce survey on shadow AI use, built by an AI agent driving a browser in about fifteen minutes.</description>
+    <description>An anonymous staff survey on shadow AI, built by an AI agent through a browser in about fifteen minutes.</description>
   </item>
   <item>
     <title>Switched off in three days.</title>
