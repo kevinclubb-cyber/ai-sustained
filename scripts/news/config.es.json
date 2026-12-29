@@ -54,5 +54,34 @@
     "count_many": "{n} noticias",
     "clear": "Ver todas"
   },
-  "filter_none": "Todavía no hay nada más sobre este tema."
+  "filter_none": "Todavía no hay nada más sobre este tema.",
+  "edition": {
+    "tag": "Redacción automática",
+    "byline": "Redacción automática · AI Sustained",
+    "day_tag": "Edición diaria",
+    "kick": "La edición de hoy",
+    "h1": "Noticias de IA, <em>cada día a las 18:00.</em>",
+    "standfirst": "Las cinco noticias de IA más importantes del día, redactadas a partir de las informaciones originales, y cinco más como enlaces.",
+    "standfirst_more": " Se publica a las 18:00, hora del Reino Unido, en inglés. Para las lecturas largas, ve a <a href=\"/articles/\">los editoriales</a>.",
+    "title": "Noticias de IA de hoy: la edición diaria de las 18:00 | AI Sustained",
+    "description": "Las cinco noticias de IA del día, elegidas por un vigilante de noticias y redactadas por IA a partir de las informaciones originales. En inglés.",
+    "notice_kick": "Cómo se hace esta página",
+    "notice": "Esta página se monta de forma automática. Un vigilante de noticias revisa unas 50 fuentes de noticias de IA cada cinco minutos y puntúa cada titular. A las 18:00, hora del Reino Unido, una IA redacta las cinco noticias con más puntuación a partir de las informaciones originales, y las cinco siguientes aparecen como enlaces. Nadie la revisa antes de que se publique. Cada noticia enlaza su fuente. La edición sale en inglés.",
+    "notice_error": "¿Has visto un error?",
+    "notice_tell": "Dímelo",
+    "notice_more": "Cómo usamos la IA",
+    "story_note": "Elegida por un vigilante de noticias y redactada por IA a partir de las informaciones citadas en Fuentes. Nadie la revisó antes de publicarse.",
+    "story_kick": "La noticia, según las informaciones de origen",
+    "page_h1": "Noticias de IA del {date}",
+    "page_title": "Noticias de IA, {date}: la edición diaria | AI Sustained",
+    "page_standfirst": "Las cinco noticias de IA con más puntuación de las 24 horas hasta las 18:00, hora del Reino Unido, redactadas a partir de las informaciones originales.",
+    "read": "Leer en inglés",
+    "source": "Fuente",
+    "more_label": "Más de hoy",
+    "more_note": "Las siguientes noticias con más puntuación. Son solo enlaces a las informaciones originales: no hay texto propio.",
+    "open": "Abrir la edición",
+    "earlier": "Ediciones anteriores",
+    "all": "Todas las noticias",
+    "breaker": "Desde el {date} esta página es una edición diaria automática. Las noticias que siguen a esta línea se eligieron y comprobaron a mano."
+  }
 }

@@ -519,6 +519,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <tbody>
       <tr><td>Articles</td><td>Drafts the prose from my brief, sources and house style.</td><td>Topic, angle, brief, sources, editing, fact-checking, sign-off.</td></tr>
       <tr><td>Case studies</td><td>Drafts the write-up from my notes.</td><td>The project work itself, the notes and figures, review. Client details are generalised.</td></tr>
+      <tr><td>Daily news edition</td><td>Picks the day's stories from a news watcher's scores and writes them up from the published reports.</td><td>The rules it runs by. I do not read it before it goes out.</td></tr>
       <tr><td>Images</td><td>Generates cover and hero images. They are not photographs.</td><td>The brief and the choice.</td></tr>
       <tr><td>Audio</td><td>Reads the commentary in an AI voice (ElevenLabs).</td><td>The script, which sits under the player.</td></tr>
       <tr><td>Charts and code</td><td>Helps build charts, diagrams and the site itself.</td><td>The spec and the checking.</td></tr>
@@ -537,8 +538,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li>Guardrails on what may be claimed, and where a piece has to stop.</li>
     <li>Context and sources gathered before any drafting starts.</li>
     <li>Rewriting, cutting and restructuring the draft until it says what I mean.</li>
-    <li>Final sign-off. Nothing publishes automatically.</li>
+    <li>Final sign-off. With one exception, the daily news edition below, nothing publishes automatically.</li>
   </ul>
+
+  <h2 id="daily-edition">The daily news edition</h2>
+  <p>One part of the site is automated from end to end: the <a class="inline" href="/news/">daily edition in Breaking</a>, published at about 6 pm UK time. A news watcher reads AI headlines from news outlets and company blogs through the day and scores them by a fixed set of rules. The edition takes the five highest scoring stories, an AI model writes each one up from the published reports, and the next five are listed as links. <strong>Nobody reads it before it publishes, me included.</strong></p>
+  <p>The software only writes from reports it has opened, checks every figure and quotation against them, and drops a story to a plain link when it cannot. Each write-up names and links its sources and is marked <strong>Automated write-up</strong>. That lowers the risk of a mistake. It does not remove it, so treat the edition as a pointer to the reporting, not a replacement for it. Stories in Breaking without that mark were chosen and checked by hand.</p>
 
   <h2>How facts get checked</h2>
   <p>Factual claims are checked against the original source where one exists, and linked so you can check them too. Drafts are also cross-checked by a <strong>different</strong> model from the one that wrote them, because a model marking its own homework is a formality, not a control. That reduces errors. It does not remove them. If you spot one, email <a class="inline" href="mailto:kevin@ai-sustained.com">kevin@ai-sustained.com</a> and I'll correct the page.</p>

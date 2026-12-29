@@ -1,0 +1,144 @@
+{
+ "generated_at": "2030-03-05T17:40:00+00:00",
+ "min_score": 60,
+ "count": 11,
+ "items": [
+  {
+   "score": 80,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Acme AI says its new model passed 3,200 safety tests",
+   "url": "https://wire.example/acme-tests",
+   "published_at": "2030-03-05T09:00:00+00:00",
+   "first_seen": "2030-03-05T09:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
+  },
+  {
+   "score": 75,
+   "status": "alerted",
+   "source": "Daily Sample",
+   "tier": 2,
+   "title": "Acme AI's new model passed 3,200 safety tests, company says",
+   "url": "https://sample.example/acme",
+   "published_at": "2030-03-05T10:00:00+00:00",
+   "first_seen": "2030-03-05T10:05:00+00:00",
+   "first_source": "Daily Sample",
+   "also_at": []
+  },
+  {
+   "score": 75,
+   "status": "alerted",
+   "source": "Paywall Post",
+   "tier": 2,
+   "title": "Borealis Labs to cut 400 jobs as it moves work to AI agents",
+   "url": "https://paywall.example/borealis",
+   "published_at": "2030-03-05T11:00:00+00:00",
+   "first_seen": "2030-03-05T11:05:00+00:00",
+   "first_source": "Paywall Post",
+   "also_at": []
+  },
+  {
+   "score": 70,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Regulator fines Cirrus Chat 12 million pounds over children's data",
+   "url": "https://wire.example/cirrus-fine",
+   "published_at": "2030-03-05T12:00:00+00:00",
+   "first_seen": "2030-03-05T12:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": [
+    {
+     "url": "https://sample.example/cirrus",
+     "source": "Daily Sample"
+    }
+   ]
+  },
+  {
+   "score": 70,
+   "status": "alerted",
+   "source": "Tip Sheet",
+   "tier": 2,
+   "title": "Stock Market Today: Acme AI jumps as traders cheer tests",
+   "url": "https://tips.example/x",
+   "published_at": "2030-03-05T12:00:00+00:00",
+   "first_seen": "2030-03-05T12:05:00+00:00",
+   "first_source": "Tip Sheet",
+   "also_at": []
+  },
+  {
+   "score": 70,
+   "status": "late",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Old story that the watcher marked late",
+   "url": "https://wire.example/old",
+   "published_at": "2030-03-05T13:00:00+00:00",
+   "first_seen": "2030-03-05T13:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
+  },
+  {
+   "score": 65,
+   "status": "alerted",
+   "source": "Junk Blog",
+   "tier": 4,
+   "title": "Shocking AI secret nobody is telling you",
+   "url": "https://junk.example/x",
+   "published_at": "2030-03-05T13:00:00+00:00",
+   "first_seen": "2030-03-05T13:05:00+00:00",
+   "first_source": "Junk Blog",
+   "also_at": []
+  },
+  {
+   "score": 65,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Why I think chatbots are overrated",
+   "url": "https://wire.example/opinion",
+   "published_at": "2030-03-05T14:00:00+00:00",
+   "first_seen": "2030-03-05T14:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
+  },
+  {
+   "score": 65,
+   "status": "alerted",
+   "source": "Daily Sample",
+   "tier": 2,
+   "title": "Dorado Robotics opens a factory staffed by 60 robots",
+   "url": "https://sample.example/dorado",
+   "published_at": "2030-03-05T15:00:00+00:00",
+   "first_seen": "2030-03-05T15:05:00+00:00",
+   "first_source": "Daily Sample",
+   "also_at": []
+  },
+  {
+   "score": 60,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Ember Search adds an AI summary to every result page",
+   "url": "https://wire.example/ember",
+   "published_at": "2030-03-05T16:00:00+00:00",
+   "first_seen": "2030-03-05T16:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
+  },
+  {
+   "score": 60,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "A story from before the window",
+   "url": "https://wire.example/before",
+   "published_at": "2030-03-04T09:00:00+00:00",
+   "first_seen": "2030-03-04T09:05:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
+  }
+ ]
+}

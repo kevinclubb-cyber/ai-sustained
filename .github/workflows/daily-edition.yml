@@ -1,0 +1,100 @@
+# .github/workflows/daily-edition.yml
+# The automated daily edition of the Breaking section: at about 6 pm UK time, scripts/daily-edition.py reads the
+# newsdesk watcher's digest, writes up the five highest scoring stories from the reports themselves and lists the
+# next five as links. The same job then builds the pages and commits them, because a push made by a workflow does
+# not start build-news.yml. The commit to main triggers the normal Cloudflare Pages deploy.
+#
+# Switches (Settings > Secrets and variables > Actions):
+#   secret   ANTHROPIC_API_KEY   the model key the write-ups are made with
+#   variable EDITION_MODE        live   publish
+#                                dry    write nothing to the site; the run's summary page shows what it would publish
+#                                paused do nothing at all
+#                                Not set counts as dry, so nothing is published until Kevin sets it to live.
+#   variable EDITION_MODEL       optional: a different model id
+#
+# GitHub's clock is UTC and UK time moves an hour in summer, so the job is scheduled three times and the script
+# itself decides: it runs once, between 17:00 and 19:30 UK time, and does nothing if today's edition exists.
+# A scheduled run can start late; a later slot then picks the day up.
+name: Daily edition
+
+on:
+  schedule:
+    - cron: "40 16 * * *"   # 17:40 BST in summer
+    - cron: "40 17 * * *"   # 17:40 GMT in winter
+    - cron: "40 18 * * *"   # second try in winter if the 17:40 run failed or never started
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry: show what would be published. live: publish now."
+        type: choice
+        options: [dry, live]
+        default: dry
+      force:
+        description: "Run outside the 6 pm window (and replace today's edition if there is one)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-news          # the same group as build-news.yml, so the two never commit over each other
+  cancel-in-progress: false
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EDITION_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.EDITION_MODE || 'dry' }}
+      EDITION_MODEL: ${{ vars.EDITION_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install PyYAML==6.0.2 Pillow==11.0.0 "anthropic>=2.25,<3"
+      - name: Write the edition
+        run: python scripts/daily-edition.py ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
+      - name: Keep the dry run to look at
+        if: env.EDITION_MODE != 'live'
+        uses: actions/upload-artifact@v4
+        with:
+          name: edition-preview
+          path: edition-preview/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Build the news pages
+        if: env.EDITION_MODE == 'live'
+        run: python scripts/build-news.py
+      - name: Commit if anything changed
+        if: env.EDITION_MODE == 'live'
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/news news es/news news-sitemap.xml sitemap.xml llms.txt search-index.json scripts/news/og-state.json index.html es/index.html data/home-lead.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "news: daily edition $(TZ=Europe/London date +%Y-%m-%d)"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Push failed after 3 attempts" >&2
+          exit 1
+      # A push made by this workflow does not start indexnow.yml, so tell Bing here.
+      - name: Tell Bing which pages changed (IndexNow)
+        if: steps.commit.outputs.pushed == 'true'
+        run: |
+          sleep 120
+          python scripts/indexnow.py HEAD~1 HEAD

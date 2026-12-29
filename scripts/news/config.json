@@ -52,5 +52,8 @@
   "play": {
     "kick": "Daily games",
     "text": "Got two minutes? Free daily games, no account needed."
+  },
+  "edition": {
+    "note": "The words of the automated daily edition. Every key and its English default is in scripts/build-news.py (CFG[\"edition\"]); put a key here to change its wording."
   }
 }

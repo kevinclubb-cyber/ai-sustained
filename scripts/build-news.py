@@ -11,7 +11,8 @@ else. It is safe to run repeatedly. It writes:
   - news/<slug>/index.html       one page per story
   - news/<slug>/og.jpg           1200x630 share image (needs Pillow)
   - news/<slug>/<media>          audio and image files copied from content/news/media/
-  - news/feed.xml                RSS feed of the stories
+  - news/daily/<date>/index.html the automated daily edition, one page per file in content/news/daily/
+  - news/feed.xml                RSS feed of the stories and the daily editions
   - news-sitemap.xml             Google News sitemap, last 48 hours
   - sitemap.xml                  adds or refreshes the /news/ entries
   - <lang>/news/...              the same pages in another language, for stories with a file in content/news/<lang>/
@@ -100,6 +101,40 @@ CFG["play"] = {**{
     "kick": "Daily games",
     "text": "Got two minutes? Free daily games, no account needed.",
 }, **(CFG.get("play") or {})}
+# The automated daily edition (scripts/daily-edition.py writes the files, this script only shows them).
+# Every word a reader sees about the automation is here, so the notice reads the same on every page.
+CFG["edition"] = {**{
+    "tag": "Automated write-up",
+    "byline": "Automated write-up · AI Sustained",
+    "day_tag": "Daily edition",
+    "kick": "Today's edition",
+    "h1": "AI news, <em>every day at 6 pm.</em>",
+    "standfirst": "The day's five biggest AI stories, written up from the original reports, and five more as links.",
+    "standfirst_more": " Published at 6 pm UK time. For the long reads, see <a href=\"/articles/\">the editorials</a>.",
+    "title": "AI news today: the daily 6 pm edition | AI Sustained",
+    "description": "The day's five biggest AI stories, chosen by a news watcher and written up by AI from the original reports, with five more as links. Published at 6 pm UK time.",
+    "notice_kick": "How this page is made",
+    "notice": "This page is put together automatically. A news watcher scans around 50 AI news sources every five minutes and scores each headline. At 6 pm UK time the five highest scoring stories are written up by AI from the original reports, and the next five are listed as links. Nobody edits it before it publishes. Every story links to its source.",
+    "notice_error": "Spot an error?",
+    "notice_tell": "Tell me",
+    "notice_mail": "mailto:kevin@ai-sustained.com?subject=Daily%20edition%20correction",
+    "notice_more": "How we use AI",
+    "story_note": "Chosen by a news watcher and written by AI from the reports under Sources. Nobody edited it before it was published.",
+    "story_kick": "The story, from the source reports",
+    "page_h1": "AI news for {date}",
+    "page_title": "AI news, {date}: the daily edition | AI Sustained",
+    "page_standfirst": "The five highest scoring AI stories from the 24 hours to 6 pm UK time, written up from the original reports.",
+    "read": "Our write-up",
+    "source": "Source",
+    "more_label": "More from today",
+    "more_note": "The next highest scoring stories. These are links to the original reports only: there is no write-up.",
+    "open": "Open the edition",
+    "earlier": "Earlier editions",
+    "all": "Every story",
+    "breaker": "From {date} this page is an automated daily edition. Stories below this line were chosen and checked by hand.",
+    "feed_title": "AI news, {date}: the daily edition",
+    "llms": "Automated daily edition, published at 6 pm UK time: the five highest scoring AI stories written up by AI from the original reports, unedited, plus five more as links.",
+}, **(CFG.get("edition") or {})}
 with open(os.path.join(HERE, "hero-widths.json"), encoding="utf-8") as f:
     HERO_W = json.load(f)["widths"]
 TAILS = set("gjpqyµýþÿ,;§¸Çç_¡/@\\¿()Q[]{}|¦")
@@ -530,6 +565,7 @@ def load():
                 "topic": str(fm.get("topic") or "").strip(),
                 "impact": impact,
                 "uk": bool(fm.get("uk")),
+                "automated": bool(fm.get("automated")),
                 "facts": strs(fm.get("facts")),
                 "sources": sources,
                 "updates": updates,
@@ -798,7 +834,7 @@ def page_title(seo_title):
     return full if len(html.unescape(full)) <= TITLE_MAX else seo_title
 
 
-def head(title, desc, url, image, og_type, ld, extra=""):
+def head(title, desc, url, image, og_type, ld, extra="", author="Kevin Clubb"):
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -809,7 +845,7 @@ def head(title, desc, url, image, og_type, ld, extra=""):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{HOST}{url}">
-<meta name="author" content="Kevin Clubb">
+<meta name="author" content="{esc(author)}">
 <meta name="theme-color" content="#1B4332">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -873,17 +909,19 @@ def stage(s):
     run = "".join(f"<span>{show(b)}</span>" for b in bits)
     # one run is about 72px an item plus 8px a letter; two runs pass per loop, so this keeps every tape near 62px a second
     secs = max(20, round((72 * len(bits) + 8 * sum(len(b) for b in bits)) * 2 / 62))
+    auto = f'<span class="tag auto" style="--i:2"><i></i>{show(CFG["edition"]["tag"])}</span>' if s["automated"] else ""
+    byline = show(CFG["edition"]["byline"]) if s["automated"] else 'By <a href="https://kevinclubb.com/" rel="author">Kevin Clubb</a> · AI Sustained'
     return f"""<header class="stage t-{s['tone']}" data-par data-fx="{s['fx']}" data-fx-seed="{s['seed']}">
       <i class="pat pat-{s['pat']}" aria-hidden="true"></i>
       <div class="stage-in">
-        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{uk_tag(s)}{topic}{pass_tag()}</div>
+        <div class="tags"><span class="tag live" style="--i:0"><i></i>Breaking</span>{status_tag(s)}{auto}{uk_tag(s)}{topic}{pass_tag()}</div>
         <div class="times">{times}</div>
         <div class="{cls}">
           {numwrap}
           <div class="headline{' long' if len(s['title']) > 55 else ''}">
             <h1>{show(s["title"])}</h1>
             {deck}
-            <p class="byline">By <a href="https://kevinclubb.com/" rel="author">Kevin Clubb</a> · AI Sustained</p>
+            <p class="byline">{byline}</p>
           </div>
         </div>
         {MOTION_KEY}
@@ -1133,6 +1171,10 @@ def story_page(s, stories):
         ],
     }
     art = ld["@graph"][0]
+    if s["automated"]:
+        # nobody edited an automated write-up, so no person is named as its author
+        art["author"] = PUBLISHER
+        art["creditText"] = CFG["edition"]["story_note"]
     if s["topic"]:
         art["about"] = {"@type": "Thing", "name": s["topic"]}
         art["keywords"] = s["topic"]
@@ -1244,6 +1286,8 @@ def story_page(s, stories):
             f'        <li><a class="chip" href="{esc(x["url"])}" target="_blank" rel="noopener"><span>{show(x["name"])}</span></a></li>'
             for x in s["sources"]
         )
+        if s["automated"]:
+            note = f'\n      <p class="single auto-note"><strong>{show(CFG["edition"]["tag"])}.</strong> {auto_note(False)}</p>' + note
         sources = f'<section class="sources" aria-labelledby="src-h" data-rv>\n      {kick("src-h", "Sources")}{note}\n      <ol class="srcs">\n{rows}\n      </ol>\n    </section>'
 
     # A connected piece (content/relations.json) goes after the sources, ahead of the generic promotions.
@@ -1276,10 +1320,12 @@ def story_page(s, stories):
             + '\n    </div>\n  </section>\n  <p class="more-all"><a class="b3d alt" href="/news/">Every story</a></p>'
         )
 
+    who = "AI Sustained" if s["automated"] else "Kevin Clubb"
+    ai_note = auto_note() if s["automated"] else 'Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.'
     page = head(page_title(typo(s["seo_title"])), typo(s["description"]), s["url"], image, "article", ld,
                 f'<meta property="article:published_time" content="{iso(s["published"])}">\n'
                 f'<meta property="article:modified_time" content="{iso(modified)}">\n'
-                '<meta property="article:author" content="Kevin Clubb">\n<meta property="article:section" content="Breaking">\n')
+                f'<meta property="article:author" content="{who}">\n<meta property="article:section" content="Breaking">\n', author=who)
     page += site_nav(s["url"]) + f"""
 <main id="main" class="wrap page">
   <div class="bar">
@@ -1288,12 +1334,12 @@ def story_page(s, stories):
   </div>
   <article class="page">
     {stage(s)}
-    <p class="ai-note ai-note--top">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
+    <p class="ai-note ai-note--top">{ai_note}</p>
     {listen_panel}
     {video_panel(s.get("video"))}
     {reel(s)}
     <section class="panel story{' has-shot' if shot else ''}" aria-labelledby="story-h" data-rv>
-      {kick("story-h", "The story, as first reported", story_right)}
+      {kick("story-h", CFG["edition"]["story_kick"] if s["automated"] else "The story, as first reported", story_right)}
       <div class="story-grid">
         <div class="prose">
 {s["body"]}
@@ -1313,7 +1359,7 @@ def story_page(s, stories):
     {connected}
     {related}
     {share_row(s)}
-    <p class="ai-note">Drafted with AI, then checked and edited by Kevin. <a href="/ai-disclosure/">How we use AI</a>.</p>
+    <p class="ai-note">{ai_note}</p>
   </article>
   {cta_block()}
   {more}
@@ -1324,24 +1370,248 @@ def story_page(s, stories):
     return page
 
 
+# ------------------------------------------------------- the daily edition
+# One file per day in content/news/daily/ (YYYY-MM-DD.md, front matter only), written by scripts/daily-edition.py:
+# the five stories it wrote up that day (slug, summary, outlet, url of the report) and the next five as links.
+# The pages say plainly that nobody edits the edition (Kevin, 29 Dec 2026: "completely clear that this is an
+# automated consolidated job"). Until the first edition file exists, nothing on the site changes.
+DAILY = os.path.join(SRC, "daily")
+EDITIONS = []   # newest first; set in main()
+SKIP = 1        # how many stories sit above the "More stories" list: the headline story, or none once an edition leads
+
+
+def long_day(d):
+    return f'{d.strftime("%A")} {d.day} {d.strftime("%B %Y")}'
+
+
+def web(url):
+    url = str(url or "").strip()
+    return url if re.match(r"https://[^\s\"'<>]+$", url) else ""
+
+
+def load_editions(stories):
+    out, by = [], {s["slug"]: s for s in stories}
+    if not os.path.isdir(DAILY):
+        return out
+    for name in sorted(os.listdir(DAILY)):
+        dated = re.match(r"(\d{4}-\d{2}-\d{2})\.md$", name)
+        if not dated:
+            continue
+        m = re.match(r"^---\s*\n([\s\S]*?)\n---\s*\n?", read(os.path.join(DAILY, name)))
+        try:
+            fm = (yaml.safe_load(m.group(1)) or {}) if m else {}
+        except yaml.YAMLError as e:
+            print(f"  skipped daily/{name}: front matter does not parse ({e})", file=sys.stderr)
+            continue
+        if not isinstance(fm, dict) or fm.get("draft"):
+            continue
+        items = []
+        for x in fm.get("stories") or []:
+            s = by.get(slugify((x or {}).get("slug") or "")) if isinstance(x, dict) else None
+            if not s:
+                print(f"  note: daily/{name}: no story with the slug {x.get('slug') if isinstance(x, dict) else x}", file=sys.stderr)
+                continue
+            first = s["sources"][0] if s["sources"] else {"name": "", "url": ""}
+            items.append({
+                "story": s,
+                "summary": str(x.get("summary") or s["deck"]).strip(),
+                "outlet": str(x.get("outlet") or first["name"]).strip(),
+                "source": web(x.get("url")) or web(first["url"]),
+            })
+        more = [
+            {"title": str(x.get("title")).strip(), "outlet": str(x.get("outlet") or "").strip(), "url": web(x.get("url"))}
+            for x in fm.get("more") or []
+            if isinstance(x, dict) and x.get("title") and web(x.get("url"))
+        ]
+        if not items:
+            print(f"  skipped daily/{name}: none of its stories has a file", file=sys.stderr)
+            continue
+        day = datetime.date.fromisoformat(dated.group(1))
+        out.append({
+            "key": dated.group(1),
+            "day": day,
+            "published": as_dt(fm.get("published")) or as_dt(dated.group(1)),
+            "items": items,
+            "more": more,
+            "url": f"/news/daily/{dated.group(1)}/",
+        })
+    out.sort(key=lambda e: e["key"], reverse=True)
+    return out
+
+
+def auto_note(link=True):
+    """The line that says a story was written and published with nobody editing it."""
+    E = CFG["edition"]
+    if link:
+        return f'{show(E["tag"])}. {show(E["story_note"])} <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.'
+    return f'{show(E["story_note"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>.'
+
+
+def notice_panel():
+    """How the page is made, always in view: on the index and on every edition, never tucked into a footer."""
+    E = CFG["edition"]
+    return f"""<section class="panel tone t-butter notice" aria-labelledby="made-h">
+    {kick("made-h", E["notice_kick"])}
+    <p>{show(E["notice"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>. <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.</p>
+  </section>"""
+
+
+def edition_entries(ed, h="h3"):
+    E = CFG["edition"]
+    wide = key_width([E["read"], E["source"]])
+    rows = []
+    for x in ed["items"]:
+        s = x["story"]
+        src = (
+            f'<a class="b3d sm alt" style="--w:{wide}px" href="{esc(x["source"])}" target="_blank" rel="noopener">{show(E["source"])}</a>'
+            if x["source"] else ""
+        )
+        outlet = f'<span class="ed-by">{show(x["outlet"])}</span>' if x["outlet"] else ""
+        rows.append(
+            f'      <li class="ed-item t-{s["tone"]}">\n'
+            f'        <{h}><a href="{s["url"]}">{show(s["title"])}</a></{h}>\n'
+            f'        <p>{inline(x["summary"])}</p>\n'
+            f'        <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>\n'
+            f"      </li>"
+        )
+    more = ""
+    if ed["more"]:
+        links = "\n".join(
+            f'        <li><a href="{esc(x["url"])}" target="_blank" rel="noopener nofollow">{show(x["title"])}</a>'
+            + (f' <span class="ed-by">{show(x["outlet"])}</span>' if x["outlet"] else "")
+            + "</li>"
+            for x in ed["more"]
+        )
+        more = f"""
+    <details class="ed-more">
+      <summary>{show(E["more_label"])}<span class="ed-n">{len(ed["more"])}</span></summary>
+      <p class="note">{show(E["more_note"])}</p>
+      <ul>
+{links}
+      </ul>
+    </details>"""
+    return f'<ol class="ed-list">\n' + "\n".join(rows) + f"\n    </ol>{more}"
+
+
+def edition_block(ed):
+    """The newest edition, leading the index."""
+    E = CFG["edition"]
+    when = f'<span class="sec-n"><time datetime="{ed["key"]}">{long_day(ed["day"])}</time></span>'
+    return f"""<section class="panel edition" aria-labelledby="ed-h">
+    {kick("ed-h", E["kick"], when)}
+    {edition_entries(ed)}
+    <p class="ed-open"><a class="b3d" href="{ed["url"]}" data-cta="edition_open">{show(E["open"])}</a></p>
+  </section>"""
+
+
+def edition_page(ed, n=1):
+    E = CFG["edition"]
+    date = long_day(ed["day"])
+    title, h1 = E["page_title"].replace("{date}", f'{ed["day"].day} {ed["day"].strftime("%b %Y")}'), E["page_h1"].replace("{date}", date)
+    desc = typo(" ".join(x["story"]["title"] + "." for x in ed["items"]))
+    if len(desc) > DESC_MAX:
+        desc = typo(E["page_standfirst"])
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": HOST + ed["url"],
+                "name": typo(h1),
+                "description": desc,
+                "url": HOST + ed["url"],
+                "datePublished": iso(ed["published"]),
+                "inLanguage": "en-GB",
+                "isPartOf": {"@type": "WebSite", "name": "AI Sustained", "url": HOST + "/"},
+                "publisher": PUBLISHER,
+                "publishingPrinciples": HOST + "/ai-disclosure/",
+                "creditText": CFG["edition"]["notice"],
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(ed["items"]),
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": i, "url": HOST + x["story"]["url"], "name": typo(x["story"]["title"])}
+                        for i, x in enumerate(ed["items"], 1)
+                    ],
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": HOST + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Breaking", "item": HOST + "/news/"},
+                    {"@type": "ListItem", "position": 3, "name": typo(h1), "item": HOST + ed["url"]},
+                ],
+            },
+        ],
+    }
+    image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else HOST + "/og-card.png"
+    others = [o for o in EDITIONS if o is not ed][:6]
+    earlier = ""
+    if others:
+        wide = key_width([f'{o["day"].day} {o["day"].strftime("%b")}' for o in others])
+        keys = "".join(f'<a class="b3d sm alt" style="--w:{wide}px" href="{o["url"]}">{o["day"].day} {o["day"].strftime("%b")}</a>' for o in others)
+        earlier = f"""<section class="ed-earlier" aria-labelledby="edx-h">
+    {kick("edx-h", E["earlier"])}
+    <div class="ed-keys">{keys}</div>
+  </section>"""
+    page = head(title, desc, ed["url"], image, "website", ld, author="AI Sustained")
+    page += site_nav(ed["url"]) + f"""
+<main id="main" class="wrap page home edition-page">
+  <div class="bar">
+    <a href="/news/" aria-label="Breaking: every story">{tiles()}</a>
+    <div class="bar-meta"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/news/">Breaking</a> / <span aria-current="page">{show(E["day_tag"])}</span></nav><span>{date}</span></div>
+  </div>
+  <header class="stage t-mint" data-fx="marble" data-fx-seed="{n}">
+    <i class="pat pat-dots" aria-hidden="true"></i><i class="pat bl pat-rings" aria-hidden="true"></i>
+    <div class="stage-in">
+      <div class="tags"><span class="tag live" style="--i:0"><i></i>{show(E["day_tag"])}</span><span class="tag auto" style="--i:1"><i></i>{show(E["tag"])}</span>{pass_tag(2)}</div>
+      <div class="times"><time datetime="{iso(ed["published"])}">Published {uk_time(ed["published"])}</time></div>
+      <h1>{show(h1)}</h1>
+      <p class="standfirst">{show(E["page_standfirst"])}</p>
+      {MOTION_KEY}
+    </div>
+  </header>
+  {notice_panel()}
+  <section class="panel edition" aria-labelledby="ed-h">
+    {kick("ed-h", E["kick"] if ed is EDITIONS[0] else E["day_tag"])}
+    {edition_entries(ed)}
+  </section>
+  {earlier}
+  <p class="more-all"><a class="b3d alt" href="/news/">{show(E["all"])}</a></p>
+  {pass_block()}
+  {cta_block()}
+  {play_block()}
+</main>
+""" + FOOTER.format(year=ed["day"].year) + SCRIPTS
+    return page
+
+
 def day_groups(stories):
     """The cards under the headline story, under two dividers: the newest day in the list, with its date
     (scripts/news/news.js calls it Today or Yesterday when it is, by the UK calendar), and "Earlier" for the rest.
     One divider per day would leave rows with a single card on wide screens while most days carry one or two."""
-    if len(stories) < 2:
+    if len(stories) <= SKIP:
         return ""
-    first = stories[1]["published"].astimezone(UK).date()
+    first = stories[SKIP]["published"].astimezone(UK).date()
 
     def divider(key, label):
         return f'      <div class="day" data-day="{key}"><span class="tag"><i></i>{label}</span></div>'
 
     out = [divider(first.isoformat(), f'<time datetime="{first.isoformat()}">{first.strftime("%A")} {first.day} {first.strftime("%b %Y")}</time>')]
-    earlier = False
-    for i, s in enumerate(stories[1:], 1):
+    earlier, auto_seen, broke = False, False, False
+    for i, s in enumerate(stories[SKIP:], SKIP):
         day = s["published"].astimezone(UK).date()
         if not earlier and day != first:
             out.append(divider("earlier", "Earlier"))
             earlier = True
+        if EDITIONS and auto_seen and not s["automated"] and not broke:
+            # where the automated editions begin: everything under this line was chosen and checked by hand
+            start = EDITIONS[-1]["day"]
+            words = show(CFG["edition"]["breaker"]).replace("{date}", f'<time datetime="{start.isoformat()}">{start.day} {start.strftime("%B %Y")}</time>')
+            out.append(f'      <p class="breaker" data-breaker>{words}</p>')
+            broke = True
+        auto_seen = auto_seen or s["automated"]
         out.append(card(s, i))
     out.append(f'      <p class="empty none" data-none hidden>{show(CFG["filter_none"])}</p>')
     return "\n".join(out)
@@ -1354,7 +1624,7 @@ def list_topics(stories):
     """Topics of the stories UNDER the headline story, most stories first. The headline story stays put whatever the
     filter says, so it is not counted: every number in the menu is the number of cards the reader then sees."""
     topics = {}
-    for s in stories[1:]:
+    for s in stories[SKIP:]:
         if s["topic"]:
             topics[s["topic"]] = topics.get(s["topic"], 0) + 1
     return sorted(topics.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -1371,7 +1641,7 @@ def topic_filter(stories):
     if len(topics) < 2:
         return "", ""
     F = CFG["filter"]
-    total = len(stories) - 1
+    total = len(stories) - SKIP
     top = topics[0][1]   # the bar behind a line is its share of the biggest topic
 
     def count(n):
@@ -1454,14 +1724,24 @@ def index_page(stories):
     }
     # the fixed picture (news/og.jpg) names no story, so long-kept previews such as a LinkedIn Featured card never go stale
     image = f"{HOST}/news/og.jpg" if os.path.exists(os.path.join(OUT, "og.jpg")) else (image_for(stories[0]) if stories else HOST + "/og-card.png")
-    lead = card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>'
+    ed = EDITIONS[0] if EDITIONS else None
+    E = CFG["edition"]
+    lead = edition_block(ed) if ed else (card(stories[0], 0, lead=True) if stories else '<p class="empty">No stories yet.</p>')
     cards = day_groups(stories)
     filt_key, filt_now = topic_filter(stories)
     latest = f'<span class="tag live" style="--i:0"><i></i>Latest {uk_short(stories[0]["published"])}</span>' if stories else ""
     count = f'<span class="tag" style="--i:1"><i></i>{len(stories)} stories</span>' if stories else ""
     run = "".join(f"<span>{show(s['title'])}</span>" for s in stories[:8])
     marq = f'<div class="marq" aria-hidden="true"><div class="tape-run">{run}{run}</div></div>' if stories else ""
-    page = head(INDEX_TITLE, INDEX_DESC, "/news/", image, "website", ld)
+    if ed:
+        ld["@graph"][0]["description"] = E["description"]
+        ld["@graph"][0]["creditText"] = E["notice"]
+        h1 = f'<h1><span class="vh">Breaking: </span>{E["h1"]}</h1>'
+        standfirst = f'<p class="standfirst">{show(E["standfirst"])}<span class="sf-more">{E["standfirst_more"]}</span></p>'
+    else:
+        h1 = '<h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>'
+        standfirst = '<p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>'
+    page = head(E["title"] if ed else INDEX_TITLE, E["description"] if ed else INDEX_DESC, "/news/", image, "website", ld)
     page += site_nav("/news/") + f"""
 <main id="main" class="wrap page home">
   <header class="stage t-mint" data-fx="marble" data-fx-seed="3">
@@ -1470,16 +1750,17 @@ def index_page(stories):
     <div class="stage-in">
       <div class="tags">{latest}{count}{pass_tag(2)}</div>
       {tiles("big", chime=True)}
-      <h1><span class="vh">Breaking: </span>AI news, <em>the moment it lands.</em></h1>
-      <p class="standfirst">The headline, the one number that matters, the key facts and the sources.<span class="sf-more"> Short reads, newest first. For the long reads, see <a href="/articles/">the editorials</a>.</span></p>
+      {h1}
+      {standfirst}
       {MOTION_KEY}
     </div>
   </header>
+  {notice_panel() if ed else ""}
   {marq}
   <div class="lead-wrap">
 {lead}
   </div>
-  <section aria-labelledby="all-h"{'' if len(stories) > 1 else ' hidden'}>
+  <section aria-labelledby="all-h"{'' if len(stories) > SKIP else ' hidden'}>
     {kick("all-h", "More stories", f'<div class="sec-tools">{filt_key}{since_key()}</div>')}
     <p class="since-why" data-since-why hidden></p>
     <p class="since-note" data-since-note role="status"></p>
@@ -1715,6 +1996,14 @@ def feed(stories):
         f"    <category>Breaking</category>\n    <description>{esc(typo(s['description']))}</description>\n  </item>"
         for s in stories
     )
+    # one item per daily edition (category Edition), so a feed reader or a poster can follow the edition alone
+    eds = "\n".join(
+        f"  <item>\n    <title>{esc(typo(CFG['edition']['feed_title'].replace('{date}', str(e['day'].day) + ' ' + e['day'].strftime('%b %Y'))))}</title>\n"
+        f"    <link>{HOST}{e['url']}</link>\n    <guid isPermaLink=\"true\">{HOST}{e['url']}</guid>\n    <pubDate>{rfc822(e['published'])}</pubDate>\n"
+        f"    <category>Edition</category>\n    <description>{esc(typo(' '.join(x['story']['title'] + '.' for x in e['items'])))}</description>\n  </item>"
+        for e in EDITIONS[:14]
+    )
+    items = eds + ("\n" if eds and items else "") + items
     latest = max([s["updated"] or s["published"] for s in stories], default=datetime.datetime(2026, 1, 1, tzinfo=UTC))
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -1751,6 +2040,7 @@ def update_sitemap(stories):
     text = read("sitemap.xml")
     wanted = [("/news/", "daily", "0.9", max((s["updated"] or s["published"] for s in stories), default=None))]
     wanted += [(s["url"], "weekly", "0.7", s["updated"] or s["published"]) for s in stories]
+    wanted += [(e["url"], "monthly", "0.5", e["published"]) for e in EDITIONS]
     for url, freq, prio, when in wanted:
         loc = f"<loc>{HOST}{url}</loc>"
         day = (when or datetime.datetime.now(UTC)).strftime("%Y-%m-%d")
@@ -1774,9 +2064,12 @@ def update_llms(stories):
         "## Breaking news",
         f"Short, dated news entries: headline, key facts, why it matters and sources. Index: {HOST}/news/ . Feed: {HOST}/news/feed.xml",
     ]
+    if EDITIONS:
+        lines.append(f"{CFG['edition']['llms']} Newest edition: {HOST}{EDITIONS[0]['url']}")
     for s in stories:
         impact = f" {CFG['impact_label']}: {typo(s['impact'])}" if s["impact"] else ""
-        lines.append(f"- [{typo(s['title'])}]({HOST}{s['url']}) ({uk_short(s['published'])}): {typo(s['description'])}{impact}")
+        auto = " (automated write-up, unedited)" if s["automated"] else ""
+        lines.append(f"- [{typo(s['title'])}]({HOST}{s['url']}) ({uk_short(s['published'])}){auto}: {typo(s['description'])}{impact}")
     return text + "\n".join(lines) + "\n"
 
 
@@ -1852,6 +2145,9 @@ def build_language(lang, I18N, english):
         made = [(page, tidy(story_page(s, stories))) for page, s in pages.items()] + [(f"{OUT}/index.html", tidy(index_page(stories)))]
         # words of stories that have no translation yet are English on purpose, so the check below leaves them alone
         waiting = {show(s[k]) for s in stories if not s["translated"] for k in ("title", "seo_title", "topic", "hero", "hero_label", "deck", "card_deck")}
+        # an edition's summaries and the headlines in its links list are English too: the edition is not translated
+        waiting |= {show(x["story"]["title"]) for e in EDITIONS for x in e["items"]} | {inline(x["summary"]) for e in EDITIONS for x in e["items"]}
+        waiting |= {show(x[k]) for e in EDITIONS for x in e["items"] + e["more"] for k in ("outlet", "title") if x.get(k)}
         waiting |= {"<i></i>" + x for x in waiting}
         waiting |= {show(x["name"]) for s in stories for x in s["sources"]} | {show(x["term"]) for s in stories for x in s["explain"]}   # names
         waiting |= {show(" ".join(c["text"] for c in s["audio"]["captions"])) for s in stories if s["audio"]}   # a recording's transcript stays in its own language
@@ -1915,7 +2211,8 @@ def home_blocks(HOME, stories, lang, now, choice=None):
                 own = [p for p in issue_list if os.path.isfile(os.path.join(lang, p["url"].strip("/"), "index.html"))]
                 choice = HOME.choose([s for s in stories if s["translated"]], now, issue_list=own)
     else:
-        choice = HOME.choose(stories, now, issue_list=issue_list)
+        # an automated write-up never takes the home page's lead: that place is for pieces Kevin signed off
+        choice = HOME.choose([s for s in stories if not s.get("automated")], now, issue_list=issue_list)
     pair = None
     if choice and REL:
         for url in REL.targets(choice["url"]):
@@ -1953,8 +2250,10 @@ def home_page(stories, langs, I18N):
 
 
 def main():
-    global REL
+    global REL, SKIP
     stories = load()
+    EDITIONS[:] = load_editions(stories)
+    SKIP = 0 if EDITIONS else 1
     REL = load_relations(stories)
     menu = list_topics(stories)
     if len(menu) > 1:
@@ -1992,6 +2291,9 @@ def main():
         has = [l for l in langs if os.path.isfile(os.path.join(SRC, l, s["file"]))]
         if write(os.path.join(OUT, s["slug"], "index.html"), page_of(f"{OUT}/{s['slug']}/index.html", tidy(story_page(s, stories)), has)):
             changed.append(os.path.join(OUT, s["slug"], "index.html"))
+    for n, ed in enumerate(reversed(EDITIONS), 1):
+        if write(os.path.join(OUT, "daily", ed["key"], "index.html"), page_of(f"{OUT}/daily/{ed['key']}/index.html", tidy(edition_page(ed, n)), [])):
+            changed.append(os.path.join(OUT, "daily", ed["key"], "index.html"))
     outputs = [
         (os.path.join(OUT, "index.html"), page_of(f"{OUT}/index.html", tidy(index_page(stories)), langs)),
         (os.path.join(OUT, "feed.xml"), feed(stories)),
@@ -2011,7 +2313,7 @@ def main():
         changed += home_page(stories, langs, I18N)
     except Exception as e:   # the home lead must never stop the news pages being written
         print(f"  note: the home page lead was not updated ({type(e).__name__}: {e})", file=sys.stderr)
-    print(f"{len(stories)} stories; {len(changed)} files written")
+    print(f"{len(stories)} stories, {len(EDITIONS)} daily editions; {len(changed)} files written")
     for path in changed:
         print("  ", path)
     if no_pillow:
@@ -2020,7 +2322,7 @@ def main():
     live = {s["slug"] for s in stories}
     if os.path.isdir(OUT):
         for name in sorted(os.listdir(OUT)):
-            if os.path.isdir(os.path.join(OUT, name)) and name not in live:
+            if os.path.isdir(os.path.join(OUT, name)) and name not in live and name != "daily":
                 print(f"  note: news/{name}/ has no story file in {SRC}/ (left in place)")
 
 

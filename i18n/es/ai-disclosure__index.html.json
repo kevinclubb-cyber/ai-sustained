@@ -164,6 +164,24 @@
    "tr": "El trabajo del proyecto en sí, las notas y las cifras, la revisión. Los datos de los clientes se generalizan."
   },
   {
+   "id": "113a570ad5",
+   "kind": "text",
+   "src": "Daily news edition",
+   "tr": "Edición diaria de noticias"
+  },
+  {
+   "id": "0c09a657dd",
+   "kind": "text",
+   "src": "Picks the day's stories from a news watcher's scores and writes them up from the published reports.",
+   "tr": "Elige las noticias del día según la puntuación de un vigilante de noticias y las redacta a partir de las informaciones publicadas."
+  },
+  {
+   "id": "9be786b0f3",
+   "kind": "text",
+   "src": "The rules it runs by. I do not read it before it goes out.",
+   "tr": "Las reglas con las que funciona. No la leo antes de que salga."
+  },
+  {
    "id": "ccfafb6e48",
    "kind": "text",
    "src": "Images",
@@ -290,10 +308,28 @@
    "tr": "Reescribir, recortar y reestructurar el borrador hasta que diga lo que quiero decir."
   },
   {
-   "id": "559afc8b7a",
+   "id": "639c0cfa6b",
    "kind": "text",
-   "src": "Final sign-off. Nothing publishes automatically.",
-   "tr": "El visto bueno final. Nada se publica de forma automática."
+   "src": "Final sign-off. With one exception, the daily news edition below, nothing publishes automatically.",
+   "tr": "El visto bueno final. Con una excepción, la edición diaria de noticias de más abajo, nada se publica de forma automática."
+  },
+  {
+   "id": "0441959f41",
+   "kind": "text",
+   "src": "The daily news edition",
+   "tr": "La edición diaria de noticias"
+  },
+  {
+   "id": "175e09e6a5",
+   "kind": "text",
+   "src": "One part of the site is automated from end to end: the <a class=\"inline\" href=\"/news/\">daily edition in Breaking</a>, published at about 6 pm UK time. A news watcher reads AI headlines from news outlets and company blogs through the day and scores them by a fixed set of rules. The edition takes the five highest scoring stories, an AI model writes each one up from the published reports, and the next five are listed as links. <strong>Nobody reads it before it publishes, me included.</strong>",
+   "tr": "Una parte del sitio está automatizada de principio a fin: la <a class=\"inline\" href=\"/news/\">edición diaria de Última hora</a>, que se publica hacia las 18:00, hora del Reino Unido. Un vigilante de noticias lee durante el día titulares sobre IA de medios y blogs de empresas y los puntúa con un conjunto fijo de reglas. La edición toma las cinco noticias con más puntuación, un modelo de IA redacta cada una a partir de las informaciones publicadas y las cinco siguientes aparecen como enlaces. <strong>Nadie la lee antes de que se publique, yo tampoco.</strong>"
+  },
+  {
+   "id": "5a775cd1fe",
+   "kind": "text",
+   "src": "The software only writes from reports it has opened, checks every figure and quotation against them, and drops a story to a plain link when it cannot. Each write-up names and links its sources and is marked <strong>Automated write-up</strong>. That lowers the risk of a mistake. It does not remove it, so treat the edition as a pointer to the reporting, not a replacement for it. Stories in Breaking without that mark were chosen and checked by hand.",
+   "tr": "El programa solo escribe a partir de informaciones que ha abierto, comprueba cada cifra y cada cita con ellas y deja la noticia en un simple enlace cuando no puede hacerlo. Cada texto nombra y enlaza sus fuentes y lleva la marca <strong>Redacción automática</strong>. Eso reduce el riesgo de error. No lo elimina, así que toma la edición como una guía hacia las informaciones, no como un sustituto. Las noticias de Última hora sin esa marca se eligieron y comprobaron a mano."
   },
   {
    "id": "b4165e2521",

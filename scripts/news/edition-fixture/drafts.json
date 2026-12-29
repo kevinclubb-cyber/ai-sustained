@@ -1,0 +1,148 @@
+{
+ "Acme AI says its new model passed 3,200 safety tests": {
+  "verdict": "write",
+  "skip_reason": "",
+  "title": "Acme AI says its new model passed 3,200 outside safety tests",
+  "seo_title": "Acme AI says new model passed 3,200 safety tests",
+  "hero": "3,200",
+  "hero_label": "safety tests Acme AI says an outside lab ran on its new model",
+  "deck": "Acme AI says an outside lab ran 3,200 safety tests on its new model, Acme 4, before release.",
+  "card_deck": "The lab says 41 tests found problems that Acme fixed before launch.",
+  "impact": "Outside testing may become something buyers of AI tools ask for.",
+  "description": "Acme AI says an outside lab ran 3,200 safety tests on Acme 4 before release, and 41 found problems.",
+  "topic": "AI safety",
+  "uk": false,
+  "facts": [
+   "Acme AI says its new model, Acme 4, passed 3,200 safety tests run by an outside lab.",
+   "The lab, Northgate Assurance, says 41 of the tests found problems that Acme fixed before launch.",
+   "Acme did not publish the full results. It said a summary would follow within 30 days.",
+   "Northgate says it was paid by Acme but kept control of the method.",
+   "An invented fact: the tests cost 9,999 dollars."
+  ],
+  "paragraphs": [
+   "Acme AI, which makes the Acme assistant, says its new model passed 3,200 safety tests run by an outside lab before release.",
+   "The lab, Northgate Assurance, confirmed it ran the tests over six weeks. It said 41 of them found problems that Acme fixed before launch.",
+   "\"We wanted someone else to mark our homework,\" said Jo Marsh, Acme's head of safety."
+  ],
+  "why": "Rival labs have faced criticism for testing their own systems. Acme paid an outside lab, which says it kept control of the method. Acme has not published the full results.",
+  "explain": [
+   {
+    "term": "Safety test",
+    "meaning": "A check on whether an AI system does something harmful when asked."
+   },
+   {
+    "term": "Outside lab",
+    "meaning": "A separate company paid to run the checks."
+   },
+   {
+    "term": "Misuse",
+    "meaning": "Using a tool to do harm."
+   },
+   {
+    "term": "Deception",
+    "meaning": "When a system gives a false picture of what it is doing."
+   }
+  ],
+  "next": [
+   "The summary of results Acme says will follow within 30 days.",
+   "Whether rival labs use outside testers.",
+   "The model going on sale to businesses next month.",
+   "A made-up item about 77 lawsuits."
+  ],
+  "quote": {
+   "text": "We wanted someone else to mark our homework",
+   "by": "Jo Marsh, Acme's head of safety",
+   "context": "speaking on Thursday"
+  },
+  "summary": "Acme AI says its new model, Acme 4, passed 3,200 safety tests run by an outside lab before release. The lab, Northgate Assurance, says 41 tests found problems that Acme fixed before launch. Acme has not published the full results and says a summary will follow within 30 days. Rival labs have been criticised for testing their own systems."
+ },
+ "Regulator fines Cirrus Chat 12 million pounds over children's data": {
+  "verdict": "write",
+  "skip_reason": "",
+  "title": "Regulator fines Cirrus Chat 12 million pounds over children's data",
+  "seo_title": "Cirrus Chat fined 12 million pounds over children's data",
+  "hero": "12m",
+  "hero_label": "pounds",
+  "deck": "The data regulator has fined Cirrus Chat 12 million pounds for collecting data from children under 13 without consent.",
+  "card_deck": "",
+  "impact": "",
+  "description": "",
+  "topic": "AI safety and the law",
+  "uk": true,
+  "facts": [
+   "The regulator fined Cirrus Chat 12 million pounds.",
+   "It said the company failed to check users' ages for 14 months.",
+   "Cirrus Chat said it would appeal and has 28 days to do so."
+  ],
+  "paragraphs": [
+   "The data regulator has fined Cirrus Chat 12 million pounds for collecting data from children under 13 without their parents' consent.",
+   "Cirrus Chat said it disagreed with the finding and would appeal. It said the fine was \"wildly out of proportion to anything we did\"."
+  ],
+  "why": "The regulator said the fine reflected the number of children affected.",
+  "explain": [],
+  "next": [],
+  "quote": {
+   "text": "",
+   "by": "",
+   "context": ""
+  },
+  "summary": "The data regulator has fined Cirrus Chat 12 million pounds over children's data. The company says it will appeal."
+ },
+ "Why I think chatbots are overrated": {
+  "verdict": "skip",
+  "skip_reason": "opinion piece",
+  "title": "",
+  "seo_title": "",
+  "hero": "",
+  "hero_label": "",
+  "deck": "",
+  "card_deck": "",
+  "impact": "",
+  "description": "",
+  "topic": "",
+  "uk": false,
+  "facts": [],
+  "paragraphs": [],
+  "why": "",
+  "explain": [],
+  "next": [],
+  "quote": {
+   "text": "",
+   "by": "",
+   "context": ""
+  },
+  "summary": ""
+ },
+ "Dorado Robotics opens a factory staffed by 60 robots": {
+  "verdict": "write",
+  "skip_reason": "",
+  "title": "Dorado Robotics opens a factory where 60 robots build motors",
+  "seo_title": "Dorado Robotics opens factory run by 60 robots",
+  "hero": "60",
+  "hero_label": "robots assembling electric motors at Dorado's new plant",
+  "deck": "Dorado Robotics has opened a factory where 60 robots assemble electric motors with nine human supervisors.",
+  "card_deck": "",
+  "impact": "",
+  "description": "",
+  "topic": "AI and jobs",
+  "uk": false,
+  "facts": [
+   "Dorado Robotics says 60 robots assemble electric motors at its new factory.",
+   "Nine human supervisors work at the plant.",
+   "The company says the plant can build 1,000 motors a day."
+  ],
+  "paragraphs": [
+   "Dorado Robotics has opened a factory where 60 robots assemble electric motors with nine human supervisors.",
+   "The company said the plant can build 1,000 motors a day."
+  ],
+  "why": "Dorado says an AI system plans each shift.",
+  "explain": [],
+  "next": [],
+  "quote": {
+   "text": "",
+   "by": "",
+   "context": ""
+  },
+  "summary": "Dorado Robotics has opened a factory where 60 robots assemble electric motors, overseen by nine people. The company says it can build 1,000 motors a day."
+ }
+}
