@@ -139,6 +139,18 @@
    "first_seen": "2030-03-04T09:05:00+00:00",
    "first_source": "Example Wire",
    "also_at": []
+  },
+  {
+   "score": 60,
+   "status": "alerted",
+   "source": "Example Wire",
+   "tier": 2,
+   "title": "Fennel AI chief on why chips will get cheaper",
+   "url": "https://wire.example/video/fennel-chips",
+   "published_at": "2030-03-05T16:30:00+00:00",
+   "first_seen": "2030-03-05T16:35:00+00:00",
+   "first_source": "Example Wire",
+   "also_at": []
   }
  ]
 }
