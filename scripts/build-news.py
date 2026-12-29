@@ -107,9 +107,15 @@ CFG["play"] = {**{
 CFG["edition"] = {**{
     "tag": "Automated write-up",
     "byline": "Automated write-up · AI Sustained",
-    "day_tag": "Daily edition",
+    "day_tag": "The Daily News",
     "kick": "Today's edition",
-    "h1_prefix": "Daily edition: ",
+    "name": "The Daily News",
+    "rail_no": "No. {n}",
+    "rail_time": "6 pm UK edition",
+    "strap": "{a} stories written up from the source reports · {b} more linked · automated, nobody edits it",
+    "strap_only": "{a} stories written up from the source reports · automated, nobody edits it",
+    "rank": "Story {n} of {a}",
+    "h1_prefix": "The Daily News: ",
     "h1": "The day's AI news, <em>in one place at\u00a06\u00a0pm.</em>",
     "standfirst": "An automated round-up of the AI stories that broke through the day. The five biggest are written up from the original reports, and five more are linked.",
     "standfirst_more": " Published at 6 pm UK time. For the long reads, see <a href=\"/articles/\">the editorials</a>.",
@@ -120,7 +126,7 @@ CFG["edition"] = {**{
     "cta_text": "The stories I pick out by hand go on LinkedIn. The longer reads live in the editorials.",
     "feed_desc": "The day's AI news from AI Sustained in one automated edition at 6 pm UK time: five stories written up from the original reports, five more as links.",
     "og_line": "in one place at 6 pm.",
-    "og_top": "DAILY EDITION",
+    "og_top": "THE DAILY NEWS",
     "og_small": "FIVE STORIES WRITTEN UP · FIVE MORE LINKED · AUTOMATED",
     "notice": "This page is an automated daily round-up of the AI stories that broke through the day, not a live breaking news desk. A news watcher scans around 50 AI news sources every five minutes and scores each headline. At 6 pm UK time the five highest scoring stories are written up by AI from the original reports, and the next five are listed as links. Nobody edits it before it publishes. Every story links to its source.",
     "notice_error": "Spot an error?",
@@ -130,7 +136,7 @@ CFG["edition"] = {**{
     "story_note": "Chosen by a news watcher and written by AI from the reports under Sources. Nobody edited it before it was published.",
     "story_kick": "The story, from the source reports",
     "page_h1": "AI news for {date}",
-    "page_title": "AI news, {date}: the daily edition | AI Sustained",
+    "page_title": "The Daily News, {date}: the day's AI news | AI Sustained",
     "page_standfirst": "The five highest scoring AI stories from the 24 hours to 6 pm UK time, written up from the original reports.",
     "read": "Our write-up",
     "source": "Source",
@@ -140,7 +146,7 @@ CFG["edition"] = {**{
     "earlier": "Earlier editions",
     "all": "Every story",
     "breaker": "From {date} this page is an automated daily edition. Stories below this line were chosen and checked by hand.",
-    "feed_title": "AI news, {date}: the daily edition",
+    "feed_title": "The Daily News, {date}: the day's AI news",
     "llms": "Automated daily edition, published at 6 pm UK time: the five highest scoring AI stories written up by AI from the original reports, unedited, plus five more as links.",
 }, **(CFG.get("edition") or {})}
 with open(os.path.join(HERE, "hero-widths.json"), encoding="utf-8") as f:
@@ -568,6 +574,8 @@ def load():
                 "deck": deck,
                 "description": str(fm.get("description") or deck or title).strip(),
                 "seo_title": str(fm.get("seo_title") or title).strip(),
+                # the short headline shown on the page (the daily edition writes one); the full title stays for search, the feed and shares
+                "headline": str(fm.get("headline") or title).strip(),
                 "status": status if status in STATUS else "developing",
                 "single_source": bool(fm.get("single_source")),
                 "topic": str(fm.get("topic") or "").strip(),
@@ -926,8 +934,9 @@ def stage(s):
         <div class="times">{times}</div>
         <div class="{cls}">
           {numwrap}
-          <div class="headline{' long' if len(s['title']) > 55 else ''}">
-            <h1>{show(s["title"])}</h1>
+          <div class="headline{' long' if len(s['headline']) > 55 else ''}">
+            <h1>{show(s["headline"])}</h1>
+            {f'<p class="full-title">{show(s["title"])}</p>' if s["headline"] != s["title"] else ""}
             {deck}
             <p class="byline">{byline}</p>
           </div>
@@ -1112,7 +1121,7 @@ def card(s, i=0, lead=False):
         <div class="card-top" data-fx="{s['fx']}" data-fx-seed="{s['seed']}" data-fx-still><i class="pat pat-{s['pat']}" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i>{num(s, i=i) or tiles()}</div>
         <div class="card-body">
           <div class="card-meta">{status_tag(s)}{uk_tag(s)}<time datetime="{iso(s['published'])}">{uk_time(s['published'])}</time></div>
-          <{h}>{show(s['title'])}</{h}>
+          <{h}>{show(s['headline'])}</{h}>
           {deck}
           {impact}
           {go}
@@ -1385,7 +1394,7 @@ def story_page(s, stories):
 # automated consolidated job"). Until the first edition file exists, nothing on the site changes.
 DAILY = os.path.join(SRC, "daily")
 EDITIONS = []   # newest first; set in main()
-SKIP = 1        # how many stories sit above the "More stories" list: the headline story, or none once an edition leads
+SKIP = 1        # how many stories sit above the "More stories" list: the headline story, or the newest edition's stories
 
 
 def long_day(d):
@@ -1475,11 +1484,21 @@ def edition_entries(ed, h="h3"):
             if x["source"] else ""
         )
         outlet = f'<span class="ed-by">{show(x["outlet"])}</span>' if x["outlet"] else ""
+        n = len(rows) + 1
+        rank = show(E["rank"]).replace("{n}", str(n)).replace("{a}", str(len(ed["items"])))
+        topic = f'<span class="ed-topic">{show(s["topic"])}</span>' if s["topic"] else ""
+        # each story is a card like the ones in the grid below: the picture band with its number, then the words.
+        # The band is a second link to the same page, so it is kept out of the tab order and away from screen readers.
         rows.append(
-            f'      <li class="ed-item t-{s["tone"]}">\n'
-            f'        <{h}><a href="{s["url"]}">{show(s["title"])}</a></{h}>\n'
-            f'        <p>{inline(x["summary"])}</p>\n'
-            f'        <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>\n'
+            f'      <li class="ed-item ed-card{" ed-card--lead" if n == 1 else ""} t-{s["tone"]}">\n'
+            f'        <a class="card-top ed-art" href="{s["url"]}" tabindex="-1" aria-hidden="true" data-fx="{s["fx"]}" data-fx-seed="{s["seed"]}" data-fx-still>'
+            f'<i class="pat pat-{s["pat"]}" aria-hidden="true"></i><i class="burst" aria-hidden="true"></i>{num(s, i=n) or tiles()}</a>\n'
+            f'        <div class="ed-body">\n'
+            f'          <p class="ed-meta"><span class="ed-rank" title="{rank}"><span class="vh">{rank}</span><b aria-hidden="true">{n}</b></span>{topic}</p>\n'
+            f'          <{h}><a href="{s["url"]}">{show(s["headline"])}</a></{h}>\n'
+            f'          <p class="ed-sum">{inline(x["summary"])}</p>\n'
+            f'          <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>\n'
+            f"        </div>\n"
             f"      </li>"
         )
     more = ""
@@ -1501,12 +1520,25 @@ def edition_entries(ed, h="h3"):
     return f'<ol class="ed-list">\n' + "\n".join(rows) + f"\n    </ol>{more}"
 
 
+def masthead(ed, h="h2"):
+    """The edition's nameplate, set like a newspaper's: number, date and time on a rail, the name across the full
+    width, and one line saying what is in it and that it is automated."""
+    E = CFG["edition"]
+    n = len(EDITIONS) - EDITIONS.index(ed)
+    name = show(E["name"])
+    strap = show(E["strap"] if ed["more"] else E["strap_only"]).replace("{a}", str(len(ed["items"]))).replace("{b}", str(len(ed["more"])))
+    return f"""<header class="dn-mast">
+      <p class="dn-rail"><span>{show(E["rail_no"]).replace("{n}", str(n))}</span><time datetime="{ed["key"]}">{long_day(ed["day"])}</time><span>{show(E["rail_time"])}</span></p>
+      <{h} class="dn-name" id="ed-h" style="--em:{max(4.6, len(E["name"]) * 0.53):.2f}">{name}</{h}>
+      <p class="dn-strap">{strap}</p>
+    </header>"""
+
+
 def edition_block(ed):
     """The newest edition, leading the index."""
     E = CFG["edition"]
-    when = f'<span class="sec-n"><time datetime="{ed["key"]}">{long_day(ed["day"])}</time></span>'
     return f"""<section class="panel edition" aria-labelledby="ed-h">
-    {kick("ed-h", E["kick"], when)}
+    {masthead(ed)}
     {edition_entries(ed)}
     <p class="ed-open"><a class="b3d" href="{ed["url"]}" data-cta="edition_open">{show(E["open"])}</a></p>
   </section>"""
@@ -1582,7 +1614,7 @@ def edition_page(ed, n=1):
   </header>
   {notice_panel()}
   <section class="panel edition" aria-labelledby="ed-h">
-    {kick("ed-h", E["kick"] if ed is EDITIONS[0] else E["day_tag"])}
+    {masthead(ed)}
     {edition_entries(ed)}
   </section>
   {earlier}
@@ -1607,7 +1639,7 @@ def day_groups(stories):
         return f'      <div class="day" data-day="{key}"><span class="tag"><i></i>{label}</span></div>'
 
     out = [divider(first.isoformat(), f'<time datetime="{first.isoformat()}">{first.strftime("%A")} {first.day} {first.strftime("%b %Y")}</time>')]
-    earlier, auto_seen, broke = False, False, False
+    earlier, auto_seen, broke = False, any(x["automated"] for x in stories[:SKIP]), False
     for i, s in enumerate(stories[SKIP:], SKIP):
         day = s["published"].astimezone(UK).date()
         if not earlier and day != first:
@@ -1739,7 +1771,7 @@ def index_page(stories):
     filt_key, filt_now = topic_filter(stories)
     latest = f'<span class="tag live" style="--i:0"><i></i>Latest {uk_short(stories[0]["published"])}</span>' if stories else ""
     count = f'<span class="tag" style="--i:1"><i></i>{len(stories)} stories</span>' if stories else ""
-    run = "".join(f"<span>{show(s['title'])}</span>" for s in stories[:8])
+    run = "".join(f"<span>{show(s['headline'])}</span>" for s in stories[:8])
     marq = f'<div class="marq" aria-hidden="true"><div class="tape-run">{run}{run}</div></div>' if stories else ""
     if ed:
         ld["@graph"][0]["description"] = E["description"]
@@ -1888,7 +1920,7 @@ def share_image(s, path):
     size, width = 64, W - text_left - 52
     while True:
         hf2 = font("SpaceGrotesk-Bold.ttf", S(size))
-        lines = balanced(typo(s["title"]), hf2, S(width), d)
+        lines = balanced(typo(s["headline"]), hf2, S(width), d)
         if len(lines) * size * 1.07 <= 276 or size <= 32:
             break
         size -= 4
@@ -1920,10 +1952,10 @@ def share_image(s, path):
 
 
 def image_key(s):
-    return "|".join(["v4", s["title"], s["hero"], s["hero_label"], s["tone"], iso(s["published"])[:10]])
+    return "|".join(["v4", s["headline"], s["hero"], s["hero_label"], s["tone"], iso(s["published"])[:10]])
 
 
-INDEX_IMAGE_KEY = "index-v2"   # bump to redraw news/og.jpg
+INDEX_IMAGE_KEY = "index-v3"   # bump to redraw news/og.jpg
 
 
 def index_image(path):
@@ -2154,9 +2186,9 @@ def build_language(lang, I18N, english):
         labels = I18N.load_labels(lang, "news")
         made = [(page, tidy(story_page(s, stories))) for page, s in pages.items()] + [(f"{OUT}/index.html", tidy(index_page(stories)))]
         # words of stories that have no translation yet are English on purpose, so the check below leaves them alone
-        waiting = {show(s[k]) for s in stories if not s["translated"] for k in ("title", "seo_title", "topic", "hero", "hero_label", "deck", "card_deck")}
+        waiting = {show(s[k]) for s in stories if not s["translated"] for k in ("title", "headline", "seo_title", "topic", "hero", "hero_label", "deck", "card_deck")}
         # an edition's summaries and the headlines in its links list are English too: the edition is not translated
-        waiting |= {show(x["story"]["title"]) for e in EDITIONS for x in e["items"]} | {inline(x["summary"]) for e in EDITIONS for x in e["items"]}
+        waiting |= {show(x["story"][k]) for e in EDITIONS for x in e["items"] for k in ("title", "headline")} | {inline(x["summary"]) for e in EDITIONS for x in e["items"]}
         waiting |= {show(x[k]) for e in EDITIONS for x in e["items"] + e["more"] for k in ("outlet", "title") if x.get(k)}
         waiting |= {"<i></i>" + x for x in waiting}
         waiting |= {show(x["name"]) for s in stories for x in s["sources"]} | {show(x["term"]) for s in stories for x in s["explain"]}   # names
@@ -2263,7 +2295,10 @@ def main():
     global REL, SKIP
     stories = load()
     EDITIONS[:] = load_editions(stories)
-    SKIP = 0 if EDITIONS else 1
+    SKIP = 1
+    if EDITIONS:   # the newest edition's stories are shown in full in the edition block, so the list below starts after them
+        mine = {x["story"]["slug"] for x in EDITIONS[0]["items"]}
+        SKIP = next((i for i, x in enumerate(stories) if x["slug"] not in mine), len(stories))
     REL = load_relations(stories)
     menu = list_topics(stories)
     if len(menu) > 1:

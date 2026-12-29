@@ -1,5 +1,6 @@
 ---
 title: Makers of a film about OpenAI boss Sam Altman invite the company's staff to a screening
+headline: "OpenAI staff invited to watch Altman film"
 seo_title: OpenAI staff invited to screening of Sam Altman film
 slug: openai-staff-invited-to-screening-of-sam-altman-film
 published: '2026-12-29T18:37:00Z'

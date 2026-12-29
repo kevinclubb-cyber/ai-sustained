@@ -58,7 +58,7 @@
   "edition": {
     "tag": "Redacción automática",
     "byline": "Redacción automática · AI Sustained",
-    "day_tag": "Edición diaria",
+    "day_tag": "Las Noticias del Día",
     "kick": "La edición de hoy",
     "h1": "Las noticias de IA del día, <em>reunidas a las 18:00.</em>",
     "standfirst": "Un resumen automático de las noticias de IA que han saltado durante el día. Las cinco más importantes se redactan a partir de las informaciones originales y otras cinco se enlazan.",
@@ -73,7 +73,7 @@
     "story_note": "Elegida por un vigilante de noticias y redactada por IA a partir de las informaciones citadas en Fuentes. Nadie la revisó antes de publicarse.",
     "story_kick": "La noticia, según las informaciones de origen",
     "page_h1": "Noticias de IA del {date}",
-    "page_title": "Noticias de IA, {date}: la edición diaria | AI Sustained",
+    "page_title": "Las Noticias del Día, {date}: la IA del día | AI Sustained",
     "page_standfirst": "Las cinco noticias de IA con más puntuación de las 24 horas hasta las 18:00, hora del Reino Unido, redactadas a partir de las informaciones originales.",
     "read": "Leer en inglés",
     "source": "Fuente",
@@ -83,8 +83,14 @@
     "earlier": "Ediciones anteriores",
     "all": "Todas las noticias",
     "breaker": "Desde el {date} esta página es una edición diaria automática. Las noticias que siguen a esta línea se eligieron y comprobaron a mano.",
-    "h1_prefix": "Edición diaria: ",
+    "h1_prefix": "Las Noticias del Día: ",
     "cta_heading": "Las noticias de IA del día, reunidas a las 18:00, hora del Reino Unido.",
-    "cta_text": "Las noticias que elijo a mano salen en LinkedIn, en inglés. Las lecturas largas están en los editoriales."
+    "cta_text": "Las noticias que elijo a mano salen en LinkedIn, en inglés. Las lecturas largas están en los editoriales.",
+    "name": "Las Noticias del Día",
+    "rail_no": "N.º {n}",
+    "rail_time": "Edición de las 18:00 (Reino Unido)",
+    "strap": "{a} noticias redactadas a partir de las fuentes · {b} más enlazadas · automático, nadie lo edita",
+    "strap_only": "{a} noticias redactadas a partir de las fuentes · automático, nadie lo edita",
+    "rank": "Noticia {n} de {a}"
   }
 }

@@ -1,5 +1,6 @@
 ---
 title: Musk, Altman, Zuckerberg, Pichai and Amodei to testify on AI before US Congress
+headline: "Musk, Altman, Zuckerberg to face Congress on AI"
 seo_title: Musk, Altman and Zuckerberg to testify to US Congress on AI
 slug: musk-altman-and-zuckerberg-to-testify-to-us-congress
 published: '2026-12-29T18:38:00Z'

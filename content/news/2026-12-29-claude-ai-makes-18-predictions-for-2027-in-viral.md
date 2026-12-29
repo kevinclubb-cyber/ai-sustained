@@ -1,5 +1,6 @@
 ---
 title: Anthropic's Claude makes 18 predictions for 2027 in a viral post, The Economic Times reports
+headline: "Claude’s 18 predictions for 2027 go viral"
 seo_title: Claude AI makes 18 predictions for 2027 in viral X post
 slug: claude-ai-makes-18-predictions-for-2027-in-viral
 published: '2026-12-29T18:40:00Z'

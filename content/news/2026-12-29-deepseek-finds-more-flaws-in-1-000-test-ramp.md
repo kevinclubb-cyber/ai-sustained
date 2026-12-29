@@ -1,5 +1,6 @@
 ---
 title: DeepSeek found three times as many flaws as Mythos and Astra in $1,000 test, Ramp says
+headline: "Ramp: DeepSeek beat top AI in $1,000 bug hunt"
 seo_title: DeepSeek finds more flaws in $1,000 test, Ramp says
 slug: deepseek-finds-more-flaws-in-1-000-test-ramp
 published: '2026-12-29T18:39:00Z'

@@ -158,7 +158,7 @@ def lead_block(choice, stories, lang, pair=None, issue_list=None):
         at = s["updated"] if choice.get("updated") and s.get("updated") else s["published"]
         stamp = (w["updated"] + " " if choice.get("updated") else "") + day(at, lang)
         when = f'<time datetime="{at.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}">{esc(stamp)}</time>'
-        title, go, cls = esc(s["title"]), w["read_story"], "lead--news"
+        title, go, cls = esc(s.get("headline") or s["title"]), w["read_story"], "lead--news"
         if s.get("impact"):
             extra = f'<p class="lead-impact"><b>{w["impact"]}:</b> {esc(s["impact"])}</p>'
         if s.get("hero") and s.get("hero_label"):
@@ -202,7 +202,7 @@ def more_block(choice, stories, lang, now):
     count = w["one"] if len(rest) == 1 else w["many"].format(n=len(rest))
     rows = "\n".join(
         f'        <li><a href="{esc(s["url"])}"><time datetime="{s["published"].astimezone(UTC).strftime("%Y-%m-%d")}">'
-        f'{esc(day(s["published"], lang))}</time><span>{esc(s["title"])}</span></a></li>'
+        f'{esc(day(s["published"], lang))}</time><span>{esc(s.get("headline") or s["title"])}</span></a></li>'
         for s in rest
     )
     return (

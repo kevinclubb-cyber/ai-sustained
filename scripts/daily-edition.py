@@ -455,11 +455,12 @@ def clip(text, n):
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["verdict", "skip_reason", "title", "seo_title", "hero", "hero_label", "deck", "card_deck", "impact", "description",
+    "required": ["verdict", "skip_reason", "headline", "title", "seo_title", "hero", "hero_label", "deck", "card_deck", "impact", "description",
                  "topic", "uk", "facts", "paragraphs", "why", "explain", "next", "quote", "summary"],
     "properties": {
         "verdict": {"type": "string", "enum": ["write", "skip"]},
         "skip_reason": {"type": "string"},
+        "headline": {"type": "string"},
         "title": {"type": "string"},
         "seo_title": {"type": "string"},
         "hero": {"type": "string"},
@@ -505,7 +506,8 @@ House style:
 - Do not favour or disparage any AI company or product.
 
 Fields:
-- title: the headline, at most 95 characters, a full statement with the subject first. If the claim is one outlet's, the headline says so ("..., The Information reports").
+- headline: the tabloid headline, the one readers see on the page. At most 48 characters and at most 8 words. Punchy, active and concrete: the strongest fact in the story, with a name or a number first where there is one. No background, no sub-clauses. It must still be true to the reports: never turn a reported, alleged or disputed claim into a plain fact (keep a word such as "reportedly", "claims", "accused" or "faces", or name the outlet in two or three letters or one word), never exaggerate what happened, and never use a question mark, an exclamation mark, a pun that changes the meaning, or quotation marks around words nobody said.
+- title: the full headline, kept for search engines and for the line under the headline, at most 95 characters, a full statement with the subject first. If the claim is one outlet's, the headline says so ("..., The Information reports").
 - seo_title: the same story in at most 60 characters.
 - hero: the one number that matters, exactly as a report gives it, in at most 7 characters ("576", "$13.5bn" only if the report writes it so), or one short word of at most 9 letters when no number matters. Empty if neither fits.
 - hero_label: one lower-case phrase that completes the hero ("servers packed with Nvidia chips, Singapore prosecutors say"), at most 110 characters.
@@ -617,7 +619,7 @@ def checked(draft, cluster, texts, used_slugs):
     src_numbers = numbers(source)
     today = datetime.datetime.now(UK)
     allowed = {str(today.year), str(today.year + 1), str(today.year - 1)}
-    f = {k: tidy(draft.get(k, "")) for k in ("title", "seo_title", "hero", "hero_label", "deck", "card_deck", "impact", "description", "topic", "why", "summary")}
+    f = {k: tidy(draft.get(k, "")) for k in ("headline", "title", "seo_title", "hero", "hero_label", "deck", "card_deck", "impact", "description", "topic", "why", "summary")}
     must = {k: faults(f[k], source, src_numbers, allowed) for k in ("title", "seo_title", "hero", "hero_label", "deck", "summary", "why")}
     paragraphs = [tidy(p) for p in draft.get("paragraphs") or [] if tidy(p)]
     for i, p in enumerate(paragraphs):
@@ -652,6 +654,9 @@ def checked(draft, cluster, texts, used_slugs):
         if faults(quote["by"] + " " + quote["context"], source, src_numbers, allowed):
             quote["context"] = ""
     hero = f["hero"] if len(f["hero"]) <= 9 else ""
+    # the short headline is extra: if it is too long, shouts, or holds anything the reports do not, the full title is shown
+    if len(f["headline"]) > 60 or re.search(r"[!?]", f["headline"]) or faults(f["headline"], source, src_numbers, allowed):
+        f["headline"] = ""
     slug = slugify(f["seo_title"] or f["title"])
     base, n = slug, 2
     while slug in used_slugs or not slug:
@@ -660,6 +665,7 @@ def checked(draft, cluster, texts, used_slugs):
     outlets = list(dict.fromkeys(r["outlet"] for r, _ in texts))
     first = min((r for r, _ in texts), key=lambda r: r["published"])
     return {
+        "headline": f["headline"],
         "title": f["title"],
         "seo_title": clip(f["seo_title"] or f["title"], 60),
         "slug": slug,
@@ -693,7 +699,7 @@ def dump(data):
 
 def story_file(s, published):
     fm = {
-        "title": s["title"], "seo_title": s["seo_title"], "slug": s["slug"], "published": published.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "title": s["title"], "headline": s.get("headline", ""), "seo_title": s["seo_title"], "slug": s["slug"], "published": published.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "automated": True, "first_reported": s["first_reported"], "hero": s["hero"], "hero_label": s["hero_label"],
         "deck": s["deck"], "card_deck": s["card_deck"], "impact": s["impact"], "description": s["description"],
         "status": "developing", "single_source": s["single_source"], "topic": s["topic"], "uk": s["uk"],

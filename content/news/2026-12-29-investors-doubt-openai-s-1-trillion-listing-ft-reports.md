@@ -1,5 +1,6 @@
 ---
 title: Would-be investors doubt OpenAI's $1 trillion listing plan, the Financial Times reports
+headline: "OpenAI’s $1 trillion float reportedly in doubt"
 seo_title: Investors doubt OpenAI's $1 trillion listing, FT reports
 slug: investors-doubt-openai-s-1-trillion-listing-ft-reports
 published: '2026-12-29T18:41:00Z'
