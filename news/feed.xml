@@ -6,7 +6,15 @@
   <atom:link href="https://ai-sustained.com/news/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The day&#x27;s AI news from AI Sustained in one automated edition at 6 pm UK time: five stories written up from the original reports, five more as links.</description>
   <language>en-gb</language>
-  <lastBuildDate>Tue, 29 Dec 2026 18:41:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 18:12:00 +0000</lastBuildDate>
+  <item>
+    <title>The Daily News, 30 Dec 2026: the day’s AI news</title>
+    <link>https://ai-sustained.com/news/daily/2026-12-30/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/daily/2026-12-30/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:12:00 +0000</pubDate>
+    <category>Edition</category>
+    <description>Google says an attacker copied code from two of its top Gemini AI models over Christmas. Oracle can borrow up to $15.7 billion for OpenAI’s Jalapeño chips, The Information reports. Moore Threads unveils Chinese AI training chip days before new US export controls take effect. SpaceX used answers from Anthropic’s Claude to train Grok, The New York Times reports. US found Nvidia chips in Iranian drones used to attack its forces, The New York Times reports.</description>
+  </item>
   <item>
     <title>The Daily News, 29 Dec 2026: the day’s AI news</title>
     <link>https://ai-sustained.com/news/daily/2026-12-29/</link>
@@ -14,6 +22,46 @@
     <pubDate>Tue, 29 Dec 2026 18:41:00 +0000</pubDate>
     <category>Edition</category>
     <description>Would-be investors doubt OpenAI’s $1 trillion listing plan, the Financial Times reports. Anthropic’s Claude makes 18 predictions for 2027 in a viral post, The Economic Times reports. DeepSeek found three times as many flaws as Mythos and Astra in $1,000 test, Ramp says. Musk, Altman, Zuckerberg, Pichai and Amodei to testify on AI before US Congress. Makers of a film about OpenAI boss Sam Altman invite the company’s staff to a screening.</description>
+  </item>
+  <item>
+    <title>Google says an attacker copied code from two of its top Gemini AI models over Christmas</title>
+    <link>https://ai-sustained.com/news/google-says-attacker-copied-code-from-two-gemini-ai/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/google-says-attacker-copied-code-from-two-gemini-ai/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:12:00 +0000</pubDate>
+    <category>News</category>
+    <description>Google says an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon over Christmas. It is not clear if the models’ weights were taken.</description>
+  </item>
+  <item>
+    <title>Oracle can borrow up to $15.7 billion for OpenAI’s Jalapeño chips, The Information reports</title>
+    <link>https://ai-sustained.com/news/oracle-may-borrow-15-7-billion-for-openai-chips/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/oracle-may-borrow-15-7-billion-for-openai-chips/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:11:00 +0000</pubDate>
+    <category>News</category>
+    <description>Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI’s Jalapeño chips, according to The Information.</description>
+  </item>
+  <item>
+    <title>Moore Threads unveils Chinese AI training chip days before new US export controls take effect</title>
+    <link>https://ai-sustained.com/news/moore-threads-unveils-ai-chip-days-before-us-export/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/moore-threads-unveils-ai-chip-days-before-us-export/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:10:00 +0000</pubDate>
+    <category>News</category>
+    <description>Chinese chip designer Moore Threads has unveiled the MTT S6000, an AI training chip, days before new US export controls take effect on 1 January.</description>
+  </item>
+  <item>
+    <title>SpaceX used answers from Anthropic’s Claude to train Grok, The New York Times reports</title>
+    <link>https://ai-sustained.com/news/spacex-trained-grok-on-claude-s-answers-nyt-reports/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/spacex-trained-grok-on-claude-s-answers-nyt-reports/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:09:00 +0000</pubDate>
+    <category>News</category>
+    <description>The New York Times reports that SpaceX used answers from Anthropic’s Claude to train Grok, which Anthropic’s terms of service prohibit.</description>
+  </item>
+  <item>
+    <title>US found Nvidia chips in Iranian drones used to attack its forces, The New York Times reports</title>
+    <link>https://ai-sustained.com/news/nvidia-chips-found-in-iranian-attack-drones-nyt-reports/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/nvidia-chips-found-in-iranian-attack-drones-nyt-reports/</guid>
+    <pubDate>Wed, 30 Dec 2026 18:08:00 +0000</pubDate>
+    <category>News</category>
+    <description>US agencies found Nvidia chips in Iranian drones recovered after attacks on American forces, despite an export ban, The New York Times reports.</description>
   </item>
   <item>
     <title>Would-be investors doubt OpenAI’s $1 trillion listing plan, the Financial Times reports</title>
