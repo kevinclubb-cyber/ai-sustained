@@ -1,15 +1,27 @@
 const picker=document.querySelector('.filters');
 if(picker){
- picker.hidden=false;
- for(const btn of picker.children)btn.onclick=()=>{
+ const lookup=document.querySelector('.lookup'),query=lookup?.querySelector('input');
+ const count=document.querySelector('#count'),suffix=count.textContent.slice(count.textContent.indexOf(' ·'));
+ const clean=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const cards=Array.from(document.querySelectorAll('.card'),a=>[a,clean([a.textContent,a.dataset.tags,a.dataset.find].join(' '))]);
+ function show(btn){
    for(const b of picker.children)b.setAttribute('aria-pressed',String(b===btn));
+   const words=clean(query?.value||'').split(' ');
    let total=0;
-   for(const a of document.querySelectorAll('.card')){
-    a.hidden=btn!==picker.firstElementChild&&!a.dataset.tags.split('|').includes(btn.textContent);
-    if(!a.hidden)total++;
+   for(const [a,text] of cards){
+     a.hidden=(btn!==picker.firstElementChild&&!a.dataset.tags.split('|').includes(btn.textContent))||!words.every(w=>text.includes(w));
+     if(!a.hidden)total++;
    }
-   document.querySelector('#count').textContent=total+(total===1?' gift':' gifts')+' · Standard US shipping included on physical items, before tax.';
- };
+   count.textContent=total?total+(total===1?' gift':' gifts')+suffix:'No matches. Try a shorter search or choose Show all.';
+ }
+ picker.hidden=false;
+ for(const btn of picker.children)btn.onclick=()=>show(btn);
+ if(query){
+   lookup.hidden=false;
+   query.oninput=()=>show(picker.querySelector('[aria-pressed=true]'));
+   lookup.querySelector('button').onclick=()=>{query.value='';show(picker.firstElementChild);query.focus()};
+   show(picker.firstElementChild);
+ }
 }
 const flip=document.querySelector('.photo button');
 if(flip){
