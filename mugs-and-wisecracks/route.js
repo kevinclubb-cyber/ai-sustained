@@ -13,7 +13,15 @@
  const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||['profile','door','socks','pair','golden_day','bingo','guide','about'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
- const disabled=location.origin!==origin||preview||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+ function localPause(){
+   try{
+     if(typeof window==='undefined')return false;
+     if(window.localStorage.getItem('mw-pause-counts')==='yes')return true;
+     const o=JSON.parse(window.localStorage.getItem('ais_consent_v1')||'null');
+     return !!(o&&o.t&&Date.now()-o.t<182*86400000&&o.analytics===false);
+   }catch{return true}
+ }
+ const disabled=page==='info'||location.origin!==origin||preview||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
  const buttons=document.querySelectorAll('a[data-etsy]');
  for(const a of buttons) {
    if(page==='bingo'||pin)continue;
@@ -31,7 +39,7 @@
    a.href=u.href;
  }
  function tally(item) {
-   if(disabled)return;
+   if(disabled||localPause())return;
    const data=JSON.stringify({page,source,place,item});
    try {
      if(navigator.sendBeacon?.('/api/mw-events', data)) return;

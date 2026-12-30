@@ -45,12 +45,12 @@ main>section{display:block}.board,.side{border-radius:14px}.side{margin-top:14px
 .offer img{grid-row:1/3;align-self:center;margin:auto}.offer h2{font-size:21px}.offer p{margin:5px 0 0;font-size:13px}.offer a{grid-column:1/-1;margin-top:14px}.grid .win{outline-width:2px;outline-offset:-3px}#hint{margin-top:0}.small{margin-top:8px}}
 .more{font-weight:700;display:block;padding:12px 0;text-align:center}.preview-status{position:fixed;top:5px;left:5px;max-width:95%;z-index:7;padding:12px;border:1px solid;background:white}
 </style>
-<body data-page="bingo">
-<main>
+<!-- mw-begin --><link rel="stylesheet" href="/mugs-and-wisecracks/shop/store.css?v=3cb00bca51"><!-- mw-end --><body data-page="bingo">
+<!-- mw-begin --><a class="jump" href="#score">Skip to score</a><div class="mw-bar"><a data-local href="/mugs-and-wisecracks/shop/">Mugs &amp; Wisecracks</a><a data-local href="/mugs-and-wisecracks/shop/#find">Gift finder</a><a data-local href="/mugs-and-wisecracks/help/">Help</a></div><!-- mw-end --><main>
 <nav aria-label="Choose a bingo card"><span>Pick your pup</span><div><button data-breed="0" aria-pressed="true">Dachshund</button><button data-breed="1" aria-pressed="false">Golden Retriever</button></div></nav>
 <section><div class="board"><img id="art" width="1080" height="1350" style="height:auto" alt=""><div id="grid" class="grid" role="group" aria-label="Mark things your dog did this week"></div></div>
 <div class="side">
-<div class="score"><h1 id="score" aria-live="polite"></h1><button class="reset" id="reset">Start over</button></div>
+<div class="score"><h1 id="score" tabindex="-1" aria-live="polite"></h1><button class="reset" id="reset">Start over</button></div>
 <p id="hint">Tap each square that fits your dog this week.</p><div class="meter" aria-hidden="true"></div>
 <div class="actions"><button id="share" class="primary">Share my score</button></div><p id="feedback" role="status"></p><textarea readonly class="hidden" aria-label="Copy your score"></textarea>
 <div class="offer"><img id="product" alt=""><h2 id="headline"></h2><p>11 oz ceramic mug, printed on both sides. <strong>$18.98</strong> including standard US shipping, before tax.</p>
@@ -59,7 +59,7 @@ main>section{display:block}.board,.side{border-radius:14px}.side{margin-top:14px
 <div class="small" id="preview">Local preview · The Etsy link is disabled here.</div>
 </div>
 </section>
-<footer>Free to play · No sign-up · Made by Mugs &amp; Wisecracks<br>Our Etsy shop sells the mugs. Prices may change. <a href="gifts/#privacy">How we count visits</a></footer>
+<footer>Free to play · No sign-up · Made by Mugs &amp; Wisecracks<br>Our Etsy shop sells the mugs. Prices may change. <a href="gifts/#privacy">How we count visits</a><!-- mw-begin --><div class="mw-links" role="navigation" aria-label="Shop directory"><div><b>Explore</b><a data-local href="/mugs-and-wisecracks/shop/">Gift finder</a><a data-local href="/mugs-and-wisecracks/stories/">Gift stories</a><a data-local href="/mugs-and-wisecracks/gifts/">Dog lover gifts</a><a data-local href="/mugs-and-wisecracks/">Play Dog Bingo</a></div><div><b>Customer care</b><a data-local href="/mugs-and-wisecracks/help/">FAQs</a><a data-local href="/mugs-and-wisecracks/shipping/">Shipping &amp; downloads</a><a data-local href="/mugs-and-wisecracks/returns/">Returns &amp; exchanges</a><a data-local href="/mugs-and-wisecracks/contact/">Contact Kevin</a></div><div><b>Our shop</b><a data-local href="/mugs-and-wisecracks/about/">About us</a><a data-local href="/mugs-and-wisecracks/design/">How we use AI</a><a href="https://www.etsy.com/shop/MugsAndWisecracks">Visit Etsy ↗</a><a href="https://www.pinterest.com/kevinclubb/">Follow on Pinterest ↗</a></div><div><b>Site information</b><a data-local href="/mugs-and-wisecracks/privacy/">Privacy &amp; cookies</a><a data-local href="/mugs-and-wisecracks/privacy/#choices">Privacy choices</a><a data-local href="/mugs-and-wisecracks/terms/">Terms of use</a><a data-local href="/mugs-and-wisecracks/accessibility/">Accessibility</a></div></div><!-- mw-end --></footer>
 <p role="status" class="preview-status" data-test-result hidden></p>
 </main>
 <script>
@@ -124,5 +124,5 @@ function syncBreed(){choose(location.hash==='#golden'||(!location.hash&&params.g
 window.addEventListener('hashchange',syncBreed);
 syncBreed();
 </script>
-<script src="route.js?v=58"></script>
+<script src="route.js?v=59"></script>
 </body></html>

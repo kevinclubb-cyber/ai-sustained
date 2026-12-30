@@ -1,0 +1,50 @@
+.jump{position:absolute;top:-150px;left:8px;z-index:99;background:#142f38;color:white;padding:12px 18px;border-radius:24px}
+.jump:focus{top:12px}
+.shophead nav{flex-wrap:wrap;gap:18px}.shophead .saved-link{padding:7px 12px;border:1px solid;border-radius:24px}
+.crumb{margin:28px 0 20px;font-size:15px}.letterhead,.tale,.next,.mw-bar{display:flex;align-items:center;justify-content:space-between;gap:6%}
+.letterhead{padding:40px 5%;background:#d0ecdf;border-radius:28px}.letterhead h1{font-size:clamp(40px,5vw,68px)}
+.letterhead img{width:min(28%,235px);border-radius:50%;border:6px solid var(--cream)}.letterhead p{max-width:58ch}
+.no-image{background:var(--sun)}.no-image p{max-width:64ch}.reading{max-width:745px;margin:38px auto 56px;font-size:19px;line-height:1.64}
+.reading h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 14px}.reading section{margin:34px 0}
+.reading details{margin:0;padding:20px 0;border-bottom:1px solid var(--line)}.reading summary{margin:0;line-height:1.4}
+.reading details p{padding-top:14px}.reading p{max-width:none}.reading a,.credits a{text-underline-offset:4px;text-decoration-thickness:1px}
+.next{margin:28px auto 48px;gap:8px;flex-wrap:wrap}.next a,.tale a,.mw-bar a{font-weight:bold}
+.next a:first-child{background:var(--ink);color:white;padding:13px 22px;text-decoration:none;border-radius:32px}
+.next a:first-child:hover{background:var(--rust)}.reviewed{font-size:14px;margin-top:32px;color:#465856}
+.reading.stories{max-width:990px}.tale{padding:30px 0;border-bottom:1px solid var(--line)}.tale img{width:37%;border-radius:22px}
+.tale:nth-child(even){flex-direction:row-reverse}.tale h2{margin:10px 0}.tale a{display:inline-block;margin-top:16px}
+.choice-box{border:1px solid var(--ink);border-radius:22px;padding:24px}.choice-box button{margin-top:14px}
+#setting-status,#forget-status{display:block;margin-top:10px;font-size:16px}
+.mw-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:left;padding:24px 0;font:15px/1.35 'Avenir Next','Helvetica Neue',Arial,sans-serif;margin:auto;width:min(100%,1080px);color:#142f38}
+.mw-links b{display:block;font-size:18px;font-family:Georgia,serif;margin-bottom:9px}.mw-links a{display:block;color:inherit;font-size:15px;padding:7px 0;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.mw-links a:hover,.mw-links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.credits{border-top:1px solid var(--line);padding:20px 0;font-size:14px}.mw-bar{width:min(94%,974px);margin:15px auto 0;font-size:15px}
+.mw-bar a:first-child{margin-right:auto;text-decoration:none;font:700 20px Georgia,serif}
+body[data-page="gifts"] .mw-links{width:min(90%,1040px)}
+.gift-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.gift-actions button{font-size:15px;padding:10px 16px}
+.gift-actions button[aria-pressed="true"]{background:var(--mint)}.gift-actions [role=status]{font-size:14px;flex-basis:100%}
+.policy-line{font-size:15px;margin-top:8px;display:flex;gap:15px;flex-wrap:wrap}.policy-line a{font-weight:600}
+.lookup input:focus-visible{outline:3px solid #0359ae;outline-offset:3px}
+@media(max-width:850px){.shophead{flex-direction:column;gap:10px}.mw-links{grid-template-columns:repeat(2,minmax(0,1fr))}.shophead nav{width:100%;justify-content:center}}
+@media(max-width:700px){.crumb{margin:16px 0}.letterhead{padding:24px 20px;display:block;position:relative}.letterhead img{position:absolute;top:12px;right:16px;width:58px;border-width:2px}.letterhead small{padding-right:58px;min-height:40px}.no-image small{min-height:0}
+.letterhead h1{font-size:37px}.reading{font-size:17px;margin:20px 0 35px}.tale,.tale:nth-child(even){display:block}.tale img{width:100%;max-height:295px;object-fit:contain;margin-bottom:18px}.shophead nav{gap:6px 14px;justify-content:center;font-size:14px}.mw-links{gap:20px 12px}.mw-links a{font-size:14px;padding:9px 0}.mw-bar{font-size:14px;gap:8px}.mw-bar a:first-child{font-size:16px}.next{font-size:15px}.choice-box{padding:18px}}
+@media print{.jump,header,.mw-links,.next,.choice-box button,.gift-actions,.policy-line,.filters,.lookup,.paper button{display:none!important}body{color:#000;background:white}.reading section,.tale{break-inside:avoid}}
+#gift-status, .reading a {overflow-wrap:anywhere}
+.shophead .saved-link[hidden]{display:none}
+.shophead nav>a:not(.saved-link){display:inline-flex;align-items:center;min-height:34px}
+body[data-page="gifts"] header.width nav{flex-wrap:wrap}
+@media(max-width:880px){
+ body[data-page="gifts"] header.width{flex-direction:column;gap:6px}
+ body[data-page="gifts"] header.width nav{justify-content:center;gap:6px 16px}
+ body[data-page="gifts"] header.width nav a:not(.pin){display:inline-flex;align-items:center;min-height:34px}
+}
+@media(max-width:700px){
+ .shophead nav{gap:4px 12px}
+ .shophead .saved-link{padding:4px 8px}
+ .cost span{max-width:31ch}
+ .cost{display:grid;grid-template-columns:auto 1fr}
+ .cost strong{white-space:nowrap}
+ .shophead:has(.saved-link:not([hidden])) nav{gap:2px 10px}
+ .shophead:has(.saved-link:not([hidden])) nav>a[href$="/gifts/"]{display:none}
+}
+@media(max-width:365px){.shophead nav{font-size:13px}.mw-bar a:first-child{font-size:14px}.mw-bar{gap:6px;font-size:13px}.shophead .brand{font-size:20px}}
