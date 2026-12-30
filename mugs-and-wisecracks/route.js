@@ -2,29 +2,31 @@
 (() => {
  const origin='https://ai-sustained.com', current=new URL(location.href);
  const query=current.searchParams;
- const page=document.body.dataset.page;
+ const products=["4651325442","4651334111","4651916847","4651911306","4651313874","4651322219","4651334349","4651346298","4651354207","4651384468","4651808717","4651946158","4651951757","4651951815","4651951877","4652000465","4652000521","4652000575"];
+ const product=document.body.dataset.product;
+ const page=document.body.dataset.page==='item'&&products.includes(product)?'item_'+product:document.body.dataset.page;
+ const pin=document.body.dataset.entry==='pin'&&products.includes(product);
  const profile=document.body.dataset.entry==='profile';
- const via=profile?'pinterest':query.get('via');
+ const via=profile||pin?'pinterest':query.get('via');
  const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
- const spot=profile?'profile':query.get('spot');
- const place=['profile','door','socks','pair','golden_day','bingo','guide','about'].includes(spot)?spot:
+ const spot=pin?'pin_'+product:profile?'profile':query.get('spot');
+ const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||['profile','door','socks','pair','golden_day','bingo','guide','about'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
  const disabled=location.origin!==origin||preview||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
- const products=['4651325442','4651334111','4651916847','4651911306'];
  const buttons=document.querySelectorAll('a[data-etsy]');
  for(const a of buttons) {
-   if(page==='bingo')continue;
+   if(page==='bingo'||pin)continue;
    const target=new URL(a.href), id=target.pathname.split('/')[2];
    if(target.origin!=='https://www.etsy.com'||!products.includes(id)) continue;
    target.search=new URLSearchParams({utm_source:source,utm_medium:['pinterest','facebook','instagram','shared'].includes(source)?'social':'referral',
-    utm_campaign:'mw_dog_gifts',utm_content:place+'_'+id}).toString();
+    utm_campaign:page.startsWith('item_')?'mw_shop':'mw_dog_gifts',utm_content:place+'_'+id}).toString();
    a.href=target.href;
  }
  for(const a of document.querySelectorAll('a[data-local]')) {
    const u=new URL(a.href);
    u.searchParams.set('via',source);
-   u.searchParams.set('spot',place==='base'?(page==='bingo'?'bingo':'guide'):place);
+   u.searchParams.set('spot',place==='base'?(page==='bingo'?'bingo':page==='gifts'?'guide':'base'):place);
    if(preview)u.searchParams.set('check','preview');
    a.href=u.href;
  }

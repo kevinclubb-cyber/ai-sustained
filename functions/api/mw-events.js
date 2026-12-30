@@ -3,9 +3,9 @@
 const ROOT = 'mw:v1:';
 const HOST = 'https://ai-sustained.com';
 const VERIFIER = 'a4307beb7e287d65f2940c099b75fea32906121efad7f917a430aeccd06aaa04';
-const ITEMS = ['4651325442','4651334111','4651916847','4651911306'];
+const ITEMS = ["4651325442","4651334111","4651916847","4651911306","4651313874","4651322219","4651334349","4651346298","4651354207","4651384468","4651808717","4651946158","4651951757","4651951815","4651951877","4652000465","4652000521","4652000575"];
 const SOURCES = ['website','pinterest','facebook','instagram','shared','golden_day','partner','newsletter','trainer','groomer','about'];
-const PLACES = ['base','profile','door','socks','pair','golden_day','bingo','guide','about'];
+const PLACES = [...ITEMS.map(x=>'pin_'+x),'base','profile','door','socks','pair','golden_day','bingo','guide','about'];
 const dayUK = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function reply(status, obj) {
   return Response.json(obj,{status,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
@@ -73,7 +73,10 @@ export async function onRequest({request:req,env}) {
   const body=await req.text();
   if(body.length>256)return invalid();
   let e;try{e=JSON.parse(body)}catch{return invalid()}
-  if(!e||!['bingo','gifts'].includes(e.page)||!SOURCES.includes(e.source)||!PLACES.includes(e.place)||
+  if(!e||!['bingo','gifts','catalog',...ITEMS.map(x=>'item_'+x)].includes(e.page)||
+    (e.page==='catalog'&&e.item!=='view')||(e.page.startsWith('item_')&&e.item!=='view'&&e.page!=='item_'+e.item)||
+    (e.page==='gifts'&&e.item!=='view'&&!ITEMS.slice(0,4).includes(e.item))||
+    (typeof e.place==='string'&&e.place.startsWith('pin_')&&e.source!=='pinterest')||!SOURCES.includes(e.source)||!PLACES.includes(e.place)||
     !(e.item==='view'||ITEMS.includes(e.item))||(e.page==='bingo'&&ITEMS.slice(2).includes(e.item)))return invalid();
   if(e.test===true) {
     if(!await authorised(req))return no();
