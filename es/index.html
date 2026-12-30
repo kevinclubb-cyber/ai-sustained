@@ -1531,21 +1531,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 640px) { .about-cta .btn-key { width: 100%; } }
   .about-ais { font-size: 14.5px !important; color: rgba(216,243,220,0.8) !important; border-top: 1px solid rgba(242,236,217,0.14); padding-top: 16px; margin-top: 4px !important; }
   .about-ais a { color: var(--acid); }
-  /* Also built by Kevin: his other projects, two plain link cards. Outside links, so no section colour. */
+  /* Also built by Kevin: his other projects. Two compact link cards, each with its own picture tile.
+     The Mapmosphere mark is the real one and must stay on forest; the mug is a drawing, not the shop's logo. */
   .about-also { margin: 22px 0 0; }
-  .about-also-h { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin: 0 0 10px; }
+  .about-also-h { display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin: 0 0 12px; }
+  .about-also-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,255,58,0.45), rgba(232,255,58,0)); }
   .about-also-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .about-also-list a { display: block; height: 100%; min-height: 44px; padding: 14px 16px 15px; border-radius: 14px; text-decoration: none; color: var(--mint);
-    background: rgba(242,236,217,0.06); border: 1px solid rgba(242,236,217,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.35); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
-  .about-also-list a:hover { border-color: var(--acid); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+  .about-also-list a { position: relative; display: flex; align-items: center; gap: 12px; height: 100%; min-height: 68px; padding: 8px 34px 8px 8px; border-radius: 16px; text-decoration: none; color: var(--mint);
+    background: linear-gradient(120deg, rgba(242,236,217,0.10), rgba(242,236,217,0.04)); border: 1px solid rgba(242,236,217,0.18);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .about-also-list a:hover { border-color: var(--tint); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 18px 30px -18px var(--tint); }
   .about-also-list a:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
   .about-also-list a:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
-  .about-also-n { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 700 18px/1.2 'Space Grotesk', sans-serif; color: var(--paper); }
-  .about-also-n i { font-style: normal; color: var(--acid); flex: none; }
-  .about-also-d { display: block; margin-top: 6px; font: 400 14px/1.45 'Inter', sans-serif; }
-  .about-also-k { display: block; margin-top: 8px; font: 600 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(216,243,220,0.72); }
+  .about-also--map { --tint: #E8FF3A; }
+  .about-also--mug { --tint: #ffab86; }
+  .about-also-pic { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 rgba(0,0,0,0.3); transition: transform .25s ease; }
+  .about-also-pic svg { display: block; width: 36px; height: 36px; }
+  .about-also--map .about-also-pic { background: radial-gradient(circle at 30% 25%, #2a6a4f, #1b4332 70%); }
+  .about-also--mug .about-also-pic { background: linear-gradient(150deg, #fff0e7, #ffab86); }
+  .about-also-list a:hover .about-also-pic { transform: rotate(-6deg) scale(1.06); }
+  .about-also-t { min-width: 0; }
+  .about-also-n { display: block; font: 700 16px/1.2 'Space Grotesk', sans-serif; color: var(--paper); }
+  .about-also-d { display: block; margin-top: 3px; font: 400 13px/1.35 'Inter', sans-serif; }
+  .about-also-go { position: absolute; right: 12px; top: 10px; font: 700 14px/1 'Space Grotesk', sans-serif; color: var(--tint); }
   @media (max-width: 640px) { .about-also-list { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .about-also-list a { transition: none; } .about-also-list a:hover, .about-also-list a:active { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .about-also-list a, .about-also-pic { transition: none; } .about-also-list a:hover, .about-also-list a:active, .about-also-list a:hover .about-also-pic { transform: none; } }
   @media (max-width: 640px) {
     .about-inner { padding: 0 20px; }
     .about-stage { width: min(100%, 360px); }
@@ -2409,8 +2419,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="about-also">
             <p class="about-also-h" id="about-also-h">Otros proyectos de Kevin</p>
             <ul class="about-also-list" aria-labelledby="about-also-h">
-              <li><a href="https://mapmosphere.io/" target="_blank" rel="noopener" data-project="mapmosphere"><span class="about-also-n"><span translate="no">Mapmosphere</span><i aria-hidden="true">&#8599;</i></span><span class="about-also-d">Juegos diarios de geografía y un atlas 3D de la Tierra, el espacio y la historia. Gratis, en inglés.</span><span class="about-also-k">Sitio de juegos</span></a></li>
-              <li><a href="https://www.etsy.com/shop/MugsAndWisecracks" target="_blank" rel="noopener" data-project="mugs"><span class="about-also-n"><span translate="no">Mugs and Wisecracks</span><i aria-hidden="true">&#8599;</i></span><span class="about-also-d">Tazas con chistes para abuelos, golfistas y reposteros (en inglés). Nada que ver con la IA.</span><span class="about-also-k">Tienda en Etsy</span></a></li>
+              <li><a class="about-also--map" href="https://mapmosphere.ai-sustained.com/" target="_blank" rel="noopener" data-project="mapmosphere"><span class="about-also-pic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><mask id="also-mm"><circle cx="30" cy="34" r="27" fill="white"/><circle cx="51" cy="12" r="15" fill="black"/></mask></defs><g mask="url(#also-mm)"><circle cx="30" cy="34" r="27" fill="#e8ff3a"/><g stroke="#1b4332" stroke-width="1.7" transform="rotate(-22 30 34)"><ellipse cx="30" cy="34" rx="13" ry="27"/><ellipse cx="30" cy="34" rx="26" ry="11"/><path d="M3 34h54M30 7v54"/></g></g><path d="m51 3 2.7 6.3L60 12l-6.3 2.7L51 21l-2.7-6.3L42 12l6.3-2.7Z" fill="#ff817a"/></svg></span><span class="about-also-t"><span class="about-also-n" translate="no">Mapmosphere</span><span class="about-also-d">Juegos diarios de geografía. Gratis, en inglés.</span></span><span class="about-also-go" aria-hidden="true">&#8599;</span></a></li>
+              <li><a class="about-also--mug" href="https://www.etsy.com/shop/MugsAndWisecracks" target="_blank" rel="noopener" data-project="mugs"><span class="about-also-pic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M22 6c-3 3 3 5 0 9M32 4c-3 3 3 5 0 9" stroke="#171a2a" stroke-width="2.6" stroke-linecap="round"/><path d="M45 27h4a8 8 0 0 1 0 16h-5" stroke="#171a2a" stroke-width="4" stroke-linecap="round"/><path d="M10 20h36v26a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#fffaf3" stroke="#171a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="21.5" cy="33" r="2.4" fill="#171a2a"/><circle cx="34.5" cy="33" r="2.4" fill="#171a2a"/><path d="M20 40c4 6 12 6 16 0" stroke="#171a2a" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="about-also-t"><span class="about-also-n" translate="no">Mugs and Wisecracks</span><span class="about-also-d">Tazas con chistes en Etsy (en inglés). Nada que ver con la IA.</span></span><span class="about-also-go" aria-hidden="true">&#8599;</span></a></li>
             </ul>
           </div>
         </div>
