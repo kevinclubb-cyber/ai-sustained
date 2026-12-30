@@ -498,7 +498,7 @@ Kevin, 29 Dec 2026: the Ledger had no impact (three receipts in five months, all
 - It left `scripts/nav.py` (six destinations now), `search-index.json`, `sitemap.xml`, `llms.txt` and the page list in `build-discovery.py`.
 - The `receipt` kind left `scripts/relations.py` and `content/relations.json` (it was on Case Study 004 only).
 - The "File a receipt" cards left Issues 002 (`ai-curious`) and 013 (`ai-made-simple`), and "Your first receipt" left the AI Survival Score results page. Nothing on the site posts to the HubSpot receipt form any more.
-- Case Study 005 (`screenshot-paste-build`) still names the receipt form in its account of what was built; that sentence is history and was left, without its link.
+- Case Study 005 (`screenshot-paste-build`) no longer names the receipt form: its list of touchpoints is four (quiz, subscribe box, learn page form, live chat), reworded 30 Dec 2026.
 - Do not bring back a public tally of reader numbers, a proof strip or stat boxes.
 
 ## Also built by Kevin (added 30 Dec 2026)
