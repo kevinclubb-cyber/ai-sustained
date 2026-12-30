@@ -1531,6 +1531,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 640px) { .about-cta .btn-key { width: 100%; } }
   .about-ais { font-size: 14.5px !important; color: rgba(216,243,220,0.8) !important; border-top: 1px solid rgba(242,236,217,0.14); padding-top: 16px; margin-top: 4px !important; }
   .about-ais a { color: var(--acid); }
+  /* Also built by Kevin: his other projects, two plain link cards. Outside links, so no section colour. */
+  .about-also { margin: 22px 0 0; }
+  .about-also-h { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acid); margin: 0 0 10px; }
+  .about-also-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .about-also-list a { display: block; height: 100%; min-height: 44px; padding: 14px 16px 15px; border-radius: 14px; text-decoration: none; color: var(--mint);
+    background: rgba(242,236,217,0.06); border: 1px solid rgba(242,236,217,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.35); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  .about-also-list a:hover { border-color: var(--acid); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+  .about-also-list a:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+  .about-also-list a:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+  .about-also-n { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 700 18px/1.2 'Space Grotesk', sans-serif; color: var(--paper); }
+  .about-also-n i { font-style: normal; color: var(--acid); flex: none; }
+  .about-also-d { display: block; margin-top: 6px; font: 400 14px/1.45 'Inter', sans-serif; }
+  .about-also-k { display: block; margin-top: 8px; font: 600 10.5px/1.3 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(216,243,220,0.72); }
+  @media (max-width: 640px) { .about-also-list { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .about-also-list a { transition: none; } .about-also-list a:hover, .about-also-list a:active { transform: none; } }
   @media (max-width: 640px) {
     .about-inner { padding: 0 20px; }
     .about-stage { width: min(100%, 360px); }
@@ -2391,6 +2406,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a class="btn-key w264" href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="key"><span class="base"></span><span class="face">Perfil completo &#8599;</span></a>
           </div>
           <p class="about-ais"><strong>AI Sustained</strong> es la crónica seleccionada. Yo marco el encargo, tomo las decisiones y compruebo los datos; el modelo teclea. El <strong>editorial</strong> es la reflexión; los <strong>casos prácticos</strong> son los recibos. Perfil completo, trayectoria y CV en <a href="https://kevinclubb.com/" target="_blank" rel="noopener" data-profile="excerpt">kevinclubb.com</a>.</p>
+          <div class="about-also">
+            <p class="about-also-h" id="about-also-h">Otros proyectos de Kevin</p>
+            <ul class="about-also-list" aria-labelledby="about-also-h">
+              <li><a href="https://mapmosphere.io/" target="_blank" rel="noopener" data-project="mapmosphere"><span class="about-also-n"><span translate="no">Mapmosphere</span><i aria-hidden="true">&#8599;</i></span><span class="about-also-d">Juegos diarios de geografía y un atlas 3D de la Tierra, el espacio y la historia. Gratis, en inglés.</span><span class="about-also-k">Sitio de juegos</span></a></li>
+              <li><a href="https://www.etsy.com/shop/MugsAndWisecracks" target="_blank" rel="noopener" data-project="mugs"><span class="about-also-n"><span translate="no">Mugs and Wisecracks</span><i aria-hidden="true">&#8599;</i></span><span class="about-also-d">Tazas con chistes para abuelos, golfistas y reposteros (en inglés). Nada que ver con la IA.</span><span class="about-also-k">Tienda en Etsy</span></a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -2399,6 +2421,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('#about [data-profile]').forEach(function (a) {
       a.addEventListener('click', function () {
         if (typeof gtag === 'function') gtag('event', 'profile_click', { link_url: a.href, source: 'about_' + a.getAttribute('data-profile'), transport_type: 'beacon' });
+      });
+    });
+    /* Other projects: the same, as project_click. */
+    document.querySelectorAll('#about [data-project]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'project_click', { link_url: a.href, project: a.getAttribute('data-project'), transport_type: 'beacon' });
       });
     });
     </script>

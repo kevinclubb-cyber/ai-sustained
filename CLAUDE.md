@@ -500,3 +500,7 @@ Kevin, 29 Dec 2026: the Ledger had no impact (three receipts in five months, all
 - The "File a receipt" cards left Issues 002 (`ai-curious`) and 013 (`ai-made-simple`), and "Your first receipt" left the AI Survival Score results page. Nothing on the site posts to the HubSpot receipt form any more.
 - Case Study 005 (`screenshot-paste-build`) still names the receipt form in its account of what was built; that sentence is history and was left, without its link.
 - Do not bring back a public tally of reader numbers, a proof strip or stat boxes.
+
+## Also built by Kevin (added 30 Dec 2026)
+
+The About block on the home page ends with `.about-also`: two link cards for Kevin's other projects, Mapmosphere (`https://mapmosphere.io/`, which forwards to the sub-domain until the move) and the Etsy mug shop Mugs and Wisecracks (which is not an AI Sustained product: never brand it as one). This is the only place they appear: not in the menu, the footer row or the front page. Names carry `translate="no"`; the Spanish lines say the sites are in English. Clicks send `project_click` to GA4. A third project is one more `<li>`, then `i18n.py extract es index.html`, translate, `build es`.
