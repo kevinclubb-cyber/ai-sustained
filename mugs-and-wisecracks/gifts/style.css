@@ -74,3 +74,14 @@ footer{border-top:1px solid var(--line);font-size:14px;color:#41535a}footer .wid
 
 .pictures a:first-child em{padding-right:21%}.stamp{font-size:clamp(9px,1vw,14px)}
 @media(max-width:385px){.pictures em{font-size:12px}.stamp strong{font-size:21px}}
+
+.notes{text-align:center;border-top:1px solid var(--line);padding:52px 0}
+.notes .cap{justify-content:center}.notes h2{margin:11px 0 15px}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);text-align:left;gap:20px;margin:28px 0 20px}
+.letters article{display:flex;align-items:start;flex-direction:column;padding:26px;background:#f9e5c4;border-radius:17px}
+.letters article:nth-child(2){background:var(--mint)}.letters article:last-child{background:#ffdfd7}
+.letters h3{font:800 13px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.letters p{font:italic 23px/1.35 var(--serif);margin:15px 0 20px}
+.letters button{margin-top:auto;font-size:14px;padding:10px 17px;background:#fffaf0;color:var(--ink);border:1px solid;border-radius:40px;font-weight:700}
+.copied:not(:empty){margin-bottom:16px;font-weight:bold}
+@media(max-width:760px){.letters{grid-template-columns:1fr;gap:15px}.letters article{max-width:100%}.notes{padding:37px 0}.letters p{font-size:21px}.notes h2{font-size:36px}}
