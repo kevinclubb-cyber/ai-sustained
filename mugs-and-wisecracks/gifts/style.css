@@ -71,3 +71,6 @@ footer{border-top:1px solid var(--line);font-size:14px;color:#41535a}footer .wid
 }
 @media(max-width:385px){header{gap:6px}.brand{font-size:17px}.brand img{width:29px}header nav a{font-size:12px}.shophead a{font-size:12px}.film{gap:12px;padding:13px}.film h3{font-size:23px}.film .cap{font-size:10px}.film p:not(.cap){font-size:14px}.stamp{width:22%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pictures a:first-child em{padding-right:21%}.stamp{font-size:clamp(9px,1vw,14px)}
+@media(max-width:385px){.pictures em{font-size:12px}.stamp strong{font-size:21px}}

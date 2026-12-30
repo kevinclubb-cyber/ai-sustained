@@ -3,9 +3,10 @@
  const origin='https://ai-sustained.com', current=new URL(location.href);
  const query=current.searchParams;
  const page=document.body.dataset.page;
- const via=query.get('via');
+ const profile=document.body.dataset.entry==='profile';
+ const via=profile?'pinterest':query.get('via');
  const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
- const spot=query.get('spot');
+ const spot=profile?'profile':query.get('spot');
  const place=['profile','door','socks','pair','golden_day','bingo','guide','about'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
