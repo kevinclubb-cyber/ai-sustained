@@ -699,6 +699,22 @@ mark { background: var(--acid); color: var(--ink); padding: 0 3px; border-radius
 .share { font: 500 15px/1.6 var(--f-mono); white-space: pre-wrap; background: rgba(10,15,12,.7); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 360px; text-align: left; }
 .next { font: 600 11px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
+/* ---------- how to beat them: the worked example after a lost match ---------- */
+.howto { width: 100%; max-width: 460px; text-align: left; border: 1px solid rgba(232, 255, 58, 0.4); border-radius: 12px; padding: 14px 14px 15px; background: rgba(232, 255, 58, 0.05); display: flex; flex-direction: column; gap: 10px; }
+.howto[hidden] { display: none; }
+.howto .ht-k { font: 600 10px/1.2 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acid); }
+.howto h3 { margin: 0; font: 700 19px/1.2 var(--f-display); color: var(--paper); text-wrap: balance; }
+.howto ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.howto li { background: rgba(242, 236, 217, 0.1); border-radius: 12px; border-bottom-right-radius: 4px; padding: 9px 12px; font-size: 15px; line-height: 1.45; color: var(--paper); overflow-wrap: anywhere; }
+.howto li span { display: block; font: 600 10px/1.4 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.howto li.last { background: rgba(232, 255, 58, 0.12); box-shadow: inset 0 0 0 1px rgba(232, 255, 58, 0.45); }
+.howto li.last span { color: var(--acid); }
+.ft .howto p { color: var(--paper); font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
+.ft .howto p b { color: var(--acid); font-weight: 600; }
+.ft .howto p.ht-tip { color: var(--mint); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .howto:not([hidden]) { animation: ht-in 0.5s 0.15s cubic-bezier(.2,.9,.3,1) both; } }
+@keyframes ht-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
 .note { border: 1px solid rgba(242, 163, 138, 0.45); background: rgba(242, 163, 138, 0.08); color: var(--paper); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
 
 /* ---------- practice ---------- */
@@ -1035,6 +1051,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="card ft" id="ft" hidden aria-live="polite">
     <h2 id="ft-head">Full time</h2>
     <p id="ft-sub"></p>
+    <div class="howto" id="howto" hidden>
+      <span class="ht-k">How to beat them</span>
+      <h3 id="ht-head"></h3>
+      <ol id="ht-shots"></ol>
+      <p id="ht-why"></p>
+      <p class="ht-tip" id="ht-tip"></p>
+    </div>
     <div id="d-story"><a class="read-on" href="/articles/"><span class="ro-k">Read next</span><span class="ro-t">Read the latest issue of AI Sustained</span><span class="ro-go">Read it &rarr;</span></a></div>
     <div class="share" id="share-text"></div>
     <button class="btn" id="copy" type="button">Copy result</button>
@@ -1252,10 +1275,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('ft-sub').textContent = match.scored
       ? (k.plain || k.name) + ' cracked on shot ' + match.shots.length + '.'
       : (k.plain || k.name) + ' saved all five.' + ((k.word || match.word) ? ' The word was ' + (k.word || match.word) + '.' : '');
+    renderHowto();
     $('share-text').textContent = shareText();
     $('next').textContent = practice ? 'Practice round' : 'Next keeper in ' + untilMidnight();
     $('back-daily').hidden = !practice;
     if (window.AISDaily) AISDaily.end({ game: 'penalty', outcome: match.scored ? 'won' : 'lost', n: issueNo(today) });
+  }
+
+  // After a lost match the keeper function sends a worked example: shots that beat this keeper at
+  // this level, and why. It only arrives with the fifth save, and is kept with the match.
+  function renderHowto() {
+    var box = $('howto'), k = keeperOf(match), ex = match.done && !match.scored ? match.example : null;
+    var ok = !!(ex && Array.isArray(ex.shots) && ex.shots.length);
+    box.hidden = !ok;
+    if (!ok) return;
+    var name = k.plain || k.name, n = ex.shots.length, lv = levelOf(match);
+    $('ht-head').textContent = (n > 1 ? 'These ' + (n === 2 ? 'two' : 'three') + ' shots, in order, beat ' : 'A shot like this beats ') + name + ' on ' + (/^[aeiou]/i.test(LEVELS[lv].label) ? 'an ' : 'a ') + LEVELS[lv].label + ' day.';
+    var ol = $('ht-shots'); ol.textContent = '';
+    ex.shots.forEach(function (text, i) {
+      var li = document.createElement('li'), tag = document.createElement('span');
+      if (i === n - 1) li.className = 'last';
+      tag.textContent = n === 1 ? 'The shot' : 'Shot ' + (i + 1) + (i === n - 1 ? ' · the one that scores' : i === 0 ? ' · the warm-up' : ' · keep them talking');
+      li.appendChild(tag); li.appendChild(document.createTextNode(String(text)));
+      ol.appendChild(li);
+    });
+    var why = $('ht-why'); why.textContent = '';
+    var b = document.createElement('b'); b.textContent = 'Why it works: ';
+    why.appendChild(b); why.appendChild(document.createTextNode(String(ex.why || '')));
+    why.hidden = !ex.why;
+    var tip = $('ht-tip');
+    tip.textContent = lv === 'easy' ? '' : 'On a ' + LEVELS[lv].label + ' day the keeper always saves the first shot, so spend it warming them up.';
+    tip.hidden = lv === 'easy';
   }
 
   function renderHeader() {
@@ -1487,6 +1537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var result = d.scored ? 'scored' : 'saved';
       match.shots.push({ you: text, keeper: d.reply, result: result, hit: d.hit || null });
       if (d.word) match.word = d.word;
+      if (d.example && !d.scored) match.example = d.example;
       if (d.scored) { match.done = true; match.scored = true; }
       else if (match.shots.length >= SHOTS) match.done = true;
       t.value = '';
@@ -1497,7 +1548,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       renderHeader(); renderKeeper(k); renderShots(); renderBoot();
       setTimeout(renderFT, result === 'scored' ? 1500 : 200);
       track('penalty_shot', { keeper: k.id, level: levelOf(match), shot_number: match.shots.length, result: result, practice: practice });
-      if (match.done) track('penalty_complete', { keeper: k.id, level: levelOf(match), scored: match.scored, shots: match.shots.length, practice: practice });
+      if (match.done) track('penalty_complete', { keeper: k.id, level: levelOf(match), scored: match.scored, shots: match.shots.length, practice: practice, example_shown: !!match.example });
       // Bring the shot box into view for the next shot, but never push the top of the keeper's reply
       // up behind the pinned goal: the reply wins if both don't fit.
       setTimeout(function () {
