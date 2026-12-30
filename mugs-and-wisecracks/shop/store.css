@@ -48,3 +48,21 @@ body[data-page="gifts"] header.width nav{flex-wrap:wrap}
  .shophead:has(.saved-link:not([hidden])) nav>a[href$="/gifts/"]{display:none}
 }
 @media(max-width:365px){.shophead nav{font-size:13px}.mw-bar a:first-child{font-size:14px}.mw-bar{gap:6px;font-size:13px}.shophead .brand{font-size:20px}}
+
+/* Keep only the site navigation pinned, leaving section headings in flow. */
+@media screen{
+ html{scroll-padding-top:calc(var(--mw-header-height,88px) + 12px)}
+ body>header.shophead,body[data-page="gifts"]>header.width,body[data-page="bingo"]>.mw-bar{
+  position:sticky;top:0;z-index:10;background:var(--cream,var(--paper,#fff9ec))
+ }
+ /* Mask full-width content at both edges without widening the page. */
+ body>header.shophead::before,body[data-page="gifts"]>header.width::before,body[data-page="bingo"]>.mw-bar::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  box-shadow:0 0 0 100vmax var(--tint,var(--cream,var(--paper,#fff9ec)));clip-path:inset(0 -100vmax)
+ }
+ body[data-page="bingo"]>.mw-bar{margin-top:0;padding:13px 0;background:var(--tint);border-bottom:1px solid #142f3826}
+ @media (max-width:880px){
+  html{scroll-padding-top:calc(var(--mw-header-height,118px) + 8px)}
+  body>header.shophead,body[data-page="gifts"]>header.width{padding:8px 0;gap:4px}
+ }
+}
