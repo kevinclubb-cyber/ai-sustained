@@ -20,10 +20,11 @@
  const page=document.body.dataset.page==='item'&&products.includes(product)?'item_'+product:document.body.dataset.page;
  const pin=document.body.dataset.entry==='pin'&&products.includes(product);
  const profile=document.body.dataset.entry==='profile';
- const via=profile||pin?'pinterest':query.get('via');
+ const menu=page==='january'&&['facebook','instagram'].includes(document.body.dataset.entry);
+ const via=menu?document.body.dataset.entry:profile||pin?'pinterest':query.get('via');
  const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
- const spot=pin?'pin_'+product:profile?'profile':query.get('spot');
- const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||['profile','door','socks','pair','golden_day','bingo','guide','about','stories'].includes(spot)?spot:
+ const spot=menu?'jan_menu':pin?'pin_'+product:profile?'profile':query.get('spot');
+ const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||(['facebook','instagram'].includes(source)&&spot==='jan_menu')||['profile','door','socks','pair','golden_day','bingo','guide','about','stories'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
  function localPause(){
@@ -41,7 +42,7 @@
    const target=new URL(a.href), id=target.pathname.split('/')[2];
    if(target.origin!=='https://www.etsy.com'||!products.includes(id)) continue;
    target.search=new URLSearchParams({utm_source:source,utm_medium:['pinterest','facebook','instagram','shared'].includes(source)?'social':'referral',
-    utm_campaign:page.startsWith('item_')?'mw_shop':'mw_dog_gifts',utm_content:place+'_'+id}).toString();
+    utm_campaign:place==='jan_menu'?'mw_january_2027':page.startsWith('item_')?'mw_shop':'mw_dog_gifts',utm_content:place+'_'+id}).toString();
    a.href=target.href;
  }
  for(const a of document.querySelectorAll('a[data-local]')) {
