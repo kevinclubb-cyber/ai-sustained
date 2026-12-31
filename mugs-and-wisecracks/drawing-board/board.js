@@ -5,17 +5,23 @@ const $ = id => document.getElementById(id);
 const items = edition.items, reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const key = 'mw-public-v1:'+edition.id;
 const recentWrites=new Map();
-const landing=new URLSearchParams(location.search),source=landing.get('via');
-const featured=source==='pinterest'&&landing.get('utm_campaign')==='mw_board_2701'
-  ?items.findIndex(item=>item.slug===landing.get('utm_content')):-1;
-// Only an approved creative number can travel with the ballot. No social profile, ID or full URL.
+const landing=new URLSearchParams(location.search),survey=document.body.dataset.survey==='us';
+if(survey)for(const item of items)item.url='/mugs-and-wisecracks/drawing-board/'+item.slug+'.webp';
+const originLabel=landing.get('via');
+const source=survey?'reddit':['pinterest','website','threads','instagram','chattawieners','chicagogoldens','facebook'].includes(originLabel)?originLabel:originLabel?'other':'direct';
+const pinLanding=source==='pinterest'&&landing.get('utm_campaign')==='mw_board_2701';
+const featured=pinLanding?items.findIndex(item=>item.slug===landing.get('utm_content')):
+  !survey&&/^[1-5]$/.test(landing.get('pair')||'')?Number(landing.get('pair'))-1:-1;
+const surveyPause=$('survey-pause');
+if(surveyPause)surveyPause.onchange=()=>{surveyPause.setAttribute('aria-checked',String(surveyPause.checked))};
+// Only a preselected campaign code or creative number travels with the ballot.
 function pinCredit(i){
   try{
-    if(landing.has('check')||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('mw-pause-counts')==='yes')return null;
+    if(surveyPause?.checked||landing.has('check')||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('mw-pause-counts')==='yes')return null;
     const o=JSON.parse(localStorage.getItem('ais_consent_v1')||'null');
     if(o&&o.t&&Date.now()-o.t<182*86400000&&o.analytics===false)return null;
     if(answers[i]&&!recentWrites.has(i))return 'keep';
-    return featured<0?'keep':featured;
+    return pinLanding&&featured>=0?featured:source;
   }catch{return null}
 }
 let closed=false, lastWrite=0, pendingPage=location.hash==='#results';
@@ -152,6 +158,7 @@ async function setAnswer(i,value){
 }
 async function pick(a,offset=0){
   if(closed||busy||view!=='vote'||drag)return;
+  if(landing.has('check')&&a!=='skip'){alertUser('Preview only. No vote recorded.');return}
   busy=true;
   const side=a==='pass'?-1:1, old=answers[index]||null;
   const start=`translateX(${offset}px) rotate(${offset/19}deg)`,card=$('card');
@@ -281,7 +288,7 @@ window.addEventListener('hashchange',()=>{if(!busy)change(location.hash==='#resu
 window.addEventListener('storage',e=>{if(e.key===key&&!busy&&!closed)location.reload()});
 for(const a of document.querySelectorAll('a.gift-link')){
   const url=new URL(a.href);
-  if(['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(source))url.searchParams.set('via',source);
+  url.searchParams.set('via',source);
   if(landing.has('check'))url.searchParams.set('check','preview');
   url.searchParams.set('spot','board');
   a.href=url.href;

@@ -73,3 +73,4 @@ footer{padding-bottom:10px;margin-top:22px}
 #summary b{white-space:nowrap}
 #notice{position:sticky;top:82px;z-index:5}
 @media(max-width:800px){.hero h1{font-size:clamp(26px,7.6vw,46px)}.hero p{max-width:none}.shop-exit{display:block}.shop-exit a{display:inline-block;margin-top:7px}.shop-exit small{font-size:13px}#notice{top:64px}}
+.survey-info{background:#fff4cf;color:#142f38;border-left:4px solid #b95733;padding:12px 18px;margin:0 0 18px;border-radius:0 12px 12px 0;font-size:15px;line-height:1.55}.survey-info summary{font-weight:700;text-decoration:underline;cursor:pointer}.survey-info label{display:block;padding:10px 0}.survey-info input{vertical-align:middle;width:20px;height:20px}

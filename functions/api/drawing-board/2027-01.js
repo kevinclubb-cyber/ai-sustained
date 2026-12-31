@@ -18,6 +18,22 @@ function total(rows){
   }
   return counts;
 }
+const channels=['pinterest','reddit','website','threads','instagram','chattawieners','chicagogoldens','facebook','other','direct'];
+function byChannel(rows){
+  const report=Object.fromEntries(channels.map(c=>[c,{votes:0,us:0,unknown:0,likes:0,yes:0,usYes:0,usLikes:0}]));
+  for(const m of rows.values()){
+    if(m.a===null)continue;
+    const key=Number.isInteger(m.p)?'pinterest':m.p;
+    if(!channels.includes(key))continue;
+    const c=report[key];c.votes++;
+    if(m.a!=='pass')c.likes++;
+    if(m.a==='yes')c.yes++;
+    if(m.region==='US'){
+      c.us++;if(m.a!=='pass')c.usLikes++;if(m.a==='yes')c.usYes++;
+    }else if(m.region!=='other')c.unknown++;
+  }
+  return report;
+}
 function attribution(rows){
   const pins=Array.from({length:5},()=>({votes:0,us:0,unknown:0,featured:0,likes:0,yes:0}));
   for(const m of rows.values()){
@@ -77,7 +93,7 @@ async function handle({request:req,env}){
     if(!/^[0-9]{1,3}$/.test(h.get('Content-Length')||'')||Number(h.get('Content-Length'))>180)return error(413,'size');
     let x;
     try{x=await req.json()}catch{return error(400,'json')}
-    if(!x||!['index,token,value','index,pin,token,value'].includes(Object.keys(x).sort().join(','))||(x.pin!=null&&x.pin!=='keep'&&!(Number.isInteger(x.pin)&&x.pin>=0&&x.pin<5))||typeof x.token!=='string'||!/^[0-9a-f]{32}$/.test(x.token)||!Number.isInteger(x.index)||x.index<0||x.index>4||!(x.value===null||votes.includes(x.value)))return error(422,'choice');
+    if(!x||!['index,token,value','index,pin,token,value'].includes(Object.keys(x).sort().join(','))||(x.pin!=null&&x.pin!=='keep'&&!channels.includes(x.pin)&&!(Number.isInteger(x.pin)&&x.pin>=0&&x.pin<5))||typeof x.token!=='string'||!/^[0-9a-f]{32}$/.test(x.token)||!Number.isInteger(x.index)||x.index<0||x.index>4||!(x.value===null||votes.includes(x.value)))return error(422,'choice');
     const ip=h.get('CF-Connecting-IP');
     if(!ip||(!qa&&/crawler|spider|facebookexternalhit|bingbot|googlebot|preview/i.test(h.get('User-Agent')||'')))return error(403,'denied');
     const guard=await kv.get('mw:v1:omit','json');
@@ -102,7 +118,7 @@ async function handle({request:req,env}){
     if(entry.p!==undefined){
       if(!prior&&entry.p==='keep'&&kv.getWithMetadata)prior=(await kv.getWithMetadata(key)).metadata;
       if(prior?.a!=null){entry.p=prior.p;entry.region=prior.region}
-      if(!Number.isInteger(entry.p)){delete entry.p;delete entry.region}
+      if(!Number.isInteger(entry.p)&&!channels.includes(entry.p)){delete entry.p;delete entry.region}
     }
     // KV list can lag. Even undo must replace the key while an earlier write is propagating.
     {
@@ -118,7 +134,7 @@ async function handle({request:req,env}){
   }
   const data={edition:ID,status:state,counts:total(rows)};
   if(report||(closed&&now>=END+600000)){
-    const privateSummary={...data,pins:attribution(rows)};
+    const privateSummary={...data,pins:attribution(rows),channels:byChannel(rows)};
     if(closed&&now>=END+600000)await kv.put(final,JSON.stringify(privateSummary));
     if(report)return send(privateSummary);
   }

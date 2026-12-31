@@ -22,7 +22,7 @@
  const profile=document.body.dataset.entry==='profile';
  const menu=page==='january'&&['facebook','instagram'].includes(document.body.dataset.entry);
  const via=menu?document.body.dataset.entry:profile||pin?'pinterest':query.get('via');
- const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
+ const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about','threads','chattawieners','chicagogoldens','other','direct'].includes(via)?via:'website';
  const spot=menu?'jan_menu':pin?'pin_'+product:profile?'profile':query.get('spot');
  // Anonymous placement codes belong only to the designated product page.
  const collab=source==='partner'&&spot==='c01'&&page==='item_4652545638';
@@ -43,14 +43,18 @@
    if(page==='bingo'||pin)continue;
    const target=new URL(a.href), id=target.pathname.split('/')[2];
    if(target.origin!=='https://www.etsy.com'||!products.includes(id)) continue;
-   target.search=new URLSearchParams({utm_source:source,utm_medium:['pinterest','facebook','instagram','shared'].includes(source)?'social':'referral',
-    utm_campaign:place==='jan_menu'?'mw_january_2027':page.startsWith('item_')?'mw_shop':'mw_dog_gifts',utm_content:place+'_'+id}).toString();
+   target.search=new URLSearchParams({utm_source:source,utm_medium:['pinterest','facebook','instagram','threads','chattawieners','chicagogoldens','shared'].includes(source)?'social':'referral',
+    utm_campaign:place==='board'?'mw_board_2701':place==='jan_menu'?'mw_january_2027':page.startsWith('item_')?'mw_shop':'mw_dog_gifts',utm_content:place+'_'+id}).toString();
    a.href=target.href;
  }
  for(const a of document.querySelectorAll('a[data-local]')) {
    const u=new URL(a.href);
    u.searchParams.set('via',source);
    u.searchParams.set('spot',place==='base'?(a.dataset?.story!==undefined?'stories':page==='bingo'?'bingo':page==='gifts'?'guide':'base'):place);
+   if(u.pathname==='/mugs-and-wisecracks/drawing-board/'&&Date.now()>=Date.parse('2027-02-01T08:00:00Z')){
+     if(a.dataset?.boardInvite!==undefined)a.textContent='See the January voting results →';
+     u.hash='results';
+   }
    if(preview)u.searchParams.set('check','preview');
    a.href=u.href;
  }
