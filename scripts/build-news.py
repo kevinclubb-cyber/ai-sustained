@@ -145,6 +145,9 @@ CFG["edition"] = {**{
     "page_title": "The Daily News, {date}: the day's AI news | AI Sustained",
     "page_standfirst": "The five highest scoring AI stories from the 24 hours to 6 pm UK time, written up from the original reports.",
     "read": "Our write-up",
+    "read_hand": "Read the story",
+    "hand_by": "Breaking · written and checked by Kevin Clubb",
+    "foot_hand": "Story 1 was written and checked by Kevin Clubb. The rest of this edition is automated and unedited.",
     "source": "Source",
     "more_label": "More from today",
     "more_note": "The next highest scoring stories. These are links to the original reports only: there is no write-up.",
@@ -587,6 +590,7 @@ def load():
                 "impact": impact,
                 "uk": bool(fm.get("uk")),
                 "automated": bool(fm.get("automated")),
+                "top": bool(fm.get("top")) and not fm.get("automated"),
                 "facts": strs(fm.get("facts")),
                 "sources": sources,
                 "updates": updates,
@@ -1400,6 +1404,16 @@ def story_page(s, stories):
 DAILY = os.path.join(SRC, "daily")
 EDITIONS = []   # newest first; set in main()
 SKIP = 1        # how many stories sit above the "More stories" list: the headline story, or the newest edition's stories
+TOP = []        # at most one story Kevin wrote and marked `top: true`, newer than the newest edition; set in main()
+
+
+def top_story(stories):
+    """A story Kevin filed by hand with `top: true` leads the front page until the next edition is published
+    (Kevin, 31 Dec 2026: "promote this story to the top story on the news page... demote everything by one space").
+    It must be the newest story and newer than the newest edition, so an old flag never holds the top slot."""
+    if EDITIONS and stories and stories[0]["top"] and not stories[0]["automated"] and stories[0]["published"] > EDITIONS[0]["published"]:
+        return stories[0]
+    return None
 
 
 def long_day(d):
@@ -1485,8 +1499,12 @@ def edition_front(ed, page_date=""):
     story carries its headline. On the index page_date is empty; an edition's own page passes its date for the h1."""
     E = CFG["edition"]
     n = len(EDITIONS) - EDITIONS.index(ed)
-    wide = key_width([E["read"], E["source"]])
-    total = len(ed["items"])
+    items = ed["items"]
+    hand = TOP[0] if TOP and not page_date and ed is EDITIONS[0] else None
+    if hand:   # Kevin's own story takes first place and every story of the edition moves down one
+        items = [{"story": hand, "summary": hand["deck"], "outlet": E["hand_by"], "source": "", "hand": True}] + items
+    wide = key_width([E["read"], E["source"]] + ([E["read_hand"]] if hand else []))
+    total = len(items)
 
     def band(x, i):
         s = x["story"]
@@ -1507,15 +1525,15 @@ def edition_front(ed, page_date=""):
         outlet = f'<span class="ed-by">{show(x["outlet"])}</span>' if x["outlet"] else ""
         return (
             f'<p class="ed-sum">{inline(x["summary"])}</p>\n'
-            f'          <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read"])}</a>{src}{outlet}</div>'
+            f'          <div class="ed-keys"><a class="b3d sm" style="--w:{wide}px" href="{s["url"]}" data-cta="edition_story">{show(E["read_hand" if x.get("hand") else "read"])}</a>{src}{outlet}</div>'
         )
 
-    lead = ed["items"][0]
+    lead = items[0]
     rows = "\n".join(
         f'        <li class="bs-row t-{x["story"]["tone"]}">{band(x, i)}\n'
         f'          <details><summary>{stat_line(x["story"])}<span class="vh">{show(E["sum_label"])}</span></summary>\n'
         f"          {detail(x)}</details>\n        </li>"
-        for i, x in enumerate(ed["items"][1:], 2)
+        for i, x in enumerate(items[1:], 2)
     )
     rows = f'\n      <ol class="bs-list" start="2">\n{rows}\n      </ol>' if rows else ""
     more = ""
@@ -1558,7 +1576,7 @@ def edition_front(ed, page_date=""):
       </article>{rows}
     </div>
     <div class="bs-foot">{more}
-      <p class="bs-note">{show(E["foot"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>. <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.{own}</p>
+      <p class="bs-note">{show(E["foot_hand" if hand else "foot"])} {show(E["notice_error"])} <a href="{esc(E["notice_mail"])}">{show(E["notice_tell"])}</a>. <a href="/ai-disclosure/">{show(E["notice_more"])}</a>.{own}</p>
     </div>
   </section>"""
 
@@ -2300,6 +2318,8 @@ def main():
     SKIP = 1
     if EDITIONS:   # the newest edition's stories are shown in full in the edition block, so the list below starts after them
         mine = {x["story"]["slug"] for x in EDITIONS[0]["items"]}
+        TOP[:] = [s for s in [top_story(stories)] if s]
+        mine |= {s["slug"] for s in TOP}
         SKIP = next((i for i, x in enumerate(stories) if x["slug"] not in mine), len(stories))
     REL = load_relations(stories)
     menu = list_topics(stories)
