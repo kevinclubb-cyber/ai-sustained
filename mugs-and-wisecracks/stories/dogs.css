@@ -1,0 +1,18 @@
+#meet-the-dogs { margin: 34px auto 48px }
+#meet-the-dogs > h2 { font-size: clamp(36px,5vw,58px); margin: 6px 0 12px }
+.dogs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0 }
+.dog { display:flex;flex-direction:column;overflow:hidden;background:#fffdf6;border:1px solid var(--line);border-radius:24px;font-size:17px;line-height:1.45 }
+.dog > img { background:#d1ede6;width:100%;height:auto;padding:18px 13% 9px }
+.dog + .dog > img {background:#ffe2bd}
+.dog .profile {display:flex;flex-direction:column;flex:1;padding:22px 6%}
+.dog h3 {font:700 39px/1.1 var(--serif);margin:6px 0 10px}
+.dog p + p {margin:10px 0 20px}
+.dog a {margin-top:auto;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding-top:16px;font-size:16px}
+.dog a img {border-radius:12px}
+.postcard {background:white;border-radius:14px;padding:30px 6%;box-shadow:0 4px 0 #18383421;border-top:7px solid var(--ink)}
+.postcard h3 {font-size:32px;margin:8px 0 12px}
+.postcard p+p {margin-top:12px}
+.postcard details {margin-top:16px;border-top:1px dashed var(--line);border-bottom:none;padding-bottom:0}
+.postcard summary {color:var(--rust)}
+.postcard blockquote {margin:16px 0 0}
+@media(max-width:700px){.dogs{grid-template-columns:1fr}.dog h3{font-size:34px}.postcard h3{font-size:28px}}

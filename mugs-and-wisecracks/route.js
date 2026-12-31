@@ -23,7 +23,7 @@
  const via=profile||pin?'pinterest':query.get('via');
  const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
  const spot=pin?'pin_'+product:profile?'profile':query.get('spot');
- const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||['profile','door','socks','pair','golden_day','bingo','guide','about'].includes(spot)?spot:
+ const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||['profile','door','socks','pair','golden_day','bingo','guide','about','stories'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
  function localPause(){
@@ -47,7 +47,7 @@
  for(const a of document.querySelectorAll('a[data-local]')) {
    const u=new URL(a.href);
    u.searchParams.set('via',source);
-   u.searchParams.set('spot',place==='base'?(page==='bingo'?'bingo':page==='gifts'?'guide':'base'):place);
+   u.searchParams.set('spot',place==='base'?(a.dataset?.story!==undefined?'stories':page==='bingo'?'bingo':page==='gifts'?'guide':'base'):place);
    if(preview)u.searchParams.set('check','preview');
    a.href=u.href;
  }
