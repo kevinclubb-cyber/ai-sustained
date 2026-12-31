@@ -24,7 +24,9 @@
  const via=menu?document.body.dataset.entry:profile||pin?'pinterest':query.get('via');
  const source=['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(via)?via:'website';
  const spot=menu?'jan_menu':pin?'pin_'+product:profile?'profile':query.get('spot');
- const place=(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||(['facebook','instagram'].includes(source)&&spot==='jan_menu')||['profile','door','socks','pair','golden_day','bingo','guide','about','stories'].includes(spot)?spot:
+ // Anonymous placement codes belong only to the designated product page.
+ const collab=source==='partner'&&spot==='c01'&&page==='item_4652545638';
+ const place=collab||(source==='pinterest'&&products.some(x=>spot==='pin_'+x))||(['facebook','instagram'].includes(source)&&spot==='jan_menu')||['profile','door','socks','pair','golden_day','bingo','guide','about','stories'].includes(spot)?spot:
     (page==='bingo'&&source==='pinterest'&&query.get('breed')==='golden'?'golden_day':'base');
  const preview=query.has('check');
  function localPause(){
