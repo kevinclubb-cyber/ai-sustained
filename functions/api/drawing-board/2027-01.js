@@ -40,7 +40,9 @@ async function handle({request:req,env}){
     const auth=h.get('Authorization')||'';
     if(!/^Bearer [a-f0-9]{64}$/.test(auth)||await digest(auth.slice(7))!=='a4307beb7e287d65f2940c099b75fea32906121efad7f917a430aeccd06aaa04')return error(403,'denied');
   }else if(u.search)return error(400,'query');
-  const prefix=ROOT+(qa?'probe:':'pair:'),final=ROOT+'closed';
+  const probe=h.get('X-MW-Probe');
+  if(qa&&!/^[a-f0-9]{16}$/.test(probe||''))return error(400,'invalid_probe');
+  const prefix=ROOT+(qa?'probe:'+probe+':':'pair:'),final=ROOT+'closed';
   const closed=!qa&&now>=END;
   if(closed){
     if(post)return error(409,'closed');
@@ -75,7 +77,8 @@ async function handle({request:req,env}){
   const rows=await read(kv,prefix);
   if(post){
     const prior=rows.get(key);
-    if(prior?.a!==entry.a && (entry.a!==null||prior)){
+    // KV list can lag. Even undo must replace the key while an earlier write is propagating.
+    {
       let today=0,here=0;
       for(const r of rows.values())if(r.day===entry.day){today+=r.changes;if(r.bucket===entry.bucket)here+=r.changes}
       if(!qa&&(today>=220||here>=30||rows.size>=8000))return error(429,'limit');

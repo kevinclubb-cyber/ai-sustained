@@ -4,6 +4,7 @@ const edition={"id": "2027-01", "month": "January 2027", "issue": "01", "price":
 const $ = id => document.getElementById(id);
 const items = edition.items, reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const key = 'mw-public-v1:'+edition.id;
+const recentWrites=new Map();
 let closed=false, lastWrite=0, pendingPage=location.hash==='#results';
 
 const expiry=Date.parse('2027-02-01T08:00:00Z');
@@ -45,7 +46,14 @@ async function sync(body){
   const r=await res.json();
   if(!['open','closed'].includes(r.status)||r.edition!==edition.id||!Array.isArray(r.counts)||r.counts.length!==items.length)throw Error();
   if(sequence!==t)return;
-  if(body)lastWrite=Date.now();
+  if(body){
+    lastWrite=Date.now();recentWrites.set(body.index,lastWrite);
+  }
+  // Do not replace an acknowledged choice with a different pair's still-propagating snapshot.
+  if(r.status==='open')for(const [i,at] of recentWrites){
+    if(Date.now()-at>90000){recentWrites.delete(i);continue}
+    if(available&&i!==body?.index)r.counts[i]=counts[i];
+  }
   counts=r.counts;available=true;
   if(r.status==='closed')lock();
   update();
@@ -114,7 +122,11 @@ function jump(i,fromResults=false){
 }
 async function setAnswer(i,value){
   {
-    try{await sync({index:i,value})}
+    try{
+      const pause=(recentWrites.get(i)||0)+1150-Date.now();
+      if(pause>0)await new Promise(done=>setTimeout(done,pause));
+      await sync({index:i,value});
+    }
     catch(e){
       $('notice').dataset.read='0';
       if(e.code===409){busy=false;await sync().catch(()=>alertUser('Voting is closed. Results are temporarily unavailable.'));return false}
@@ -247,7 +259,7 @@ document.addEventListener('keydown',e=>{
 $('round').textContent=edition.month;
 $('issue').textContent='Vote by Jan 31 · PT';
 $('mode').textContent='One vote per pair.';
-$('privacy').textContent='This browser remembers your choices so you can change them. Public totals can take a minute to update.';
+$('privacy').textContent='This browser remembers your choices so you can change them. Public totals may take a couple of minutes to update.';
 index=Math.max(0,items.findIndex((_,i)=>!answers[i]));
 update();change(pendingPage||Object.keys(answers).length===items.length?'results':'vote');
 if(view==='vote')refresh();
