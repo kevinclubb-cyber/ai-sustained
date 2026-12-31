@@ -18,6 +18,18 @@ function total(rows){
   }
   return counts;
 }
+function attribution(rows){
+  const pins=Array.from({length:5},()=>({votes:0,us:0,unknown:0,featured:0,likes:0,yes:0}));
+  for(const m of rows.values()){
+    if(m.a===null||!Number.isInteger(m.p)||!pins[m.p])continue;
+    const p=pins[m.p];p.votes++;
+    if(m.region==='US')p.us++;else if(m.region!=='other')p.unknown++;
+    if(m.i===m.p)p.featured++;
+    if(m.a!=='pass')p.likes++;
+    if(m.a==='yes')p.yes++;
+  }
+  return pins;
+}
 async function read(kv,prefix){
   const rows=new Map();let cursor;
   for(let i=0;i<12;i++){
@@ -35,8 +47,10 @@ async function handle({request:req,env}){
   if(!kv)return error(503,'storage');
   if(!['GET','POST'].includes(req.method))return error(405,'method');
   const post=req.method==='POST';
-  const qa=u.search==='?check=probe';
-  if(qa){
+  const report=u.search==='?report=pins'||u.search==='?check=probe&report=pins';
+  const qa=u.search==='?check=probe'||u.search==='?check=probe&report=pins';
+  if(report&&post)return error(405,'read_only');
+  if(qa||report){
     const auth=h.get('Authorization')||'';
     if(!/^Bearer [a-f0-9]{64}$/.test(auth)||await digest(auth.slice(7))!=='a4307beb7e287d65f2940c099b75fea32906121efad7f917a430aeccd06aaa04')return error(403,'denied');
   }else if(u.search)return error(400,'query');
@@ -47,12 +61,12 @@ async function handle({request:req,env}){
   if(closed){
     if(post)return error(409,'closed');
     const saved=await kv.get(final,'json');
-    if(saved)return send(saved);
+    if(saved)return send(report?saved:{edition:ID,status:'closed',counts:saved.counts});
     if(now>=EXPIRES-3600000)return error(503,'archive_pending');
   }
   const state=qa?'probe':closed?'closed':'open';
   const cache=globalThis.caches?.default,cacheKey=new Request(HOST+'/__board-snapshot/'+ID);
-  if(!post&&!qa&&!closed&&cache){
+  if(!post&&!qa&&!report&&!closed&&cache){
     const hit=await cache.match(cacheKey);
     if(hit)return send(await hit.json());
   }
@@ -63,7 +77,7 @@ async function handle({request:req,env}){
     if(!/^[0-9]{1,3}$/.test(h.get('Content-Length')||'')||Number(h.get('Content-Length'))>180)return error(413,'size');
     let x;
     try{x=await req.json()}catch{return error(400,'json')}
-    if(!x||Object.keys(x).sort().join(',')!=='index,token,value'||typeof x.token!=='string'||!/^[0-9a-f]{32}$/.test(x.token)||!Number.isInteger(x.index)||x.index<0||x.index>4||!(x.value===null||votes.includes(x.value)))return error(422,'choice');
+    if(!x||!['index,token,value','index,pin,token,value'].includes(Object.keys(x).sort().join(','))||(x.pin!=null&&x.pin!=='keep'&&!(Number.isInteger(x.pin)&&x.pin>=0&&x.pin<5))||typeof x.token!=='string'||!/^[0-9a-f]{32}$/.test(x.token)||!Number.isInteger(x.index)||x.index<0||x.index>4||!(x.value===null||votes.includes(x.value)))return error(422,'choice');
     const ip=h.get('CF-Connecting-IP');
     if(!ip||(!qa&&/crawler|spider|facebookexternalhit|bingbot|googlebot|preview/i.test(h.get('User-Agent')||'')))return error(403,'denied');
     const guard=await kv.get('mw:v1:omit','json');
@@ -73,10 +87,23 @@ async function handle({request:req,env}){
     const bucket=(await digest([guard.salt,'board',day,ip].join('|'))).slice(0,24);
     key=prefix+await digest([guard.salt,ID,x.index,x.token].join('|'));
     entry={a:x.value,i:x.index,day,bucket};
+    const disabled=x.pin==null||x.value===null||h.get('Sec-GPC')==='1'||h.get('DNT')==='1'||
+       (!qa&&((env.IDENT_SKIP_IPS||'').split(',').map(s=>s.trim()).includes(ip)||(await digest(guard.salt+'|'+ip))===guard.digest));
+    if(!disabled){
+      const code=req.cf?.country;
+      entry.p=x.pin;
+      entry.region=code==='US'?'US':(!code||code==='XX'||code==='T1')?'unknown':'other';
+    }
   }
   const rows=await read(kv,prefix);
   if(post){
-    const prior=rows.get(key);
+    let prior=rows.get(key);
+    // One record per design. An edit retains its first link. Undo removes that credit.
+    if(entry.p!==undefined){
+      if(!prior&&entry.p==='keep'&&kv.getWithMetadata)prior=(await kv.getWithMetadata(key)).metadata;
+      if(prior?.a!=null){entry.p=prior.p;entry.region=prior.region}
+      if(!Number.isInteger(entry.p)){delete entry.p;delete entry.region}
+    }
     // KV list can lag. Even undo must replace the key while an earlier write is propagating.
     {
       let today=0,here=0;
@@ -90,7 +117,11 @@ async function handle({request:req,env}){
     }
   }
   const data={edition:ID,status:state,counts:total(rows)};
-  if(closed&&now>=END+600000)await kv.put(final,JSON.stringify(data));
+  if(report||(closed&&now>=END+600000)){
+    const privateSummary={...data,pins:attribution(rows)};
+    if(closed&&now>=END+600000)await kv.put(final,JSON.stringify(privateSummary));
+    if(report)return send(privateSummary);
+  }
   if(!closed&&!qa&&cache){
     try{
       if(post)await cache.delete(cacheKey);

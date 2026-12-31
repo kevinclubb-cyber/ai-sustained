@@ -5,6 +5,19 @@ const $ = id => document.getElementById(id);
 const items = edition.items, reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const key = 'mw-public-v1:'+edition.id;
 const recentWrites=new Map();
+const landing=new URLSearchParams(location.search),source=landing.get('via');
+const featured=source==='pinterest'&&landing.get('utm_campaign')==='mw_board_2701'
+  ?items.findIndex(item=>item.slug===landing.get('utm_content')):-1;
+// Only an approved creative number can travel with the ballot. No social profile, ID or full URL.
+function pinCredit(i){
+  try{
+    if(landing.has('check')||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('mw-pause-counts')==='yes')return null;
+    const o=JSON.parse(localStorage.getItem('ais_consent_v1')||'null');
+    if(o&&o.t&&Date.now()-o.t<182*86400000&&o.analytics===false)return null;
+    if(answers[i]&&!recentWrites.has(i))return 'keep';
+    return featured<0?'keep':featured;
+  }catch{return null}
+}
 let closed=false, lastWrite=0, pendingPage=location.hash==='#results';
 
 const expiry=Date.parse('2027-02-01T08:00:00Z');
@@ -125,7 +138,7 @@ async function setAnswer(i,value){
     try{
       const pause=(recentWrites.get(i)||0)+1150-Date.now();
       if(pause>0)await new Promise(done=>setTimeout(done,pause));
-      await sync({index:i,value});
+      await sync({index:i,value,pin:pinCredit(i)});
     }
     catch(e){
       $('notice').dataset.read='0';
@@ -260,13 +273,12 @@ $('round').textContent=edition.month;
 $('issue').textContent='Vote by Jan 31 · PT';
 $('mode').textContent='One vote per pair.';
 $('privacy').textContent='This browser remembers your choices so you can change them. Public totals may take a couple of minutes to update.';
-index=Math.max(0,items.findIndex((_,i)=>!answers[i]));
-update();change(pendingPage||Object.keys(answers).length===items.length?'results':'vote');
+index=featured>=0?featured:Math.max(0,items.findIndex((_,i)=>!answers[i]));
+update();change(pendingPage||(featured<0&&Object.keys(answers).length===items.length)?'results':'vote');
 if(view==='vote')refresh();
 setInterval(()=>{if(!document.hidden&&view==='results'&&!busy&&!closed)refresh()},90000);
 window.addEventListener('hashchange',()=>{if(!busy)change(location.hash==='#results'?'results':'vote')});
 window.addEventListener('storage',e=>{if(e.key===key&&!busy&&!closed)location.reload()});
-const landing=new URLSearchParams(location.search),source=landing.get('via');
 for(const a of document.querySelectorAll('a.gift-link')){
   const url=new URL(a.href);
   if(['pinterest','facebook','instagram','shared','partner','newsletter','groomer','trainer','golden_day','about'].includes(source))url.searchParams.set('via',source);
