@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote on five mug pairs | Mugs &amp; Wisecracks</title>
+<meta name="description" content="Which pair should we make? Vote on our January mug designs and see how other readers voted. No purchase or sign-up.">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#fff9ec">
+<link rel="canonical" href="https://ai-sustained.com/mugs-and-wisecracks/drawing-board/">
+<meta property="og:title" content="Two mugs, one joke. Which pair would you pick?">
+<meta property="og:url" content="https://ai-sustained.com/mugs-and-wisecracks/drawing-board/">
+<meta property="og:image" content="https://ai-sustained.com/mugs-and-wisecracks/drawing-board/02-breakfast.webp">
+<meta property="og:description" content="Help Mugs &amp; Wisecracks choose the next pair. Five ideas, one month, public results.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="./board.css?v=033acf445e4c"><script src="./board.js?v=4e1de1a66f19" defer></script></head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand gift-link" href="../shop/" aria-label="Mugs and Wisecracks gift finder"><svg width="45" height="40" viewBox="0 0 50 45" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M33 16 C50 10 51 32 32 30"/><path d="M5 12H36V23Q36 38 22 38H18Q5 38 5 23Z" fill="#ffcc57"/><path d="M12 6L10 2 M21 6V1.5 M29 6L32 2 M14 20V21M26 20V21M17 26Q20 30 24 26 M4 42H37"/></svg><b>Mugs <i>&amp;</i> Wisecracks</b></a>
+  <nav aria-label="Views"><button id="vote" aria-pressed="true">Vote</button><button id="results" aria-pressed="false">Results <span id="counter">–</span></button></nav>
+</div></header>
+<main class="wrap" id="content"><noscript>Voting and results need JavaScript. <a href="../shop/">Browse gifts instead</a>.</noscript>
+<div class="hero">
+  <div><div class="kicker"><i></i> <span id="round"></span> <span class="sep">/</span> <span id="issue">Edition 01</span></div>
+  <h1 id="title" tabindex="-1">On our drawing <em>board</em></h1></div>
+  <p id="intro"></p>
+</div>
+<div id="notice" role="alert" hidden></div>
+<section id="voting" aria-label="Vote on a design">
+  <div class="stage">
+    <div class="pile"><div class="under two"></div><div class="under one"></div>
+      <div id="card">
+        <img id="photo" draggable="false" width="1536" height="1024" style="height:auto" src="./01-dachshunds.webp" alt="Two dachshund mugs">
+        <div id="stamp" hidden aria-hidden="true"></div>
+        <button id="zoom" title="Enlarge the design" aria-label="Enlarge the design"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
+        <button id="turn" hidden></button>
+      </div>
+    </div>
+    <div class="caption"><span id="hint"></span></div>
+  </div>
+  <div class="details">
+    <div class="index"><div id="dots" aria-label="Go to a design"></div><strong id="number"></strong></div>
+    <div id="prompt" aria-live="polite" aria-atomic="true"></div>
+    <div class="buttons" id="actions"></div>
+    <div class="utilities"><button class="text" id="undo">↶ Undo</button><button class="text" id="skip"></button></div>
+  </div>
+</section>
+<section id="tally" hidden aria-label="Vote counts"><div id="summary"></div><div id="rows"></div>
+<div class="resultActions"><button class="primary" id="back">Back to voting</button><button class="text" id="export">Save results</button></div></section>
+
+<aside class="shop-exit"><div><b>Looking for a gift today?</b><small>These five pairs are ideas. See the gifts already in our Etsy shop.</small></div>
+<a class="gift-link" href="../shop/#find">Find a gift →</a></aside>
+<footer><div><b id="mode"></b> <span id="privacy"></span></div></footer>
+<p class="disclosure">AI-assisted concept images. Voting ends January 31, 2027 at 11:59 p.m. Pacific time. Votes are anonymous to other visitors. You can skip any design. We show totals for each answer and keep a temporary voting record to prevent repeats. No purchase or email needed.</p>
+<div class="mw-links" role="navigation" aria-label="Shop information"><a href="../stories/">Gift stories</a><a href="../design/">Design &amp; AI</a><a href="../privacy/#choices">Privacy &amp; choices</a><a href="../terms/">Terms</a><a href="../accessibility/">Accessibility</a><a href="../contact/">Contact Kevin</a><a href="/">AI Sustained</a></div>
+</main>
+<dialog id="light"><button aria-label="Close enlarged design" id="close">×</button><img id="full" alt=""></dialog>
+</body></html>
