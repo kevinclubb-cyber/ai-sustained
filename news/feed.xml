@@ -6,7 +6,15 @@
   <atom:link href="https://ai-sustained.com/news/feed.xml" rel="self" type="application/rss+xml"/>
   <description>The day&#x27;s AI news from AI Sustained in one automated edition at 6 pm UK time: five stories written up from the original reports, five more as links.</description>
   <language>en-gb</language>
-  <lastBuildDate>Thu, 31 Dec 2026 20:35:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 18:11:00 +0000</lastBuildDate>
+  <item>
+    <title>The Daily News, 1 Jan 2027: the day’s AI news</title>
+    <link>https://ai-sustained.com/news/daily/2027-01-01/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/daily/2027-01-01/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:11:00 +0000</pubDate>
+    <category>Edition</category>
+    <description>Anthropic technology chief Rahul Patil apologises for two Claude privacy incidents. Astrologer hired by an OpenAI team predicts early 2027 tensions and a technology breakthrough. Apex Compute claims its free DLSS rival is up to 30% faster than Nvidia’s, but in one mode. River AI releases open-weight model it says a team of 4 built in roughly 60 days. SpaceX launches Grok 5 beta for Ultra subscribers and invited testers, claiming faster replies.</description>
+  </item>
   <item>
     <title>The Daily News, 31 Dec 2026: the day’s AI news</title>
     <link>https://ai-sustained.com/news/daily/2026-12-31/</link>
@@ -30,6 +38,46 @@
     <pubDate>Tue, 29 Dec 2026 18:41:00 +0000</pubDate>
     <category>Edition</category>
     <description>Would-be investors doubt OpenAI’s $1 trillion listing plan, the Financial Times reports. Anthropic’s Claude makes 18 predictions for 2027 in a viral post, The Economic Times reports. DeepSeek found three times as many flaws as Mythos and Astra in $1,000 test, Ramp says. Musk, Altman, Zuckerberg, Pichai and Amodei to testify on AI before US Congress. Makers of a film about OpenAI boss Sam Altman invite the company’s staff to a screening.</description>
+  </item>
+  <item>
+    <title>Anthropic technology chief Rahul Patil apologises for two Claude privacy incidents</title>
+    <link>https://ai-sustained.com/news/anthropic-technology-chief-sorry-for-claude-privacy-errors/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/anthropic-technology-chief-sorry-for-claude-privacy-errors/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:11:00 +0000</pubDate>
+    <category>News</category>
+    <description>Anthropic’s Rahul Patil has apologised after the company ran an undisclosed device test and sent Claude chat titles to an outside firm.</description>
+  </item>
+  <item>
+    <title>Astrologer hired by an OpenAI team predicts early 2027 tensions and a technology breakthrough</title>
+    <link>https://ai-sustained.com/news/openai-team-s-astrologer-predicts-a-tense-start-to/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/openai-team-s-astrologer-predicts-a-tense-start-to/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:10:00 +0000</pubDate>
+    <category>News</category>
+    <description>Amy Angelo, the astrologer hired by an OpenAI creative team, predicts a tense start to 2027 and further advances in AI, The Economic Times reports.</description>
+  </item>
+  <item>
+    <title>Apex Compute claims its free DLSS rival is up to 30% faster than Nvidia’s, but in one mode</title>
+    <link>https://ai-sustained.com/news/apex-compute-s-free-dlss-rival-adds-ai-upscaling/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/apex-compute-s-free-dlss-rival-adds-ai-upscaling/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:09:00 +0000</pubDate>
+    <category>News</category>
+    <description>Apex Compute has added AI upscaling to its free DLSS rival, but its claimed lead of up to 30% appears in one mode only, Tom’s Hardware reports.</description>
+  </item>
+  <item>
+    <title>River AI releases open-weight model it says a team of 4 built in roughly 60 days</title>
+    <link>https://ai-sustained.com/news/river-ai-releases-river-1-base-a-us-open/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/river-ai-releases-river-1-base-a-us-open/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:08:00 +0000</pubDate>
+    <category>News</category>
+    <description>River AI has released River-1-Base, an open-weight AI model it says a team of 4 built in roughly 60 days, with a training run costing about $7.5M.</description>
+  </item>
+  <item>
+    <title>SpaceX launches Grok 5 beta for Ultra subscribers and invited testers, claiming faster replies</title>
+    <link>https://ai-sustained.com/news/spacex-launches-grok-5-beta-for-ultra-subscribers/</link>
+    <guid isPermaLink="true">https://ai-sustained.com/news/spacex-launches-grok-5-beta-for-ultra-subscribers/</guid>
+    <pubDate>Fri, 01 Jan 2027 18:07:00 +0000</pubDate>
+    <category>News</category>
+    <description>SpaceX has launched the Grok 5 beta for Ultra subscribers and invited testers, and says first replies in Grok Bot arrive about 60% faster.</description>
   </item>
   <item>
     <title>Five US states have declared emergencies over AI-assisted cyberattacks in one month</title>

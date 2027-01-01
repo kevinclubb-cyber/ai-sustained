@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://ai-sustained.com/news/anthropic-technology-chief-sorry-for-claude-privacy-errors/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:11:00Z</news:publication_date>
+      <news:title>Anthropic technology chief Rahul Patil apologises for two Claude privacy incidents</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/openai-team-s-astrologer-predicts-a-tense-start-to/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:10:00Z</news:publication_date>
+      <news:title>Astrologer hired by an OpenAI team predicts early 2027 tensions and a technology breakthrough</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/apex-compute-s-free-dlss-rival-adds-ai-upscaling/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:09:00Z</news:publication_date>
+      <news:title>Apex Compute claims its free DLSS rival is up to 30% faster than Nvidia’s, but in one mode</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/river-ai-releases-river-1-base-a-us-open/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:08:00Z</news:publication_date>
+      <news:title>River AI releases open-weight model it says a team of 4 built in roughly 60 days</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://ai-sustained.com/news/spacex-launches-grok-5-beta-for-ultra-subscribers/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>AI Sustained</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T18:07:00Z</news:publication_date>
+      <news:title>SpaceX launches Grok 5 beta for Ultra subscribers and invited testers, claiming faster replies</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://ai-sustained.com/news/five-us-states-declare-emergencies-ai-cyberattacks/</loc>
     <news:news>
       <news:publication>
@@ -64,61 +119,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T18:08:00Z</news:publication_date>
       <news:title>Elon Musk says Tesla has signed a long-term deal with Anthropic after data dispute</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/google-says-attacker-copied-code-from-two-gemini-ai/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:12:00Z</news:publication_date>
-      <news:title>Google says an attacker copied code from two of its top Gemini AI models over Christmas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/oracle-may-borrow-15-7-billion-for-openai-chips/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:11:00Z</news:publication_date>
-      <news:title>Oracle can borrow up to $15.7 billion for OpenAI’s Jalapeño chips, The Information reports</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/moore-threads-unveils-ai-chip-days-before-us-export/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:10:00Z</news:publication_date>
-      <news:title>Moore Threads unveils Chinese AI training chip days before new US export controls take effect</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/spacex-trained-grok-on-claude-s-answers-nyt-reports/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:09:00Z</news:publication_date>
-      <news:title>SpaceX used answers from Anthropic’s Claude to train Grok, The New York Times reports</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://ai-sustained.com/news/nvidia-chips-found-in-iranian-attack-drones-nyt-reports/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>AI Sustained</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:08:00Z</news:publication_date>
-      <news:title>US found Nvidia chips in Iranian drones used to attack its forces, The New York Times reports</news:title>
     </news:news>
   </url>
 </urlset>
