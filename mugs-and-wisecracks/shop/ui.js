@@ -26,7 +26,7 @@ if(picker){
    show(picker.firstElementChild);
  }
 }
-const flip=document.querySelector('.photo button');
+const flip=document.querySelector('.photo > button');
 if(flip){
  const photo=flip.previousElementSibling;
  flip.hidden=false;
@@ -44,4 +44,51 @@ if(copy){
   try{await navigator.clipboard.writeText(note.textContent);result.textContent='Copied!'}
   catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(note);sel.removeAllRanges();sel.addRange(r);result.textContent='Selected. Use Copy.'}
  };
+}
+
+// Defer even assigning a video source until a shopper asks for the rotation.
+const gallery=document.querySelector('.mug-gallery');
+if(gallery){
+ const image=gallery.querySelector('img'),movie=gallery.querySelector('video');
+ const views=gallery.querySelectorAll('[data-view]'),turn=gallery.querySelector('[data-turn]');
+ const status=gallery.querySelector('.mug-message'),original=image.alt;
+ let current='front';
+ function select(view){
+  current=view;
+  const playing=view==='video';
+  image.hidden=playing;movie.hidden=!playing;
+  for(const b of views)b.setAttribute('aria-pressed',String(b.dataset.view===view));
+  turn.setAttribute('aria-current',String(playing));
+  status.textContent='';
+  if(!playing){
+   movie.pause();
+   const src=view==='front'?image.dataset.first:image.dataset.other;
+   if(image.getAttribute('src')!==src)image.src=src;
+   image.alt=view==='front'?original:image.dataset.alt;
+  }
+ }
+ function failed(){
+  if(current!=='video')return;
+  select('front');
+  status.textContent='The video could not load. You can still see both photos.';
+ }
+ for(const b of views){
+  b.hidden=false;
+  b.onclick=()=>select(b.dataset.view);
+ }
+ movie.addEventListener('error',failed);
+ image.addEventListener('error',()=>{if(current==='other')select('front')});
+ turn.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(current==='video'&&!movie.paused){movie.pause();return}
+  select('video');
+  if(!movie.hasAttribute('src')||movie.error)movie.src=turn.href;
+  if(movie.ended)movie.currentTime=0;
+  movie.play().catch(e=>{
+   if(current!=='video'||e.name==='AbortError')return;
+   if(e.name==='NotAllowedError')status.textContent='Press play on the video to start.';
+   else failed();
+  });
+ });
 }

@@ -1,0 +1,13 @@
+/* The controls sit outside the print. Both photos and the inline film use the same space. */
+.mug-gallery{min-width:0;width:100%;align-self:start}
+.mug-stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#fff}
+.mug-stage video{display:block;aspect-ratio:1;width:100%;height:auto;object-fit:contain;background:var(--ink)}
+.mug-views{display:flex;justify-content:center;align-items:stretch;gap:6px;margin:12px auto 0}
+.mug-views button,.mug-views a{position:static;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:8px 16px;min-height:44px;border:1px solid var(--line);border-radius:24px;font:700 14px/1.2 'Avenir Next','Helvetica Neue',Arial,sans-serif;white-space:nowrap;text-decoration:none;background:#fffef8;color:var(--ink)}
+.mug-views [data-turn]{background:var(--sun);border-color:var(--sun)}
+.mug-views :is(button,a):hover{border-color:var(--ink)}
+.mug-views [aria-pressed=true],.mug-views [aria-current=true]{background:var(--ink);border-color:var(--ink);color:white}
+.mug-message:not(:empty){display:block;font-size:14px;text-align:center;margin:8px auto}
+@media(max-width:860px){.mug-views button,.mug-views a{padding:7px 10px;font-size:13px}}
+@media(max-width:700px){.mug-stage{width:min(100%,37svh);min-width:208px;margin:auto;border-radius:16px}.mug-views{margin-top:8px}.product:has(.mug-gallery){gap:14px;margin-top:14px}}
+@media(max-width:355px){.mug-views{gap:4px}.mug-views button,.mug-views a{padding:6px 9px;font-size:12px}}
