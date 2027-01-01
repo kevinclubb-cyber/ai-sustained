@@ -1,13 +1,15 @@
 .room-gallery{min-width:0;width:100%;margin:0 auto;position:relative}
 .room-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:20px;position:relative;background:#efe8dc}
 .room-rail::-webkit-scrollbar{display:none}
+.room-rail:not([data-secondary]) img{aspect-ratio:4/3}
 .room-rail img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1;object-fit:contain;scroll-snap-align:start;user-select:none}
+.room-gallery>.room-bar{padding-right:50px}
 .room-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px}
 .room-bar output{font-size:15px;font-weight:700;text-align:center}
 .room-bar output span{font-size:13px;color:#81402f;white-space:nowrap;font-variant-numeric:tabular-nums}
 .room-gallery button,.room-dialog button{width:42px;height:42px;min-width:42px;display:grid;place-items:center;line-height:1;font-size:21px;padding:0;border:1px solid var(--line);background:var(--cream);border-radius:100%}
 .room-gallery button:hover,.room-dialog button:hover{background:var(--sun)}
-.room-gallery .room-expand{position:absolute;right:10px;bottom:60px;box-shadow:0 1px 8px #142f381a}
+.room-gallery .room-expand{position:absolute;right:0;bottom:0}
 .room-gallery .room-rail{cursor:zoom-in}
 .room-dialog{background:var(--cream);color:var(--ink);border:none;border-radius:20px;width:min(94vw,calc(98dvh - 150px),1080px);max-width:98vw;max-height:98dvh;padding:12px}
 .room-dialog::backdrop{background:rgba(7,23,27,.8)}
@@ -16,5 +18,5 @@
 .room-dialog .room-rail{border-radius:12px}
 .room-dialog p{font-size:13px;line-height:1.35;margin:8px 3px 0;text-align:center}
 html:has(.room-dialog[open]){overflow:hidden}
-@media(max-width:700px){.room-gallery{width:min(100%,max(242px,32svh))}.room-rail{border-radius:16px}.room-bar output{font-size:14px}.room-gallery button,.room-dialog button{width:40px;min-width:40px;height:40px}.room-gallery .room-expand{bottom:56px;right:8px}.room-dialog{width:min(96vw,calc(97dvh - 184px))}}
+@media(max-width:700px){.room-gallery{width:100%}.room-rail{border-radius:16px}.room-bar output{font-size:14px}.room-bar output span{display:block}.room-gallery>.room-bar{padding-right:46px}.room-gallery button,.room-dialog button{width:40px;min-width:40px;height:40px}.room-dialog{width:min(96vw,calc(97dvh - 184px))}}
 @media(max-height:515px){.room-dialog{width:min(95vw,72dvh);padding:6px}.room-dialog p{display:none}.room-head{padding:0 0 3px}.room-bar{margin-top:4px}}

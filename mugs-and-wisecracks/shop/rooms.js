@@ -9,6 +9,7 @@
    function announce(i){
      if(i===current||!views[i])return;
      current=i;
+     rail.toggleAttribute("data-secondary",i!==0);
      label.firstChild.textContent=views[i].dataset.room+' ';
      label.querySelector('span').textContent=(i+1)+' / '+views.length;
    }

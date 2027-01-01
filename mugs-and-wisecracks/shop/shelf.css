@@ -26,3 +26,5 @@ footer{padding:25px 0 42px;border-top:1px solid var(--line);color:#465856}summar
 
 .moments img{float:right;margin:0 0 8px 12px;width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid var(--cream)}
 @media(max-width:700px){.moments>div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}.moments a{flex:0 0 86%;scroll-snap-align:start}.moments img{width:60px;height:60px}.moments{margin-bottom:22px}.moments strong{font-size:22px}.lookup button{padding:10px 15px}}
+
+.card[data-tags*="Wall art"] img{aspect-ratio:4/3;object-fit:contain}
