@@ -79,7 +79,7 @@
     ticket.innerHTML='<small>Scottish Highlands · Printable art</small><h2>She’d just done her fringe.</h2>Meet the Highland cow →';ticket.href=cow.href}
 
    if(product==='both'){
-    const tag=document.querySelector('.cost strong');if(tag)tag.textContent='UK price on Etsy';
+    const tag=document.querySelector('.cost strong');if(tag)tag.textContent=scale&&tag.textContent==='$7.95'?'US$7.95 · Etsy shows £':'UK price on Etsy';
     const p=document.querySelector('.cost span');if(p)p.innerHTML=p.innerHTML.replace(' · Before tax',' · Etsy shows applicable VAT');
    }
   }else{const ticket=document.querySelector('.ticket');if(ticket&&ticket.dataset.old){ticket.innerHTML=ticket.dataset.old;const url=new URL(ticket.dataset.to);url.searchParams.set(param,'us');ticket.href=url.href}}

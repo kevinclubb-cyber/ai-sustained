@@ -16,3 +16,9 @@ body .shophead nav,body[data-page=gifts] header.width nav{grid-column:1/-1;grid-
 header .wrap.bar{height:auto;gap:6px}.mw-bar{gap:6px}}
 @media print{.mw-market{display:none}}
 .product .mw-size{color:#234342;border-left:3px solid #70a496;padding:3px 0 3px 12px;font-size:16px;line-height:1.4;margin:.4rem 0 1rem}
+/* Keep the same tracked link in the first screen on mobile wall art pages. */
+.product>.room-gallery+div{display:flex;flex-direction:column;align-items:stretch}
+.product>.room-gallery+div>.buy{order:-1;margin-bottom:14px}
+.product>.room-gallery+div>.cost{margin:8px 0}
+@media(min-width:701px){.product>.room-gallery+div>.buy{order:0;margin:8px 0}.product>.room-gallery+div h1{font-size:clamp(34px,4.1vw,57px)}}
+@media(max-width:700px){.product:has(>.room-gallery){margin-top:15px;gap:15px}.product>.room-gallery+div h1{font-size:34px;line-height:1.08}}
