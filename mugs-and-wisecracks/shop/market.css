@@ -1,0 +1,17 @@
+.mw-market{display:inline-flex;align-items:center;border:1px solid #a0b4ad;padding:3px;background:#fffdf7;border-radius:26px;gap:2px;flex-shrink:0}
+.mw-market button{font:bold 14px/1.1 system-ui,sans-serif;min-height:35px;min-width:44px;padding:5px 12px;border:0;border-radius:22px;color:#143339;background:transparent;cursor:pointer}
+.mw-market button[aria-pressed=true]{background:#173e40;color:#fffaf0}
+.mw-market button:focus-visible{outline:3px solid #b84022;outline-offset:2px}
+.mw-location:not([hidden]){font:600 16px/1.45 system-ui,sans-serif;padding:14px 18px;background:#d0ecdf;color:#142f38;margin:10px auto;border-radius:16px;text-align:center;max-width:1100px}
+.mw-location a{color:inherit;text-decoration:underline}
+html[data-mw-market] :is(.play,.moments,.filters button,.card,.buy,.prefer,.grid.two,a[data-etsy],.mw-location,h2)[hidden]{display:none!important}
+html[data-mw-market=uk] .cost strong{font-size:clamp(20px,3vw,28px)}
+html[data-mw-market=uk] .shophead a[href*="/gifts/"]{display:none}
+.shophead,.mw-bar,header .wrap.bar{flex-wrap:wrap}
+@media(max-width:1000px){body .shophead,body[data-page=gifts] header.width{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px}
+body .shophead nav,body[data-page=gifts] header.width nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:5px 14px}
+.mw-market{grid-row:1;grid-column:2}.shophead .brand,body[data-page=gifts] header.width .brand{font-size:clamp(15px,4.4vw,22px);gap:4px;flex-wrap:wrap}
+.shophead .brand img,body[data-page=gifts] header.width .brand img{width:27px;height:27px}
+.mw-market button{padding:4px 8px;min-width:39px;min-height:36px}
+header .wrap.bar{height:auto;gap:6px}.mw-bar{gap:6px}}
+@media print{.mw-market{display:none}}

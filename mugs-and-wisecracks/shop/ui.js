@@ -12,10 +12,10 @@ if(picker){
    if(onlySaved){try{const ids=JSON.parse(localStorage.getItem('mw-gift-list-v1')||'[]');if(Array.isArray(ids))saved=ids}catch{}}
    let total=0;
    for(const [a,text] of cards){
-     a.hidden=(onlySaved?!saved.includes(a.dataset.id):btn!==picker.firstElementChild&&!a.dataset.tags.split('|').includes(btn.textContent))||!words.every(w=>text.includes(w));
+     a.hidden=(a.dataset.delivery && a.dataset.delivery!=='both' && a.dataset.delivery!==(document.documentElement.dataset.mwMarket||'us'))||(onlySaved?!saved.includes(a.dataset.id):btn!==picker.firstElementChild&&!a.dataset.tags.split('|').includes(btn.textContent))||!words.every(w=>text.includes(w));
      if(!a.hidden)total++;
    }
-   count.textContent=total?total+(total===1?' gift':' gifts')+suffix:onlySaved&&!saved.length?'No saved gifts yet. Open a gift and choose Save gift to add it here.':'No matches. Try a shorter search or choose Show all.';
+   count.textContent=total?total+(total===1?' gift':' gifts')+(count.dataset.suffix||suffix):onlySaved&&!saved.length?'No saved gifts yet. Open a gift and choose Save gift to add it here.':'No matches. Try a shorter search or choose Show all.';
  }
  picker.hidden=false;
  for(const btn of picker.children)btn.onclick=()=>{if(!btn.hasAttribute('data-filter-saved')&&location.hash==='#saved')history.replaceState(null,'','#find');show(btn)};
