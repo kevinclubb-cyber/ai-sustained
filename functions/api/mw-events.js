@@ -113,7 +113,7 @@ export async function onRequest({request:req,env}) {
   if(!owner) return fail(); // Wait for the owner's exclusion before counting.
   if(ip && ((env.IDENT_SKIP_IPS||'').split(',').map(s=>s.trim()).includes(ip) || (await hash(owner.salt+'|'+ip))===owner.digest))return skip();
   const code=req.cf?.country;
-  const region=code==='US'?'US':(!code||code==='XX'||code==='T1'?'unknown':'other');
+  const region=code==='GB'?'GB':code==='US'?'US':(!code||code==='XX'||code==='T1'?'unknown':'other');
   const prefix=ROOT+'event:'+dayUK()+':';
   // Best-effort soft limits for a small free pilot, leaving room for other site features.
   const current=await kv.list({prefix,limit:300});
