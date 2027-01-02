@@ -62,6 +62,11 @@
   }
   for(const el of document.querySelectorAll('.grid.two')){const hide=!el.querySelector('.card:not([hidden])');el.hidden=hide;const label=el.previousElementSibling;if(label&&label.tagName==='H2'){label.hidden=hide;label.textContent='More gift ideas'}}
   for(const a of document.querySelectorAll('a.more'))a.textContent=uk?'Explore UK gifts →':'Explore US gifts →';
+  const scale=document.querySelector('.room-dialog p'),details=document.querySelector('.product .cost');
+  if(scale&&details&&!document.querySelector('.mw-size')){
+   const note=document.createElement('p');note.className='mw-size';note.textContent=scale.textContent;
+   details.after(note);
+  }
   const product=document.body.dataset.delivery, mismatch=(product&&product!=='both'&&product!==market)||(uk&&['gifts','bingo'].includes(page));
   for(const a of document.querySelectorAll('a[data-etsy],a.prefer'))a.hidden=!!mismatch;
   if(mismatch){
@@ -72,7 +77,7 @@
    const ticket=document.querySelector('.ticket'),cow=document.querySelector('.card[data-id="4653715555"]');
    if(ticket&&cow){if(!ticket.dataset.old){ticket.dataset.old=ticket.innerHTML;ticket.dataset.to=ticket.href}
     ticket.innerHTML='<small>Scottish Highlands · Printable art</small><h2>She’d just done her fringe.</h2>Meet the Highland cow →';ticket.href=cow.href}
-   
+
    if(product==='both'){
     const tag=document.querySelector('.cost strong');if(tag)tag.textContent='UK price on Etsy';
     const p=document.querySelector('.cost span');if(p)p.innerHTML=p.innerHTML.replace(' · Before tax',' · Etsy shows applicable VAT');

@@ -15,3 +15,4 @@ body .shophead nav,body[data-page=gifts] header.width nav{grid-column:1/-1;grid-
 .mw-market button{padding:4px 8px;min-width:39px;min-height:36px}
 header .wrap.bar{height:auto;gap:6px}.mw-bar{gap:6px}}
 @media print{.mw-market{display:none}}
+.product .mw-size{color:#234342;border-left:3px solid #70a496;padding:3px 0 3px 12px;font-size:16px;line-height:1.4;margin:.4rem 0 1rem}
