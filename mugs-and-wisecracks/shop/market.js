@@ -11,16 +11,25 @@
  const bar=document.querySelector('.shophead,.mw-bar,body[data-page=gifts] header.width,header .wrap.bar');
  if(!bar)return;
  const group=document.createElement('div');group.className='mw-market';group.setAttribute('role','group');group.setAttribute('aria-label','Shopping region');
- const browse=v=>{const u=new URL(base,location.origin);u.searchParams.set(param,v);
- for(const k of ['via','spot','check'])if(field.has(k))u.searchParams.set(k,field.get(k));return u.href};
+ const browse=v=>{
+  // Use the source and placement already validated by route.js, including a direct Pin entry.
+  const origin=document.querySelector('a.brand[data-local],a[data-local][href*="/shop/"]');
+  const tags=origin?new URL(origin.href).searchParams:field;
+  const u=new URL(base,location.origin);u.searchParams.set(param,v);
+  for(const k of ['via','spot'])if(tags.has(k))u.searchParams.set(k,tags.get(k));
+  if(field.get('check')==='preview')u.searchParams.set('check','preview');
+  return u.href
+ };
  for(const v of ['uk','us']){
   const b=document.createElement('button');b.type='button';b.textContent=v.toUpperCase();b.dataset.choice=v;
   b.setAttribute('aria-label',v==='uk'?'UK gifts':'US gifts');
   b.onclick=()=>{
+   if(v===market)return;
    store(v);
    if(page==='item'){
     const a=document.querySelector('a.mw-format[data-market=both]');
-    const u=document.body.dataset.delivery==='both'?new URL(location.href):a&&v!==document.body.dataset.delivery?new URL(a.href):null;
+    const here=document.body.dataset.delivery;
+    const u=here==='both'||v===here?new URL(location.href):a?new URL(a.href):null;
     if(u){u.searchParams.set(param,v);location.assign(u.href);return}
    }
    if(page!=='catalog'){location.assign(browse(v));return}
@@ -74,6 +83,7 @@
   }
   const product=document.body.dataset.delivery, mismatch=(product&&product!=='both'&&product!==market)||(uk&&['gifts','bingo'].includes(page));
   for(const a of document.querySelectorAll('a[data-etsy],a.prefer'))a.hidden=!!mismatch;
+  if(details)details.hidden=!!mismatch;
   if(mismatch){
     panel.hidden=false;panel.textContent=uk?'This range ships to US addresses only. ':'This item ships to Great Britain only. ';
     const a=document.createElement('a');a.href=browse(market);a.textContent=uk?'Browse UK gifts →':'Browse US gifts →';panel.append(a)
