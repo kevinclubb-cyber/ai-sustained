@@ -15,6 +15,9 @@ body .shophead nav,body[data-page=gifts] header.width nav{grid-column:1/-1;grid-
 .mw-market button{padding:4px 8px;min-width:39px;min-height:36px}
 header .wrap.bar{height:auto;gap:6px}.mw-bar{gap:6px}}
 @media print{.mw-market{display:none}}
+.mw-format{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:14px 15px;color:#204c44;background:#e3f1e8;border-radius:12px;line-height:1.35;font-size:16px;margin:4px 0 14px;text-decoration:none}
+.mw-format strong{white-space:nowrap}.mw-format:hover span{text-decoration:underline}.mw-format[hidden]{display:none}
+.mw-location .mw-format{margin:9px 0 0;background:#fff9ee}
 .product .mw-size{color:#234342;border-left:3px solid #70a496;padding:3px 0 3px 12px;font-size:16px;line-height:1.4;margin:.4rem 0 1rem}
 /* Keep the same tracked link in the first screen on mobile wall art pages. */
 .product>.room-gallery+div{display:flex;flex-direction:column;align-items:stretch}

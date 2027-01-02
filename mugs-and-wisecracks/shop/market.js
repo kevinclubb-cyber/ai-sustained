@@ -18,6 +18,11 @@
   b.setAttribute('aria-label',v==='uk'?'UK gifts':'US gifts');
   b.onclick=()=>{
    store(v);
+   if(page==='item'){
+    const a=document.querySelector('a.mw-format[data-market=both]');
+    const u=document.body.dataset.delivery==='both'?new URL(location.href):a&&v!==document.body.dataset.delivery?new URL(a.href):null;
+    if(u){u.searchParams.set(param,v);location.assign(u.href);return}
+   }
    if(page!=='catalog'){location.assign(browse(v));return}
    market=v;const u=new URL(location.href);u.searchParams.set(param,v);u.hash='';
    history.replaceState(null,'',u);paint(true);
@@ -43,7 +48,7 @@
    intro.querySelector('small').textContent=uk?'United Kingdom  /  Gift finder':'United States  /  Gift finder';
    const h=intro.querySelector('h1'),p=intro.querySelector('p');
    if(!h.dataset.orig){h.dataset.orig=h.innerHTML;p.dataset.orig=p.textContent}
-   if(uk&&!physical){h.innerHTML='Print a little <i>personality.</i>';p.textContent='Funny wall art and cards to print at home. Pick a favourite, download it from Etsy and choose your paper.'}
+   if(uk&&!physical){h.innerHTML='Print a little <i>personality.</i>';p.textContent='Choose a print for your wall or a card for a friend. Download on Etsy, then print at home or take the large file to a print shop.'}
    else{h.innerHTML=h.dataset.orig;p.textContent=p.dataset.orig}
    if(feature)feature.hidden=uk;
    if(search){search.placeholder=uk?'Try moose, cow or cards':'Try 50th or dachshund';if(reset)search.value=''}
@@ -72,6 +77,12 @@
   if(mismatch){
     panel.hidden=false;panel.textContent=uk?'This range ships to US addresses only. ':'This item ships to Great Britain only. ';
     const a=document.createElement('a');a.href=browse(market);a.textContent=uk?'Browse UK gifts →':'Browse US gifts →';panel.append(a)
+  }
+  const alt=document.querySelector('a.mw-format');
+  if(alt){
+   alt.hidden=alt.dataset.market!=='both'&&alt.dataset.market!==market;
+   if(!alt.hidden&&mismatch)panel.append(alt);
+   if(uk&&alt.dataset.market==='both')alt.querySelector('strong').textContent='UK download →';
   }
   if(uk){
    const ticket=document.querySelector('.ticket'),cow=document.querySelector('.card[data-id="4653715555"]');
